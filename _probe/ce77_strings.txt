@@ -1,0 +1,12 @@
+Wrong Syntax. LuaCall(luacommand)
+loadlibrary(luaclient-x86_64.dll)
+loadlibrary(luaclient-i386.dll)
+lua53-64.dll
+lua53-64.dll
+lua53-32.dll
+lua53-64.dll
+luaserverhandler: Received command 
+ : luascript-
+loadlibrary(luaclient-x86_64.dll)
+loadlibrary(luaclient-i386.dll)
+lua53-64.dll

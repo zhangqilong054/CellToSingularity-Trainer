@@ -1,0 +1,30 @@
+TYPE 357 'Singleton`1' fields 2420 - 2422 methods 2859 - 2865
+  FIELD 0x974 _instance T attr 0x11
+  FIELD 0x975 isPersistant bool attr 0x6
+  METHOD 0xb2b get_instance 0x3d2a8
+  METHOD 0xb2c Awake 0x3d2b0
+  METHOD 0xb2d DestroySingulation 0xcf59
+  METHOD 0xb2e OnDestroy 0x3d310
+  METHOD 0xb2f DestroyInstanceIfThis 0x3d35e
+  METHOD 0xb30 .ctor 0x3282
+TYPE 1926 'PerfectSingleton`1' fields 12594 - 12595 methods 11005 - 11011
+  FIELD 0x3132 _instance T attr 0x11
+  METHOD 0x2afd get_instance 0x12ab24
+  METHOD 0x2afe TryHandleOnDestroyInstance 0x12ab9d
+  METHOD 0x2aff TryGetInstanceIfExists 0x12abbf
+  METHOD 0x2b00 Start 0x12abc6
+  METHOD 0x2b01 TryInit 0x12ac00
+  METHOD 0x2b02 .ctor 0x3282
+TYPE 1966 'MakeSingleton' fields 12803 - 12803 methods 11330 - 11331
+  METHOD 0x2c42 .ctor 0x3282
+TYPE 2318 'RedeemRewardSingleton' fields 15401 - 15402 methods 13859 - 13862
+  FIELD 0x3c29 instance class 0x00001c24 attr 0x16
+  METHOD 0x3623 get_Instance 0x17226c
+  METHOD 0x3624 Awake 0x172274
+  METHOD 0x3625 .ctor 0x3282
+TYPE 4691 'LittleLot.Singleton`1' fields 31538 - 31539 methods 30395 - 30399
+  FIELD 0x7b32 instance_ T attr 0x11
+  METHOD 0x76bb Awake 0x2ea47c
+  METHOD 0x76bc OnDestroy 0x2ea4e9
+  METHOD 0x76bd get_Instance 0x2ea508
+  METHOD 0x76be .ctor 0x3282

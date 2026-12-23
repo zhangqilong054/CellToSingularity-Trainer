@@ -1,0 +1,5161 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// DooberStore::GetDooberItemInfo  0x60002eb  ()
+//   maxstack=8 locals=0x00000000 codesize=11
+  IL_0000  ldstr "stat_doober"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ret 
+
+// DooberStore::Awake  0x60002ec  void (this)
+//   maxstack=4 locals=0x00000000 codesize=200
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::isCubeStore
+  IL_0006  brfalse.s IL_0026
+  IL_0008  ldarg.0 
+  IL_0009  ldfld DooberStore::sliderRect
+  IL_000E  ldnull 
+  IL_000F  call UnityEngine.Object::op_Equality
+  IL_0014  brfalse.s IL_001E
+  IL_0016  ldarg.0 
+  IL_0017  stsfld DooberStore::cubeDashboardInstance
+  IL_001C  br.s IL_0042
+  IL_001E  ldarg.0 
+  IL_001F  stsfld DooberStore::cubePopupInstance
+  IL_0024  br.s IL_0042
+  IL_0026  ldarg.0 
+  IL_0027  ldfld DooberStore::sliderRect
+  IL_002C  ldnull 
+  IL_002D  call UnityEngine.Object::op_Equality
+  IL_0032  brfalse.s IL_003C
+  IL_0034  ldarg.0 
+  IL_0035  stsfld DooberStore::logitDashboardInstance
+  IL_003A  br.s IL_0042
+  IL_003C  ldarg.0 
+  IL_003D  stsfld DooberStore::logitPopupInstance
+  IL_0042  ldarg.0 
+  IL_0043  ldstr "stat_doober"
+  IL_0048  call ItemInfo::FindItem
+  IL_004D  stfld DooberStore::doobers
+  IL_0052  ldarg.0 
+  IL_0053  ldfld DooberStore::buyEvoBtn
+  IL_0058  ldnull 
+  IL_0059  call UnityEngine.Object::op_Inequality
+  IL_005E  brfalse.s IL_0087
+  IL_0060  ldarg.0 
+  IL_0061  ldfld DooberStore::buyEvoBtn
+  IL_0066  dup 
+  IL_0067  ldfld UIButtonBase::onButtonDown
+  IL_006C  ldarg.0 
+  IL_006D  ldftn DooberStore::OnPressButton
+  IL_0073  newobj System.Action::.ctor
+  IL_0078  call System.Delegate::Combine
+  IL_007D  castclass System.Action
+  IL_0082  stfld UIButtonBase::onButtonDown
+  IL_0087  ldarg.0 
+  IL_0088  ldfld DooberStore::viewButton
+  IL_008D  ldnull 
+  IL_008E  call UnityEngine.Object::op_Inequality
+  IL_0093  brfalse.s IL_00BC
+  IL_0095  ldarg.0 
+  IL_0096  ldfld DooberStore::viewButton
+  IL_009B  dup 
+  IL_009C  ldfld UIButtonBase::onButtonDown
+  IL_00A1  ldarg.0 
+  IL_00A2  ldftn DooberStore::OnPressButton
+  IL_00A8  newobj System.Action::.ctor
+  IL_00AD  call System.Delegate::Combine
+  IL_00B2  castclass System.Action
+  IL_00B7  stfld UIButtonBase::onButtonDown
+  IL_00BC  ldarg.0 
+  IL_00BD  call UIManager::get_Orientation
+  IL_00C2  call DooberStore::OnOrientationChanged
+  IL_00C7  ret 
+
+// DooberStore::SetInvis  0x60002ed  void (this)
+//   maxstack=8 locals=0x00000000 codesize=36
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.1 
+  IL_0002  stfld DooberStore::isInvis
+  IL_0007  ldarg.0 
+  IL_0008  ldfld DooberStore::mainCanvasGroup
+  IL_000D  ldc.i4.0 
+  IL_000E  callvirt UnityEngine.CanvasGroup::set_interactable
+  IL_0013  ldarg.0 
+  IL_0014  ldfld DooberStore::mainCanvasGroup
+  IL_0019  ldc.r4 0.0
+  IL_001E  callvirt UnityEngine.CanvasGroup::set_alpha
+  IL_0023  ret 
+
+// DooberStore::OnEnable  0x60002ee  void (this)
+//   maxstack=7 locals=0x00000000 codesize=311
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::UpdateAllDooberTiles
+  IL_0006  ldarg.0 
+  IL_0007  call DooberStore::RefreshBoostSummaries
+  IL_000C  ldarg.0 
+  IL_000D  call DooberStore::SetToolTip
+  IL_0012  ldarg.0 
+  IL_0013  call DooberStore::UpdateBank
+  IL_0018  ldarg.0 
+  IL_0019  ldsfld DooberStore::logitPopupInstance
+  IL_001E  call UnityEngine.Object::op_Equality
+  IL_0023  brfalse.s IL_0055
+  IL_0025  call AudioController::getSingleton
+  IL_002A  call Sound_Pack_Manager::instance
+  IL_002F  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_0034  ldfld Sound_Pack::buyLogit
+  IL_0039  callvirt UnityEngine.Object::get_name
+  IL_003E  ldc.r4 0.3499999940395355
+  IL_0043  ldc.r4 1.0
+  IL_0048  ldc.r4 0.0
+  IL_004D  ldc.i4.0 
+  IL_004E  ldnull 
+  IL_004F  callvirt AudioController::PlaySfx
+  IL_0054  pop 
+  IL_0055  ldarg.0 
+  IL_0056  call UIManager::get_Orientation
+  IL_005B  call DooberStore::OnOrientationChanged
+  IL_0060  ldarg.0 
+  IL_0061  call DooberStore::CheckProfileTabUnlock
+  IL_0066  ldarg.0 
+  IL_0067  ldfld DooberStore::sliderRect
+  IL_006C  ldnull 
+  IL_006D  call UnityEngine.Object::op_Inequality
+  IL_0072  brfalse.s IL_007F
+  IL_0074  ldarg.0 
+  IL_0075  ldfld DooberStore::sliderRect
+  IL_007A  callvirt SliderRect::SlideIn
+  IL_007F  ldsfld UIManager::OnOrientationChanged
+  IL_0084  ldarg.0 
+  IL_0085  ldftn DooberStore::OnOrientationChanged
+  IL_008B  newobj TypeSpec<151281190111ac48>::.ctor
+  IL_0090  call System.Delegate::Combine
+  IL_0095  castclass TypeSpec<151281190111ac48>
+  IL_009A  stsfld UIManager::OnOrientationChanged
+  IL_009F  ldarg.0 
+  IL_00A0  ldfld DooberStore::parentScroll
+  IL_00A5  ldnull 
+  IL_00A6  call UnityEngine.Object::op_Inequality
+  IL_00AB  brfalse.s IL_00C9
+  IL_00AD  ldarg.0 
+  IL_00AE  ldfld DooberStore::parentScroll
+  IL_00B3  ldfld ParentHScrollRect::OnSnap
+  IL_00B8  ldarg.0 
+  IL_00B9  ldftn DooberStore::NewTabSelected
+  IL_00BF  newobj TypeSpec<151282090112b9e0>::.ctor
+  IL_00C4  callvirt TypeSpec<151282050112b9e0>::AddListener
+  IL_00C9  ldarg.0 
+  IL_00CA  ldfld DooberStore::primaryCombinedEffect
+  IL_00CF  ldnull 
+  IL_00D0  call UnityEngine.Object::op_Inequality
+  IL_00D5  brtrue.s IL_00E5
+  IL_00D7  ldarg.0 
+  IL_00D8  ldfld DooberStore::cosmeticSimulationSpeed
+  IL_00DD  ldnull 
+  IL_00DE  call UnityEngine.Object::op_Inequality
+  IL_00E3  brfalse.s IL_0136
+  IL_00E5  ldarg.0 
+  IL_00E6  ldftn DooberStore::RefreshBoostSummaries
+  IL_00EC  newobj OnLocalizeCallback::.ctor
+  IL_00F1  call I2.Loc.LocalizationManager::add_OnLocalizeEvent
+  IL_00F6  ldsfld Calculator::OnItemBought
+  IL_00FB  ldarg.0 
+  IL_00FC  ldftn DooberStore::OnBoostItemChanged
+  IL_0102  newobj TypeSpec<1512811901129c84>::.ctor
+  IL_0107  call System.Delegate::Combine
+  IL_010C  castclass TypeSpec<1512811901129c84>
+  IL_0111  stsfld Calculator::OnItemBought
+  IL_0116  ldsfld DooberStore::OnCosmeticChange
+  IL_011B  ldarg.0 
+  IL_011C  ldftn DooberStore::OnBoostItemChanged
+  IL_0122  newobj TypeSpec<1512811901129c84>::.ctor
+  IL_0127  call System.Delegate::Combine
+  IL_012C  castclass TypeSpec<1512811901129c84>
+  IL_0131  stsfld DooberStore::OnCosmeticChange
+  IL_0136  ret 
+
+// DooberStore::OnDisable  0x60002ef  void (this)
+//   maxstack=3 locals=0x00000000 codesize=156
+  IL_0000  ldsfld UIManager::OnOrientationChanged
+  IL_0005  ldarg.0 
+  IL_0006  ldftn DooberStore::OnOrientationChanged
+  IL_000C  newobj TypeSpec<151281190111ac48>::.ctor
+  IL_0011  call System.Delegate::Remove
+  IL_0016  castclass TypeSpec<151281190111ac48>
+  IL_001B  stsfld UIManager::OnOrientationChanged
+  IL_0020  ldarg.0 
+  IL_0021  ldfld DooberStore::parentScroll
+  IL_0026  ldnull 
+  IL_0027  call UnityEngine.Object::op_Inequality
+  IL_002C  brfalse.s IL_004A
+  IL_002E  ldarg.0 
+  IL_002F  ldfld DooberStore::parentScroll
+  IL_0034  ldfld ParentHScrollRect::OnSnap
+  IL_0039  ldarg.0 
+  IL_003A  ldftn DooberStore::NewTabSelected
+  IL_0040  newobj TypeSpec<151282090112b9e0>::.ctor
+  IL_0045  callvirt TypeSpec<151282050112b9e0>::RemoveListener
+  IL_004A  ldarg.0 
+  IL_004B  ldftn DooberStore::RefreshBoostSummaries
+  IL_0051  newobj OnLocalizeCallback::.ctor
+  IL_0056  call I2.Loc.LocalizationManager::remove_OnLocalizeEvent
+  IL_005B  ldsfld Calculator::OnItemBought
+  IL_0060  ldarg.0 
+  IL_0061  ldftn DooberStore::OnBoostItemChanged
+  IL_0067  newobj TypeSpec<1512811901129c84>::.ctor
+  IL_006C  call System.Delegate::Remove
+  IL_0071  castclass TypeSpec<1512811901129c84>
+  IL_0076  stsfld Calculator::OnItemBought
+  IL_007B  ldsfld DooberStore::OnCosmeticChange
+  IL_0080  ldarg.0 
+  IL_0081  ldftn DooberStore::OnBoostItemChanged
+  IL_0087  newobj TypeSpec<1512811901129c84>::.ctor
+  IL_008C  call System.Delegate::Remove
+  IL_0091  castclass TypeSpec<1512811901129c84>
+  IL_0096  stsfld DooberStore::OnCosmeticChange
+  IL_009B  ret 
+
+// DooberStore::CheckProfileTabUnlock  0x60002f0  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DooberStore::CloseStore  0x60002f1  void (this)
+//   maxstack=7 locals=0x00000000 codesize=74
+  IL_0000  call AudioController::getSingleton
+  IL_0005  call Sound_Pack_Manager::instance
+  IL_000A  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_000F  ldfld Sound_Pack::buyLogit
+  IL_0014  callvirt UnityEngine.Object::get_name
+  IL_0019  ldc.r4 0.3199999928474426
+  IL_001E  ldc.r4 0.800000011920929
+  IL_0023  ldc.r4 0.0
+  IL_0028  ldc.i4.0 
+  IL_0029  ldnull 
+  IL_002A  callvirt AudioController::PlaySfx
+  IL_002F  pop 
+  IL_0030  ldarg.0 
+  IL_0031  ldfld DooberStore::sliderRect
+  IL_0036  ldnull 
+  IL_0037  call UnityEngine.Object::op_Inequality
+  IL_003C  brfalse.s IL_0049
+  IL_003E  ldarg.0 
+  IL_003F  ldfld DooberStore::sliderRect
+  IL_0044  callvirt SliderRect::SlideOut
+  IL_0049  ret 
+
+// DooberStore::Start  0x60002f2  void (this)
+//   maxstack=3 locals=0x11000082 codesize=1024
+  IL_0000  ldnull 
+  IL_0001  stloc.0 
+  IL_0002  call ItemInfo::get_items
+  IL_0007  call System.Linq.Enumerable::Reverse
+  IL_000C  callvirt TypeSpec<1512819d0115118199020e129c84>::GetEnumerator
+  IL_0011  stloc.3 
+  IL_0012  br IL_0257
+  IL_0017  ldloc.3 
+  IL_0018  callvirt TypeSpec<151280cd0115118199020e129c84>::get_Current
+  IL_001D  stloc.s 4
+  IL_001F  ldarg.0 
+  IL_0020  ldfld DooberStore::isCubeStore
+  IL_0025  brfalse.s IL_0046
+  IL_0027  ldloca.s 4
+  IL_0029  call TypeSpec<15118199020e129c84>::get_Value
+  IL_002E  callvirt ItemInfo::get_cost
+  IL_0033  ldfld Cry::c
+  IL_0038  ldc.r8 1.0
+  IL_0041  blt IL_0257
+  IL_0046  ldarg.0 
+  IL_0047  ldfld DooberStore::isCubeStore
+  IL_004C  brtrue.s IL_006D
+  IL_004E  ldloca.s 4
+  IL_0050  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0055  callvirt ItemInfo::get_cost
+  IL_005A  ldfld Cry::c
+  IL_005F  ldc.r8 0.0
+  IL_0068  bgt IL_0257
+  IL_006D  ldloca.s 4
+  IL_006F  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0074  ldfld ItemInfo::type
+  IL_0079  ldstr "store_icon_pi_pie"
+  IL_007E  call System.String::op_Equality
+  IL_0083  brfalse.s IL_0090
+  IL_0085  ldarg.0 
+  IL_0086  call DooberStore::IsPieUnlocked
+  IL_008B  brfalse IL_0257
+  IL_0090  ldloca.s 4
+  IL_0092  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0097  ldfld ItemInfo::category
+  IL_009C  ldc.i4.s 0x0f (15)
+  IL_009E  bne.un IL_0257
+  IL_00A3  ldloca.s 4
+  IL_00A5  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00AA  ldfld ItemInfo::tags
+  IL_00AF  ldc.i4.s 0x26 (38)
+  IL_00B1  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00B6  brfalse IL_0156
+  IL_00BB  ldarg.0 
+  IL_00BC  ldloca.s 4
+  IL_00BE  call TypeSpec<15118199020e129c84>::get_Key
+  IL_00C3  call DooberStore::IsExcludedInThisRelease_MainSim
+  IL_00C8  brtrue IL_0257
+  IL_00CD  ldarg.0 
+  IL_00CE  ldfld DooberStore::augmentContainer
+  IL_00D3  ldnull 
+  IL_00D4  call UnityEngine.Object::op_Inequality
+  IL_00D9  brfalse.s IL_00E7
+  IL_00DB  ldarg.0 
+  IL_00DC  ldfld DooberStore::augmentContainer
+  IL_00E1  stloc.0 
+  IL_00E2  br IL_021B
+  IL_00E7  ldarg.0 
+  IL_00E8  ldfld DooberStore::logitOrigins
+  IL_00ED  ldloca.s 4
+  IL_00EF  call TypeSpec<15118199020e129c84>::get_Key
+  IL_00F4  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_00F9  ldc.i4.1 
+  IL_00FA  bne.un.s IL_0108
+  IL_00FC  ldarg.0 
+  IL_00FD  ldfld DooberStore::primaryContainer
+  IL_0102  stloc.0 
+  IL_0103  br IL_021B
+  IL_0108  ldarg.0 
+  IL_0109  ldfld DooberStore::logitOrigins
+  IL_010E  ldloca.s 4
+  IL_0110  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0115  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_011A  ldc.i4.2 
+  IL_011B  bne.un.s IL_0129
+  IL_011D  ldarg.0 
+  IL_011E  ldfld DooberStore::mesozoicValleyContainer
+  IL_0123  stloc.0 
+  IL_0124  br IL_021B
+  IL_0129  ldarg.0 
+  IL_012A  ldfld DooberStore::logitOrigins
+  IL_012F  ldloca.s 4
+  IL_0131  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0136  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_013B  ldc.i4.3 
+  IL_013C  bne.un.s IL_014A
+  IL_013E  ldarg.0 
+  IL_013F  ldfld DooberStore::beyondContainer
+  IL_0144  stloc.0 
+  IL_0145  br IL_021B
+  IL_014A  ldarg.0 
+  IL_014B  ldfld DooberStore::primaryContainer
+  IL_0150  stloc.0 
+  IL_0151  br IL_021B
+  IL_0156  ldloca.s 4
+  IL_0158  call TypeSpec<15118199020e129c84>::get_Value
+  IL_015D  ldfld ItemInfo::tags
+  IL_0162  ldc.i4.s 0x4a (74)
+  IL_0164  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0169  brfalse.s IL_0177
+  IL_016B  ldarg.0 
+  IL_016C  ldfld DooberStore::profileContainer
+  IL_0171  stloc.0 
+  IL_0172  br IL_021B
+  IL_0177  ldloca.s 4
+  IL_0179  call TypeSpec<15118199020e129c84>::get_Value
+  IL_017E  ldfld ItemInfo::tags
+  IL_0183  ldc.i4.s 0x27 (39)
+  IL_0185  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_018A  brfalse.s IL_0198
+  IL_018C  ldarg.0 
+  IL_018D  ldfld DooberStore::cosmeticContainer
+  IL_0192  stloc.0 
+  IL_0193  br IL_021B
+  IL_0198  ldloca.s 4
+  IL_019A  call TypeSpec<15118199020e129c84>::get_Value
+  IL_019F  ldfld ItemInfo::tags
+  IL_01A4  ldc.i4.s 0x2b (43)
+  IL_01A6  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_01AB  brtrue.s IL_01D7
+  IL_01AD  ldloca.s 4
+  IL_01AF  call TypeSpec<15118199020e129c84>::get_Value
+  IL_01B4  ldfld ItemInfo::tags
+  IL_01B9  ldc.i4.s 0x4b (75)
+  IL_01BB  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_01C0  brtrue.s IL_01D7
+  IL_01C2  ldloca.s 4
+  IL_01C4  call TypeSpec<15118199020e129c84>::get_Value
+  IL_01C9  ldfld ItemInfo::tags
+  IL_01CE  ldc.i4.s 0x4c (76)
+  IL_01D0  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_01D5  brfalse.s IL_01E0
+  IL_01D7  ldarg.0 
+  IL_01D8  ldfld DooberStore::soundContainer
+  IL_01DD  stloc.0 
+  IL_01DE  br.s IL_021B
+  IL_01E0  ldloca.s 4
+  IL_01E2  call TypeSpec<15118199020e129c84>::get_Value
+  IL_01E7  ldfld ItemInfo::tags
+  IL_01EC  ldc.i4.s 0x5a (90)
+  IL_01EE  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_01F3  brfalse.s IL_01FE
+  IL_01F5  ldarg.0 
+  IL_01F6  ldfld DooberStore::nanobotSkinContainer
+  IL_01FB  stloc.0 
+  IL_01FC  br.s IL_021B
+  IL_01FE  ldloca.s 4
+  IL_0200  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0205  ldfld ItemInfo::type
+  IL_020A  ldstr " doesn't fit in store category"
+  IL_020F  call System.String::Concat
+  IL_0214  call UnityEngine.Debug::LogWarning
+  IL_0219  br.s IL_0257
+  IL_021B  ldarg.0 
+  IL_021C  ldfld BaseStore::upgradePrefab
+  IL_0221  ldloc.0 
+  IL_0222  call UnityEngine.Object::Instantiate
+  IL_0227  callvirt UnityEngine.GameObject::GetComponent
+  IL_022C  stloc.s 5
+  IL_022E  ldloc.s 5
+  IL_0230  ldloca.s 4
+  IL_0232  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0237  ldfld ItemInfo::type
+  IL_023C  ldarg.0 
+  IL_023D  callvirt UIDooberTile::Init
+  IL_0242  ldloc.s 5
+  IL_0244  ldloc.0 
+  IL_0245  stfld UIDooberTile::parentTransform
+  IL_024A  ldarg.0 
+  IL_024B  ldfld BaseStore::allItems
+  IL_0250  ldloc.s 5
+  IL_0252  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_0257  ldloc.3 
+  IL_0258  callvirt System.Collections.IEnumerator::MoveNext
+  IL_025D  brtrue IL_0017
+  IL_0262  leave.s IL_026E
+  IL_0264  ldloc.3 
+  IL_0265  brfalse.s IL_026D
+  IL_0267  ldloc.3 
+  IL_0268  callvirt System.IDisposable::Dispose
+  IL_026D  endfinally 
+  IL_026E  ldarg.0 
+  IL_026F  ldfld DooberStore::isCubeStore
+  IL_0274  pop 
+  IL_0275  call GameScene::get_Simulation
+  IL_027A  ldc.i4.2 
+  IL_027B  bne.un.s IL_02B6
+  IL_027D  ldarg.0 
+  IL_027E  ldfld DooberStore::mesozoicValleyContainer
+  IL_0283  ldnull 
+  IL_0284  call UnityEngine.Object::op_Inequality
+  IL_0289  brfalse.s IL_0296
+  IL_028B  ldarg.0 
+  IL_028C  ldfld DooberStore::mesozoicValleyContainer
+  IL_0291  callvirt UnityEngine.Transform::SetAsFirstSibling
+  IL_0296  ldarg.0 
+  IL_0297  ldfld DooberStore::mesozoicValleyHeader
+  IL_029C  ldnull 
+  IL_029D  call UnityEngine.Object::op_Inequality
+  IL_02A2  brfalse.s IL_02F5
+  IL_02A4  ldarg.0 
+  IL_02A5  ldfld DooberStore::mesozoicValleyHeader
+  IL_02AA  callvirt UnityEngine.GameObject::get_transform
+  IL_02AF  callvirt UnityEngine.Transform::SetAsFirstSibling
+  IL_02B4  br.s IL_02F5
+  IL_02B6  call GameScene::get_Simulation
+  IL_02BB  ldc.i4.3 
+  IL_02BC  bne.un.s IL_02F5
+  IL_02BE  ldarg.0 
+  IL_02BF  ldfld DooberStore::beyondContainer
+  IL_02C4  ldnull 
+  IL_02C5  call UnityEngine.Object::op_Inequality
+  IL_02CA  brfalse.s IL_02D7
+  IL_02CC  ldarg.0 
+  IL_02CD  ldfld DooberStore::beyondContainer
+  IL_02D2  callvirt UnityEngine.Transform::SetAsFirstSibling
+  IL_02D7  ldarg.0 
+  IL_02D8  ldfld DooberStore::beyondHeader
+  IL_02DD  ldnull 
+  IL_02DE  call UnityEngine.Object::op_Inequality
+  IL_02E3  brfalse.s IL_02F5
+  IL_02E5  ldarg.0 
+  IL_02E6  ldfld DooberStore::beyondHeader
+  IL_02EB  callvirt UnityEngine.GameObject::get_transform
+  IL_02F0  callvirt UnityEngine.Transform::SetAsFirstSibling
+  IL_02F5  ldc.i4.0 
+  IL_02F6  stloc.1 
+  IL_02F7  ldc.i4.0 
+  IL_02F8  stloc.2 
+  IL_02F9  ldstr "achievement_dinosaur"
+  IL_02FE  call Achievement::findAchievement
+  IL_0303  callvirt Achievement::isAchievementUnlocked
+  IL_0308  brtrue.s IL_030C
+  IL_030A  ldc.i4.1 
+  IL_030B  stloc.1 
+  IL_030C  ldstr "achievement_beyond"
+  IL_0311  call Achievement::findAchievement
+  IL_0316  callvirt Achievement::isAchievementUnlocked
+  IL_031B  brtrue.s IL_031F
+  IL_031D  ldc.i4.1 
+  IL_031E  stloc.2 
+  IL_031F  ldarg.0 
+  IL_0320  ldfld DooberStore::mesozoicValleyContainer
+  IL_0325  ldnull 
+  IL_0326  call UnityEngine.Object::op_Inequality
+  IL_032B  brfalse.s IL_0368
+  IL_032D  ldloc.1 
+  IL_032E  brtrue.s IL_033D
+  IL_0330  ldarg.0 
+  IL_0331  ldfld DooberStore::mesozoicValleyContainer
+  IL_0336  callvirt UnityEngine.Transform::get_childCount
+  IL_033B  brtrue.s IL_0368
+  IL_033D  ldarg.0 
+  IL_033E  ldfld DooberStore::mesozoicValleyHeader
+  IL_0343  ldnull 
+  IL_0344  call UnityEngine.Object::op_Inequality
+  IL_0349  brfalse.s IL_0357
+  IL_034B  ldarg.0 
+  IL_034C  ldfld DooberStore::mesozoicValleyHeader
+  IL_0351  ldc.i4.0 
+  IL_0352  callvirt UnityEngine.GameObject::SetActive
+  IL_0357  ldarg.0 
+  IL_0358  ldfld DooberStore::mesozoicValleyContainer
+  IL_035D  callvirt UnityEngine.Component::get_gameObject
+  IL_0362  ldc.i4.0 
+  IL_0363  callvirt UnityEngine.GameObject::SetActive
+  IL_0368  ldarg.0 
+  IL_0369  ldfld DooberStore::beyondContainer
+  IL_036E  ldnull 
+  IL_036F  call UnityEngine.Object::op_Inequality
+  IL_0374  brfalse.s IL_03B1
+  IL_0376  ldloc.2 
+  IL_0377  brtrue.s IL_0386
+  IL_0379  ldarg.0 
+  IL_037A  ldfld DooberStore::beyondContainer
+  IL_037F  callvirt UnityEngine.Transform::get_childCount
+  IL_0384  brtrue.s IL_03B1
+  IL_0386  ldarg.0 
+  IL_0387  ldfld DooberStore::beyondHeader
+  IL_038C  ldnull 
+  IL_038D  call UnityEngine.Object::op_Inequality
+  IL_0392  brfalse.s IL_03A0
+  IL_0394  ldarg.0 
+  IL_0395  ldfld DooberStore::beyondHeader
+  IL_039A  ldc.i4.0 
+  IL_039B  callvirt UnityEngine.GameObject::SetActive
+  IL_03A0  ldarg.0 
+  IL_03A1  ldfld DooberStore::beyondContainer
+  IL_03A6  callvirt UnityEngine.Component::get_gameObject
+  IL_03AB  ldc.i4.0 
+  IL_03AC  callvirt UnityEngine.GameObject::SetActive
+  IL_03B1  ldarg.0 
+  IL_03B2  call DooberStore::UpdateAllDooberTiles
+  IL_03B7  ldarg.0 
+  IL_03B8  call DooberStore::RefreshBoostSummaries
+  IL_03BD  ldarg.0 
+  IL_03BE  call DooberStore::SetToolTip
+  IL_03C3  ldarg.0 
+  IL_03C4  call DooberStore::UpdateBank
+  IL_03C9  ldarg.0 
+  IL_03CA  call DooberStore::SortDooberTiles
+  IL_03CF  ldsfld DooberStore::selectedLogitPrize
+  IL_03D4  brfalse.s IL_03F8
+  IL_03D6  ldarg.0 
+  IL_03D7  ldsfld DooberStore::selectedLogitPrize
+  IL_03DC  ldfld ItemInfo::type
+  IL_03E1  call ItemInfo::FindItem
+  IL_03E6  stfld DooberStore::current
+  IL_03EB  ldarg.0 
+  IL_03EC  ldnull 
+  IL_03ED  call DooberStore::ShowConfirmationMenu
+  IL_03F2  ldnull 
+  IL_03F3  stsfld DooberStore::selectedLogitPrize
+  IL_03F8  ldarg.0 
+  IL_03F9  ldc.i4.1 
+  IL_03FA  stfld DooberStore::init
+  IL_03FF  ret 
+
+// DooberStore::FixedUpdate  0x60002f3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DooberStore::UpdateBank  0x60002f4  void (this)
+//   maxstack=2 locals=0x11000083 codesize=44
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::txtDooberBank
+  IL_0006  call UnityEngine.Object::op_Implicit
+  IL_000B  brfalse.s IL_002B
+  IL_000D  ldarg.0 
+  IL_000E  ldfld DooberStore::txtDooberBank
+  IL_0013  ldarg.0 
+  IL_0014  ldfld DooberStore::doobers
+  IL_0019  callvirt ItemInfo::get_owned
+  IL_001E  stloc.0 
+  IL_001F  ldloca.s 0
+  IL_0021  call System.Double::ToString
+  IL_0026  callvirt TMPro.TMP_Text::set_text
+  IL_002B  ret 
+
+// DooberStore::SetToolTip  0x60002f5  void (this)
+//   maxstack=9 locals=0x11000032 codesize=2165
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::toolTip
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Inequality
+  IL_000C  brfalse IL_0869
+  IL_0011  ldarg.0 
+  IL_0012  ldfld DooberStore::current
+  IL_0017  brfalse IL_07C4
+  IL_001C  ldarg.0 
+  IL_001D  ldfld DooberStore::current
+  IL_0022  ldfld ItemInfo::category
+  IL_0027  brfalse IL_07C4
+  IL_002C  ldarg.0 
+  IL_002D  ldfld DooberStore::toolTip
+  IL_0032  ldc.i4.1 
+  IL_0033  callvirt UnityEngine.GameObject::SetActive
+  IL_0038  ldarg.0 
+  IL_0039  ldfld DooberStore::txtTitle
+  IL_003E  ldarg.0 
+  IL_003F  ldfld DooberStore::current
+  IL_0044  callvirt ItemInfo::get_DisplayName
+  IL_0049  callvirt TMPro.TMP_Text::set_text
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DooberStore::txtDescription
+  IL_0054  ldarg.0 
+  IL_0055  ldfld DooberStore::current
+  IL_005A  callvirt ItemInfo::get_Description
+  IL_005F  callvirt TMPro.TMP_Text::set_text
+  IL_0064  ldarg.0 
+  IL_0065  ldfld DooberStore::icon
+  IL_006A  ldarg.0 
+  IL_006B  ldfld DooberStore::current
+  IL_0070  callvirt ItemInfo::get_icon
+  IL_0075  callvirt UnityEngine.UI.Image::set_sprite
+  IL_007A  ldarg.0 
+  IL_007B  ldfld DooberStore::icon
+  IL_0080  ldnull 
+  IL_0081  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0086  ldarg.0 
+  IL_0087  ldfld DooberStore::icon
+  IL_008C  call UnityEngine.Color::get_white
+  IL_0091  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0096  ldarg.0 
+  IL_0097  ldfld DooberStore::current
+  IL_009C  callvirt ItemInfo::get_owned
+  IL_00A1  ldc.r8 0.0
+  IL_00AA  bne.un IL_05BC
+  IL_00AF  ldarg.0 
+  IL_00B0  ldfld DooberStore::buyBtn
+  IL_00B5  callvirt UnityEngine.Component::get_gameObject
+  IL_00BA  ldc.i4.1 
+  IL_00BB  callvirt UnityEngine.GameObject::SetActive
+  IL_00C0  ldarg.0 
+  IL_00C1  ldfld DooberStore::viewButton
+  IL_00C6  callvirt UnityEngine.Component::get_gameObject
+  IL_00CB  ldc.i4.0 
+  IL_00CC  callvirt UnityEngine.GameObject::SetActive
+  IL_00D1  ldarg.0 
+  IL_00D2  ldfld DooberStore::enableButton
+  IL_00D7  callvirt UnityEngine.Component::get_gameObject
+  IL_00DC  ldc.i4.0 
+  IL_00DD  callvirt UnityEngine.GameObject::SetActive
+  IL_00E2  ldarg.0 
+  IL_00E3  ldfld DooberStore::current
+  IL_00E8  callvirt ItemInfo::get_cost
+  IL_00ED  ldfld Cry::c
+  IL_00F2  ldc.r8 0.0
+  IL_00FB  ble.un IL_0344
+  IL_0100  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0105  ldarg.0 
+  IL_0106  ldfld DooberStore::current
+  IL_010B  ldc.i4.1 
+  IL_010C  callvirt Calculator::CanPlayerAffordItem
+  IL_0111  brfalse IL_01CB
+  IL_0116  ldarg.0 
+  IL_0117  ldfld DooberStore::buyBtn
+  IL_011C  ldc.i4.1 
+  IL_011D  callvirt UnityEngine.UI.Selectable::set_interactable
+  IL_0122  ldarg.0 
+  IL_0123  ldfld DooberStore::txtCost
+  IL_0128  ldstr "<sprite=4>"
+  IL_012D  ldarg.0 
+  IL_012E  ldfld DooberStore::current
+  IL_0133  callvirt ItemInfo::get_cost
+  IL_0138  stloc.0 
+  IL_0139  ldloca.s 0
+  IL_013B  ldflda Cry::c
+  IL_0140  call System.Double::ToString
+  IL_0145  call System.String::Concat
+  IL_014A  callvirt TMPro.TMP_Text::set_text
+  IL_014F  ldarg.0 
+  IL_0150  ldfld DooberStore::txtCost
+  IL_0155  ldarg.0 
+  IL_0156  ldfld DooberStore::colorActiveText
+  IL_015B  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0160  ldarg.0 
+  IL_0161  ldfld DooberStore::buyBtn
+  IL_0166  callvirt UnityEngine.Component::GetComponent
+  IL_016B  ldfld PushDownButtonAnimation::side
+  IL_0170  callvirt UnityEngine.Component::GetComponent
+  IL_0175  ldnull 
+  IL_0176  callvirt UnityEngine.UI.Graphic::set_material
+  IL_017B  ldarg.0 
+  IL_017C  ldfld DooberStore::buyBtn
+  IL_0181  callvirt UnityEngine.Component::GetComponent
+  IL_0186  ldfld PushDownButtonAnimation::top
+  IL_018B  callvirt UnityEngine.Component::GetComponent
+  IL_0190  ldnull 
+  IL_0191  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0196  ldarg.0 
+  IL_0197  ldfld DooberStore::icon
+  IL_019C  ldnull 
+  IL_019D  callvirt UnityEngine.UI.Graphic::set_material
+  IL_01A2  ldarg.0 
+  IL_01A3  ldfld DooberStore::icon
+  IL_01A8  ldc.r4 1.0
+  IL_01AD  ldc.r4 1.0
+  IL_01B2  ldc.r4 1.0
+  IL_01B7  ldc.r4 1.0
+  IL_01BC  newobj UnityEngine.Color::.ctor
+  IL_01C1  callvirt UnityEngine.UI.Graphic::set_color
+  IL_01C6  br IL_0285
+  IL_01CB  ldarg.0 
+  IL_01CC  ldfld DooberStore::buyBtn
+  IL_01D1  ldc.i4.1 
+  IL_01D2  callvirt UnityEngine.UI.Selectable::set_interactable
+  IL_01D7  ldarg.0 
+  IL_01D8  ldfld DooberStore::txtCost
+  IL_01DD  ldstr "<sprite=4>"
+  IL_01E2  ldarg.0 
+  IL_01E3  ldfld DooberStore::current
+  IL_01E8  callvirt ItemInfo::get_cost
+  IL_01ED  stloc.0 
+  IL_01EE  ldloca.s 0
+  IL_01F0  ldflda Cry::c
+  IL_01F5  call System.Double::ToString
+  IL_01FA  call System.String::Concat
+  IL_01FF  callvirt TMPro.TMP_Text::set_text
+  IL_0204  ldarg.0 
+  IL_0205  ldfld DooberStore::txtCost
+  IL_020A  ldarg.0 
+  IL_020B  ldfld DooberStore::colorActiveText
+  IL_0210  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0215  ldarg.0 
+  IL_0216  ldfld DooberStore::buyBtn
+  IL_021B  callvirt UnityEngine.Component::GetComponent
+  IL_0220  ldfld PushDownButtonAnimation::side
+  IL_0225  callvirt UnityEngine.Component::GetComponent
+  IL_022A  ldarg.0 
+  IL_022B  ldfld DooberStore::greyScaleMat
+  IL_0230  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0235  ldarg.0 
+  IL_0236  ldfld DooberStore::buyBtn
+  IL_023B  callvirt UnityEngine.Component::GetComponent
+  IL_0240  ldfld PushDownButtonAnimation::top
+  IL_0245  callvirt UnityEngine.Component::GetComponent
+  IL_024A  ldarg.0 
+  IL_024B  ldfld DooberStore::greyScaleMat
+  IL_0250  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0255  ldarg.0 
+  IL_0256  ldfld DooberStore::icon
+  IL_025B  ldnull 
+  IL_025C  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0261  ldarg.0 
+  IL_0262  ldfld DooberStore::icon
+  IL_0267  ldc.r4 1.0
+  IL_026C  ldc.r4 1.0
+  IL_0271  ldc.r4 1.0
+  IL_0276  ldc.r4 1.0
+  IL_027B  newobj UnityEngine.Color::.ctor
+  IL_0280  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0285  ldarg.0 
+  IL_0286  ldfld DooberStore::current
+  IL_028B  callvirt ItemInfo::InitializeAndCacheReqInfosIfNeeded
+  IL_0290  ldarg.0 
+  IL_0291  ldarg.0 
+  IL_0292  ldfld DooberStore::current
+  IL_0297  ldfld ItemInfo::required
+  IL_029C  call DooberStore::IsLocked
+  IL_02A1  brfalse IL_0874
+  IL_02A6  ldarg.0 
+  IL_02A7  ldfld DooberStore::current
+  IL_02AC  ldflda ItemInfo::reqPrimaryRank
+  IL_02B1  ldfld RequiredInfoParam::reqNeed
+  IL_02B6  ldc.r8 0.0
+  IL_02BF  ble.s IL_02D6
+  IL_02C1  ldarg.0 
+  IL_02C2  ldarg.0 
+  IL_02C3  ldfld DooberStore::current
+  IL_02C8  ldfld ItemInfo::required
+  IL_02CD  ldc.i4.0 
+  IL_02CE  ldelem.ref 
+  IL_02CF  call DooberStore::IsLockedSingle
+  IL_02D4  brfalse.s IL_032D
+  IL_02D6  ldarg.0 
+  IL_02D7  ldfld DooberStore::buyBtn
+  IL_02DC  callvirt UnityEngine.Component::get_gameObject
+  IL_02E1  ldc.i4.0 
+  IL_02E2  callvirt UnityEngine.GameObject::SetActive
+  IL_02E7  ldarg.0 
+  IL_02E8  ldfld DooberStore::viewButton
+  IL_02ED  callvirt UnityEngine.Component::get_gameObject
+  IL_02F2  ldc.i4.1 
+  IL_02F3  callvirt UnityEngine.GameObject::SetActive
+  IL_02F8  ldarg.0 
+  IL_02F9  ldfld DooberStore::icon
+  IL_02FE  ldarg.0 
+  IL_02FF  ldfld DooberStore::greyScaleMat
+  IL_0304  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0309  ldarg.0 
+  IL_030A  ldfld DooberStore::icon
+  IL_030F  ldc.r4 0.75
+  IL_0314  ldc.r4 0.75
+  IL_0319  ldc.r4 0.75
+  IL_031E  ldc.r4 1.0
+  IL_0323  newobj UnityEngine.Color::.ctor
+  IL_0328  callvirt UnityEngine.UI.Graphic::set_color
+  IL_032D  ldarg.0 
+  IL_032E  ldfld DooberStore::txtDescription
+  IL_0333  ldarg.0 
+  IL_0334  ldfld DooberStore::current
+  IL_0339  callvirt ItemInfo::get_Description
+  IL_033E  callvirt TMPro.TMP_Text::set_text
+  IL_0343  ret 
+  IL_0344  ldarg.0 
+  IL_0345  ldfld DooberStore::doobers
+  IL_034A  callvirt ItemInfo::get_owned
+  IL_034F  call BreakInfinity.BigDouble::op_Implicit
+  IL_0354  stloc.1 
+  IL_0355  ldloca.s 1
+  IL_0357  ldarg.0 
+  IL_0358  ldfld DooberStore::current
+  IL_035D  callvirt ItemInfo::get_cost
+  IL_0362  stloc.0 
+  IL_0363  ldloca.s 0
+  IL_0365  call Cry::get_a
+  IL_036A  stloc.2 
+  IL_036B  ldloca.s 2
+  IL_036D  call BreakInfinity.BigDouble::op_GreaterThanOrEqual
+  IL_0372  brfalse IL_0435
+  IL_0377  ldarg.0 
+  IL_0378  ldfld DooberStore::buyBtn
+  IL_037D  ldc.i4.1 
+  IL_037E  callvirt UnityEngine.UI.Selectable::set_interactable
+  IL_0383  ldarg.0 
+  IL_0384  ldfld DooberStore::txtCost
+  IL_0389  ldstr "<sprite=51>"
+  IL_038E  ldarg.0 
+  IL_038F  ldfld DooberStore::current
+  IL_0394  callvirt ItemInfo::get_cost
+  IL_0399  stloc.0 
+  IL_039A  ldloca.s 0
+  IL_039C  call Cry::get_a
+  IL_03A1  stloc.1 
+  IL_03A2  ldloca.s 1
+  IL_03A4  constrained. BreakInfinity.BigDouble
+  IL_03AA  callvirt System.Object::ToString
+  IL_03AF  call System.String::Concat
+  IL_03B4  callvirt TMPro.TMP_Text::set_text
+  IL_03B9  ldarg.0 
+  IL_03BA  ldfld DooberStore::txtCost
+  IL_03BF  ldarg.0 
+  IL_03C0  ldfld DooberStore::colorActiveText
+  IL_03C5  callvirt UnityEngine.UI.Graphic::set_color
+  IL_03CA  ldarg.0 
+  IL_03CB  ldfld DooberStore::buyBtn
+  IL_03D0  callvirt UnityEngine.Component::GetComponent
+  IL_03D5  ldfld PushDownButtonAnimation::side
+  IL_03DA  callvirt UnityEngine.Component::GetComponent
+  IL_03DF  ldnull 
+  IL_03E0  callvirt UnityEngine.UI.Graphic::set_material
+  IL_03E5  ldarg.0 
+  IL_03E6  ldfld DooberStore::buyBtn
+  IL_03EB  callvirt UnityEngine.Component::GetComponent
+  IL_03F0  ldfld PushDownButtonAnimation::top
+  IL_03F5  callvirt UnityEngine.Component::GetComponent
+  IL_03FA  ldnull 
+  IL_03FB  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0400  ldarg.0 
+  IL_0401  ldfld DooberStore::icon
+  IL_0406  ldnull 
+  IL_0407  callvirt UnityEngine.UI.Graphic::set_material
+  IL_040C  ldarg.0 
+  IL_040D  ldfld DooberStore::icon
+  IL_0412  ldc.r4 1.0
+  IL_0417  ldc.r4 1.0
+  IL_041C  ldc.r4 1.0
+  IL_0421  ldc.r4 1.0
+  IL_0426  newobj UnityEngine.Color::.ctor
+  IL_042B  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0430  br IL_04F8
+  IL_0435  ldarg.0 
+  IL_0436  ldfld DooberStore::buyBtn
+  IL_043B  ldc.i4.1 
+  IL_043C  callvirt UnityEngine.UI.Selectable::set_interactable
+  IL_0441  ldarg.0 
+  IL_0442  ldfld DooberStore::txtCost
+  IL_0447  ldstr "<sprite=51>"
+  IL_044C  ldarg.0 
+  IL_044D  ldfld DooberStore::current
+  IL_0452  callvirt ItemInfo::get_cost
+  IL_0457  stloc.0 
+  IL_0458  ldloca.s 0
+  IL_045A  call Cry::get_a
+  IL_045F  stloc.1 
+  IL_0460  ldloca.s 1
+  IL_0462  constrained. BreakInfinity.BigDouble
+  IL_0468  callvirt System.Object::ToString
+  IL_046D  call System.String::Concat
+  IL_0472  callvirt TMPro.TMP_Text::set_text
+  IL_0477  ldarg.0 
+  IL_0478  ldfld DooberStore::txtCost
+  IL_047D  ldarg.0 
+  IL_047E  ldfld DooberStore::colorActiveText
+  IL_0483  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0488  ldarg.0 
+  IL_0489  ldfld DooberStore::buyBtn
+  IL_048E  callvirt UnityEngine.Component::GetComponent
+  IL_0493  ldfld PushDownButtonAnimation::side
+  IL_0498  callvirt UnityEngine.Component::GetComponent
+  IL_049D  ldarg.0 
+  IL_049E  ldfld DooberStore::greyScaleMat
+  IL_04A3  callvirt UnityEngine.UI.Graphic::set_material
+  IL_04A8  ldarg.0 
+  IL_04A9  ldfld DooberStore::buyBtn
+  IL_04AE  callvirt UnityEngine.Component::GetComponent
+  IL_04B3  ldfld PushDownButtonAnimation::top
+  IL_04B8  callvirt UnityEngine.Component::GetComponent
+  IL_04BD  ldarg.0 
+  IL_04BE  ldfld DooberStore::greyScaleMat
+  IL_04C3  callvirt UnityEngine.UI.Graphic::set_material
+  IL_04C8  ldarg.0 
+  IL_04C9  ldfld DooberStore::icon
+  IL_04CE  ldnull 
+  IL_04CF  callvirt UnityEngine.UI.Graphic::set_material
+  IL_04D4  ldarg.0 
+  IL_04D5  ldfld DooberStore::icon
+  IL_04DA  ldc.r4 1.0
+  IL_04DF  ldc.r4 1.0
+  IL_04E4  ldc.r4 1.0
+  IL_04E9  ldc.r4 1.0
+  IL_04EE  newobj UnityEngine.Color::.ctor
+  IL_04F3  callvirt UnityEngine.UI.Graphic::set_color
+  IL_04F8  ldarg.0 
+  IL_04F9  ldfld DooberStore::current
+  IL_04FE  callvirt ItemInfo::InitializeAndCacheReqInfosIfNeeded
+  IL_0503  ldarg.0 
+  IL_0504  ldarg.0 
+  IL_0505  ldfld DooberStore::current
+  IL_050A  ldfld ItemInfo::required
+  IL_050F  call DooberStore::IsLocked
+  IL_0514  brfalse IL_0874
+  IL_0519  ldarg.0 
+  IL_051A  ldfld DooberStore::current
+  IL_051F  ldflda ItemInfo::reqPrimaryRank
+  IL_0524  ldfld RequiredInfoParam::reqNeed
+  IL_0529  ldc.r8 0.0
+  IL_0532  ble.s IL_0549
+  IL_0534  ldarg.0 
+  IL_0535  ldarg.0 
+  IL_0536  ldfld DooberStore::current
+  IL_053B  ldfld ItemInfo::required
+  IL_0540  ldc.i4.0 
+  IL_0541  ldelem.ref 
+  IL_0542  call DooberStore::IsLockedSingle
+  IL_0547  brfalse.s IL_05A5
+  IL_0549  ldarg.0 
+  IL_054A  ldfld DooberStore::buyBtn
+  IL_054F  callvirt UnityEngine.Component::get_gameObject
+  IL_0554  ldc.i4.0 
+  IL_0555  callvirt UnityEngine.GameObject::SetActive
+  IL_055A  ldarg.0 
+  IL_055B  ldfld DooberStore::viewButton
+  IL_0560  callvirt UnityEngine.Component::get_gameObject
+  IL_0565  ldarg.0 
+  IL_0566  call DooberStore::CanViewCurrentArtifact
+  IL_056B  callvirt UnityEngine.GameObject::SetActive
+  IL_0570  ldarg.0 
+  IL_0571  ldfld DooberStore::icon
+  IL_0576  ldarg.0 
+  IL_0577  ldfld DooberStore::greyScaleMat
+  IL_057C  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0581  ldarg.0 
+  IL_0582  ldfld DooberStore::icon
+  IL_0587  ldc.r4 0.75
+  IL_058C  ldc.r4 0.75
+  IL_0591  ldc.r4 0.75
+  IL_0596  ldc.r4 1.0
+  IL_059B  newobj UnityEngine.Color::.ctor
+  IL_05A0  callvirt UnityEngine.UI.Graphic::set_color
+  IL_05A5  ldarg.0 
+  IL_05A6  ldfld DooberStore::txtDescription
+  IL_05AB  ldarg.0 
+  IL_05AC  ldfld DooberStore::current
+  IL_05B1  callvirt ItemInfo::get_Description
+  IL_05B6  callvirt TMPro.TMP_Text::set_text
+  IL_05BB  ret 
+  IL_05BC  ldarg.0 
+  IL_05BD  ldfld DooberStore::current
+  IL_05C2  ldfld ItemInfo::tags
+  IL_05C7  ldc.i4.s 0x4a (74)
+  IL_05C9  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_05CE  brtrue.s IL_05E7
+  IL_05D0  ldarg.0 
+  IL_05D1  ldfld DooberStore::current
+  IL_05D6  ldfld ItemInfo::tags
+  IL_05DB  ldc.i4.s 0x4c (76)
+  IL_05DD  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_05E2  brfalse IL_06D5
+  IL_05E7  ldarg.0 
+  IL_05E8  ldfld DooberStore::buyBtn
+  IL_05ED  callvirt UnityEngine.Component::get_gameObject
+  IL_05F2  ldc.i4.1 
+  IL_05F3  callvirt UnityEngine.GameObject::SetActive
+  IL_05F8  ldarg.0 
+  IL_05F9  ldfld DooberStore::enableButton
+  IL_05FE  callvirt UnityEngine.Component::get_gameObject
+  IL_0603  ldc.i4.0 
+  IL_0604  callvirt UnityEngine.GameObject::SetActive
+  IL_0609  ldarg.0 
+  IL_060A  ldfld DooberStore::txtCost
+  IL_060F  ldstr "w_bought"
+  IL_0614  ldc.i4.1 
+  IL_0615  ldc.i4.0 
+  IL_0616  ldc.i4.1 
+  IL_0617  ldc.i4.0 
+  IL_0618  ldnull 
+  IL_0619  ldnull 
+  IL_061A  ldc.i4.1 
+  IL_061B  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0620  call Utility::CapitalizeAllLetter
+  IL_0625  callvirt TMPro.TMP_Text::set_text
+  IL_062A  ldarg.0 
+  IL_062B  ldfld DooberStore::buyBtn
+  IL_0630  ldc.i4.0 
+  IL_0631  callvirt UnityEngine.UI.Selectable::set_interactable
+  IL_0636  ldarg.0 
+  IL_0637  ldfld DooberStore::txtCost
+  IL_063C  ldarg.0 
+  IL_063D  ldfld DooberStore::colorDisabledText
+  IL_0642  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0647  ldarg.0 
+  IL_0648  ldfld DooberStore::buyBtn
+  IL_064D  callvirt UnityEngine.Component::GetComponent
+  IL_0652  ldfld PushDownButtonAnimation::side
+  IL_0657  callvirt UnityEngine.Component::GetComponent
+  IL_065C  ldarg.0 
+  IL_065D  ldfld DooberStore::greyScaleMat
+  IL_0662  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0667  ldarg.0 
+  IL_0668  ldfld DooberStore::buyBtn
+  IL_066D  callvirt UnityEngine.Component::GetComponent
+  IL_0672  ldfld PushDownButtonAnimation::top
+  IL_0677  callvirt UnityEngine.Component::GetComponent
+  IL_067C  ldarg.0 
+  IL_067D  ldfld DooberStore::greyScaleMat
+  IL_0682  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0687  ldarg.0 
+  IL_0688  call DooberStore::GetArtifactNodeInCurrentScene
+  IL_068D  brfalse.s IL_06B2
+  IL_068F  ldarg.0 
+  IL_0690  ldfld DooberStore::viewButton
+  IL_0695  callvirt UnityEngine.Component::get_gameObject
+  IL_069A  ldc.i4.1 
+  IL_069B  callvirt UnityEngine.GameObject::SetActive
+  IL_06A0  ldarg.0 
+  IL_06A1  ldfld DooberStore::buyEvoBtn
+  IL_06A6  callvirt UnityEngine.Component::get_gameObject
+  IL_06AB  ldc.i4.0 
+  IL_06AC  callvirt UnityEngine.GameObject::SetActive
+  IL_06B1  ret 
+  IL_06B2  ldarg.0 
+  IL_06B3  ldfld DooberStore::viewButton
+  IL_06B8  callvirt UnityEngine.Component::get_gameObject
+  IL_06BD  ldc.i4.0 
+  IL_06BE  callvirt UnityEngine.GameObject::SetActive
+  IL_06C3  ldarg.0 
+  IL_06C4  ldfld DooberStore::buyEvoBtn
+  IL_06C9  callvirt UnityEngine.Component::get_gameObject
+  IL_06CE  ldc.i4.1 
+  IL_06CF  callvirt UnityEngine.GameObject::SetActive
+  IL_06D4  ret 
+  IL_06D5  ldarg.0 
+  IL_06D6  ldfld DooberStore::current
+  IL_06DB  ldfld ItemInfo::tags
+  IL_06E0  ldc.i4.s 0x26 (38)
+  IL_06E2  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_06E7  brfalse.s IL_0711
+  IL_06E9  ldarg.0 
+  IL_06EA  ldfld DooberStore::buyBtn
+  IL_06EF  callvirt UnityEngine.Component::get_gameObject
+  IL_06F4  ldc.i4.0 
+  IL_06F5  callvirt UnityEngine.GameObject::SetActive
+  IL_06FA  ldarg.0 
+  IL_06FB  ldfld DooberStore::viewButton
+  IL_0700  callvirt UnityEngine.Component::get_gameObject
+  IL_0705  ldarg.0 
+  IL_0706  call DooberStore::CanViewCurrentArtifact
+  IL_070B  callvirt UnityEngine.GameObject::SetActive
+  IL_0710  ret 
+  IL_0711  ldarg.0 
+  IL_0712  ldfld DooberStore::buyBtn
+  IL_0717  callvirt UnityEngine.Component::get_gameObject
+  IL_071C  ldc.i4.0 
+  IL_071D  callvirt UnityEngine.GameObject::SetActive
+  IL_0722  ldarg.0 
+  IL_0723  ldfld DooberStore::viewButton
+  IL_0728  callvirt UnityEngine.Component::get_gameObject
+  IL_072D  ldc.i4.0 
+  IL_072E  callvirt UnityEngine.GameObject::SetActive
+  IL_0733  ldarg.0 
+  IL_0734  ldfld DooberStore::enableButton
+  IL_0739  callvirt UnityEngine.Component::get_gameObject
+  IL_073E  ldc.i4.1 
+  IL_073F  callvirt UnityEngine.GameObject::SetActive
+  IL_0744  ldarg.0 
+  IL_0745  ldfld DooberStore::current
+  IL_074A  callvirt ItemInfo::get_owned
+  IL_074F  ldc.r8 1.0
+  IL_0758  bne.un.s IL_078F
+  IL_075A  ldarg.0 
+  IL_075B  ldfld DooberStore::checkMarkOn
+  IL_0760  ldc.i4.1 
+  IL_0761  callvirt UnityEngine.GameObject::SetActive
+  IL_0766  ldarg.0 
+  IL_0767  ldfld DooberStore::checkMarkOff
+  IL_076C  ldc.i4.0 
+  IL_076D  callvirt UnityEngine.GameObject::SetActive
+  IL_0772  ldarg.0 
+  IL_0773  ldfld DooberStore::buttonEnabledText
+  IL_0778  ldstr "w_enabled"
+  IL_077D  ldc.i4.1 
+  IL_077E  ldc.i4.0 
+  IL_077F  ldc.i4.1 
+  IL_0780  ldc.i4.0 
+  IL_0781  ldnull 
+  IL_0782  ldnull 
+  IL_0783  ldc.i4.1 
+  IL_0784  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0789  callvirt TMPro.TMP_Text::set_text
+  IL_078E  ret 
+  IL_078F  ldarg.0 
+  IL_0790  ldfld DooberStore::checkMarkOn
+  IL_0795  ldc.i4.0 
+  IL_0796  callvirt UnityEngine.GameObject::SetActive
+  IL_079B  ldarg.0 
+  IL_079C  ldfld DooberStore::checkMarkOff
+  IL_07A1  ldc.i4.1 
+  IL_07A2  callvirt UnityEngine.GameObject::SetActive
+  IL_07A7  ldarg.0 
+  IL_07A8  ldfld DooberStore::buttonEnabledText
+  IL_07AD  ldstr "w_disabled"
+  IL_07B2  ldc.i4.1 
+  IL_07B3  ldc.i4.0 
+  IL_07B4  ldc.i4.1 
+  IL_07B5  ldc.i4.0 
+  IL_07B6  ldnull 
+  IL_07B7  ldnull 
+  IL_07B8  ldc.i4.1 
+  IL_07B9  call I2.Loc.LocalizationManager::GetTranslation
+  IL_07BE  callvirt TMPro.TMP_Text::set_text
+  IL_07C3  ret 
+  IL_07C4  ldarg.0 
+  IL_07C5  ldfld DooberStore::toolTip
+  IL_07CA  ldc.i4.1 
+  IL_07CB  callvirt UnityEngine.GameObject::SetActive
+  IL_07D0  ldarg.0 
+  IL_07D1  ldfld DooberStore::icon
+  IL_07D6  ldarg.0 
+  IL_07D7  ldfld DooberStore::defaultIcon
+  IL_07DC  callvirt UnityEngine.UI.Image::set_sprite
+  IL_07E1  ldarg.0 
+  IL_07E2  ldfld DooberStore::icon
+  IL_07E7  ldnull 
+  IL_07E8  callvirt UnityEngine.UI.Graphic::set_material
+  IL_07ED  ldarg.0 
+  IL_07EE  ldfld DooberStore::icon
+  IL_07F3  call UnityEngine.Color::get_white
+  IL_07F8  callvirt UnityEngine.UI.Graphic::set_color
+  IL_07FD  ldarg.0 
+  IL_07FE  ldfld DooberStore::txtTitle
+  IL_0803  ldstr "w_augment_console"
+  IL_0808  ldc.i4.1 
+  IL_0809  ldc.i4.0 
+  IL_080A  ldc.i4.1 
+  IL_080B  ldc.i4.0 
+  IL_080C  ldnull 
+  IL_080D  ldnull 
+  IL_080E  ldc.i4.1 
+  IL_080F  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0814  callvirt TMPro.TMP_Text::set_text
+  IL_0819  ldarg.0 
+  IL_081A  ldfld DooberStore::txtDescription
+  IL_081F  ldstr "w_augment_console_desc"
+  IL_0824  ldc.i4.1 
+  IL_0825  ldc.i4.0 
+  IL_0826  ldc.i4.1 
+  IL_0827  ldc.i4.0 
+  IL_0828  ldnull 
+  IL_0829  ldnull 
+  IL_082A  ldc.i4.1 
+  IL_082B  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0830  callvirt TMPro.TMP_Text::set_text
+  IL_0835  ldarg.0 
+  IL_0836  ldfld DooberStore::buyBtn
+  IL_083B  callvirt UnityEngine.Component::get_gameObject
+  IL_0840  ldc.i4.0 
+  IL_0841  callvirt UnityEngine.GameObject::SetActive
+  IL_0846  ldarg.0 
+  IL_0847  ldfld DooberStore::viewButton
+  IL_084C  callvirt UnityEngine.Component::get_gameObject
+  IL_0851  ldc.i4.0 
+  IL_0852  callvirt UnityEngine.GameObject::SetActive
+  IL_0857  ldarg.0 
+  IL_0858  ldfld DooberStore::enableButton
+  IL_085D  callvirt UnityEngine.Component::get_gameObject
+  IL_0862  ldc.i4.0 
+  IL_0863  callvirt UnityEngine.GameObject::SetActive
+  IL_0868  ret 
+  IL_0869  ldarg.0 
+  IL_086A  ldfld DooberStore::current
+  IL_086F  call GameViewTechTree::set_CurrentInfo
+  IL_0874  ret 
+
+// DooberStore::DooberSelected  0x60002f6  void (this)
+//   maxstack=8 locals=0x00000000 codesize=61
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::UpdateAllDooberTiles
+  IL_0006  ldarg.0 
+  IL_0007  call DooberStore::SetToolTip
+  IL_000C  call AudioController::getSingleton
+  IL_0011  call Sound_Pack_Manager::instance
+  IL_0016  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_001B  ldfld Sound_Pack::selectNode
+  IL_0020  callvirt UnityEngine.Object::get_name
+  IL_0025  ldc.r4 1.0
+  IL_002A  ldc.r4 1.0
+  IL_002F  ldc.r4 0.0
+  IL_0034  ldc.i4.0 
+  IL_0035  ldnull 
+  IL_0036  callvirt AudioController::PlaySfx
+  IL_003B  pop 
+  IL_003C  ret 
+
+// DooberStore::ClearSelectionAndHideToolTip  0x60002f7  void (this)
+//   maxstack=8 locals=0x00000000 codesize=46
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  stfld DooberStore::current
+  IL_0007  ldarg.0 
+  IL_0008  call DooberStore::UpdateAllDooberTiles
+  IL_000D  ldarg.0 
+  IL_000E  ldfld DooberStore::toolTip
+  IL_0013  ldnull 
+  IL_0014  call UnityEngine.Object::op_Inequality
+  IL_0019  brfalse.s IL_0027
+  IL_001B  ldarg.0 
+  IL_001C  ldfld DooberStore::toolTip
+  IL_0021  ldc.i4.0 
+  IL_0022  callvirt UnityEngine.GameObject::SetActive
+  IL_0027  ldnull 
+  IL_0028  call GameViewTechTree::set_CurrentInfo
+  IL_002D  ret 
+
+// DooberStore::OnViewPressButton  0x60002f8  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::ViewDoober
+  IL_0006  ret 
+
+// DooberStore::Update  0x60002f9  void (this)
+//   maxstack=2 locals=0x11000084 codesize=85
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::init
+  IL_0006  brtrue.s IL_0054
+  IL_0008  ldarg.0 
+  IL_0009  ldfld BaseStore::allItems
+  IL_000E  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0013  ldc.i4.0 
+  IL_0014  ble.s IL_0054
+  IL_0016  ldc.i4.1 
+  IL_0017  stloc.0 
+  IL_0018  ldc.i4.0 
+  IL_0019  stloc.1 
+  IL_001A  br.s IL_003C
+  IL_001C  ldarg.0 
+  IL_001D  ldfld BaseStore::allItems
+  IL_0022  ldloc.1 
+  IL_0023  callvirt TypeSpec<15126d0112ac40>::get_Item
+  IL_0028  callvirt UnityEngine.Component::GetComponent
+  IL_002D  ldfld UIDooberTile::init
+  IL_0032  brtrue.s IL_0038
+  IL_0034  ldc.i4.0 
+  IL_0035  stloc.0 
+  IL_0036  br.s IL_004A
+  IL_0038  ldloc.1 
+  IL_0039  ldc.i4.1 
+  IL_003A  add 
+  IL_003B  stloc.1 
+  IL_003C  ldloc.1 
+  IL_003D  ldarg.0 
+  IL_003E  ldfld BaseStore::allItems
+  IL_0043  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0048  blt.s IL_001C
+  IL_004A  ldloc.0 
+  IL_004B  brfalse.s IL_0054
+  IL_004D  ldarg.0 
+  IL_004E  ldc.i4.1 
+  IL_004F  stfld DooberStore::init
+  IL_0054  ret 
+
+// DooberStore::OnPressButton  0x60002fa  void (this)
+//   maxstack=7 locals=0x00000000 codesize=342
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  callvirt ItemInfo::get_owned
+  IL_000B  ldc.r8 0.0
+  IL_0014  bne.un.s IL_0041
+  IL_0016  ldarg.0 
+  IL_0017  ldarg.0 
+  IL_0018  ldfld DooberStore::current
+  IL_001D  ldfld ItemInfo::required
+  IL_0022  call DooberStore::IsLocked
+  IL_0027  brfalse.s IL_0035
+  IL_0029  ldarg.0 
+  IL_002A  ldnull 
+  IL_002B  call DooberStore::ShowConfirmationMenu
+  IL_0030  br IL_00D2
+  IL_0035  ldarg.0 
+  IL_0036  ldnull 
+  IL_0037  call DooberStore::ShowConfirmationMenu
+  IL_003C  br IL_00D2
+  IL_0041  ldarg.0 
+  IL_0042  ldfld DooberStore::current
+  IL_0047  callvirt ItemInfo::get_owned
+  IL_004C  ldc.r8 0.0
+  IL_0055  ble.un.s IL_00D2
+  IL_0057  ldarg.0 
+  IL_0058  ldfld DooberStore::current
+  IL_005D  ldfld ItemInfo::tags
+  IL_0062  ldc.i4.s 0x26 (38)
+  IL_0064  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0069  brfalse.s IL_0074
+  IL_006B  ldarg.0 
+  IL_006C  ldnull 
+  IL_006D  call DooberStore::ShowConfirmationMenu
+  IL_0072  br.s IL_00D2
+  IL_0074  ldarg.0 
+  IL_0075  ldfld DooberStore::current
+  IL_007A  callvirt ItemInfo::get_owned
+  IL_007F  ldc.r8 1.0
+  IL_0088  bne.un.s IL_00BE
+  IL_008A  ldarg.0 
+  IL_008B  ldfld DooberStore::current
+  IL_0090  ldc.r8 2.0
+  IL_0099  callvirt ItemInfo::set_owned
+  IL_009E  ldarg.0 
+  IL_009F  ldfld DooberStore::current
+  IL_00A4  ldfld ItemInfo::tags
+  IL_00A9  ldc.i4.s 0x4b (75)
+  IL_00AB  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00B0  brfalse.s IL_00D2
+  IL_00B2  call AudioController::getSingleton
+  IL_00B7  callvirt AudioController::ResumeMusic
+  IL_00BC  br.s IL_00D2
+  IL_00BE  ldarg.0 
+  IL_00BF  ldfld DooberStore::current
+  IL_00C4  ldc.r8 1.0
+  IL_00CD  callvirt ItemInfo::set_owned
+  IL_00D2  ldarg.0 
+  IL_00D3  ldfld DooberStore::current
+  IL_00D8  ldfld ItemInfo::tags
+  IL_00DD  ldc.i4.s 0x5a (90)
+  IL_00DF  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00E4  brtrue.s IL_00F6
+  IL_00E6  ldsfld CosmeticVariantManager::instance
+  IL_00EB  ldarg.0 
+  IL_00EC  ldfld DooberStore::current
+  IL_00F1  callvirt CosmeticVariantManager::AdjustVariants
+  IL_00F6  ldsfld DooberStore::OnCosmeticChange
+  IL_00FB  brfalse.s IL_010D
+  IL_00FD  ldsfld DooberStore::OnCosmeticChange
+  IL_0102  ldarg.0 
+  IL_0103  ldfld DooberStore::current
+  IL_0108  callvirt TypeSpec<1512811901129c84>::Invoke
+  IL_010D  call SaveSystem::SaveGame
+  IL_0112  pop 
+  IL_0113  ldarg.0 
+  IL_0114  call DooberStore::UpdateAllDooberTiles
+  IL_0119  ldarg.0 
+  IL_011A  call DooberStore::SetToolTip
+  IL_011F  ldarg.0 
+  IL_0120  call DooberStore::UpdateBank
+  IL_0125  call AudioController::getSingleton
+  IL_012A  call Sound_Pack_Manager::instance
+  IL_012F  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_0134  ldfld Sound_Pack::selectNode
+  IL_0139  callvirt UnityEngine.Object::get_name
+  IL_013E  ldc.r4 0.800000011920929
+  IL_0143  ldc.r4 0.699999988079071
+  IL_0148  ldc.r4 0.0
+  IL_014D  ldc.i4.0 
+  IL_014E  ldnull 
+  IL_014F  callvirt AudioController::PlaySfx
+  IL_0154  pop 
+  IL_0155  ret 
+
+// DooberStore::MainTabSelect  0x60002fb  void (this, bool)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DooberStore::SortDooberTiles  0x60002fc  void (this)
+//   maxstack=3 locals=0x11000085 codesize=84
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::allItems
+  IL_0006  ldsfld <>c::<>9__76_0
+  IL_000B  dup 
+  IL_000C  brtrue.s IL_0025
+  IL_000E  pop 
+  IL_000F  ldsfld <>c::<>9
+  IL_0014  ldftn <>c::<SortDooberTiles>b__76_0
+  IL_001A  newobj TypeSpec<151281e50212ac4008>::.ctor
+  IL_001F  dup 
+  IL_0020  stsfld <>c::<>9__76_0
+  IL_0025  call System.Linq.Enumerable::OrderBy
+  IL_002A  call System.Linq.Enumerable::ToList
+  IL_002F  stloc.0 
+  IL_0030  ldc.i4.0 
+  IL_0031  stloc.1 
+  IL_0032  br.s IL_004A
+  IL_0034  ldloc.0 
+  IL_0035  ldloc.1 
+  IL_0036  callvirt TypeSpec<15126d0112ac40>::get_Item
+  IL_003B  callvirt UnityEngine.Component::get_transform
+  IL_0040  ldloc.1 
+  IL_0041  callvirt UnityEngine.Transform::SetSiblingIndex
+  IL_0046  ldloc.1 
+  IL_0047  ldc.i4.1 
+  IL_0048  add 
+  IL_0049  stloc.1 
+  IL_004A  ldloc.1 
+  IL_004B  ldloc.0 
+  IL_004C  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0051  blt.s IL_0034
+  IL_0053  ret 
+
+// DooberStore::GetCurrentDooberTile  0x60002fd  ()
+//   maxstack=2 locals=0x11000086 codesize=79
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::allItems
+  IL_0006  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_000B  stloc.0 
+  IL_000C  br.s IL_0032
+  IL_000E  ldloca.s 0
+  IL_0010  call TypeSpec<151181010112ac40>::get_Current
+  IL_0015  stloc.1 
+  IL_0016  ldloc.1 
+  IL_0017  callvirt UnityEngine.Component::GetComponent
+  IL_001C  ldfld UIItem::itemInfo
+  IL_0021  ldarg.0 
+  IL_0022  ldfld DooberStore::current
+  IL_0027  bne.un.s IL_0032
+  IL_0029  ldloc.1 
+  IL_002A  callvirt UnityEngine.Component::GetComponent
+  IL_002F  stloc.2 
+  IL_0030  leave.s IL_004D
+  IL_0032  ldloca.s 0
+  IL_0034  call TypeSpec<151181010112ac40>::MoveNext
+  IL_0039  brtrue.s IL_000E
+  IL_003B  leave.s IL_004B
+  IL_003D  ldloca.s 0
+  IL_003F  constrained. TypeSpec<151181010112ac40>
+  IL_0045  callvirt System.IDisposable::Dispose
+  IL_004A  endfinally 
+  IL_004B  ldnull 
+  IL_004C  ret 
+  IL_004D  ldloc.2 
+  IL_004E  ret 
+
+// DooberStore::GetArtifactNodeInCurrentScene  0x60002fe  ()
+//   maxstack=2 locals=0x11000087 codesize=228
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  call ItemInfo::get_items
+  IL_0007  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_000C  stloc.1 
+  IL_000D  br IL_00C3
+  IL_0012  ldloca.s 1
+  IL_0014  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0019  stloc.2 
+  IL_001A  ldloca.s 2
+  IL_001C  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0021  ldfld ItemInfo::required
+  IL_0026  brfalse IL_00B5
+  IL_002B  ldloca.s 2
+  IL_002D  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0032  ldfld ItemInfo::category
+  IL_0037  ldc.i4.s 0x09 (9)
+  IL_0039  beq.s IL_0077
+  IL_003B  ldloca.s 2
+  IL_003D  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0042  ldfld ItemInfo::category
+  IL_0047  ldc.i4.2 
+  IL_0048  beq.s IL_0077
+  IL_004A  ldloca.s 2
+  IL_004C  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0051  ldfld ItemInfo::category
+  IL_0056  ldc.i4.5 
+  IL_0057  beq.s IL_0077
+  IL_0059  ldloca.s 2
+  IL_005B  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0060  ldfld ItemInfo::category
+  IL_0065  ldc.i4.1 
+  IL_0066  beq.s IL_0077
+  IL_0068  ldloca.s 2
+  IL_006A  call TypeSpec<15118199020e129c84>::get_Value
+  IL_006F  ldfld ItemInfo::category
+  IL_0074  ldc.i4.4 
+  IL_0075  bne.un.s IL_00B5
+  IL_0077  ldloca.s 2
+  IL_0079  call TypeSpec<15118199020e129c84>::get_Value
+  IL_007E  ldfld ItemInfo::required
+  IL_0083  stloc.3 
+  IL_0084  ldc.i4.0 
+  IL_0085  stloc.s 4
+  IL_0087  br.s IL_00AE
+  IL_0089  ldloc.3 
+  IL_008A  ldloc.s 4
+  IL_008C  ldelem.ref 
+  IL_008D  ldfld Req::id
+  IL_0092  ldarg.0 
+  IL_0093  ldfld DooberStore::current
+  IL_0098  ldfld ItemInfo::type
+  IL_009D  call System.String::op_Equality
+  IL_00A2  brfalse.s IL_00A8
+  IL_00A4  ldc.i4.1 
+  IL_00A5  stloc.0 
+  IL_00A6  br.s IL_00B5
+  IL_00A8  ldloc.s 4
+  IL_00AA  ldc.i4.1 
+  IL_00AB  add 
+  IL_00AC  stloc.s 4
+  IL_00AE  ldloc.s 4
+  IL_00B0  ldloc.3 
+  IL_00B1  ldlen 
+  IL_00B2  conv.i4 
+  IL_00B3  blt.s IL_0089
+  IL_00B5  ldloc.0 
+  IL_00B6  brfalse.s IL_00C3
+  IL_00B8  ldloca.s 2
+  IL_00BA  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00BF  stloc.s 5
+  IL_00C1  leave.s IL_00E1
+  IL_00C3  ldloca.s 1
+  IL_00C5  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_00CA  brtrue IL_0012
+  IL_00CF  leave.s IL_00DF
+  IL_00D1  ldloca.s 1
+  IL_00D3  constrained. TypeSpec<15118195020e129c84>
+  IL_00D9  callvirt System.IDisposable::Dispose
+  IL_00DE  endfinally 
+  IL_00DF  ldnull 
+  IL_00E0  ret 
+  IL_00E1  ldloc.s 5
+  IL_00E3  ret 
+
+// DooberStore::CanViewCurrentArtifact  0x60002ff  bool (this)
+//   maxstack=2 locals=0x11000088 codesize=77
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  ldfld ItemInfo::type
+  IL_000B  ldstr "store_volcano"
+  IL_0010  call System.String::op_Inequality
+  IL_0015  brtrue.s IL_001E
+  IL_0017  call GameScene::IsDinosaurSim
+  IL_001C  brtrue.s IL_0020
+  IL_001E  ldc.i4.1 
+  IL_001F  ret 
+  IL_0020  ldstr "d_volcano"
+  IL_0025  call ItemInfo::FindItem
+  IL_002A  dup 
+  IL_002B  brtrue.s IL_0031
+  IL_002D  pop 
+  IL_002E  ldnull 
+  IL_002F  br.s IL_0036
+  IL_0031  ldfld ItemInfo::lifeTile
+  IL_0036  stloc.0 
+  IL_0037  ldloc.0 
+  IL_0038  call UnityEngine.Object::op_Implicit
+  IL_003D  brfalse.s IL_004B
+  IL_003F  ldloc.0 
+  IL_0040  callvirt UnityEngine.Component::get_gameObject
+  IL_0045  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_004A  ret 
+  IL_004B  ldc.i4.0 
+  IL_004C  ret 
+
+// DooberStore::ViewDoober  0x6000300  void (this)
+//   maxstack=2 locals=0x11000089 codesize=261
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  call ItemInfo::get_items
+  IL_0007  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_000C  stloc.1 
+  IL_000D  br IL_00E8
+  IL_0012  ldloca.s 1
+  IL_0014  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0019  stloc.2 
+  IL_001A  ldloca.s 2
+  IL_001C  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0021  ldfld ItemInfo::required
+  IL_0026  brfalse IL_00D0
+  IL_002B  ldloca.s 2
+  IL_002D  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0032  ldfld ItemInfo::category
+  IL_0037  ldc.i4.s 0x09 (9)
+  IL_0039  beq.s IL_0077
+  IL_003B  ldloca.s 2
+  IL_003D  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0042  ldfld ItemInfo::category
+  IL_0047  ldc.i4.2 
+  IL_0048  beq.s IL_0077
+  IL_004A  ldloca.s 2
+  IL_004C  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0051  ldfld ItemInfo::category
+  IL_0056  ldc.i4.5 
+  IL_0057  beq.s IL_0077
+  IL_0059  ldloca.s 2
+  IL_005B  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0060  ldfld ItemInfo::category
+  IL_0065  ldc.i4.1 
+  IL_0066  beq.s IL_0077
+  IL_0068  ldloca.s 2
+  IL_006A  call TypeSpec<15118199020e129c84>::get_Value
+  IL_006F  ldfld ItemInfo::category
+  IL_0074  ldc.i4.4 
+  IL_0075  bne.un.s IL_00D0
+  IL_0077  ldloca.s 2
+  IL_0079  call TypeSpec<15118199020e129c84>::get_Value
+  IL_007E  ldfld ItemInfo::required
+  IL_0083  stloc.3 
+  IL_0084  ldc.i4.0 
+  IL_0085  stloc.s 4
+  IL_0087  br.s IL_00C9
+  IL_0089  ldloc.3 
+  IL_008A  ldloc.s 4
+  IL_008C  ldelem.ref 
+  IL_008D  ldfld Req::id
+  IL_0092  ldarg.0 
+  IL_0093  ldfld DooberStore::current
+  IL_0098  ldfld ItemInfo::type
+  IL_009D  call System.String::op_Equality
+  IL_00A2  brfalse.s IL_00C3
+  IL_00A4  ldstr "FOUND: "
+  IL_00A9  ldloca.s 2
+  IL_00AB  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00B0  ldfld ItemInfo::type
+  IL_00B5  call System.String::Concat
+  IL_00BA  call UnityEngine.Debug::LogError
+  IL_00BF  ldc.i4.1 
+  IL_00C0  stloc.0 
+  IL_00C1  br.s IL_00D0
+  IL_00C3  ldloc.s 4
+  IL_00C5  ldc.i4.1 
+  IL_00C6  add 
+  IL_00C7  stloc.s 4
+  IL_00C9  ldloc.s 4
+  IL_00CB  ldloc.3 
+  IL_00CC  ldlen 
+  IL_00CD  conv.i4 
+  IL_00CE  blt.s IL_0089
+  IL_00D0  ldloc.0 
+  IL_00D1  brfalse.s IL_00E8
+  IL_00D3  ldloca.s 2
+  IL_00D5  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00DA  ldc.i4.1 
+  IL_00DB  call GameController::CenterMapOnItem
+  IL_00E0  ldarg.0 
+  IL_00E1  call DooberStore::CloseStore
+  IL_00E6  leave.s IL_0104
+  IL_00E8  ldloca.s 1
+  IL_00EA  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_00EF  brtrue IL_0012
+  IL_00F4  leave.s IL_0104
+  IL_00F6  ldloca.s 1
+  IL_00F8  constrained. TypeSpec<15118195020e129c84>
+  IL_00FE  callvirt System.IDisposable::Dispose
+  IL_0103  endfinally 
+  IL_0104  ret 
+
+// DooberStore::BuyDoober  0x6000301  void (this)
+//   maxstack=7 locals=0x1100008a codesize=753
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  callvirt ItemInfo::get_cost
+  IL_000B  ldfld Cry::c
+  IL_0010  ldc.r8 0.0
+  IL_0019  ble.un.s IL_0041
+  IL_001B  ldarg.0 
+  IL_001C  ldfld DooberStore::current
+  IL_0021  callvirt ItemInfo::get_cost
+  IL_0026  ldfld Cry::c
+  IL_002B  conv.i4 
+  IL_002C  stloc.0 
+  IL_002D  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0032  ldarg.0 
+  IL_0033  ldfld DooberStore::current
+  IL_0038  ldc.i4.1 
+  IL_0039  callvirt Calculator::CanPlayerAffordItem
+  IL_003E  stloc.1 
+  IL_003F  br.s IL_0070
+  IL_0041  ldarg.0 
+  IL_0042  ldfld DooberStore::current
+  IL_0047  callvirt ItemInfo::get_cost
+  IL_004C  stloc.2 
+  IL_004D  ldloca.s 2
+  IL_004F  call Cry::get_a
+  IL_0054  stloc.3 
+  IL_0055  ldloca.s 3
+  IL_0057  call BigDoubleUtil::SafeDowncastInt
+  IL_005C  stloc.0 
+  IL_005D  ldarg.0 
+  IL_005E  ldfld DooberStore::doobers
+  IL_0063  callvirt ItemInfo::get_owned
+  IL_0068  ldloc.0 
+  IL_0069  conv.r8 
+  IL_006A  clt.un 
+  IL_006C  ldc.i4.0 
+  IL_006D  ceq 
+  IL_006F  stloc.1 
+  IL_0070  ldloc.1 
+  IL_0071  brfalse IL_02A7
+  IL_0076  ldarg.0 
+  IL_0077  ldfld DooberStore::current
+  IL_007C  dup 
+  IL_007D  callvirt ItemInfo::get_owned
+  IL_0082  stloc.s 4
+  IL_0084  ldloc.s 4
+  IL_0086  ldc.r8 1.0
+  IL_008F  add 
+  IL_0090  callvirt ItemInfo::set_owned
+  IL_0095  ldarg.0 
+  IL_0096  ldfld DooberStore::current
+  IL_009B  call UpgradeStatVariables::IsPurchasedLogitCustomization
+  IL_00A0  brfalse.s IL_00BD
+  IL_00A2  call TypeSpec<15129e180112aea4>::get_instance
+  IL_00A7  dup 
+  IL_00A8  brtrue.s IL_00AD
+  IL_00AA  pop 
+  IL_00AB  br.s IL_00BD
+  IL_00AD  ldfld UpgradeStatsManager::variables
+  IL_00B2  dup 
+  IL_00B3  brtrue.s IL_00B8
+  IL_00B5  pop 
+  IL_00B6  br.s IL_00BD
+  IL_00B8  call UpgradeStatVariables::QueueGenratorRecache
+  IL_00BD  ldarg.0 
+  IL_00BE  ldfld DooberStore::current
+  IL_00C3  callvirt ItemInfo::get_cost
+  IL_00C8  ldfld Cry::c
+  IL_00CD  ldc.r8 0.0
+  IL_00D6  ble.un.s IL_00F0
+  IL_00D8  call TypeSpec<15129e18011294a8>::get_instance
+  IL_00DD  ldarg.0 
+  IL_00DE  ldfld DooberStore::current
+  IL_00E3  callvirt ItemInfo::get_cost
+  IL_00E8  callvirt Calculator::BuyPrice
+  IL_00ED  pop 
+  IL_00EE  br.s IL_0110
+  IL_00F0  ldarg.0 
+  IL_00F1  ldfld DooberStore::doobers
+  IL_00F6  ldarg.0 
+  IL_00F7  ldfld DooberStore::doobers
+  IL_00FC  callvirt ItemInfo::get_owned
+  IL_0101  ldloc.0 
+  IL_0102  conv.r8 
+  IL_0103  sub 
+  IL_0104  callvirt ItemInfo::set_owned
+  IL_0109  ldloc.0 
+  IL_010A  conv.r8 
+  IL_010B  call PrimaryMissionInteractionProgress::CreditLogitsSpent
+  IL_0110  call SaveSystem::SaveGame
+  IL_0115  pop 
+  IL_0116  ldarg.0 
+  IL_0117  ldfld DooberStore::current
+  IL_011C  ldfld ItemInfo::tags
+  IL_0121  ldc.i4.s 0x5a (90)
+  IL_0123  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0128  brtrue.s IL_013A
+  IL_012A  ldsfld CosmeticVariantManager::instance
+  IL_012F  ldarg.0 
+  IL_0130  ldfld DooberStore::current
+  IL_0135  callvirt CosmeticVariantManager::AdjustVariants
+  IL_013A  ldsfld DooberStore::OnCosmeticChange
+  IL_013F  brfalse.s IL_0151
+  IL_0141  ldsfld DooberStore::OnCosmeticChange
+  IL_0146  ldarg.0 
+  IL_0147  ldfld DooberStore::current
+  IL_014C  callvirt TypeSpec<1512811901129c84>::Invoke
+  IL_0151  ldarg.0 
+  IL_0152  ldfld DooberStore::current
+  IL_0157  ldfld ItemInfo::tags
+  IL_015C  ldc.i4.s 0x4a (74)
+  IL_015E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0163  brfalse.s IL_019E
+  IL_0165  call TypeSpec<151285940112b770>::get_instance
+  IL_016A  ldnull 
+  IL_016B  call UnityEngine.Object::op_Inequality
+  IL_0170  brfalse.s IL_019E
+  IL_0172  call TypeSpec<151285940112b770>::get_instance
+  IL_0177  ldarg.0 
+  IL_0178  ldfld DooberStore::current
+  IL_017D  ldfld ItemInfo::type
+  IL_0182  callvirt ProfileIconManager::GetURLFromStoreID
+  IL_0187  stloc.s 5
+  IL_0189  ldloc.s 5
+  IL_018B  ldsfld System.String::Empty
+  IL_0190  call System.String::op_Inequality
+  IL_0195  brfalse.s IL_019E
+  IL_0197  ldloc.s 5
+  IL_0199  call PlayFabLogin::UpdatePlayerAvatarUrl
+  IL_019E  ldarg.0 
+  IL_019F  ldfld DooberStore::current
+  IL_01A4  callvirt ItemInfo::get_cost
+  IL_01A9  ldfld Cry::c
+  IL_01AE  ldc.r8 0.0
+  IL_01B7  ble.un.s IL_01E2
+  IL_01B9  call Analytics::getSingleton
+  IL_01BE  ldc.i4.2 
+  IL_01BF  ldloc.0 
+  IL_01C0  conv.r8 
+  IL_01C1  call TypeSpec<15129e18011294a8>::get_instance
+  IL_01C6  callvirt Calculator::get_bank
+  IL_01CB  ldfld Cry::c
+  IL_01D0  ldarg.0 
+  IL_01D1  ldfld DooberStore::current
+  IL_01D6  ldfld ItemInfo::type
+  IL_01DB  callvirt Analytics::LogSpendVirtualCurrency
+  IL_01E0  br.s IL_021A
+  IL_01E2  call Analytics::getSingleton
+  IL_01E7  ldarg.0 
+  IL_01E8  ldfld DooberStore::doobers
+  IL_01ED  callvirt ItemInfo::get_owned
+  IL_01F2  callvirt Analytics::SetLogitsUserProp
+  IL_01F7  call Analytics::getSingleton
+  IL_01FC  ldc.i4.5 
+  IL_01FD  ldloc.0 
+  IL_01FE  conv.r8 
+  IL_01FF  ldarg.0 
+  IL_0200  ldfld DooberStore::doobers
+  IL_0205  callvirt ItemInfo::get_owned
+  IL_020A  ldarg.0 
+  IL_020B  ldfld DooberStore::current
+  IL_0210  ldfld ItemInfo::type
+  IL_0215  callvirt Analytics::LogSpendVirtualCurrency
+  IL_021A  ldarg.0 
+  IL_021B  call DooberStore::SetToolTip
+  IL_0220  ldarg.0 
+  IL_0221  call DooberStore::UpdateAllDooberTiles
+  IL_0226  ldarg.0 
+  IL_0227  call DooberStore::UpdateBank
+  IL_022C  ldarg.0 
+  IL_022D  call DooberStore::SortDooberTiles
+  IL_0232  call AudioController::getSingleton
+  IL_0237  call Sound_Pack_Manager::instance
+  IL_023C  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_0241  ldfld Sound_Pack::buyLogit
+  IL_0246  callvirt UnityEngine.Object::get_name
+  IL_024B  ldc.r4 1.0
+  IL_0250  ldc.r4 1.0
+  IL_0255  ldc.r4 0.0
+  IL_025A  ldc.i4.0 
+  IL_025B  ldnull 
+  IL_025C  callvirt AudioController::PlaySfx
+  IL_0261  pop 
+  IL_0262  ldarg.0 
+  IL_0263  ldfld DooberStore::current
+  IL_0268  ldfld ItemInfo::tags
+  IL_026D  ldc.i4.s 0x26 (38)
+  IL_026F  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0274  brfalse.s IL_0290
+  IL_0276  ldsfld GameController::UI
+  IL_027B  ldfld UIManager::hud
+  IL_0280  callvirt HudBase::get_Dashboard
+  IL_0285  ldarg.0 
+  IL_0286  ldfld DooberStore::current
+  IL_028B  callvirt AbstractDashboard::RefreshStore
+  IL_0290  ldsfld Calculator::OnUpdate
+  IL_0295  dup 
+  IL_0296  brtrue.s IL_029B
+  IL_0298  pop 
+  IL_0299  br.s IL_02A0
+  IL_029B  callvirt System.Action::Invoke
+  IL_02A0  ldarg.0 
+  IL_02A1  call DooberStore::ViewDoober
+  IL_02A6  ret 
+  IL_02A7  ldarg.0 
+  IL_02A8  ldfld DooberStore::current
+  IL_02AD  callvirt ItemInfo::get_cost
+  IL_02B2  ldfld Cry::c
+  IL_02B7  ldc.r8 0.0
+  IL_02C0  ble.un.s IL_02EA
+  IL_02C2  ldarg.0 
+  IL_02C3  ldfld DooberStore::isInvis
+  IL_02C8  brtrue.s IL_02DA
+  IL_02CA  ldsfld DooberStore::cubeDashboardInstance
+  IL_02CF  ldarg.0 
+  IL_02D0  call UnityEngine.Object::op_Equality
+  IL_02D5  ldc.i4.0 
+  IL_02D6  ceq 
+  IL_02D8  br.s IL_02DB
+  IL_02DA  ldc.i4.0 
+  IL_02DB  stloc.s 6
+  IL_02DD  ldsfld GameController::UI
+  IL_02E2  ldloc.s 6
+  IL_02E4  callvirt UIManager::ShowNotEnoughDarwiniumPopup
+  IL_02E9  ret 
+  IL_02EA  ldarg.0 
+  IL_02EB  call DooberStore::ShowNotEnoughDoobersPopup
+  IL_02F0  ret 
+
+// DooberStore::ShowConfirmationMenu  0x6000302  ()
+//   maxstack=12 locals=0x1100008b codesize=3409
+  IL_0000  ldarg.1 
+  IL_0001  brfalse.s IL_000A
+  IL_0003  ldarg.0 
+  IL_0004  ldarg.1 
+  IL_0005  stfld DooberStore::current
+  IL_000A  ldarg.0 
+  IL_000B  ldfld DooberStore::current
+  IL_0010  callvirt ItemInfo::get_DisplayName
+  IL_0015  stloc.0 
+  IL_0016  ldsfld Constants::COLOR_BUY_BTN_DARK
+  IL_001B  stloc.1 
+  IL_001C  ldstr ""
+  IL_0021  stloc.2 
+  IL_0022  ldarg.0 
+  IL_0023  ldfld DooberStore::current
+  IL_0028  callvirt ItemInfo::get_cost
+  IL_002D  ldfld Cry::c
+  IL_0032  ldc.r8 0.0
+  IL_003B  ble.un.s IL_0082
+  IL_003D  ldstr "w_unlock"
+  IL_0042  ldc.i4.1 
+  IL_0043  ldc.i4.0 
+  IL_0044  ldc.i4.1 
+  IL_0045  ldc.i4.0 
+  IL_0046  ldnull 
+  IL_0047  ldnull 
+  IL_0048  ldc.i4.1 
+  IL_0049  call I2.Loc.LocalizationManager::GetTranslation
+  IL_004E  call Utility::CapitalizeFirstLetter
+  IL_0053  ldstr "
+<sprite=4> x "
+  IL_0058  ldarg.0 
+  IL_0059  ldfld DooberStore::current
+  IL_005E  callvirt ItemInfo::get_cost
+  IL_0063  stloc.s 8
+  IL_0065  ldloca.s 8
+  IL_0067  ldflda Cry::c
+  IL_006C  call System.Double::ToString
+  IL_0071  call System.String::Concat
+  IL_0076  stloc.2 
+  IL_0077  ldsfld Constants::COLOR_BTN_PREMIUM
+  IL_007C  stloc.1 
+  IL_007D  br IL_0145
+  IL_0082  ldarg.0 
+  IL_0083  ldfld DooberStore::doobers
+  IL_0088  callvirt ItemInfo::get_owned
+  IL_008D  call BreakInfinity.BigDouble::op_Implicit
+  IL_0092  stloc.s 9
+  IL_0094  ldloca.s 9
+  IL_0096  ldarg.0 
+  IL_0097  ldfld DooberStore::current
+  IL_009C  callvirt ItemInfo::get_cost
+  IL_00A1  stloc.s 8
+  IL_00A3  ldloca.s 8
+  IL_00A5  call Cry::get_a
+  IL_00AA  stloc.s 10
+  IL_00AC  ldloca.s 10
+  IL_00AE  call BreakInfinity.BigDouble::op_GreaterThanOrEqual
+  IL_00B3  brfalse.s IL_00FB
+  IL_00B5  ldstr "w_unlock"
+  IL_00BA  ldc.i4.1 
+  IL_00BB  ldc.i4.0 
+  IL_00BC  ldc.i4.1 
+  IL_00BD  ldc.i4.0 
+  IL_00BE  ldnull 
+  IL_00BF  ldnull 
+  IL_00C0  ldc.i4.1 
+  IL_00C1  call I2.Loc.LocalizationManager::GetTranslation
+  IL_00C6  call Utility::CapitalizeFirstLetter
+  IL_00CB  ldstr "
+<sprite=51> x "
+  IL_00D0  ldarg.0 
+  IL_00D1  ldfld DooberStore::current
+  IL_00D6  callvirt ItemInfo::get_cost
+  IL_00DB  stloc.s 8
+  IL_00DD  ldloca.s 8
+  IL_00DF  call Cry::get_a
+  IL_00E4  stloc.s 9
+  IL_00E6  ldloca.s 9
+  IL_00E8  constrained. BreakInfinity.BigDouble
+  IL_00EE  callvirt System.Object::ToString
+  IL_00F3  call System.String::Concat
+  IL_00F8  stloc.2 
+  IL_00F9  br.s IL_0145
+  IL_00FB  ldstr "w_unlock"
+  IL_0100  ldc.i4.1 
+  IL_0101  ldc.i4.0 
+  IL_0102  ldc.i4.1 
+  IL_0103  ldc.i4.0 
+  IL_0104  ldnull 
+  IL_0105  ldnull 
+  IL_0106  ldc.i4.1 
+  IL_0107  call I2.Loc.LocalizationManager::GetTranslation
+  IL_010C  call Utility::CapitalizeFirstLetter
+  IL_0111  ldstr "
+<sprite=51> x "
+  IL_0116  ldarg.0 
+  IL_0117  ldfld DooberStore::current
+  IL_011C  callvirt ItemInfo::get_cost
+  IL_0121  stloc.s 8
+  IL_0123  ldloca.s 8
+  IL_0125  call Cry::get_a
+  IL_012A  stloc.s 9
+  IL_012C  ldloca.s 9
+  IL_012E  constrained. BreakInfinity.BigDouble
+  IL_0134  callvirt System.Object::ToString
+  IL_0139  call System.String::Concat
+  IL_013E  stloc.2 
+  IL_013F  ldsfld Constants::COLOR_BTN_DISMISS
+  IL_0144  stloc.1 
+  IL_0145  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_014A  stloc.3 
+  IL_014B  ldarg.0 
+  IL_014C  call DooberStore::GetArtifactNodeInCurrentScene
+  IL_0151  brfalse IL_0344
+  IL_0156  ldarg.0 
+  IL_0157  ldfld DooberStore::current
+  IL_015C  callvirt ItemInfo::get_owned
+  IL_0161  ldc.r8 0.0
+  IL_016A  ble.un.s IL_01BC
+  IL_016C  ldloc.3 
+  IL_016D  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0172  dup 
+  IL_0173  ldstr "w_view"
+  IL_0178  ldc.i4.1 
+  IL_0179  ldc.i4.0 
+  IL_017A  ldc.i4.1 
+  IL_017B  ldc.i4.0 
+  IL_017C  ldnull 
+  IL_017D  ldnull 
+  IL_017E  ldc.i4.1 
+  IL_017F  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0184  call Utility::CapitalizeFirstLetter
+  IL_0189  stfld UIDecisionPanelButtonParams::text
+  IL_018E  dup 
+  IL_018F  ldsfld Constants::COLOR_BTN_GOOD
+  IL_0194  stfld UIDecisionPanelButtonParams::color
+  IL_0199  dup 
+  IL_019A  ldarg.0 
+  IL_019B  ldftn DooberStore::ViewDoober
+  IL_01A1  newobj System.Action::.ctor
+  IL_01A6  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_01AB  dup 
+  IL_01AC  ldc.i4.1 
+  IL_01AD  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_01B2  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_01B7  br IL_08EE
+  IL_01BC  ldarg.0 
+  IL_01BD  ldarg.0 
+  IL_01BE  ldfld DooberStore::current
+  IL_01C3  ldfld ItemInfo::required
+  IL_01C8  call DooberStore::IsLocked
+  IL_01CD  brfalse IL_02B3
+  IL_01D2  ldarg.0 
+  IL_01D3  ldfld DooberStore::logitOrigins
+  IL_01D8  ldarg.0 
+  IL_01D9  ldfld DooberStore::current
+  IL_01DE  ldfld ItemInfo::type
+  IL_01E3  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_01E8  ldc.i4.3 
+  IL_01E9  beq.s IL_0204
+  IL_01EB  ldarg.0 
+  IL_01EC  ldfld DooberStore::logitOrigins
+  IL_01F1  ldarg.0 
+  IL_01F2  ldfld DooberStore::current
+  IL_01F7  ldfld ItemInfo::type
+  IL_01FC  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0201  ldc.i4.2 
+  IL_0202  bne.un.s IL_0254
+  IL_0204  ldloc.3 
+  IL_0205  newobj UIDecisionPanelButtonParams::.ctor
+  IL_020A  dup 
+  IL_020B  ldstr "w_view"
+  IL_0210  ldc.i4.1 
+  IL_0211  ldc.i4.0 
+  IL_0212  ldc.i4.1 
+  IL_0213  ldc.i4.0 
+  IL_0214  ldnull 
+  IL_0215  ldnull 
+  IL_0216  ldc.i4.1 
+  IL_0217  call I2.Loc.LocalizationManager::GetTranslation
+  IL_021C  call Utility::CapitalizeFirstLetter
+  IL_0221  stfld UIDecisionPanelButtonParams::text
+  IL_0226  dup 
+  IL_0227  ldsfld Constants::COLOR_BTN_GOOD
+  IL_022C  stfld UIDecisionPanelButtonParams::color
+  IL_0231  dup 
+  IL_0232  ldarg.0 
+  IL_0233  ldftn DooberStore::ViewDoober
+  IL_0239  newobj System.Action::.ctor
+  IL_023E  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0243  dup 
+  IL_0244  ldc.i4.1 
+  IL_0245  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_024A  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_024F  br IL_08EE
+  IL_0254  ldloc.3 
+  IL_0255  newobj UIDecisionPanelButtonParams::.ctor
+  IL_025A  dup 
+  IL_025B  ldstr "w_view"
+  IL_0260  ldc.i4.1 
+  IL_0261  ldc.i4.0 
+  IL_0262  ldc.i4.1 
+  IL_0263  ldc.i4.0 
+  IL_0264  ldnull 
+  IL_0265  ldnull 
+  IL_0266  ldc.i4.1 
+  IL_0267  call I2.Loc.LocalizationManager::GetTranslation
+  IL_026C  call Utility::CapitalizeFirstLetter
+  IL_0271  stfld UIDecisionPanelButtonParams::text
+  IL_0276  dup 
+  IL_0277  ldsfld Constants::COLOR_BTN_GOOD
+  IL_027C  stfld UIDecisionPanelButtonParams::color
+  IL_0281  dup 
+  IL_0282  ldc.i4.1 
+  IL_0283  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_0288  dup 
+  IL_0289  ldarg.0 
+  IL_028A  ldftn DooberStore::<ShowConfirmationMenu>b__82_1
+  IL_0290  newobj System.Action::.ctor
+  IL_0295  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_029A  dup 
+  IL_029B  ldc.i4.s 0x50 (80)
+  IL_029D  stfld UIDecisionPanelButtonParams::height
+  IL_02A2  dup 
+  IL_02A3  ldc.i4.1 
+  IL_02A4  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_02A9  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_02AE  br IL_08EE
+  IL_02B3  ldloc.3 
+  IL_02B4  newobj UIDecisionPanelButtonParams::.ctor
+  IL_02B9  dup 
+  IL_02BA  ldloc.2 
+  IL_02BB  stfld UIDecisionPanelButtonParams::text
+  IL_02C0  dup 
+  IL_02C1  ldloc.1 
+  IL_02C2  stfld UIDecisionPanelButtonParams::color
+  IL_02C7  dup 
+  IL_02C8  ldc.i4.1 
+  IL_02C9  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_02CE  dup 
+  IL_02CF  ldarg.0 
+  IL_02D0  ldftn DooberStore::BuyDoober
+  IL_02D6  newobj System.Action::.ctor
+  IL_02DB  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_02E0  dup 
+  IL_02E1  ldc.i4.s 0x50 (80)
+  IL_02E3  stfld UIDecisionPanelButtonParams::height
+  IL_02E8  dup 
+  IL_02E9  ldc.i4.1 
+  IL_02EA  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_02EF  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_02F4  ldloc.3 
+  IL_02F5  newobj UIDecisionPanelButtonParams::.ctor
+  IL_02FA  dup 
+  IL_02FB  ldstr "w_view"
+  IL_0300  ldc.i4.1 
+  IL_0301  ldc.i4.0 
+  IL_0302  ldc.i4.1 
+  IL_0303  ldc.i4.0 
+  IL_0304  ldnull 
+  IL_0305  ldnull 
+  IL_0306  ldc.i4.1 
+  IL_0307  call I2.Loc.LocalizationManager::GetTranslation
+  IL_030C  call Utility::CapitalizeFirstLetter
+  IL_0311  stfld UIDecisionPanelButtonParams::text
+  IL_0316  dup 
+  IL_0317  ldsfld Constants::COLOR_BTN_GOOD
+  IL_031C  stfld UIDecisionPanelButtonParams::color
+  IL_0321  dup 
+  IL_0322  ldarg.0 
+  IL_0323  ldftn DooberStore::ViewDoober
+  IL_0329  newobj System.Action::.ctor
+  IL_032E  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0333  dup 
+  IL_0334  ldc.i4.1 
+  IL_0335  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_033A  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_033F  br IL_08EE
+  IL_0344  ldarg.0 
+  IL_0345  ldfld DooberStore::current
+  IL_034A  callvirt ItemInfo::get_owned
+  IL_034F  ldc.r8 0.0
+  IL_0358  bne.un IL_0715
+  IL_035D  ldarg.0 
+  IL_035E  ldfld DooberStore::logitOrigins
+  IL_0363  ldarg.0 
+  IL_0364  ldfld DooberStore::current
+  IL_0369  ldfld ItemInfo::type
+  IL_036E  callvirt TypeSpec<15128189020e11af0c>::ContainsKey
+  IL_0373  brfalse IL_064C
+  IL_0378  call GameScene::get_Simulation
+  IL_037D  ldarg.0 
+  IL_037E  ldfld DooberStore::logitOrigins
+  IL_0383  ldarg.0 
+  IL_0384  ldfld DooberStore::current
+  IL_0389  ldfld ItemInfo::type
+  IL_038E  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0393  bne.un IL_046E
+  IL_0398  ldarg.0 
+  IL_0399  ldarg.0 
+  IL_039A  ldfld DooberStore::current
+  IL_039F  ldfld ItemInfo::required
+  IL_03A4  call DooberStore::IsLocked
+  IL_03A9  brfalse.s IL_0422
+  IL_03AB  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_03B0  dup 
+  IL_03B1  newobj UIDecisionPanelButtonParams::.ctor
+  IL_03B6  dup 
+  IL_03B7  ldstr "View <color=yellow>"
+  IL_03BC  ldarg.0 
+  IL_03BD  ldfld DooberStore::current
+  IL_03C2  ldfld ItemInfo::required
+  IL_03C7  ldc.i4.1 
+  IL_03C8  ldelem.ref 
+  IL_03C9  ldflda Req::type
+  IL_03CE  constrained. ConnectionType
+  IL_03D4  callvirt System.Object::ToString
+  IL_03D9  ldstr "</color>"
+  IL_03DE  call System.String::Concat
+  IL_03E3  stfld UIDecisionPanelButtonParams::text
+  IL_03E8  dup 
+  IL_03E9  ldloc.1 
+  IL_03EA  stfld UIDecisionPanelButtonParams::color
+  IL_03EF  dup 
+  IL_03F0  ldc.i4.1 
+  IL_03F1  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_03F6  dup 
+  IL_03F7  ldarg.0 
+  IL_03F8  ldftn DooberStore::<ShowConfirmationMenu>b__82_2
+  IL_03FE  newobj System.Action::.ctor
+  IL_0403  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0408  dup 
+  IL_0409  ldc.i4.s 0x50 (80)
+  IL_040B  stfld UIDecisionPanelButtonParams::height
+  IL_0410  dup 
+  IL_0411  ldc.i4.1 
+  IL_0412  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0417  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_041C  stloc.3 
+  IL_041D  br IL_08EE
+  IL_0422  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_0427  dup 
+  IL_0428  newobj UIDecisionPanelButtonParams::.ctor
+  IL_042D  dup 
+  IL_042E  ldloc.2 
+  IL_042F  stfld UIDecisionPanelButtonParams::text
+  IL_0434  dup 
+  IL_0435  ldloc.1 
+  IL_0436  stfld UIDecisionPanelButtonParams::color
+  IL_043B  dup 
+  IL_043C  ldc.i4.1 
+  IL_043D  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_0442  dup 
+  IL_0443  ldarg.0 
+  IL_0444  ldftn DooberStore::BuyDoober
+  IL_044A  newobj System.Action::.ctor
+  IL_044F  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0454  dup 
+  IL_0455  ldc.i4.s 0x50 (80)
+  IL_0457  stfld UIDecisionPanelButtonParams::height
+  IL_045C  dup 
+  IL_045D  ldc.i4.1 
+  IL_045E  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0463  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_0468  stloc.3 
+  IL_0469  br IL_08EE
+  IL_046E  ldstr ""
+  IL_0473  stloc.s 11
+  IL_0475  ldsfld Constants::COLOR_BTN_GOOD
+  IL_047A  stloc.s 12
+  IL_047C  ldnull 
+  IL_047D  stloc.s 13
+  IL_047F  ldarg.0 
+  IL_0480  ldfld DooberStore::logitOrigins
+  IL_0485  ldarg.0 
+  IL_0486  ldfld DooberStore::current
+  IL_048B  ldfld ItemInfo::type
+  IL_0490  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0495  ldc.i4.1 
+  IL_0496  bne.un.s IL_04D4
+  IL_0498  ldstr "w_go_to_primary"
+  IL_049D  ldc.i4.1 
+  IL_049E  ldc.i4.0 
+  IL_049F  ldc.i4.1 
+  IL_04A0  ldc.i4.0 
+  IL_04A1  ldnull 
+  IL_04A2  ldnull 
+  IL_04A3  ldc.i4.1 
+  IL_04A4  call I2.Loc.LocalizationManager::GetTranslation
+  IL_04A9  stloc.s 11
+  IL_04AB  ldloca.s 12
+  IL_04AD  ldc.r4 0.19010519981384277
+  IL_04B2  ldc.r4 0.4481050968170166
+  IL_04B7  ldc.r4 0.6449999809265137
+  IL_04BC  call UnityEngine.Color::.ctor
+  IL_04C1  ldarg.0 
+  IL_04C2  ldftn DooberStore::<ShowConfirmationMenu>b__82_3
+  IL_04C8  newobj System.Action::.ctor
+  IL_04CD  stloc.s 13
+  IL_04CF  br IL_0608
+  IL_04D4  ldarg.0 
+  IL_04D5  ldfld DooberStore::logitOrigins
+  IL_04DA  ldarg.0 
+  IL_04DB  ldfld DooberStore::current
+  IL_04E0  ldfld ItemInfo::type
+  IL_04E5  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_04EA  ldc.i4.2 
+  IL_04EB  bne.un.s IL_056C
+  IL_04ED  call WorldSwitcherButton::IsDinoUnlocked
+  IL_04F2  brfalse.s IL_0530
+  IL_04F4  ldstr "w_go_to_meso"
+  IL_04F9  ldc.i4.1 
+  IL_04FA  ldc.i4.0 
+  IL_04FB  ldc.i4.1 
+  IL_04FC  ldc.i4.0 
+  IL_04FD  ldnull 
+  IL_04FE  ldnull 
+  IL_04FF  ldc.i4.1 
+  IL_0500  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0505  stloc.s 11
+  IL_0507  ldloca.s 12
+  IL_0509  ldc.r4 0.23137259483337402
+  IL_050E  ldc.r4 0.3490195870399475
+  IL_0513  ldc.r4 0.23529410362243652
+  IL_0518  call UnityEngine.Color::.ctor
+  IL_051D  ldarg.0 
+  IL_051E  ldftn DooberStore::<ShowConfirmationMenu>b__82_4
+  IL_0524  newobj System.Action::.ctor
+  IL_0529  stloc.s 13
+  IL_052B  br IL_0608
+  IL_0530  ldstr "w_research_required_tut"
+  IL_0535  ldc.i4.1 
+  IL_0536  ldc.i4.0 
+  IL_0537  ldc.i4.1 
+  IL_0538  ldc.i4.0 
+  IL_0539  ldnull 
+  IL_053A  ldnull 
+  IL_053B  ldc.i4.1 
+  IL_053C  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0541  stloc.s 11
+  IL_0543  ldloca.s 12
+  IL_0545  ldc.r4 0.1764705926179886
+  IL_054A  ldc.r4 0.1764705926179886
+  IL_054F  ldc.r4 0.19607840478420258
+  IL_0554  call UnityEngine.Color::.ctor
+  IL_0559  ldarg.0 
+  IL_055A  ldftn DooberStore::<ShowConfirmationMenu>b__82_5
+  IL_0560  newobj System.Action::.ctor
+  IL_0565  stloc.s 13
+  IL_0567  br IL_0608
+  IL_056C  ldarg.0 
+  IL_056D  ldfld DooberStore::logitOrigins
+  IL_0572  ldarg.0 
+  IL_0573  ldfld DooberStore::current
+  IL_0578  ldfld ItemInfo::type
+  IL_057D  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0582  ldc.i4.3 
+  IL_0583  bne.un.s IL_05FE
+  IL_0585  call WorldSwitcherButton::IsBeyondUnlocked
+  IL_058A  brfalse.s IL_05C5
+  IL_058C  ldstr "w_go_to_beyond"
+  IL_0591  ldc.i4.1 
+  IL_0592  ldc.i4.0 
+  IL_0593  ldc.i4.1 
+  IL_0594  ldc.i4.0 
+  IL_0595  ldnull 
+  IL_0596  ldnull 
+  IL_0597  ldc.i4.1 
+  IL_0598  call I2.Loc.LocalizationManager::GetTranslation
+  IL_059D  stloc.s 11
+  IL_059F  ldloca.s 12
+  IL_05A1  ldc.r4 0.20000000298023224
+  IL_05A6  ldc.r4 0.1411765068769455
+  IL_05AB  ldc.r4 0.2705881893634796
+  IL_05B0  call UnityEngine.Color::.ctor
+  IL_05B5  ldarg.0 
+  IL_05B6  ldftn DooberStore::<ShowConfirmationMenu>b__82_6
+  IL_05BC  newobj System.Action::.ctor
+  IL_05C1  stloc.s 13
+  IL_05C3  br.s IL_0608
+  IL_05C5  ldstr "w_research_required_tut"
+  IL_05CA  ldc.i4.1 
+  IL_05CB  ldc.i4.0 
+  IL_05CC  ldc.i4.1 
+  IL_05CD  ldc.i4.0 
+  IL_05CE  ldnull 
+  IL_05CF  ldnull 
+  IL_05D0  ldc.i4.1 
+  IL_05D1  call I2.Loc.LocalizationManager::GetTranslation
+  IL_05D6  stloc.s 11
+  IL_05D8  ldloca.s 12
+  IL_05DA  ldc.r4 0.1764705926179886
+  IL_05DF  ldc.r4 0.1764705926179886
+  IL_05E4  ldc.r4 0.19607840478420258
+  IL_05E9  call UnityEngine.Color::.ctor
+  IL_05EE  ldarg.0 
+  IL_05EF  ldftn DooberStore::<ShowConfirmationMenu>b__82_7
+  IL_05F5  newobj System.Action::.ctor
+  IL_05FA  stloc.s 13
+  IL_05FC  br.s IL_0608
+  IL_05FE  ldstr "Simulation Origin not implemented"
+  IL_0603  call UnityEngine.Debug::LogError
+  IL_0608  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_060D  dup 
+  IL_060E  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0613  dup 
+  IL_0614  ldloc.s 11
+  IL_0616  stfld UIDecisionPanelButtonParams::text
+  IL_061B  dup 
+  IL_061C  ldloc.s 12
+  IL_061E  stfld UIDecisionPanelButtonParams::color
+  IL_0623  dup 
+  IL_0624  ldc.i4.1 
+  IL_0625  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_062A  dup 
+  IL_062B  ldloc.s 13
+  IL_062D  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0632  dup 
+  IL_0633  ldc.i4.s 0x50 (80)
+  IL_0635  stfld UIDecisionPanelButtonParams::height
+  IL_063A  dup 
+  IL_063B  ldc.i4.1 
+  IL_063C  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0641  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_0646  stloc.3 
+  IL_0647  br IL_08EE
+  IL_064C  ldarg.0 
+  IL_064D  ldfld DooberStore::current
+  IL_0652  ldfld ItemInfo::tags
+  IL_0657  ldc.i4.s 0x4c (76)
+  IL_0659  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_065E  brfalse.s IL_06C9
+  IL_0660  ldarg.0 
+  IL_0661  ldarg.0 
+  IL_0662  ldfld DooberStore::current
+  IL_0667  ldfld ItemInfo::required
+  IL_066C  call DooberStore::IsLocked
+  IL_0671  brfalse.s IL_06C9
+  IL_0673  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_0678  dup 
+  IL_0679  newobj UIDecisionPanelButtonParams::.ctor
+  IL_067E  dup 
+  IL_067F  ldstr "w_view"
+  IL_0684  ldc.i4.1 
+  IL_0685  ldc.i4.0 
+  IL_0686  ldc.i4.1 
+  IL_0687  ldc.i4.0 
+  IL_0688  ldnull 
+  IL_0689  ldnull 
+  IL_068A  ldc.i4.1 
+  IL_068B  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0690  call Utility::CapitalizeFirstLetter
+  IL_0695  stfld UIDecisionPanelButtonParams::text
+  IL_069A  dup 
+  IL_069B  ldsfld Constants::COLOR_BTN_GOOD
+  IL_06A0  stfld UIDecisionPanelButtonParams::color
+  IL_06A5  dup 
+  IL_06A6  ldarg.0 
+  IL_06A7  ldftn DooberStore::<ShowConfirmationMenu>b__82_8
+  IL_06AD  newobj System.Action::.ctor
+  IL_06B2  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_06B7  dup 
+  IL_06B8  ldc.i4.1 
+  IL_06B9  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_06BE  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_06C3  stloc.3 
+  IL_06C4  br IL_08EE
+  IL_06C9  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_06CE  dup 
+  IL_06CF  newobj UIDecisionPanelButtonParams::.ctor
+  IL_06D4  dup 
+  IL_06D5  ldloc.2 
+  IL_06D6  stfld UIDecisionPanelButtonParams::text
+  IL_06DB  dup 
+  IL_06DC  ldloc.1 
+  IL_06DD  stfld UIDecisionPanelButtonParams::color
+  IL_06E2  dup 
+  IL_06E3  ldc.i4.1 
+  IL_06E4  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_06E9  dup 
+  IL_06EA  ldarg.0 
+  IL_06EB  ldftn DooberStore::BuyDoober
+  IL_06F1  newobj System.Action::.ctor
+  IL_06F6  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_06FB  dup 
+  IL_06FC  ldc.i4.s 0x50 (80)
+  IL_06FE  stfld UIDecisionPanelButtonParams::height
+  IL_0703  dup 
+  IL_0704  ldc.i4.1 
+  IL_0705  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_070A  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_070F  stloc.3 
+  IL_0710  br IL_08EE
+  IL_0715  ldstr ""
+  IL_071A  stloc.s 14
+  IL_071C  ldsfld Constants::COLOR_BTN_GOOD
+  IL_0721  stloc.s 15
+  IL_0723  ldnull 
+  IL_0724  stloc.s 16
+  IL_0726  ldarg.0 
+  IL_0727  ldfld DooberStore::logitOrigins
+  IL_072C  ldarg.0 
+  IL_072D  ldfld DooberStore::current
+  IL_0732  ldfld ItemInfo::type
+  IL_0737  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_073C  ldc.i4.1 
+  IL_073D  bne.un.s IL_077B
+  IL_073F  ldstr "w_go_to_primary"
+  IL_0744  ldc.i4.1 
+  IL_0745  ldc.i4.0 
+  IL_0746  ldc.i4.1 
+  IL_0747  ldc.i4.0 
+  IL_0748  ldnull 
+  IL_0749  ldnull 
+  IL_074A  ldc.i4.1 
+  IL_074B  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0750  stloc.s 14
+  IL_0752  ldloca.s 15
+  IL_0754  ldc.r4 0.19010519981384277
+  IL_0759  ldc.r4 0.4481050968170166
+  IL_075E  ldc.r4 0.6449999809265137
+  IL_0763  call UnityEngine.Color::.ctor
+  IL_0768  ldarg.0 
+  IL_0769  ldftn DooberStore::<ShowConfirmationMenu>b__82_9
+  IL_076F  newobj System.Action::.ctor
+  IL_0774  stloc.s 16
+  IL_0776  br IL_08AF
+  IL_077B  ldarg.0 
+  IL_077C  ldfld DooberStore::logitOrigins
+  IL_0781  ldarg.0 
+  IL_0782  ldfld DooberStore::current
+  IL_0787  ldfld ItemInfo::type
+  IL_078C  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0791  ldc.i4.2 
+  IL_0792  bne.un.s IL_0813
+  IL_0794  call WorldSwitcherButton::IsDinoUnlocked
+  IL_0799  brfalse.s IL_07D7
+  IL_079B  ldstr "w_go_to_meso"
+  IL_07A0  ldc.i4.1 
+  IL_07A1  ldc.i4.0 
+  IL_07A2  ldc.i4.1 
+  IL_07A3  ldc.i4.0 
+  IL_07A4  ldnull 
+  IL_07A5  ldnull 
+  IL_07A6  ldc.i4.1 
+  IL_07A7  call I2.Loc.LocalizationManager::GetTranslation
+  IL_07AC  stloc.s 14
+  IL_07AE  ldloca.s 15
+  IL_07B0  ldc.r4 0.23137259483337402
+  IL_07B5  ldc.r4 0.3490195870399475
+  IL_07BA  ldc.r4 0.23529410362243652
+  IL_07BF  call UnityEngine.Color::.ctor
+  IL_07C4  ldarg.0 
+  IL_07C5  ldftn DooberStore::<ShowConfirmationMenu>b__82_10
+  IL_07CB  newobj System.Action::.ctor
+  IL_07D0  stloc.s 16
+  IL_07D2  br IL_08AF
+  IL_07D7  ldstr "w_research_required_tut"
+  IL_07DC  ldc.i4.1 
+  IL_07DD  ldc.i4.0 
+  IL_07DE  ldc.i4.1 
+  IL_07DF  ldc.i4.0 
+  IL_07E0  ldnull 
+  IL_07E1  ldnull 
+  IL_07E2  ldc.i4.1 
+  IL_07E3  call I2.Loc.LocalizationManager::GetTranslation
+  IL_07E8  stloc.s 14
+  IL_07EA  ldloca.s 15
+  IL_07EC  ldc.r4 0.1764705926179886
+  IL_07F1  ldc.r4 0.1764705926179886
+  IL_07F6  ldc.r4 0.19607840478420258
+  IL_07FB  call UnityEngine.Color::.ctor
+  IL_0800  ldarg.0 
+  IL_0801  ldftn DooberStore::<ShowConfirmationMenu>b__82_11
+  IL_0807  newobj System.Action::.ctor
+  IL_080C  stloc.s 16
+  IL_080E  br IL_08AF
+  IL_0813  ldarg.0 
+  IL_0814  ldfld DooberStore::logitOrigins
+  IL_0819  ldarg.0 
+  IL_081A  ldfld DooberStore::current
+  IL_081F  ldfld ItemInfo::type
+  IL_0824  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0829  ldc.i4.3 
+  IL_082A  bne.un.s IL_08A5
+  IL_082C  call WorldSwitcherButton::IsBeyondUnlocked
+  IL_0831  brfalse.s IL_086C
+  IL_0833  ldstr "w_go_to_beyond"
+  IL_0838  ldc.i4.1 
+  IL_0839  ldc.i4.0 
+  IL_083A  ldc.i4.1 
+  IL_083B  ldc.i4.0 
+  IL_083C  ldnull 
+  IL_083D  ldnull 
+  IL_083E  ldc.i4.1 
+  IL_083F  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0844  stloc.s 14
+  IL_0846  ldloca.s 15
+  IL_0848  ldc.r4 0.20000000298023224
+  IL_084D  ldc.r4 0.1411765068769455
+  IL_0852  ldc.r4 0.2705881893634796
+  IL_0857  call UnityEngine.Color::.ctor
+  IL_085C  ldarg.0 
+  IL_085D  ldftn DooberStore::<ShowConfirmationMenu>b__82_12
+  IL_0863  newobj System.Action::.ctor
+  IL_0868  stloc.s 16
+  IL_086A  br.s IL_08AF
+  IL_086C  ldstr "w_research_required_tut"
+  IL_0871  ldc.i4.1 
+  IL_0872  ldc.i4.0 
+  IL_0873  ldc.i4.1 
+  IL_0874  ldc.i4.0 
+  IL_0875  ldnull 
+  IL_0876  ldnull 
+  IL_0877  ldc.i4.1 
+  IL_0878  call I2.Loc.LocalizationManager::GetTranslation
+  IL_087D  stloc.s 14
+  IL_087F  ldloca.s 15
+  IL_0881  ldc.r4 0.1764705926179886
+  IL_0886  ldc.r4 0.1764705926179886
+  IL_088B  ldc.r4 0.19607840478420258
+  IL_0890  call UnityEngine.Color::.ctor
+  IL_0895  ldarg.0 
+  IL_0896  ldftn DooberStore::<ShowConfirmationMenu>b__82_13
+  IL_089C  newobj System.Action::.ctor
+  IL_08A1  stloc.s 16
+  IL_08A3  br.s IL_08AF
+  IL_08A5  ldstr "Simulation Origin not implemented"
+  IL_08AA  call UnityEngine.Debug::LogError
+  IL_08AF  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_08B4  dup 
+  IL_08B5  newobj UIDecisionPanelButtonParams::.ctor
+  IL_08BA  dup 
+  IL_08BB  ldloc.s 14
+  IL_08BD  stfld UIDecisionPanelButtonParams::text
+  IL_08C2  dup 
+  IL_08C3  ldloc.s 15
+  IL_08C5  stfld UIDecisionPanelButtonParams::color
+  IL_08CA  dup 
+  IL_08CB  ldc.i4.1 
+  IL_08CC  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_08D1  dup 
+  IL_08D2  ldloc.s 16
+  IL_08D4  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_08D9  dup 
+  IL_08DA  ldc.i4.s 0x50 (80)
+  IL_08DC  stfld UIDecisionPanelButtonParams::height
+  IL_08E1  dup 
+  IL_08E2  ldc.i4.1 
+  IL_08E3  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_08E8  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_08ED  stloc.3 
+  IL_08EE  ldarg.0 
+  IL_08EF  call DooberStore::CanViewCurrentArtifact
+  IL_08F4  brtrue.s IL_0909
+  IL_08F6  ldloc.3 
+  IL_08F7  ldarg.0 
+  IL_08F8  ldftn DooberStore::<ShowConfirmationMenu>b__82_0
+  IL_08FE  newobj TypeSpec<151282ed0112abf8>::.ctor
+  IL_0903  callvirt TypeSpec<15126d0112abf8>::RemoveAll
+  IL_0908  pop 
+  IL_0909  ldarg.0 
+  IL_090A  ldarg.0 
+  IL_090B  ldfld DooberStore::current
+  IL_0910  call DooberStore::GetStoreItemCatigoryText
+  IL_0915  stloc.s 4
+  IL_0917  ldarg.0 
+  IL_0918  ldfld BaseStore::upgradePrefab
+  IL_091D  ldsfld GameController::UI
+  IL_0922  callvirt UnityEngine.Component::get_transform
+  IL_0927  call UnityEngine.Object::Instantiate
+  IL_092C  stloc.s 5
+  IL_092E  ldloc.s 5
+  IL_0930  callvirt UnityEngine.GameObject::GetComponent
+  IL_0935  dup 
+  IL_0936  callvirt UIDooberTile::InitPopup
+  IL_093B  dup 
+  IL_093C  ldarg.0 
+  IL_093D  ldfld DooberStore::current
+  IL_0942  ldfld ItemInfo::type
+  IL_0947  ldarg.0 
+  IL_0948  callvirt UIDooberTile::Init
+  IL_094D  callvirt UIItem::UpdateView
+  IL_0952  newobj TypeSpec<15126d0112abf4>::.ctor
+  IL_0957  dup 
+  IL_0958  newobj UIDecisionPanelObjectParams::.ctor
+  IL_095D  dup 
+  IL_095E  ldloc.s 5
+  IL_0960  callvirt UnityEngine.GameObject::get_gameObject
+  IL_0965  stfld UIDecisionPanelObjectParams::obj
+  IL_096A  dup 
+  IL_096B  ldc.i4.0 
+  IL_096C  stfld UIDecisionPanelObjectParams::instantiate
+  IL_0971  callvirt TypeSpec<15126d0112abf4>::Add
+  IL_0976  stloc.s 6
+  IL_0978  ldarg.0 
+  IL_0979  ldfld DooberStore::logitOrigins
+  IL_097E  ldarg.0 
+  IL_097F  ldfld DooberStore::current
+  IL_0984  ldfld ItemInfo::type
+  IL_0989  callvirt TypeSpec<15128189020e11af0c>::ContainsKey
+  IL_098E  brfalse IL_0C0F
+  IL_0993  call GameScene::get_Simulation
+  IL_0998  ldarg.0 
+  IL_0999  ldfld DooberStore::logitOrigins
+  IL_099E  ldarg.0 
+  IL_099F  ldfld DooberStore::current
+  IL_09A4  ldfld ItemInfo::type
+  IL_09A9  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_09AE  bne.un IL_0C0F
+  IL_09B3  ldsfld System.String::Empty
+  IL_09B8  stloc.s 17
+  IL_09BA  ldc.i4.0 
+  IL_09BB  stloc.s 18
+  IL_09BD  br IL_0BFB
+  IL_09C2  ldloc.s 18
+  IL_09C4  brtrue IL_0B58
+  IL_09C9  ldarg.0 
+  IL_09CA  ldfld DooberStore::current
+  IL_09CF  ldfld ItemInfo::required
+  IL_09D4  ldloc.s 18
+  IL_09D6  ldelem.ref 
+  IL_09D7  ldfld Req::id
+  IL_09DC  call ItemInfo::FindItem
+  IL_09E1  callvirt ItemInfo::get_DisplayName
+  IL_09E6  stloc.s 17
+  IL_09E8  ldarg.0 
+  IL_09E9  ldfld DooberStore::current
+  IL_09EE  ldfld ItemInfo::required
+  IL_09F3  ldloc.s 18
+  IL_09F5  ldelem.ref 
+  IL_09F6  ldfld Req::id
+  IL_09FB  ldstr "stat_beyond_rank"
+  IL_0A00  call System.String::op_Equality
+  IL_0A05  brfalse.s IL_0A46
+  IL_0A07  ldstr "w_reach_beyond_rank_x"
+  IL_0A0C  ldc.i4.1 
+  IL_0A0D  ldc.i4.0 
+  IL_0A0E  ldc.i4.1 
+  IL_0A0F  ldc.i4.0 
+  IL_0A10  ldnull 
+  IL_0A11  ldnull 
+  IL_0A12  ldc.i4.1 
+  IL_0A13  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0A18  ldarg.0 
+  IL_0A19  ldfld DooberStore::current
+  IL_0A1E  ldfld ItemInfo::required
+  IL_0A23  ldloc.s 18
+  IL_0A25  ldelem.ref 
+  IL_0A26  ldfld Req::need
+  IL_0A2B  ldc.r8 1.0
+  IL_0A34  add 
+  IL_0A35  box System.Double
+  IL_0A3A  call System.String::Format
+  IL_0A3F  stloc.s 17
+  IL_0A41  br IL_0AFA
+  IL_0A46  ldarg.0 
+  IL_0A47  ldfld DooberStore::current
+  IL_0A4C  ldfld ItemInfo::required
+  IL_0A51  ldloc.s 18
+  IL_0A53  ldelem.ref 
+  IL_0A54  ldfld Req::id
+  IL_0A59  ldstr "stat_dino_rank"
+  IL_0A5E  call System.String::op_Equality
+  IL_0A63  brfalse.s IL_0AA1
+  IL_0A65  ldstr "w_reach_meso_rank_x"
+  IL_0A6A  ldc.i4.1 
+  IL_0A6B  ldc.i4.0 
+  IL_0A6C  ldc.i4.1 
+  IL_0A6D  ldc.i4.0 
+  IL_0A6E  ldnull 
+  IL_0A6F  ldnull 
+  IL_0A70  ldc.i4.1 
+  IL_0A71  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0A76  ldarg.0 
+  IL_0A77  ldfld DooberStore::current
+  IL_0A7C  ldfld ItemInfo::required
+  IL_0A81  ldloc.s 18
+  IL_0A83  ldelem.ref 
+  IL_0A84  ldfld Req::need
+  IL_0A89  ldc.r8 1.0
+  IL_0A92  add 
+  IL_0A93  box System.Double
+  IL_0A98  call System.String::Format
+  IL_0A9D  stloc.s 17
+  IL_0A9F  br.s IL_0AFA
+  IL_0AA1  ldarg.0 
+  IL_0AA2  ldfld DooberStore::current
+  IL_0AA7  ldfld ItemInfo::required
+  IL_0AAC  ldloc.s 18
+  IL_0AAE  ldelem.ref 
+  IL_0AAF  ldfld Req::id
+  IL_0AB4  ldstr "stat_total_player_level"
+  IL_0AB9  call System.String::op_Equality
+  IL_0ABE  brfalse.s IL_0AFA
+  IL_0AC0  ldstr "w_reach_research_lvl_x"
+  IL_0AC5  ldc.i4.1 
+  IL_0AC6  ldc.i4.0 
+  IL_0AC7  ldc.i4.1 
+  IL_0AC8  ldc.i4.0 
+  IL_0AC9  ldnull 
+  IL_0ACA  ldnull 
+  IL_0ACB  ldc.i4.1 
+  IL_0ACC  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0AD1  ldarg.0 
+  IL_0AD2  ldfld DooberStore::current
+  IL_0AD7  ldfld ItemInfo::required
+  IL_0ADC  ldloc.s 18
+  IL_0ADE  ldelem.ref 
+  IL_0ADF  ldfld Req::need
+  IL_0AE4  ldc.r8 1.0
+  IL_0AED  add 
+  IL_0AEE  box System.Double
+  IL_0AF3  call System.String::Format
+  IL_0AF8  stloc.s 17
+  IL_0AFA  ldarg.0 
+  IL_0AFB  ldfld DooberStore::dooberPrereqUIPrefab
+  IL_0B00  ldsfld GameController::UI
+  IL_0B05  callvirt UnityEngine.Component::get_transform
+  IL_0B0A  call UnityEngine.Object::Instantiate
+  IL_0B0F  stloc.s 19
+  IL_0B11  ldloc.s 19
+  IL_0B13  callvirt UnityEngine.Component::GetComponent
+  IL_0B18  ldarg.0 
+  IL_0B19  ldarg.0 
+  IL_0B1A  ldfld DooberStore::current
+  IL_0B1F  ldfld ItemInfo::required
+  IL_0B24  ldloc.s 18
+  IL_0B26  ldelem.ref 
+  IL_0B27  call DooberStore::IsLockedSingle
+  IL_0B2C  ldloc.s 17
+  IL_0B2E  callvirt DooberPrereqUI::Init
+  IL_0B33  ldloc.s 6
+  IL_0B35  newobj UIDecisionPanelObjectParams::.ctor
+  IL_0B3A  dup 
+  IL_0B3B  ldloc.s 19
+  IL_0B3D  callvirt UnityEngine.Component::get_gameObject
+  IL_0B42  stfld UIDecisionPanelObjectParams::obj
+  IL_0B47  dup 
+  IL_0B48  ldc.i4.0 
+  IL_0B49  stfld UIDecisionPanelObjectParams::instantiate
+  IL_0B4E  callvirt TypeSpec<15126d0112abf4>::Add
+  IL_0B53  br IL_0BF5
+  IL_0B58  ldarg.0 
+  IL_0B59  ldfld DooberStore::dooberPrereqUIPrefab
+  IL_0B5E  ldsfld GameController::UI
+  IL_0B63  callvirt UnityEngine.Component::get_transform
+  IL_0B68  call UnityEngine.Object::Instantiate
+  IL_0B6D  stloc.s 20
+  IL_0B6F  ldstr "w_unlock_x"
+  IL_0B74  ldc.i4.1 
+  IL_0B75  ldc.i4.0 
+  IL_0B76  ldc.i4.1 
+  IL_0B77  ldc.i4.0 
+  IL_0B78  ldnull 
+  IL_0B79  ldnull 
+  IL_0B7A  ldc.i4.1 
+  IL_0B7B  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0B80  ldstr "<color=yellow>"
+  IL_0B85  ldarg.0 
+  IL_0B86  ldfld DooberStore::current
+  IL_0B8B  ldfld ItemInfo::required
+  IL_0B90  ldloc.s 18
+  IL_0B92  ldelem.ref 
+  IL_0B93  ldfld Req::id
+  IL_0B98  call ItemInfo::FindItem
+  IL_0B9D  callvirt ItemInfo::get_DisplayName
+  IL_0BA2  ldstr "</color>"
+  IL_0BA7  call System.String::Concat
+  IL_0BAC  call System.String::Format
+  IL_0BB1  stloc.s 17
+  IL_0BB3  ldloc.s 20
+  IL_0BB5  callvirt UnityEngine.Component::GetComponent
+  IL_0BBA  ldarg.0 
+  IL_0BBB  ldarg.0 
+  IL_0BBC  ldfld DooberStore::current
+  IL_0BC1  ldfld ItemInfo::required
+  IL_0BC6  ldloc.s 18
+  IL_0BC8  ldelem.ref 
+  IL_0BC9  call DooberStore::IsLockedSingle
+  IL_0BCE  ldloc.s 17
+  IL_0BD0  callvirt DooberPrereqUI::Init
+  IL_0BD5  ldloc.s 6
+  IL_0BD7  newobj UIDecisionPanelObjectParams::.ctor
+  IL_0BDC  dup 
+  IL_0BDD  ldloc.s 20
+  IL_0BDF  callvirt UnityEngine.Component::get_gameObject
+  IL_0BE4  stfld UIDecisionPanelObjectParams::obj
+  IL_0BE9  dup 
+  IL_0BEA  ldc.i4.0 
+  IL_0BEB  stfld UIDecisionPanelObjectParams::instantiate
+  IL_0BF0  callvirt TypeSpec<15126d0112abf4>::Add
+  IL_0BF5  ldloc.s 18
+  IL_0BF7  ldc.i4.1 
+  IL_0BF8  add 
+  IL_0BF9  stloc.s 18
+  IL_0BFB  ldloc.s 18
+  IL_0BFD  ldarg.0 
+  IL_0BFE  ldfld DooberStore::current
+  IL_0C03  ldfld ItemInfo::required
+  IL_0C08  ldlen 
+  IL_0C09  conv.i4 
+  IL_0C0A  blt IL_09C2
+  IL_0C0F  ldarg.0 
+  IL_0C10  ldfld DooberStore::current
+  IL_0C15  ldfld ItemInfo::tags
+  IL_0C1A  ldc.i4.s 0x4c (76)
+  IL_0C1C  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0C21  brfalse IL_0CD7
+  IL_0C26  ldarg.0 
+  IL_0C27  ldarg.0 
+  IL_0C28  ldfld DooberStore::current
+  IL_0C2D  ldfld ItemInfo::required
+  IL_0C32  call DooberStore::IsLocked
+  IL_0C37  brfalse IL_0CD7
+  IL_0C3C  ldarg.0 
+  IL_0C3D  ldfld DooberStore::dooberPrereqUIPrefab
+  IL_0C42  ldsfld GameController::UI
+  IL_0C47  callvirt UnityEngine.Component::get_transform
+  IL_0C4C  call UnityEngine.Object::Instantiate
+  IL_0C51  stloc.s 21
+  IL_0C53  ldstr "w_unlock_x"
+  IL_0C58  ldc.i4.1 
+  IL_0C59  ldc.i4.0 
+  IL_0C5A  ldc.i4.1 
+  IL_0C5B  ldc.i4.0 
+  IL_0C5C  ldnull 
+  IL_0C5D  ldnull 
+  IL_0C5E  ldc.i4.1 
+  IL_0C5F  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0C64  ldstr "<color=yellow>"
+  IL_0C69  ldarg.0 
+  IL_0C6A  ldfld DooberStore::current
+  IL_0C6F  ldfld ItemInfo::required
+  IL_0C74  ldc.i4.0 
+  IL_0C75  ldelem.ref 
+  IL_0C76  ldfld Req::id
+  IL_0C7B  call ItemInfo::FindItem
+  IL_0C80  callvirt ItemInfo::get_DisplayName
+  IL_0C85  ldstr "</color>"
+  IL_0C8A  call System.String::Concat
+  IL_0C8F  call System.String::Format
+  IL_0C94  stloc.s 22
+  IL_0C96  ldloc.s 21
+  IL_0C98  callvirt UnityEngine.Component::GetComponent
+  IL_0C9D  ldarg.0 
+  IL_0C9E  ldarg.0 
+  IL_0C9F  ldfld DooberStore::current
+  IL_0CA4  ldfld ItemInfo::required
+  IL_0CA9  ldc.i4.0 
+  IL_0CAA  ldelem.ref 
+  IL_0CAB  call DooberStore::IsLockedSingle
+  IL_0CB0  ldloc.s 22
+  IL_0CB2  callvirt DooberPrereqUI::Init
+  IL_0CB7  ldloc.s 6
+  IL_0CB9  newobj UIDecisionPanelObjectParams::.ctor
+  IL_0CBE  dup 
+  IL_0CBF  ldloc.s 21
+  IL_0CC1  callvirt UnityEngine.Component::get_gameObject
+  IL_0CC6  stfld UIDecisionPanelObjectParams::obj
+  IL_0CCB  dup 
+  IL_0CCC  ldc.i4.0 
+  IL_0CCD  stfld UIDecisionPanelObjectParams::instantiate
+  IL_0CD2  callvirt TypeSpec<15126d0112abf4>::Add
+  IL_0CD7  newobj UIDecisionPanelParams::.ctor
+  IL_0CDC  dup 
+  IL_0CDD  ldloc.0 
+  IL_0CDE  stfld UIDecisionPanelParams::headerText
+  IL_0CE3  dup 
+  IL_0CE4  ldstr "<color=#B2EBFF><b>"
+  IL_0CE9  ldloc.s 4
+  IL_0CEB  ldstr "</b></color>"
+  IL_0CF0  call System.String::Concat
+  IL_0CF5  stfld UIDecisionPanelParams::subheaderText
+  IL_0CFA  dup 
+  IL_0CFB  ldloc.s 6
+  IL_0CFD  stfld UIDecisionPanelParams::objParams
+  IL_0D02  dup 
+  IL_0D03  ldarg.0 
+  IL_0D04  ldfld DooberStore::current
+  IL_0D09  callvirt ItemInfo::get_Description
+  IL_0D0E  stfld UIDecisionPanelParams::bodyText
+  IL_0D13  dup 
+  IL_0D14  ldc.i4.1 
+  IL_0D15  stfld UIDecisionPanelParams::dismissOnBackgroundTouch
+  IL_0D1A  dup 
+  IL_0D1B  ldc.i4.0 
+  IL_0D1C  stfld UIDecisionPanelParams::pause
+  IL_0D21  dup 
+  IL_0D22  ldc.i4.1 
+  IL_0D23  stfld UIDecisionPanelParams::showCloseButton
+  IL_0D28  dup 
+  IL_0D29  ldloc.3 
+  IL_0D2A  stfld UIDecisionPanelParams::buttonParams
+  IL_0D2F  dup 
+  IL_0D30  ldarg.0 
+  IL_0D31  ldftn DooberStore::<ShowConfirmationMenu>b__82_14
+  IL_0D37  newobj System.Action::.ctor
+  IL_0D3C  stfld UIDecisionPanelParams::onDismiss
+  IL_0D41  stloc.s 7
+  IL_0D43  ldsfld GameController::UI
+  IL_0D48  ldloc.s 7
+  IL_0D4A  callvirt UIManager::ShowDecisionPanel
+  IL_0D4F  pop 
+  IL_0D50  ret 
+
+// DooberStore::ToMain  0x6000303  void (this)
+//   maxstack=8 locals=0x00000000 codesize=34
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::bLoadingNext
+  IL_0006  brfalse.s IL_0009
+  IL_0008  ret 
+  IL_0009  ldarg.0 
+  IL_000A  ldc.i4.1 
+  IL_000B  stfld DooberStore::bLoadingNext
+  IL_0010  ldc.i4.0 
+  IL_0011  stsfld LteServer::openedfromDebug
+  IL_0016  call SaveSystem::SaveGame
+  IL_001B  pop 
+  IL_001C  call UIManager::ExitCurrentSceneAndLoadMain
+  IL_0021  ret 
+
+// DooberStore::ToDino  0x6000304  void (this)
+//   maxstack=8 locals=0x00000000 codesize=34
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::bLoadingNext
+  IL_0006  brfalse.s IL_0009
+  IL_0008  ret 
+  IL_0009  ldarg.0 
+  IL_000A  ldc.i4.1 
+  IL_000B  stfld DooberStore::bLoadingNext
+  IL_0010  ldc.i4.0 
+  IL_0011  stsfld LteServer::openedfromDebug
+  IL_0016  call SaveSystem::SaveGame
+  IL_001B  pop 
+  IL_001C  call UIManager::EnterLteScene
+  IL_0021  ret 
+
+// DooberStore::DinoLocked  0x6000305  void (this)
+//   maxstack=7 locals=0x1100008c codesize=119
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::worldSwitcherButton
+  IL_000A  ldfld WorldSwitcherButton::exitSceneBtn
+  IL_000F  ldfld UIExitSceneBtn::bubblePrefab
+  IL_0014  callvirt UnityEngine.GameObject::GetComponent
+  IL_0019  stloc.0 
+  IL_001A  ldloc.0 
+  IL_001B  ldloc.0 
+  IL_001C  ldfld UI_Bubble_Select::dino
+  IL_0021  ldfld PreviewInfo::reqs
+  IL_0026  callvirt UI_Bubble_Select::ProcessReqs
+  IL_002B  ldloc.0 
+  IL_002C  ldfld UI_Bubble_Select::dinoBtn
+  IL_0031  ldstr "achievement_dinosaur"
+  IL_0036  callvirt BubbleSimBtn::SetLockedAch
+  IL_003B  ldloc.0 
+  IL_003C  ldfld UI_Bubble_Select::dinoBtn
+  IL_0041  ldloc.0 
+  IL_0042  ldfld UI_Bubble_Select::unlockPreviewPrefab
+  IL_0047  ldarg.0 
+  IL_0048  ldftn DooberStore::ToDino
+  IL_004E  newobj System.Action::.ctor
+  IL_0053  ldstr "s_mesozoic_universe"
+  IL_0058  ldloc.0 
+  IL_0059  ldfld UI_Bubble_Select::dino
+  IL_005E  ldnull 
+  IL_005F  ldc.i4.s 0x50 (80)
+  IL_0061  callvirt BubbleSimBtn::Init
+  IL_0066  ldloc.0 
+  IL_0067  ldfld UI_Bubble_Select::dinoBtn
+  IL_006C  ldfld UIButtonBase::onButtonDown
+  IL_0071  callvirt System.Action::Invoke
+  IL_0076  ret 
+
+// DooberStore::ToBeyond  0x6000306  void (this)
+//   maxstack=8 locals=0x00000000 codesize=34
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::bLoadingNext
+  IL_0006  brfalse.s IL_0009
+  IL_0008  ret 
+  IL_0009  ldarg.0 
+  IL_000A  ldc.i4.1 
+  IL_000B  stfld DooberStore::bLoadingNext
+  IL_0010  ldc.i4.0 
+  IL_0011  stsfld LteServer::openedfromDebug
+  IL_0016  call SaveSystem::SaveGame
+  IL_001B  pop 
+  IL_001C  call UIManager::EnterBeyond
+  IL_0021  ret 
+
+// DooberStore::BeyondLocked  0x6000307  void (this)
+//   maxstack=7 locals=0x1100008c codesize=119
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::worldSwitcherButton
+  IL_000A  ldfld WorldSwitcherButton::exitSceneBtn
+  IL_000F  ldfld UIExitSceneBtn::bubblePrefab
+  IL_0014  callvirt UnityEngine.GameObject::GetComponent
+  IL_0019  stloc.0 
+  IL_001A  ldloc.0 
+  IL_001B  ldloc.0 
+  IL_001C  ldfld UI_Bubble_Select::beyond
+  IL_0021  ldfld PreviewInfo::reqs
+  IL_0026  callvirt UI_Bubble_Select::ProcessReqs
+  IL_002B  ldloc.0 
+  IL_002C  ldfld UI_Bubble_Select::beyondBtn
+  IL_0031  ldstr "achievement_beyond"
+  IL_0036  callvirt BubbleSimBtn::SetLockedAch
+  IL_003B  ldloc.0 
+  IL_003C  ldfld UI_Bubble_Select::beyondBtn
+  IL_0041  ldloc.0 
+  IL_0042  ldfld UI_Bubble_Select::unlockPreviewPrefab
+  IL_0047  ldarg.0 
+  IL_0048  ldftn DooberStore::ToBeyond
+  IL_004E  newobj System.Action::.ctor
+  IL_0053  ldstr "s_mesozoic_universe"
+  IL_0058  ldloc.0 
+  IL_0059  ldfld UI_Bubble_Select::beyond
+  IL_005E  ldnull 
+  IL_005F  ldc.i4.s 0x50 (80)
+  IL_0061  callvirt BubbleSimBtn::Init
+  IL_0066  ldloc.0 
+  IL_0067  ldfld UI_Bubble_Select::beyondBtn
+  IL_006C  ldfld UIButtonBase::onButtonDown
+  IL_0071  callvirt System.Action::Invoke
+  IL_0076  ret 
+
+// DooberStore::ShowNotEnoughDoobersPopup  0x6000308  void (this)
+//   maxstack=14 locals=0x1100008d codesize=209
+  IL_0000  ldstr "w_logits"
+  IL_0005  ldc.i4.1 
+  IL_0006  ldc.i4.0 
+  IL_0007  ldc.i4.1 
+  IL_0008  ldc.i4.0 
+  IL_0009  ldnull 
+  IL_000A  ldnull 
+  IL_000B  ldc.i4.1 
+  IL_000C  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0011  stloc.0 
+  IL_0012  ldstr "w_not_enough_logits"
+  IL_0017  ldc.i4.1 
+  IL_0018  ldc.i4.0 
+  IL_0019  ldc.i4.1 
+  IL_001A  ldc.i4.0 
+  IL_001B  ldnull 
+  IL_001C  ldnull 
+  IL_001D  ldc.i4.1 
+  IL_001E  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0023  stloc.1 
+  IL_0024  ldstr "w_earn_more_logits"
+  IL_0029  ldc.i4.1 
+  IL_002A  ldc.i4.0 
+  IL_002B  ldc.i4.1 
+  IL_002C  ldc.i4.0 
+  IL_002D  ldnull 
+  IL_002E  ldnull 
+  IL_002F  ldc.i4.1 
+  IL_0030  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0035  ldloc.1 
+  IL_0036  ldloc.0 
+  IL_0037  call System.String::Format
+  IL_003C  stloc.2 
+  IL_003D  ldloc.0 
+  IL_003E  call System.String::Format
+  IL_0043  stloc.3 
+  IL_0044  newobj UIDecisionPanelParams::.ctor
+  IL_0049  dup 
+  IL_004A  ldloc.2 
+  IL_004B  stfld UIDecisionPanelParams::headerText
+  IL_0050  dup 
+  IL_0051  ldnull 
+  IL_0052  stfld UIDecisionPanelParams::sprite
+  IL_0057  dup 
+  IL_0058  ldloc.3 
+  IL_0059  stfld UIDecisionPanelParams::bodyText
+  IL_005E  dup 
+  IL_005F  ldc.i4.1 
+  IL_0060  stfld UIDecisionPanelParams::dismissOnBackgroundTouch
+  IL_0065  dup 
+  IL_0066  ldc.i4.1 
+  IL_0067  stfld UIDecisionPanelParams::showCloseButton
+  IL_006C  dup 
+  IL_006D  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_0072  dup 
+  IL_0073  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0078  dup 
+  IL_0079  ldstr "w_ok"
+  IL_007E  ldc.i4.1 
+  IL_007F  ldc.i4.0 
+  IL_0080  ldc.i4.1 
+  IL_0081  ldc.i4.0 
+  IL_0082  ldnull 
+  IL_0083  ldnull 
+  IL_0084  ldc.i4.1 
+  IL_0085  call I2.Loc.LocalizationManager::GetTranslation
+  IL_008A  stfld UIDecisionPanelButtonParams::text
+  IL_008F  dup 
+  IL_0090  ldsfld Constants::COLOR_COMMON
+  IL_0095  stfld UIDecisionPanelButtonParams::color
+  IL_009A  dup 
+  IL_009B  ldc.i4.1 
+  IL_009C  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_00A1  dup 
+  IL_00A2  ldnull 
+  IL_00A3  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_00A8  dup 
+  IL_00A9  ldc.i4.s 0x50 (80)
+  IL_00AB  stfld UIDecisionPanelButtonParams::height
+  IL_00B0  dup 
+  IL_00B1  ldc.i4.1 
+  IL_00B2  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_00B7  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_00BC  stfld UIDecisionPanelParams::buttonParams
+  IL_00C1  stloc.s 4
+  IL_00C3  ldsfld GameController::UI
+  IL_00C8  ldloc.s 4
+  IL_00CA  callvirt UIManager::ShowDecisionPanel
+  IL_00CF  pop 
+  IL_00D0  ret 
+
+// DooberStore::ShowDooberStoreInfoPopup  0x6000309  void (this)
+//   maxstack=3 locals=0x1100008e codesize=62
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::dooberInfoPanel
+  IL_0006  call UnityEngine.Object::Instantiate
+  IL_000B  stloc.0 
+  IL_000C  ldloc.0 
+  IL_000D  call UnityEngine.Object::op_Implicit
+  IL_0012  brfalse.s IL_003D
+  IL_0014  ldsfld GameController::UI
+  IL_0019  ldnull 
+  IL_001A  call UnityEngine.Object::op_Inequality
+  IL_001F  brfalse.s IL_003D
+  IL_0021  ldloc.0 
+  IL_0022  callvirt UnityEngine.Component::get_transform
+  IL_0027  ldsfld GameController::UI
+  IL_002C  callvirt UnityEngine.Component::get_transform
+  IL_0031  ldc.i4.0 
+  IL_0032  callvirt UnityEngine.Transform::SetParent
+  IL_0037  ldloc.0 
+  IL_0038  callvirt UIDooberInfoPanel::Init
+  IL_003D  ret 
+
+// DooberStore::CheckForTutorial  0x600030a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=35
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::isCubeStore
+  IL_0006  brtrue.s IL_0022
+  IL_0008  ldstr "LogitTutorialShown"
+  IL_000D  call UnityEngine.PlayerPrefs::GetInt
+  IL_0012  ldc.i4.1 
+  IL_0013  bge.s IL_0022
+  IL_0015  ldarg.0 
+  IL_0016  ldarg.0 
+  IL_0017  call DooberStore::ShowLogitTutorial
+  IL_001C  call UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0021  pop 
+  IL_0022  ret 
+
+// DooberStore::ShowLogitTutorial  0x600030b  ()
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldc.i4.0 
+  IL_0001  newobj <ShowLogitTutorial>d__91::.ctor
+  IL_0006  dup 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <ShowLogitTutorial>d__91::<>4__this
+  IL_000D  ret 
+
+// DooberStore::GetStoreItemCatigoryText  0x600030c  ()
+//   maxstack=8 locals=0x00000000 codesize=290
+  IL_0000  ldarg.1 
+  IL_0001  ldfld ItemInfo::tags
+  IL_0006  ldc.i4.s 0x27 (39)
+  IL_0008  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_000D  brfalse.s IL_0026
+  IL_000F  ldstr "w_cosmetic"
+  IL_0014  ldc.i4.1 
+  IL_0015  ldc.i4.0 
+  IL_0016  ldc.i4.1 
+  IL_0017  ldc.i4.0 
+  IL_0018  ldnull 
+  IL_0019  ldnull 
+  IL_001A  ldc.i4.1 
+  IL_001B  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0020  call Utility::CapitalizeFirstLetter
+  IL_0025  ret 
+  IL_0026  ldarg.1 
+  IL_0027  ldfld ItemInfo::tags
+  IL_002C  ldc.i4.s 0x2b (43)
+  IL_002E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0033  brtrue.s IL_0047
+  IL_0035  ldarg.1 
+  IL_0036  ldfld ItemInfo::type
+  IL_003B  ldstr "store_jukebox"
+  IL_0040  call System.String::op_Equality
+  IL_0045  brfalse.s IL_005E
+  IL_0047  ldstr "w_sound"
+  IL_004C  ldc.i4.1 
+  IL_004D  ldc.i4.0 
+  IL_004E  ldc.i4.1 
+  IL_004F  ldc.i4.0 
+  IL_0050  ldnull 
+  IL_0051  ldnull 
+  IL_0052  ldc.i4.1 
+  IL_0053  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0058  call Utility::CapitalizeFirstLetter
+  IL_005D  ret 
+  IL_005E  ldarg.1 
+  IL_005F  ldfld ItemInfo::tags
+  IL_0064  ldc.i4.s 0x4b (75)
+  IL_0066  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_006B  brfalse.s IL_0084
+  IL_006D  ldstr "w_sound"
+  IL_0072  ldc.i4.1 
+  IL_0073  ldc.i4.0 
+  IL_0074  ldc.i4.1 
+  IL_0075  ldc.i4.0 
+  IL_0076  ldnull 
+  IL_0077  ldnull 
+  IL_0078  ldc.i4.1 
+  IL_0079  call I2.Loc.LocalizationManager::GetTranslation
+  IL_007E  call Utility::CapitalizeFirstLetter
+  IL_0083  ret 
+  IL_0084  ldarg.1 
+  IL_0085  ldfld ItemInfo::tags
+  IL_008A  ldc.i4.s 0x4c (76)
+  IL_008C  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0091  brfalse.s IL_00AA
+  IL_0093  ldstr "w_sound"
+  IL_0098  ldc.i4.1 
+  IL_0099  ldc.i4.0 
+  IL_009A  ldc.i4.1 
+  IL_009B  ldc.i4.0 
+  IL_009C  ldnull 
+  IL_009D  ldnull 
+  IL_009E  ldc.i4.1 
+  IL_009F  call I2.Loc.LocalizationManager::GetTranslation
+  IL_00A4  call Utility::CapitalizeFirstLetter
+  IL_00A9  ret 
+  IL_00AA  ldarg.1 
+  IL_00AB  ldfld ItemInfo::tags
+  IL_00B0  ldc.i4.s 0x5a (90)
+  IL_00B2  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00B7  brfalse.s IL_00D0
+  IL_00B9  ldstr "w_nanobots"
+  IL_00BE  ldc.i4.1 
+  IL_00BF  ldc.i4.0 
+  IL_00C0  ldc.i4.1 
+  IL_00C1  ldc.i4.0 
+  IL_00C2  ldnull 
+  IL_00C3  ldnull 
+  IL_00C4  ldc.i4.1 
+  IL_00C5  call I2.Loc.LocalizationManager::GetTranslation
+  IL_00CA  call Utility::CapitalizeFirstLetter
+  IL_00CF  ret 
+  IL_00D0  ldarg.1 
+  IL_00D1  ldfld ItemInfo::tags
+  IL_00D6  ldc.i4.s 0x4a (74)
+  IL_00D8  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00DD  brfalse.s IL_00F6
+  IL_00DF  ldstr "w_profile"
+  IL_00E4  ldc.i4.1 
+  IL_00E5  ldc.i4.0 
+  IL_00E6  ldc.i4.1 
+  IL_00E7  ldc.i4.0 
+  IL_00E8  ldnull 
+  IL_00E9  ldnull 
+  IL_00EA  ldc.i4.1 
+  IL_00EB  call I2.Loc.LocalizationManager::GetTranslation
+  IL_00F0  call Utility::CapitalizeFirstLetter
+  IL_00F5  ret 
+  IL_00F6  ldarg.1 
+  IL_00F7  ldfld ItemInfo::tags
+  IL_00FC  ldc.i4.s 0x26 (38)
+  IL_00FE  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0103  brfalse.s IL_011C
+  IL_0105  ldstr "w_artifact"
+  IL_010A  ldc.i4.1 
+  IL_010B  ldc.i4.0 
+  IL_010C  ldc.i4.1 
+  IL_010D  ldc.i4.0 
+  IL_010E  ldnull 
+  IL_010F  ldnull 
+  IL_0110  ldc.i4.1 
+  IL_0111  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0116  call Utility::CapitalizeFirstLetter
+  IL_011B  ret 
+  IL_011C  ldstr "error"
+  IL_0121  ret 
+
+// DooberStore::UpdateAllDooberTiles  0x600030d  void (this)
+//   maxstack=1 locals=0x1100008f codesize=63
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::allItems
+  IL_0006  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_000B  stloc.0 
+  IL_000C  br.s IL_001F
+  IL_000E  ldloca.s 0
+  IL_0010  call TypeSpec<151181010112ac40>::get_Current
+  IL_0015  callvirt UnityEngine.Component::GetComponent
+  IL_001A  callvirt UIItem::UpdateView
+  IL_001F  ldloca.s 0
+  IL_0021  call TypeSpec<151181010112ac40>::MoveNext
+  IL_0026  brtrue.s IL_000E
+  IL_0028  leave.s IL_0038
+  IL_002A  ldloca.s 0
+  IL_002C  constrained. TypeSpec<151181010112ac40>
+  IL_0032  callvirt System.IDisposable::Dispose
+  IL_0037  endfinally 
+  IL_0038  ldarg.0 
+  IL_0039  call DooberStore::UpdateNanobotLockState
+  IL_003E  ret 
+
+// DooberStore::RefreshBoostSummaries  0x600030e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::RefreshPrimaryCombinedEffect
+  IL_0006  ldarg.0 
+  IL_0007  call DooberStore::RefreshCosmeticSimulationSpeed
+  IL_000C  ret 
+
+// DooberStore::OnBoostItemChanged  0x600030f  ()
+//   maxstack=2 locals=0x00000000 codesize=72
+  IL_0000  ldarg.1 
+  IL_0001  ldfld ItemInfo::type
+  IL_0006  ldstr "item_brain_50"
+  IL_000B  call System.String::op_Equality
+  IL_0010  brtrue.s IL_001C
+  IL_0012  ldarg.1 
+  IL_0013  ldc.i4.s 0x26 (38)
+  IL_0015  callvirt ItemInfo::ContainsMetaTag
+  IL_001A  brfalse.s IL_0022
+  IL_001C  ldarg.0 
+  IL_001D  call DooberStore::RefreshPrimaryCombinedEffect
+  IL_0022  ldarg.0 
+  IL_0023  ldfld DooberStore::cosmeticSimulationSpeed
+  IL_0028  ldnull 
+  IL_0029  call UnityEngine.Object::op_Inequality
+  IL_002E  brfalse.s IL_0047
+  IL_0030  ldarg.1 
+  IL_0031  ldfld ItemInfo::category
+  IL_0036  ldc.i4.6 
+  IL_0037  beq.s IL_0041
+  IL_0039  ldarg.1 
+  IL_003A  call UpgradeStatVariables::IsPurchasedLogitCustomization
+  IL_003F  brfalse.s IL_0047
+  IL_0041  ldarg.0 
+  IL_0042  call DooberStore::RefreshCosmeticSimulationSpeed
+  IL_0047  ret 
+
+// DooberStore::RefreshCosmeticSimulationSpeed  0x6000310  void (this)
+//   maxstack=4 locals=0x11000090 codesize=114
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::cosmeticSimulationSpeed
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  call GameScene::IsMainSim
+  IL_0014  brtrue.s IL_001E
+  IL_0016  ldc.i4.1 
+  IL_0017  call BreakInfinity.BigDouble::op_Implicit
+  IL_001C  br.s IL_0023
+  IL_001E  call UpgradeStatsGlobalBoosts::GetCosmeticSimulationSpeed
+  IL_0023  stloc.0 
+  IL_0024  ldloca.s 0
+  IL_0026  ldc.i4.1 
+  IL_0027  call BreakInfinity.BigDouble::op_Implicit
+  IL_002C  stloc.2 
+  IL_002D  ldloca.s 2
+  IL_002F  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0034  stloc.1 
+  IL_0035  ldloc.1 
+  IL_0036  brfalse.s IL_0059
+  IL_0038  ldarg.0 
+  IL_0039  ldfld DooberStore::cosmeticSimulationSpeed
+  IL_003E  ldstr "effect_game_speed"
+  IL_0043  ldloca.s 0
+  IL_0045  call BigDoubleUtil::SafeDowncast
+  IL_004A  ldstr "0.0#"
+  IL_004F  call DooberStore::FormatPrimaryBoost
+  IL_0054  callvirt TMPro.TMP_Text::set_text
+  IL_0059  ldarg.0 
+  IL_005A  ldfld DooberStore::cosmeticSimulationSpeed
+  IL_005F  ldarg.0 
+  IL_0060  ldfld DooberStore::cosmeticSimSpeedIcon
+  IL_0065  ldarg.0 
+  IL_0066  ldfld DooberStore::cosmeticContainer
+  IL_006B  ldloc.1 
+  IL_006C  call DooberStore::SetSimulationSpeedBarVisible
+  IL_0071  ret 
+
+// DooberStore::SetSimulationSpeedBarVisible  0x6000311  void (class 0x00002081, class 0x00048080, ?41, bool)
+//   maxstack=5 locals=0x11000091 codesize=164
+  IL_0000  ldarg.0 
+  IL_0001  callvirt TMPro.TMP_Text::get_transform
+  IL_0006  callvirt UnityEngine.Transform::get_parent
+  IL_000B  callvirt UnityEngine.Component::get_gameObject
+  IL_0010  stloc.0 
+  IL_0011  ldloc.0 
+  IL_0012  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0017  ldarg.3 
+  IL_0018  bne.un.s IL_001B
+  IL_001A  ret 
+  IL_001B  ldarg.3 
+  IL_001C  brfalse.s IL_0061
+  IL_001E  ldarg.1 
+  IL_001F  ldnull 
+  IL_0020  call UnityEngine.Object::op_Inequality
+  IL_0025  brfalse.s IL_0061
+  IL_0027  ldarg.1 
+  IL_0028  callvirt UnityEngine.UI.Image::get_sprite
+  IL_002D  ldnull 
+  IL_002E  call UnityEngine.Object::op_Equality
+  IL_0033  brfalse.s IL_0061
+  IL_0035  ldarg.1 
+  IL_0036  ldstr "a_ideaspeed_doubler_0"
+  IL_003B  call ItemSpriteReference::RealityEngine
+  IL_0040  call ItemSpriteResolver::Resolve
+  IL_0045  callvirt UnityEngine.UI.Image::set_sprite
+  IL_004A  ldarg.1 
+  IL_004B  callvirt UnityEngine.Component::get_gameObject
+  IL_0050  ldarg.1 
+  IL_0051  callvirt UnityEngine.UI.Image::get_sprite
+  IL_0056  ldnull 
+  IL_0057  call UnityEngine.Object::op_Inequality
+  IL_005C  callvirt UnityEngine.GameObject::SetActive
+  IL_0061  ldarg.2 
+  IL_0062  callvirt UnityEngine.Component::GetComponent
+  IL_0067  dup 
+  IL_0068  callvirt UnityEngine.UI.LayoutGroup::get_padding
+  IL_006D  stloc.1 
+  IL_006E  ldloc.1 
+  IL_006F  callvirt UnityEngine.RectOffset::get_top
+  IL_0074  ldarg.3 
+  IL_0075  brtrue.s IL_007B
+  IL_0077  ldc.i4.s 0xde (-34)
+  IL_0079  br.s IL_007D
+  IL_007B  ldc.i4.s 0x22 (34)
+  IL_007D  add 
+  IL_007E  stloc.2 
+  IL_007F  ldloc.1 
+  IL_0080  callvirt UnityEngine.RectOffset::get_left
+  IL_0085  ldloc.1 
+  IL_0086  callvirt UnityEngine.RectOffset::get_right
+  IL_008B  ldloc.2 
+  IL_008C  ldloc.1 
+  IL_008D  callvirt UnityEngine.RectOffset::get_bottom
+  IL_0092  newobj UnityEngine.RectOffset::.ctor
+  IL_0097  callvirt UnityEngine.UI.LayoutGroup::set_padding
+  IL_009C  ldloc.0 
+  IL_009D  ldarg.3 
+  IL_009E  callvirt UnityEngine.GameObject::SetActive
+  IL_00A3  ret 
+
+// DooberStore::RefreshPrimaryCombinedEffect  0x6000312  void (this)
+//   maxstack=5 locals=0x11000092 codesize=675
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::primaryCombinedEffect
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  ldfld DooberStore::isCubeStore
+  IL_0015  brtrue.s IL_003C
+  IL_0017  call GameScene::IsMainSim
+  IL_001C  stloc.s 5
+  IL_001E  ldarg.0 
+  IL_001F  ldfld DooberStore::primaryCombinedEffect
+  IL_0024  ldarg.0 
+  IL_0025  ldfld DooberStore::primarySimSpeedIcon
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DooberStore::primaryContainer
+  IL_0030  ldloc.s 5
+  IL_0032  call DooberStore::SetSimulationSpeedBarVisible
+  IL_0037  ldloc.s 5
+  IL_0039  brtrue.s IL_003C
+  IL_003B  ret 
+  IL_003C  ldc.r8 1.0
+  IL_0045  stloc.0 
+  IL_0046  ldc.r8 1.0
+  IL_004F  stloc.1 
+  IL_0050  ldc.r8 1.0
+  IL_0059  stloc.2 
+  IL_005A  call StoreUpgradeCatalog::get_Loaded
+  IL_005F  stloc.3 
+  IL_0060  ldloc.3 
+  IL_0061  ldnull 
+  IL_0062  call UnityEngine.Object::op_Inequality
+  IL_0067  brfalse IL_01FD
+  IL_006C  ldarg.0 
+  IL_006D  ldfld BaseStore::allItems
+  IL_0072  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_0077  stloc.s 6
+  IL_0079  br IL_01E1
+  IL_007E  ldloca.s 6
+  IL_0080  call TypeSpec<151181010112ac40>::get_Current
+  IL_0085  stloc.s 7
+  IL_0087  ldloc.s 7
+  IL_0089  callvirt UnityEngine.Component::get_transform
+  IL_008E  callvirt UnityEngine.Transform::get_parent
+  IL_0093  ldarg.0 
+  IL_0094  ldfld DooberStore::primaryContainer
+  IL_0099  call UnityEngine.Object::op_Inequality
+  IL_009E  brtrue IL_01E1
+  IL_00A3  ldloc.s 7
+  IL_00A5  ldfld UIItem::itemInfo
+  IL_00AA  callvirt ItemInfo::get_purchased
+  IL_00AF  brfalse IL_01E1
+  IL_00B4  ldloc.3 
+  IL_00B5  ldloc.s 7
+  IL_00B7  ldfld UIItem::itemInfo
+  IL_00BC  ldfld ItemInfo::type
+  IL_00C1  callvirt StoreUpgradeCatalog::GetUnlocks
+  IL_00C6  callvirt TypeSpec<1512819d01129c84>::GetEnumerator
+  IL_00CB  stloc.s 8
+  IL_00CD  br IL_01C7
+  IL_00D2  ldloc.s 8
+  IL_00D4  callvirt TypeSpec<151280cd01129c84>::get_Current
+  IL_00D9  stloc.s 9
+  IL_00DB  ldloc.s 9
+  IL_00DD  ldfld ItemInfo::type
+  IL_00E2  call ItemInfo::FindItemOrNull
+  IL_00E7  dup 
+  IL_00E8  brtrue.s IL_00ED
+  IL_00EA  pop 
+  IL_00EB  ldloc.s 9
+  IL_00ED  stloc.s 10
+  IL_00EF  ldloc.s 10
+  IL_00F1  ldfld ItemInfo::effects
+  IL_00F6  brfalse IL_01C7
+  IL_00FB  ldloc.s 10
+  IL_00FD  ldfld ItemInfo::effects
+  IL_0102  stloc.s 11
+  IL_0104  ldc.i4.0 
+  IL_0105  stloc.s 12
+  IL_0107  br IL_01BC
+  IL_010C  ldloc.s 11
+  IL_010E  ldloc.s 12
+  IL_0110  ldelem.ref 
+  IL_0111  stloc.s 13
+  IL_0113  ldloc.s 13
+  IL_0115  brfalse IL_01B6
+  IL_011A  ldc.r8 1.0
+  IL_0123  ldloc.s 13
+  IL_0125  ldfld Effect::production
+  IL_012A  add 
+  IL_012B  stloc.s 14
+  IL_012D  ldarg.0 
+  IL_012E  ldfld DooberStore::isCubeStore
+  IL_0133  brtrue.s IL_015A
+  IL_0135  ldloc.s 13
+  IL_0137  ldfld Effect::type
+  IL_013C  ldc.i4.s 0x30 (48)
+  IL_013E  beq.s IL_0153
+  IL_0140  ldloc.s 13
+  IL_0142  ldfld Effect::id
+  IL_0147  ldstr "effect_game_speed"
+  IL_014C  call System.String::op_Equality
+  IL_0151  brfalse.s IL_01B6
+  IL_0153  ldloc.2 
+  IL_0154  ldloc.s 14
+  IL_0156  mul 
+  IL_0157  stloc.2 
+  IL_0158  br.s IL_01B6
+  IL_015A  ldloc.s 13
+  IL_015C  ldfld Effect::type
+  IL_0161  ldc.i4.s 0x23 (35)
+  IL_0163  beq.s IL_0183
+  IL_0165  ldloc.s 13
+  IL_0167  ldfld Effect::type
+  IL_016C  ldc.i4.s 0x21 (33)
+  IL_016E  beq.s IL_0183
+  IL_0170  ldloc.s 13
+  IL_0172  ldfld Effect::id
+  IL_0177  ldstr "effect_entropy_mult"
+  IL_017C  call System.String::op_Equality
+  IL_0181  brfalse.s IL_0188
+  IL_0183  ldloc.0 
+  IL_0184  ldloc.s 14
+  IL_0186  mul 
+  IL_0187  stloc.0 
+  IL_0188  ldloc.s 13
+  IL_018A  ldfld Effect::type
+  IL_018F  ldc.i4.s 0x22 (34)
+  IL_0191  beq.s IL_01B1
+  IL_0193  ldloc.s 13
+  IL_0195  ldfld Effect::type
+  IL_019A  ldc.i4.s 0x21 (33)
+  IL_019C  beq.s IL_01B1
+  IL_019E  ldloc.s 13
+  IL_01A0  ldfld Effect::id
+  IL_01A5  ldstr "effect_idea_mult"
+  IL_01AA  call System.String::op_Equality
+  IL_01AF  brfalse.s IL_01B6
+  IL_01B1  ldloc.1 
+  IL_01B2  ldloc.s 14
+  IL_01B4  mul 
+  IL_01B5  stloc.1 
+  IL_01B6  ldloc.s 12
+  IL_01B8  ldc.i4.1 
+  IL_01B9  add 
+  IL_01BA  stloc.s 12
+  IL_01BC  ldloc.s 12
+  IL_01BE  ldloc.s 11
+  IL_01C0  ldlen 
+  IL_01C1  conv.i4 
+  IL_01C2  blt IL_010C
+  IL_01C7  ldloc.s 8
+  IL_01C9  callvirt System.Collections.IEnumerator::MoveNext
+  IL_01CE  brtrue IL_00D2
+  IL_01D3  leave.s IL_01E1
+  IL_01D5  ldloc.s 8
+  IL_01D7  brfalse.s IL_01E0
+  IL_01D9  ldloc.s 8
+  IL_01DB  callvirt System.IDisposable::Dispose
+  IL_01E0  endfinally 
+  IL_01E1  ldloca.s 6
+  IL_01E3  call TypeSpec<151181010112ac40>::MoveNext
+  IL_01E8  brtrue IL_007E
+  IL_01ED  leave.s IL_01FD
+  IL_01EF  ldloca.s 6
+  IL_01F1  constrained. TypeSpec<151181010112ac40>
+  IL_01F7  callvirt System.IDisposable::Dispose
+  IL_01FC  endfinally 
+  IL_01FD  ldarg.0 
+  IL_01FE  ldfld DooberStore::isCubeStore
+  IL_0203  brtrue.s IL_0221
+  IL_0205  ldarg.0 
+  IL_0206  ldfld DooberStore::primaryCombinedEffect
+  IL_020B  ldstr "effect_game_speed"
+  IL_0210  ldloc.2 
+  IL_0211  ldstr "0.0#"
+  IL_0216  call DooberStore::FormatPrimaryBoost
+  IL_021B  callvirt TMPro.TMP_Text::set_text
+  IL_0220  ret 
+  IL_0221  ldstr "item_brain_50"
+  IL_0226  call ItemInfo::FindItemOrNull
+  IL_022B  dup 
+  IL_022C  brtrue.s IL_0232
+  IL_022E  pop 
+  IL_022F  ldc.i4.0 
+  IL_0230  br.s IL_0237
+  IL_0232  call ItemInfo::get_purchased
+  IL_0237  brtrue.s IL_0258
+  IL_0239  ldstr "stat_first_idea"
+  IL_023E  call ItemInfo::FindItemOrNull
+  IL_0243  dup 
+  IL_0244  brtrue.s IL_024A
+  IL_0246  pop 
+  IL_0247  ldc.i4.0 
+  IL_0248  br.s IL_024F
+  IL_024A  call ItemInfo::get_purchased
+  IL_024F  brtrue.s IL_0258
+  IL_0251  call Calculator::HasUnlockedIdeasBefore
+  IL_0256  br.s IL_0259
+  IL_0258  ldc.i4.1 
+  IL_0259  ldstr "<sprite name="EmojiOne_0">"
+  IL_025E  ldstr "w_entropy"
+  IL_0263  ldloc.0 
+  IL_0264  ldstr "0.0"
+  IL_0269  call DooberStore::FormatPrimaryBoost
+  IL_026E  call System.String::Concat
+  IL_0273  stloc.s 4
+  IL_0275  brfalse.s IL_0295
+  IL_0277  ldloc.s 4
+  IL_0279  ldstr " <sprite name="EmojiOne_1">"
+  IL_027E  ldstr "w_idea"
+  IL_0283  ldloc.1 
+  IL_0284  ldstr "0.0"
+  IL_0289  call DooberStore::FormatPrimaryBoost
+  IL_028E  call System.String::Concat
+  IL_0293  stloc.s 4
+  IL_0295  ldarg.0 
+  IL_0296  ldfld DooberStore::primaryCombinedEffect
+  IL_029B  ldloc.s 4
+  IL_029D  callvirt TMPro.TMP_Text::set_text
+  IL_02A2  ret 
+
+// DooberStore::FormatPrimaryBoost  0x6000313  string (string, double, string)
+//   maxstack=8 locals=0x1100000c codesize=49
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.0 
+  IL_0002  ldc.i4.0 
+  IL_0003  ldc.i4.1 
+  IL_0004  ldc.i4.0 
+  IL_0005  ldnull 
+  IL_0006  ldnull 
+  IL_0007  ldc.i4.1 
+  IL_0008  call I2.Loc.LocalizationManager::GetTranslation
+  IL_000D  call LocalizedCase::CapitalizeFirstLocalized
+  IL_0012  ldarga.s 1
+  IL_0014  ldarg.2 
+  IL_0015  call I2.Loc.LocalizationManager::get_CurrentCulture
+  IL_001A  call System.Double::ToString
+  IL_001F  stloc.0 
+  IL_0020  ldstr ": <color=#94FF94>x"
+  IL_0025  ldloc.0 
+  IL_0026  ldstr "</color>"
+  IL_002B  call System.String::Concat
+  IL_0030  ret 
+
+// DooberStore::UpdateNanobotLockState  0x6000314  void (this)
+//   maxstack=3 locals=0x11000093 codesize=237
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::nanobotSkinContainer
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  ldstr "a_nanobot_0"
+  IL_0014  call ItemInfo::FindItem
+  IL_0019  stloc.0 
+  IL_001A  ldloc.0 
+  IL_001B  brfalse.s IL_0033
+  IL_001D  ldloc.0 
+  IL_001E  callvirt ItemInfo::get_owned
+  IL_0023  ldc.r8 0.0
+  IL_002C  cgt.un 
+  IL_002E  ldc.i4.0 
+  IL_002F  ceq 
+  IL_0031  br.s IL_0034
+  IL_0033  ldc.i4.1 
+  IL_0034  stloc.1 
+  IL_0035  ldarg.0 
+  IL_0036  ldfld DooberStore::nanobotSkinContainer
+  IL_003B  callvirt UnityEngine.Component::GetComponent
+  IL_0040  stloc.2 
+  IL_0041  ldloc.2 
+  IL_0042  ldnull 
+  IL_0043  call UnityEngine.Object::op_Inequality
+  IL_0048  brfalse.s IL_006E
+  IL_004A  ldloc.2 
+  IL_004B  callvirt UnityEngine.UI.GridLayoutGroup::get_cellSize
+  IL_0050  stloc.3 
+  IL_0051  ldloca.s 3
+  IL_0053  ldloc.1 
+  IL_0054  brtrue.s IL_005D
+  IL_0056  ldc.r4 156.0
+  IL_005B  br.s IL_0062
+  IL_005D  ldc.r4 140.0
+  IL_0062  stfld UnityEngine.Vector2::y
+  IL_0067  ldloc.2 
+  IL_0068  ldloc.3 
+  IL_0069  callvirt UnityEngine.UI.GridLayoutGroup::set_cellSize
+  IL_006E  ldarg.0 
+  IL_006F  ldfld BaseStore::allItems
+  IL_0074  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_0079  stloc.s 4
+  IL_007B  br.s IL_00B9
+  IL_007D  ldloca.s 4
+  IL_007F  call TypeSpec<151181010112ac40>::get_Current
+  IL_0084  callvirt UnityEngine.Component::GetComponent
+  IL_0089  stloc.s 5
+  IL_008B  ldloc.s 5
+  IL_008D  ldnull 
+  IL_008E  call UnityEngine.Object::op_Inequality
+  IL_0093  brfalse.s IL_00B9
+  IL_0095  ldloc.s 5
+  IL_0097  ldfld UIDooberTile::parentTransform
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DooberStore::nanobotSkinContainer
+  IL_00A2  call UnityEngine.Object::op_Equality
+  IL_00A7  brfalse.s IL_00B9
+  IL_00A9  ldloc.s 5
+  IL_00AB  callvirt UnityEngine.Component::get_gameObject
+  IL_00B0  ldloc.1 
+  IL_00B1  ldc.i4.0 
+  IL_00B2  ceq 
+  IL_00B4  callvirt UnityEngine.GameObject::SetActive
+  IL_00B9  ldloca.s 4
+  IL_00BB  call TypeSpec<151181010112ac40>::MoveNext
+  IL_00C0  brtrue.s IL_007D
+  IL_00C2  leave.s IL_00D2
+  IL_00C4  ldloca.s 4
+  IL_00C6  constrained. TypeSpec<151181010112ac40>
+  IL_00CC  callvirt System.IDisposable::Dispose
+  IL_00D1  endfinally 
+  IL_00D2  ldarg.0 
+  IL_00D3  ldfld DooberStore::nanobotLock
+  IL_00D8  ldnull 
+  IL_00D9  call UnityEngine.Object::op_Inequality
+  IL_00DE  brfalse.s IL_00EC
+  IL_00E0  ldarg.0 
+  IL_00E1  ldfld DooberStore::nanobotLock
+  IL_00E6  ldloc.1 
+  IL_00E7  callvirt UnityEngine.GameObject::SetActive
+  IL_00EC  ret 
+
+// DooberStore::OnOrientationChanged  0x6000315  void (this, struct 0x0000242c)
+//   maxstack=2 locals=0x11000094 codesize=83
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.1 
+  IL_0002  bne.un.s IL_0029
+  IL_0004  ldarg.0 
+  IL_0005  ldfld DooberStore::grids
+  IL_000A  stloc.0 
+  IL_000B  ldc.i4.0 
+  IL_000C  stloc.1 
+  IL_000D  br.s IL_0021
+  IL_000F  ldloc.0 
+  IL_0010  ldloc.1 
+  IL_0011  ldelem.ref 
+  IL_0012  ldarg.0 
+  IL_0013  ldfld DooberStore::landscapeGridSize
+  IL_0018  callvirt UnityEngine.UI.GridLayoutGroup::set_cellSize
+  IL_001D  ldloc.1 
+  IL_001E  ldc.i4.1 
+  IL_001F  add 
+  IL_0020  stloc.1 
+  IL_0021  ldloc.1 
+  IL_0022  ldloc.0 
+  IL_0023  ldlen 
+  IL_0024  conv.i4 
+  IL_0025  blt.s IL_000F
+  IL_0027  br.s IL_004C
+  IL_0029  ldarg.0 
+  IL_002A  ldfld DooberStore::grids
+  IL_002F  stloc.0 
+  IL_0030  ldc.i4.0 
+  IL_0031  stloc.1 
+  IL_0032  br.s IL_0046
+  IL_0034  ldloc.0 
+  IL_0035  ldloc.1 
+  IL_0036  ldelem.ref 
+  IL_0037  ldarg.0 
+  IL_0038  ldfld DooberStore::portraitGridSize
+  IL_003D  callvirt UnityEngine.UI.GridLayoutGroup::set_cellSize
+  IL_0042  ldloc.1 
+  IL_0043  ldc.i4.1 
+  IL_0044  add 
+  IL_0045  stloc.1 
+  IL_0046  ldloc.1 
+  IL_0047  ldloc.0 
+  IL_0048  ldlen 
+  IL_0049  conv.i4 
+  IL_004A  blt.s IL_0034
+  IL_004C  ldarg.0 
+  IL_004D  call DooberStore::UpdateNanobotLockState
+  IL_0052  ret 
+
+// DooberStore::ScrollToNew  0x6000316  class 0x00049a80 (this, ?9c, ?84, bool)
+//   maxstack=8 locals=0x00000000 codesize=35
+  IL_0000  ldc.i4.0 
+  IL_0001  newobj <ScrollToNew>d__108::.ctor
+  IL_0006  dup 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <ScrollToNew>d__108::<>4__this
+  IL_000D  dup 
+  IL_000E  ldarg.1 
+  IL_000F  stfld <ScrollToNew>d__108::info
+  IL_0014  dup 
+  IL_0015  ldarg.2 
+  IL_0016  stfld <ScrollToNew>d__108::isCosmetic
+  IL_001B  dup 
+  IL_001C  ldarg.3 
+  IL_001D  stfld <ScrollToNew>d__108::clickTile
+  IL_0022  ret 
+
+// DooberStore::ScrollTo  0x6000317  class 0x00049a80 (this, ?9c, ?84)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldc.i4.0 
+  IL_0001  newobj <ScrollTo>d__109::.ctor
+  IL_0006  dup 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <ScrollTo>d__109::<>4__this
+  IL_000D  dup 
+  IL_000E  ldarg.1 
+  IL_000F  stfld <ScrollTo>d__109::info
+  IL_0014  dup 
+  IL_0015  ldarg.2 
+  IL_0016  stfld <ScrollTo>d__109::clickTile
+  IL_001B  ret 
+
+// DooberStore::GetStoreItemTransform  0x6000318  ()
+//   maxstack=2 locals=0x00000000 codesize=293
+  IL_0000  ldarg.1 
+  IL_0001  ldfld ItemInfo::category
+  IL_0006  ldc.i4.s 0x0f (15)
+  IL_0008  bne.un IL_0123
+  IL_000D  ldarg.1 
+  IL_000E  ldfld ItemInfo::tags
+  IL_0013  brfalse IL_0123
+  IL_0018  ldarg.1 
+  IL_0019  ldfld ItemInfo::tags
+  IL_001E  ldc.i4.s 0x26 (38)
+  IL_0020  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0025  brfalse.s IL_0094
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DooberStore::augmentContainer
+  IL_002D  ldnull 
+  IL_002E  call UnityEngine.Object::op_Inequality
+  IL_0033  brfalse.s IL_003C
+  IL_0035  ldarg.0 
+  IL_0036  ldfld DooberStore::augmentContainer
+  IL_003B  ret 
+  IL_003C  ldarg.0 
+  IL_003D  ldfld DooberStore::logitOrigins
+  IL_0042  ldarg.1 
+  IL_0043  ldfld ItemInfo::type
+  IL_0048  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_004D  ldc.i4.1 
+  IL_004E  bne.un.s IL_0057
+  IL_0050  ldarg.0 
+  IL_0051  ldfld DooberStore::primaryContainer
+  IL_0056  ret 
+  IL_0057  ldarg.0 
+  IL_0058  ldfld DooberStore::logitOrigins
+  IL_005D  ldarg.1 
+  IL_005E  ldfld ItemInfo::type
+  IL_0063  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0068  ldc.i4.2 
+  IL_0069  bne.un.s IL_0072
+  IL_006B  ldarg.0 
+  IL_006C  ldfld DooberStore::mesozoicValleyContainer
+  IL_0071  ret 
+  IL_0072  ldarg.0 
+  IL_0073  ldfld DooberStore::logitOrigins
+  IL_0078  ldarg.1 
+  IL_0079  ldfld ItemInfo::type
+  IL_007E  callvirt TypeSpec<15128189020e11af0c>::get_Item
+  IL_0083  ldc.i4.3 
+  IL_0084  bne.un.s IL_008D
+  IL_0086  ldarg.0 
+  IL_0087  ldfld DooberStore::beyondContainer
+  IL_008C  ret 
+  IL_008D  ldarg.0 
+  IL_008E  ldfld DooberStore::primaryContainer
+  IL_0093  ret 
+  IL_0094  ldarg.1 
+  IL_0095  ldfld ItemInfo::tags
+  IL_009A  ldc.i4.s 0x4a (74)
+  IL_009C  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00A1  brfalse.s IL_00B4
+  IL_00A3  ldarg.0 
+  IL_00A4  ldfld DooberStore::profileContainer
+  IL_00A9  dup 
+  IL_00AA  brtrue.s IL_00B3
+  IL_00AC  pop 
+  IL_00AD  ldarg.0 
+  IL_00AE  ldfld DooberStore::augmentContainer
+  IL_00B3  ret 
+  IL_00B4  ldarg.1 
+  IL_00B5  ldfld ItemInfo::tags
+  IL_00BA  ldc.i4.s 0x27 (39)
+  IL_00BC  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00C1  brfalse.s IL_00D4
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DooberStore::cosmeticContainer
+  IL_00C9  dup 
+  IL_00CA  brtrue.s IL_00D3
+  IL_00CC  pop 
+  IL_00CD  ldarg.0 
+  IL_00CE  ldfld DooberStore::augmentContainer
+  IL_00D3  ret 
+  IL_00D4  ldarg.1 
+  IL_00D5  ldfld ItemInfo::tags
+  IL_00DA  ldc.i4.s 0x2b (43)
+  IL_00DC  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00E1  brtrue.s IL_00F2
+  IL_00E3  ldarg.1 
+  IL_00E4  ldfld ItemInfo::tags
+  IL_00E9  ldc.i4.s 0x4b (75)
+  IL_00EB  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00F0  brfalse.s IL_0103
+  IL_00F2  ldarg.0 
+  IL_00F3  ldfld DooberStore::soundContainer
+  IL_00F8  dup 
+  IL_00F9  brtrue.s IL_0102
+  IL_00FB  pop 
+  IL_00FC  ldarg.0 
+  IL_00FD  ldfld DooberStore::augmentContainer
+  IL_0102  ret 
+  IL_0103  ldarg.1 
+  IL_0104  ldfld ItemInfo::tags
+  IL_0109  ldc.i4.s 0x5a (90)
+  IL_010B  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0110  brfalse.s IL_0123
+  IL_0112  ldarg.0 
+  IL_0113  ldfld DooberStore::nanobotSkinContainer
+  IL_0118  dup 
+  IL_0119  brtrue.s IL_0122
+  IL_011B  pop 
+  IL_011C  ldarg.0 
+  IL_011D  ldfld DooberStore::augmentContainer
+  IL_0122  ret 
+  IL_0123  ldnull 
+  IL_0124  ret 
+
+// DooberStore::SelectAllTab  0x6000319  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DooberStore::SelectArtifactTabFromGlitch  0x600031a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DooberStore::OnDestroy  0x600031b  void (this)
+//   maxstack=4 locals=0x00000000 codesize=163
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::buyEvoBtn
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Inequality
+  IL_000C  brfalse.s IL_0035
+  IL_000E  ldarg.0 
+  IL_000F  ldfld DooberStore::buyEvoBtn
+  IL_0014  dup 
+  IL_0015  ldfld UIButtonBase::onButtonDown
+  IL_001A  ldarg.0 
+  IL_001B  ldftn DooberStore::OnPressButton
+  IL_0021  newobj System.Action::.ctor
+  IL_0026  call System.Delegate::Remove
+  IL_002B  castclass System.Action
+  IL_0030  stfld UIButtonBase::onButtonDown
+  IL_0035  ldarg.0 
+  IL_0036  ldfld DooberStore::viewButton
+  IL_003B  ldnull 
+  IL_003C  call UnityEngine.Object::op_Inequality
+  IL_0041  brfalse.s IL_006A
+  IL_0043  ldarg.0 
+  IL_0044  ldfld DooberStore::viewButton
+  IL_0049  dup 
+  IL_004A  ldfld UIButtonBase::onButtonDown
+  IL_004F  ldarg.0 
+  IL_0050  ldftn DooberStore::OnPressButton
+  IL_0056  newobj System.Action::.ctor
+  IL_005B  call System.Delegate::Remove
+  IL_0060  castclass System.Action
+  IL_0065  stfld UIButtonBase::onButtonDown
+  IL_006A  ldarg.0 
+  IL_006B  ldsfld DooberStore::logitPopupInstance
+  IL_0070  bne.un.s IL_0078
+  IL_0072  ldnull 
+  IL_0073  stsfld DooberStore::logitPopupInstance
+  IL_0078  ldarg.0 
+  IL_0079  ldsfld DooberStore::logitDashboardInstance
+  IL_007E  bne.un.s IL_0086
+  IL_0080  ldnull 
+  IL_0081  stsfld DooberStore::logitDashboardInstance
+  IL_0086  ldarg.0 
+  IL_0087  ldsfld DooberStore::cubePopupInstance
+  IL_008C  bne.un.s IL_0094
+  IL_008E  ldnull 
+  IL_008F  stsfld DooberStore::cubePopupInstance
+  IL_0094  ldarg.0 
+  IL_0095  ldsfld DooberStore::cubeDashboardInstance
+  IL_009A  bne.un.s IL_00A2
+  IL_009C  ldnull 
+  IL_009D  stsfld DooberStore::cubeDashboardInstance
+  IL_00A2  ret 
+
+// DooberStore::IsLocked  0x600031c  bool (this, class 0x00001a1c[])
+//   maxstack=3 locals=0x1100000f codesize=46
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br.s IL_0026
+  IL_0004  ldarg.1 
+  IL_0005  ldloc.0 
+  IL_0006  ldelem.ref 
+  IL_0007  ldfld Req::id
+  IL_000C  call ItemInfo::FindItem
+  IL_0011  callvirt ItemInfo::get_owned
+  IL_0016  ldarg.1 
+  IL_0017  ldloc.0 
+  IL_0018  ldelem.ref 
+  IL_0019  ldfld Req::need
+  IL_001E  bgt.un.s IL_0022
+  IL_0020  ldc.i4.1 
+  IL_0021  ret 
+  IL_0022  ldloc.0 
+  IL_0023  ldc.i4.1 
+  IL_0024  add 
+  IL_0025  stloc.0 
+  IL_0026  ldloc.0 
+  IL_0027  ldarg.1 
+  IL_0028  ldlen 
+  IL_0029  conv.i4 
+  IL_002A  blt.s IL_0004
+  IL_002C  ldc.i4.0 
+  IL_002D  ret 
+
+// DooberStore::IsLockedSingle  0x600031d  bool (this, class 0x00001a1c)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldarg.1 
+  IL_0001  ldfld Req::id
+  IL_0006  call ItemInfo::FindItem
+  IL_000B  callvirt ItemInfo::get_owned
+  IL_0010  ldarg.1 
+  IL_0011  ldfld Req::need
+  IL_0016  bgt.un.s IL_001A
+  IL_0018  ldc.i4.1 
+  IL_0019  ret 
+  IL_001A  ldc.i4.0 
+  IL_001B  ret 
+
+// DooberStore::SonarTile  0x600031e  ()
+//   maxstack=4 locals=0x11000095 codesize=87
+  IL_0000  ldsfld GameController::instance
+  IL_0005  ldc.i4.1 
+  IL_0006  ldarg.1 
+  IL_0007  callvirt GameController::LoadView
+  IL_000C  ldarg.1 
+  IL_000D  ldfld ItemInfo::lifeTile
+  IL_0012  stloc.0 
+  IL_0013  ldloca.s 1
+  IL_0015  ldloc.0 
+  IL_0016  callvirt UnityEngine.Component::get_transform
+  IL_001B  callvirt UnityEngine.Transform::get_position
+  IL_0020  ldfld UnityEngine.Vector3::x
+  IL_0025  ldloc.0 
+  IL_0026  callvirt UnityEngine.Component::get_transform
+  IL_002B  callvirt UnityEngine.Transform::get_position
+  IL_0030  ldfld UnityEngine.Vector3::y
+  IL_0035  ldc.r4 100.0
+  IL_003A  call UnityEngine.Vector3::.ctor
+  IL_003F  ldsfld GameController::camHandler
+  IL_0044  ldloc.1 
+  IL_0045  callvirt CameraHandler::PlaceAt
+  IL_004A  ldloc.0 
+  IL_004B  callvirt NodeBase::TriggerSonarParticleEffect
+  IL_0050  ldarg.0 
+  IL_0051  call DooberStore::CloseStore
+  IL_0056  ret 
+
+// DooberStore::CheckForSelectedItem  0x600031f  void ()
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldsfld DooberStore::selectedLogitPrize
+  IL_0005  brfalse.s IL_000D
+  IL_0007  call DooberStoreBtn::CreateDooberStoreWindow
+  IL_000C  pop 
+  IL_000D  ret 
+
+// DooberStore::IsExcludedInThisRelease_MainSim  0x6000320  bool (this, string)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldarg.1 
+  IL_0001  ldstr "store_fusion_reactor"
+  IL_0006  call System.String::op_Equality
+  IL_000B  brtrue.s IL_0019
+  IL_000D  ldarg.1 
+  IL_000E  ldstr "store_climate_stabilization"
+  IL_0013  call System.String::op_Equality
+  IL_0018  ret 
+  IL_0019  ldc.i4.1 
+  IL_001A  ret 
+
+// DooberStore::NewTabSelected  0x6000321  ()
+//   maxstack=2 locals=0x00000000 codesize=65
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::lastTab
+  IL_0006  ldarg.1 
+  IL_0007  ldfld SimpleTab::tabID
+  IL_000C  call System.String::op_Equality
+  IL_0011  brfalse.s IL_0014
+  IL_0013  ret 
+  IL_0014  ldarg.0 
+  IL_0015  ldfld DooberStore::mainCanvasGroup
+  IL_001A  callvirt UnityEngine.CanvasGroup::get_alpha
+  IL_001F  ldc.r4 0.0
+  IL_0024  bne.un.s IL_0027
+  IL_0026  ret 
+  IL_0027  ldarg.0 
+  IL_0028  ldarg.1 
+  IL_0029  ldfld SimpleTab::tabID
+  IL_002E  stfld DooberStore::lastTab
+  IL_0033  ldarg.0 
+  IL_0034  ldnull 
+  IL_0035  stfld DooberStore::current
+  IL_003A  ldarg.0 
+  IL_003B  call DooberStore::SetToolTip
+  IL_0040  ret 
+
+// DooberStore::IsPieUnlocked  0x6000322  bool (this)
+//   maxstack=7 locals=0x11000096 codesize=44
+  IL_0000  call System.DateTime::get_Now
+  IL_0005  stloc.0 
+  IL_0006  ldloca.s 1
+  IL_0008  ldc.i4 2026
+  IL_000D  ldc.i4.3 
+  IL_000E  ldc.i4.s 0x0e (14)
+  IL_0010  ldc.i4.0 
+  IL_0011  ldc.i4.0 
+  IL_0012  ldc.i4.0 
+  IL_0013  call System.DateTime::.ctor
+  IL_0018  ldloca.s 0
+  IL_001A  call System.DateTime::get_Date
+  IL_001F  ldloca.s 1
+  IL_0021  call System.DateTime::get_Date
+  IL_0026  call System.DateTime::op_GreaterThanOrEqual
+  IL_002B  ret 
+
+// DooberStore::.ctor  0x6000323  void (this)
+//   maxstack=5 locals=0x00000000 codesize=1205
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Color::get_white
+  IL_0006  stfld DooberStore::colorActiveText
+  IL_000B  ldarg.0 
+  IL_000C  ldc.r4 0.5
+  IL_0011  ldc.r4 0.5
+  IL_0016  ldc.r4 0.5
+  IL_001B  ldc.r4 0.5
+  IL_0020  newobj UnityEngine.Color::.ctor
+  IL_0025  stfld DooberStore::colorDisabledText
+  IL_002A  ldarg.0 
+  IL_002B  newobj TypeSpec<15126d0112ac40>::.ctor
+  IL_0030  stfld DooberStore::augmentItems
+  IL_0035  ldarg.0 
+  IL_0036  ldc.r4 135.0
+  IL_003B  ldc.r4 156.0
+  IL_0040  newobj UnityEngine.Vector2::.ctor
+  IL_0045  stfld DooberStore::landscapeGridSize
+  IL_004A  ldarg.0 
+  IL_004B  ldc.r4 135.0
+  IL_0050  ldc.r4 156.0
+  IL_0055  newobj UnityEngine.Vector2::.ctor
+  IL_005A  stfld DooberStore::portraitGridSize
+  IL_005F  ldarg.0 
+  IL_0060  newobj TypeSpec<15128189020e11af0c>::.ctor
+  IL_0065  dup 
+  IL_0066  ldstr "store_fungi"
+  IL_006B  ldc.i4.1 
+  IL_006C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0071  dup 
+  IL_0072  ldstr "store_philo"
+  IL_0077  ldc.i4.1 
+  IL_0078  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_007D  dup 
+  IL_007E  ldstr "store_gobekli"
+  IL_0083  ldc.i4.1 
+  IL_0084  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0089  dup 
+  IL_008A  ldstr "store_lascaux"
+  IL_008F  ldc.i4.1 
+  IL_0090  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0095  dup 
+  IL_0096  ldstr "store_dog_domestication"
+  IL_009B  ldc.i4.1 
+  IL_009C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00A1  dup 
+  IL_00A2  ldstr "store_pyramids"
+  IL_00A7  ldc.i4.1 
+  IL_00A8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00AD  dup 
+  IL_00AE  ldstr "store_sphinx"
+  IL_00B3  ldc.i4.1 
+  IL_00B4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00B9  dup 
+  IL_00BA  ldstr "store_cat_domestication"
+  IL_00BF  ldc.i4.1 
+  IL_00C0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00C5  dup 
+  IL_00C6  ldstr "store_trojan_horse"
+  IL_00CB  ldc.i4.1 
+  IL_00CC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00D1  dup 
+  IL_00D2  ldstr "store_hanging_gardens"
+  IL_00D7  ldc.i4.1 
+  IL_00D8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00DD  dup 
+  IL_00DE  ldstr "store_colossus"
+  IL_00E3  ldc.i4.1 
+  IL_00E4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00E9  dup 
+  IL_00EA  ldstr "store_great_wall"
+  IL_00EF  ldc.i4.1 
+  IL_00F0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_00F5  dup 
+  IL_00F6  ldstr "store_great_library"
+  IL_00FB  ldc.i4.1 
+  IL_00FC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0101  dup 
+  IL_0102  ldstr "store_nazca_lines"
+  IL_0107  ldc.i4.1 
+  IL_0108  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_010D  dup 
+  IL_010E  ldstr "store_himeji"
+  IL_0113  ldc.i4.1 
+  IL_0114  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0119  dup 
+  IL_011A  ldstr "store_oxford"
+  IL_011F  ldc.i4.1 
+  IL_0120  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0125  dup 
+  IL_0126  ldstr "store_silk_road"
+  IL_012B  ldc.i4.1 
+  IL_012C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0131  dup 
+  IL_0132  ldstr "store_magellan"
+  IL_0137  ldc.i4.1 
+  IL_0138  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_013D  dup 
+  IL_013E  ldstr "store_taj_mahal"
+  IL_0143  ldc.i4.1 
+  IL_0144  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0149  dup 
+  IL_014A  ldstr "store_bigfoot"
+  IL_014F  ldc.i4.1 
+  IL_0150  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0155  dup 
+  IL_0156  ldstr "store_money"
+  IL_015B  ldc.i4.1 
+  IL_015C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0161  dup 
+  IL_0162  ldstr "store_capybara"
+  IL_0167  ldc.i4.1 
+  IL_0168  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_016D  dup 
+  IL_016E  ldstr "store_gorilla"
+  IL_0173  ldc.i4.1 
+  IL_0174  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0179  dup 
+  IL_017A  ldstr "store_giant_squid"
+  IL_017F  ldc.i4.1 
+  IL_0180  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0185  dup 
+  IL_0186  ldstr "store_amoeba"
+  IL_018B  ldc.i4.1 
+  IL_018C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0191  dup 
+  IL_0192  ldstr "store_tardigrade"
+  IL_0197  ldc.i4.1 
+  IL_0198  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_019D  dup 
+  IL_019E  ldstr "store_bacteriophage"
+  IL_01A3  ldc.i4.1 
+  IL_01A4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01A9  dup 
+  IL_01AA  ldstr "store_angler_fish"
+  IL_01AF  ldc.i4.1 
+  IL_01B0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01B5  dup 
+  IL_01B6  ldstr "store_narwhal"
+  IL_01BB  ldc.i4.1 
+  IL_01BC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01C1  dup 
+  IL_01C2  ldstr "store_sea_pen"
+  IL_01C7  ldc.i4.1 
+  IL_01C8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01CD  dup 
+  IL_01CE  ldstr "store_manta_ray"
+  IL_01D3  ldc.i4.1 
+  IL_01D4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01D9  dup 
+  IL_01DA  ldstr "store_hedgehog"
+  IL_01DF  ldc.i4.1 
+  IL_01E0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01E5  dup 
+  IL_01E6  ldstr "store_anteater"
+  IL_01EB  ldc.i4.1 
+  IL_01EC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01F1  dup 
+  IL_01F2  ldstr "store_orbital_protection"
+  IL_01F7  ldc.i4.1 
+  IL_01F8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_01FD  dup 
+  IL_01FE  ldstr "store_light_out_factory"
+  IL_0203  ldc.i4.1 
+  IL_0204  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0209  dup 
+  IL_020A  ldstr "store_shackleton"
+  IL_020F  ldc.i4.1 
+  IL_0210  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0215  dup 
+  IL_0216  ldstr "store_disease_eradication"
+  IL_021B  ldc.i4.1 
+  IL_021C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0221  dup 
+  IL_0222  ldstr "store_climate_stabilization"
+  IL_0227  ldc.i4.1 
+  IL_0228  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_022D  dup 
+  IL_022E  ldstr "store_mars_rover"
+  IL_0233  ldc.i4.1 
+  IL_0234  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0239  dup 
+  IL_023A  ldstr "store_apollo"
+  IL_023F  ldc.i4.1 
+  IL_0240  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0245  dup 
+  IL_0246  ldstr "store_skyhook"
+  IL_024B  ldc.i4.1 
+  IL_024C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0251  dup 
+  IL_0252  ldstr "store_humanoid_robot"
+  IL_0257  ldc.i4.1 
+  IL_0258  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_025D  dup 
+  IL_025E  ldstr "store_lunar_mass_driver"
+  IL_0263  ldc.i4.1 
+  IL_0264  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0269  dup 
+  IL_026A  ldstr "store_cyborg"
+  IL_026F  ldc.i4.1 
+  IL_0270  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0275  dup 
+  IL_0276  ldstr "store_fusion_reactor"
+  IL_027B  ldc.i4.1 
+  IL_027C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0281  dup 
+  IL_0282  ldstr "store_poison_frog"
+  IL_0287  ldc.i4.1 
+  IL_0288  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_028D  dup 
+  IL_028E  ldstr "store_axolotl"
+  IL_0293  ldc.i4.1 
+  IL_0294  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0299  dup 
+  IL_029A  ldstr "store_blue_sea_dragon"
+  IL_029F  ldc.i4.1 
+  IL_02A0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02A5  dup 
+  IL_02A6  ldstr "store_scallop"
+  IL_02AB  ldc.i4.1 
+  IL_02AC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02B1  dup 
+  IL_02B2  ldstr "store_mantis_shrimp"
+  IL_02B7  ldc.i4.1 
+  IL_02B8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02BD  dup 
+  IL_02BE  ldstr "store_hermit_crab"
+  IL_02C3  ldc.i4.1 
+  IL_02C4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02C9  dup 
+  IL_02CA  ldstr "store_butterflies"
+  IL_02CF  ldc.i4.1 
+  IL_02D0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02D5  dup 
+  IL_02D6  ldstr "store_mantises"
+  IL_02DB  ldc.i4.1 
+  IL_02DC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02E1  dup 
+  IL_02E2  ldstr "store_spiders"
+  IL_02E7  ldc.i4.1 
+  IL_02E8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02ED  dup 
+  IL_02EE  ldstr "store_scorpion"
+  IL_02F3  ldc.i4.1 
+  IL_02F4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_02F9  dup 
+  IL_02FA  ldstr "store_ibex"
+  IL_02FF  ldc.i4.1 
+  IL_0300  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0305  dup 
+  IL_0306  ldstr "store_rhino"
+  IL_030B  ldc.i4.1 
+  IL_030C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0311  dup 
+  IL_0312  ldstr "store_penguins"
+  IL_0317  ldc.i4.1 
+  IL_0318  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_031D  dup 
+  IL_031E  ldstr "store_parrots"
+  IL_0323  ldc.i4.1 
+  IL_0324  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0329  dup 
+  IL_032A  ldstr "store_seal"
+  IL_032F  ldc.i4.1 
+  IL_0330  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0335  dup 
+  IL_0336  ldstr "store_polar_bear"
+  IL_033B  ldc.i4.1 
+  IL_033C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0341  dup 
+  IL_0342  ldstr "store_tiger"
+  IL_0347  ldc.i4.1 
+  IL_0348  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_034D  dup 
+  IL_034E  ldstr "store_encyclopedia"
+  IL_0353  ldc.i4.1 
+  IL_0354  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0359  dup 
+  IL_035A  ldstr "store_newton"
+  IL_035F  ldc.i4.1 
+  IL_0360  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0365  dup 
+  IL_0366  ldstr "store_model_t"
+  IL_036B  ldc.i4.1 
+  IL_036C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0371  dup 
+  IL_0372  ldstr "store_big_ben"
+  IL_0377  ldc.i4.1 
+  IL_0378  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_037D  dup 
+  IL_037E  ldstr "store_difference_engine"
+  IL_0383  ldc.i4.1 
+  IL_0384  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0389  dup 
+  IL_038A  ldstr "store_sputnik"
+  IL_038F  ldc.i4.1 
+  IL_0390  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0395  dup 
+  IL_0396  ldstr "store_wright"
+  IL_039B  ldc.i4.1 
+  IL_039C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03A1  dup 
+  IL_03A2  ldstr "store_skyscraper"
+  IL_03A7  ldc.i4.1 
+  IL_03A8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03AD  dup 
+  IL_03AE  ldstr "store_manhattan"
+  IL_03B3  ldc.i4.1 
+  IL_03B4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03B9  dup 
+  IL_03BA  ldstr "store_hadron"
+  IL_03BF  ldc.i4.1 
+  IL_03C0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03C5  dup 
+  IL_03C6  ldstr "store_map_mode"
+  IL_03CB  ldc.i4.1 
+  IL_03CC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03D1  dup 
+  IL_03D2  ldstr "store_cosmetic_1"
+  IL_03D7  ldc.i4.1 
+  IL_03D8  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03DD  dup 
+  IL_03DE  ldstr "store_cos_earth_pangea"
+  IL_03E3  ldc.i4.1 
+  IL_03E4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03E9  dup 
+  IL_03EA  ldstr "store_cos_earth_wireframe"
+  IL_03EF  ldc.i4.1 
+  IL_03F0  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_03F5  dup 
+  IL_03F6  ldstr "store_cos_earth_donut"
+  IL_03FB  ldc.i4.1 
+  IL_03FC  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0401  dup 
+  IL_0402  ldstr "store_cos_earth_flat"
+  IL_0407  ldc.i4.1 
+  IL_0408  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_040D  dup 
+  IL_040E  ldstr "store_cos_earth_cockroach"
+  IL_0413  ldc.i4.1 
+  IL_0414  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0419  dup 
+  IL_041A  ldstr "store_cos_rave_flatworm"
+  IL_041F  ldc.i4.1 
+  IL_0420  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0425  dup 
+  IL_0426  ldstr "store_cos_tetrapod_old"
+  IL_042B  ldc.i4.1 
+  IL_042C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0431  dup 
+  IL_0432  ldstr "store_volcano"
+  IL_0437  ldc.i4.2 
+  IL_0438  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_043D  dup 
+  IL_043E  ldstr "store_cos_meso_night"
+  IL_0443  ldc.i4.2 
+  IL_0444  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0449  dup 
+  IL_044A  ldstr "store_cos_archi_1"
+  IL_044F  ldc.i4.2 
+  IL_0450  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0455  dup 
+  IL_0456  ldstr "store_voyager_1"
+  IL_045B  ldc.i4.3 
+  IL_045C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0461  dup 
+  IL_0462  ldstr "store_voyager_2"
+  IL_0467  ldc.i4.3 
+  IL_0468  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_046D  dup 
+  IL_046E  ldstr "store_starpack_1"
+  IL_0473  ldc.i4.3 
+  IL_0474  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0479  dup 
+  IL_047A  ldstr "store_pioneer"
+  IL_047F  ldc.i4.3 
+  IL_0480  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0485  dup 
+  IL_0486  ldstr "store_tea"
+  IL_048B  ldc.i4.3 
+  IL_048C  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_0491  dup 
+  IL_0492  ldstr "store_webb"
+  IL_0497  ldc.i4.3 
+  IL_0498  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_049D  dup 
+  IL_049E  ldstr "store_iss"
+  IL_04A3  ldc.i4.3 
+  IL_04A4  callvirt TypeSpec<15128189020e11af0c>::Add
+  IL_04A9  stfld DooberStore::logitOrigins
+  IL_04AE  ldarg.0 
+  IL_04AF  call BaseStore::.ctor
+  IL_04B4  ret 
+
+// DooberStore::.cctor  0x6000324  void ()
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldstr "<sprite=51>"
+  IL_0005  stsfld DooberStore::kDooberSprite
+  IL_000A  ldnull 
+  IL_000B  stsfld DooberStore::selectedLogitPrize
+  IL_0010  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_1  0x6000325  void (this)
+//   maxstack=2 locals=0x11000047 codesize=32
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  ldfld ItemInfo::required
+  IL_000B  ldc.i4.1 
+  IL_000C  ldelem.ref 
+  IL_000D  ldfld Req::id
+  IL_0012  call ItemInfo::FindItem
+  IL_0017  stloc.0 
+  IL_0018  ldarg.0 
+  IL_0019  ldloc.0 
+  IL_001A  call DooberStore::SonarTile
+  IL_001F  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_2  0x6000326  void (this)
+//   maxstack=2 locals=0x11000047 codesize=32
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  ldfld ItemInfo::required
+  IL_000B  ldc.i4.1 
+  IL_000C  ldelem.ref 
+  IL_000D  ldfld Req::id
+  IL_0012  call ItemInfo::FindItem
+  IL_0017  stloc.0 
+  IL_0018  ldarg.0 
+  IL_0019  ldloc.0 
+  IL_001A  call DooberStore::SonarTile
+  IL_001F  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_3  0x6000327  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  stsfld DooberStore::selectedLogitPrize
+  IL_000B  ldarg.0 
+  IL_000C  call DooberStore::ToMain
+  IL_0011  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_4  0x6000328  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  stsfld DooberStore::selectedLogitPrize
+  IL_000B  ldarg.0 
+  IL_000C  call DooberStore::ToDino
+  IL_0011  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_5  0x6000329  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::DinoLocked
+  IL_0006  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_6  0x600032a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  stsfld DooberStore::selectedLogitPrize
+  IL_000B  ldarg.0 
+  IL_000C  call DooberStore::ToBeyond
+  IL_0011  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_7  0x600032b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::BeyondLocked
+  IL_0006  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_8  0x600032c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=44
+  IL_0000  ldarg.0 
+  IL_0001  ldstr "store_jukebox"
+  IL_0006  call ItemInfo::FindItem
+  IL_000B  stfld DooberStore::current
+  IL_0010  ldarg.0 
+  IL_0011  call DooberStore::DooberSelected
+  IL_0016  ldarg.0 
+  IL_0017  ldarg.0 
+  IL_0018  ldarg.0 
+  IL_0019  ldfld DooberStore::current
+  IL_001E  ldc.i4.1 
+  IL_001F  ldc.i4.0 
+  IL_0020  call DooberStore::ScrollToNew
+  IL_0025  call UnityEngine.MonoBehaviour::StartCoroutine
+  IL_002A  pop 
+  IL_002B  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_9  0x600032d  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  stsfld DooberStore::selectedLogitPrize
+  IL_000B  ldarg.0 
+  IL_000C  call DooberStore::ToMain
+  IL_0011  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_10  0x600032e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  stsfld DooberStore::selectedLogitPrize
+  IL_000B  ldarg.0 
+  IL_000C  call DooberStore::ToDino
+  IL_0011  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_11  0x600032f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::DinoLocked
+  IL_0006  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_12  0x6000330  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::current
+  IL_0006  stsfld DooberStore::selectedLogitPrize
+  IL_000B  ldarg.0 
+  IL_000C  call DooberStore::ToBeyond
+  IL_0011  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_13  0x6000331  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DooberStore::BeyondLocked
+  IL_0006  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_0  0x6000332  ()
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldarg.1 
+  IL_0001  ldfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0006  ldarg.0 
+  IL_0007  ldftn DooberStore::ViewDoober
+  IL_000D  newobj System.Action::.ctor
+  IL_0012  call System.Delegate::op_Equality
+  IL_0017  ret 
+
+// DooberStore::<ShowConfirmationMenu>b__82_14  0x6000333  void (this)
+//   maxstack=8 locals=0x00000000 codesize=39
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStore::isInvis
+  IL_0006  brfalse.s IL_0026
+  IL_0008  ldarg.0 
+  IL_0009  ldfld DooberStore::mainCanvasGroup
+  IL_000E  ldnull 
+  IL_000F  call UnityEngine.Object::op_Inequality
+  IL_0014  brfalse.s IL_0026
+  IL_0016  ldarg.0 
+  IL_0017  ldfld DooberStore::mainCanvasGroup
+  IL_001C  callvirt UnityEngine.Component::get_gameObject
+  IL_0021  call UnityEngine.Object::Destroy
+  IL_0026  ret 
+
+// DooberStoreBtn::Start  0x6000349  void (this)
+//   maxstack=2 locals=0x11000047 codesize=70
+  IL_0000  ldnull 
+  IL_0001  stloc.0 
+  IL_0002  ldstr "stat_doobers_unlocked"
+  IL_0007  call ItemInfo::FindItem
+  IL_000C  stloc.0 
+  IL_000D  ldloc.0 
+  IL_000E  brfalse.s IL_002D
+  IL_0010  ldloc.0 
+  IL_0011  callvirt ItemInfo::get_owned
+  IL_0016  ldc.r8 0.0
+  IL_001F  bne.un.s IL_002D
+  IL_0021  ldarg.0 
+  IL_0022  call UnityEngine.Component::get_gameObject
+  IL_0027  ldc.i4.0 
+  IL_0028  call ExtensionMethods::ConditionalSetActive
+  IL_002D  ldsfld EventController::instance
+  IL_0032  call UnityEngine.Object::op_Implicit
+  IL_0037  brfalse.s IL_0045
+  IL_0039  ldarg.0 
+  IL_003A  call UnityEngine.Component::get_gameObject
+  IL_003F  ldc.i4.1 
+  IL_0040  call ExtensionMethods::ConditionalSetActive
+  IL_0045  ret 
+
+// DooberStoreBtn::OnEnable  0x600034a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldarg.0 
+  IL_0001  ldstr "DooberCheck"
+  IL_0006  ldc.r4 0.10000000149011612
+  IL_000B  call UnityEngine.MonoBehaviour::Invoke
+  IL_0010  ret 
+
+// DooberStoreBtn::DooberCheck  0x600034b  void (this)
+//   maxstack=2 locals=0x11000047 codesize=46
+  IL_0000  ldnull 
+  IL_0001  stloc.0 
+  IL_0002  ldstr "stat_doobers_unlocked"
+  IL_0007  call ItemInfo::FindItem
+  IL_000C  stloc.0 
+  IL_000D  ldloc.0 
+  IL_000E  brfalse.s IL_002D
+  IL_0010  ldloc.0 
+  IL_0011  callvirt ItemInfo::get_owned
+  IL_0016  ldc.r8 0.0
+  IL_001F  bne.un.s IL_002D
+  IL_0021  ldarg.0 
+  IL_0022  call UnityEngine.Component::get_gameObject
+  IL_0027  ldc.i4.0 
+  IL_0028  call ExtensionMethods::ConditionalSetActive
+  IL_002D  ret 
+
+// DooberStoreBtn::CreateDooberStoreWindow  0x600034c  class 0x00000045 ()
+//   maxstack=8 locals=0x00000000 codesize=48
+  IL_0000  ldstr "ui/DooberStore"
+  IL_0005  call UnityEngine.Resources::Load
+  IL_000A  call UnityEngine.Object::Instantiate
+  IL_000F  isinst UnityEngine.GameObject
+  IL_0014  dup 
+  IL_0015  callvirt UnityEngine.GameObject::get_transform
+  IL_001A  ldsfld GameController::UI
+  IL_001F  ldfld UIManager::safeAreaAdjust
+  IL_0024  callvirt UnityEngine.Component::get_transform
+  IL_0029  ldc.i4.0 
+  IL_002A  callvirt UnityEngine.Transform::SetParent
+  IL_002F  ret 
+
+// DooberStoreBtn::OpenStore  0x600034d  void (this)
+//   maxstack=3 locals=0x1100009a codesize=130
+  IL_0000  ldstr "OpenStore"
+  IL_0005  call UnityEngine.Debug::Log
+  IL_000A  ldsfld DooberStore::logitPopupInstance
+  IL_000F  ldnull 
+  IL_0010  call UnityEngine.Object::op_Equality
+  IL_0015  brfalse.s IL_0024
+  IL_0017  ldarg.0 
+  IL_0018  call DooberStoreBtn::CreateDooberStoreWindow
+  IL_001D  stfld DooberStoreBtn::go
+  IL_0022  br.s IL_0034
+  IL_0024  ldsfld DooberStore::logitPopupInstance
+  IL_0029  callvirt UnityEngine.Component::get_gameObject
+  IL_002E  ldc.i4.1 
+  IL_002F  callvirt UnityEngine.GameObject::SetActive
+  IL_0034  ldsfld DooberStore::logitPopupInstance
+  IL_0039  dup 
+  IL_003A  brtrue.s IL_003F
+  IL_003C  pop 
+  IL_003D  br.s IL_0044
+  IL_003F  call DooberStore::CheckForTutorial
+  IL_0044  call System.DateTime::get_Now
+  IL_0049  ldarg.0 
+  IL_004A  ldfld DooberStoreBtn::lastLogTime
+  IL_004F  call System.DateTime::op_GreaterThan
+  IL_0054  brfalse.s IL_0081
+  IL_0056  call Analytics::getSingleton
+  IL_005B  ldstr "logit"
+  IL_0060  callvirt Analytics::LogStoreOpen
+  IL_0065  ldarg.0 
+  IL_0066  call System.DateTime::get_Now
+  IL_006B  stloc.0 
+  IL_006C  ldloca.s 0
+  IL_006E  ldc.r8 60.0
+  IL_0077  call System.DateTime::AddSeconds
+  IL_007C  stfld DooberStoreBtn::lastLogTime
+  IL_0081  ret 
+
+// DooberStoreBtn::Update  0x600034e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=63
+  IL_0000  ldsfld EventController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_0014
+  IL_000C  ldsfld EventController::state
+  IL_0011  brtrue.s IL_0014
+  IL_0013  ret 
+  IL_0014  ldarg.0 
+  IL_0015  ldfld DooberStoreBtn::dooberAmt
+  IL_001A  brtrue.s IL_0038
+  IL_001C  ldstr "stat_doober"
+  IL_0021  call ItemInfo::FindItem
+  IL_0026  brfalse.s IL_0038
+  IL_0028  ldarg.0 
+  IL_0029  ldstr "stat_doober"
+  IL_002E  call ItemInfo::FindItem
+  IL_0033  stfld DooberStoreBtn::dooberAmt
+  IL_0038  ldarg.0 
+  IL_0039  call DooberStoreBtn::UpdateCounter
+  IL_003E  ret 
+
+// DooberStoreBtn::UpdateCounter  0x600034f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=55
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DooberStoreBtn::counter
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Inequality
+  IL_000C  brfalse.s IL_0036
+  IL_000E  ldarg.0 
+  IL_000F  ldfld DooberStoreBtn::dooberAmt
+  IL_0014  brfalse.s IL_0036
+  IL_0016  ldarg.0 
+  IL_0017  ldfld DooberStoreBtn::counter
+  IL_001C  ldarg.0 
+  IL_001D  ldfld DooberStoreBtn::dooberAmt
+  IL_0022  callvirt ItemInfo::get_owned
+  IL_0027  ldc.i4.1 
+  IL_0028  ldc.i4.0 
+  IL_0029  ldc.i4.0 
+  IL_002A  ldc.i4.0 
+  IL_002B  ldc.i4.0 
+  IL_002C  call Calculator::MakeReadableNumber
+  IL_0031  callvirt TMPro.TMP_Text::set_text
+  IL_0036  ret 
+
+// DooberStoreBtn::.ctor  0x6000350  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 
+
+// DooberStoreREf::.ctor  0x6001cd1  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 
+
+// DooberStoreManager::GetInstance  0x6002c45  ()
+//   maxstack=2 locals=0x00000000 codesize=64
+  IL_0000  ldsfld DooberStoreManager::_instance
+  IL_0005  ldnull 
+  IL_0006  call UnityEngine.Object::op_Equality
+  IL_000B  brfalse.s IL_003A
+  IL_000D  ldstr "DooberStoreManager"
+  IL_0012  call UnityEngine.Resources::Load
+  IL_0017  call UnityEngine.Object::Instantiate
+  IL_001C  stsfld DooberStoreManager::_instance
+  IL_0021  ldsfld DooberStoreManager::_instance
+  IL_0026  ldstr "| DooberStoreManager |"
+  IL_002B  callvirt UnityEngine.Object::set_name
+  IL_0030  ldsfld DooberStoreManager::_instance
+  IL_0035  call UnityEngine.Object::DontDestroyOnLoad
+  IL_003A  ldsfld DooberStoreManager::_instance
+  IL_003F  ret 
+
+// DooberStoreManager::.ctor  0x6002c46  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 
+
+// UIDooberStoreContainer::Init  0x6005d5f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=52
+  IL_0000  ldsfld EventController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_002D
+  IL_000C  ldsfld EventController::OnReady
+  IL_0011  ldarg.0 
+  IL_0012  ldftn UIDooberStoreContainer::Setup
+  IL_0018  newobj System.Action::.ctor
+  IL_001D  call System.Delegate::Combine
+  IL_0022  castclass System.Action
+  IL_0027  stsfld EventController::OnReady
+  IL_002C  ret 
+  IL_002D  ldarg.0 
+  IL_002E  call UIDooberStoreContainer::Setup
+  IL_0033  ret 
+
+// UIDooberStoreContainer::Setup  0x6005d60  void (this)
+//   maxstack=3 locals=0x00000000 codesize=78
+  IL_0000  ldstr "stat_doobers_unlocked"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  callvirt ItemInfo::get_owned
+  IL_000F  ldc.r8 0.0
+  IL_0018  ble.un.s IL_0021
+  IL_001A  ldarg.0 
+  IL_001B  ldc.i4.1 
+  IL_001C  stfld UIDooberStoreContainer::hasEnteredEvent
+  IL_0021  ldsfld EventController::instance
+  IL_0026  call UnityEngine.Object::op_Implicit
+  IL_002B  brfalse.s IL_004D
+  IL_002D  ldsfld EventController::OnReady
+  IL_0032  ldarg.0 
+  IL_0033  ldftn UIDooberStoreContainer::Setup
+  IL_0039  newobj System.Action::.ctor
+  IL_003E  call System.Delegate::Remove
+  IL_0043  castclass System.Action
+  IL_0048  stsfld EventController::OnReady
+  IL_004D  ret 
+
+// UIDooberStoreContainer::CheckUnlocked  0x6005d61  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// UIDooberStoreContainer::SetDoobersLockedState  0x6005d62  void (this)
+//   maxstack=2 locals=0x00000000 codesize=106
+  IL_0000  ldarg.0 
+  IL_0001  ldfld UIDooberStoreContainer::hasEnteredEvent
+  IL_0006  brfalse.s IL_0039
+  IL_0008  ldarg.0 
+  IL_0009  ldfld UIDooberStoreContainer::dooberHeader
+  IL_000E  ldc.i4.1 
+  IL_000F  callvirt UnityEngine.GameObject::SetActive
+  IL_0014  ldarg.0 
+  IL_0015  ldfld UIDooberStoreContainer::dooberHeaderLocked
+  IL_001A  ldc.i4.0 
+  IL_001B  callvirt UnityEngine.GameObject::SetActive
+  IL_0020  ldarg.0 
+  IL_0021  ldfld UIDooberStoreContainer::dooberStoreBut
+  IL_0026  ldc.i4.1 
+  IL_0027  callvirt UnityEngine.GameObject::SetActive
+  IL_002C  ldarg.0 
+  IL_002D  ldfld UIDooberStoreContainer::dooberLock
+  IL_0032  ldc.i4.0 
+  IL_0033  callvirt UnityEngine.GameObject::SetActive
+  IL_0038  ret 
+  IL_0039  ldarg.0 
+  IL_003A  ldfld UIDooberStoreContainer::dooberHeader
+  IL_003F  ldc.i4.0 
+  IL_0040  callvirt UnityEngine.GameObject::SetActive
+  IL_0045  ldarg.0 
+  IL_0046  ldfld UIDooberStoreContainer::dooberHeaderLocked
+  IL_004B  ldc.i4.1 
+  IL_004C  callvirt UnityEngine.GameObject::SetActive
+  IL_0051  ldarg.0 
+  IL_0052  ldfld UIDooberStoreContainer::dooberStoreBut
+  IL_0057  ldc.i4.0 
+  IL_0058  callvirt UnityEngine.GameObject::SetActive
+  IL_005D  ldarg.0 
+  IL_005E  ldfld UIDooberStoreContainer::dooberLock
+  IL_0063  ldc.i4.1 
+  IL_0064  callvirt UnityEngine.GameObject::SetActive
+  IL_0069  ret 
+
+// UIDooberStoreContainer::OnDestroy  0x6005d63  void (this)
+//   maxstack=8 locals=0x00000000 codesize=52
+  IL_0000  ldsfld EventController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_0033
+  IL_000C  ldsfld EventController::OnReady
+  IL_0011  brfalse.s IL_0033
+  IL_0013  ldsfld EventController::OnReady
+  IL_0018  ldarg.0 
+  IL_0019  ldftn UIDooberStoreContainer::Setup
+  IL_001F  newobj System.Action::.ctor
+  IL_0024  call System.Delegate::Remove
+  IL_0029  castclass System.Action
+  IL_002E  stsfld EventController::OnReady
+  IL_0033  ret 
+
+// UIDooberStoreContainer::OnDooberUnlock  0x6005d64  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// UIDooberStoreContainer::.ctor  0x6005d65  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 

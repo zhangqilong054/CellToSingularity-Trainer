@@ -1,0 +1,8 @@
+GameScene.::get_Simulation
+GameScene.::set_Simulation
+GameScene.::IsMainSim
+GameScene.::IsDinosaurSim
+GameScene.::IsBeyond
+GameScene.::IsEventScene
+GameScene.::SetSimulation
+GameScene.::InvalidateSimulation

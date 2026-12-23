@@ -1,0 +1,13 @@
+calc_idx [1322]
+td fields ['0x100001', '0x8e031', '0x0', '0x2e', '0x115b', '0x18aa']
+extends token 0x2e
+base TypeSpec<15129e18011294a8>
+--- instance fields ---
+DooberStore logitPopupInstance 0x16 0x4000016
+DooberStore cubePopupInstance 0x16 0x4000016
+DooberStore logitDashboardInstance 0x16 0x4000016
+DooberStore cubeDashboardInstance 0x16 0x4000016
+LteController instance 0x16 0x4000016
+ItemInfo itemInfoInstanceId 0x81 0x4000081
+LteBeyond instance 0x16 0x4000016
+EventController instance 0x16 0x4000016

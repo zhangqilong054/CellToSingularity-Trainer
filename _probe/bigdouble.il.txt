@@ -1,0 +1,3695 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// BigDoubleCacher::FormatBigDoubleToString  0x6001afd  string (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  constrained. BreakInfinity.BigDouble
+  IL_0007  callvirt System.Object::ToString
+  IL_000C  ret 
+
+// BigDoubleCacher::ReadableNumberFormatFunction  0x6001afe  string (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.1 
+  IL_0002  ldc.i4.1 
+  IL_0003  ldc.i4.0 
+  IL_0004  call BigDoubleUtil::MakeReadableNumber
+  IL_0009  ret 
+
+// BigDoubleCacher::.ctor  0x6001aff  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  ldnull 
+  IL_0003  call BigDoubleCacher::.ctor
+  IL_0008  ret 
+
+// BigDoubleCacher::.ctor  0x6001b00  ()
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldnull 
+  IL_0003  call BigDoubleCacher::.ctor
+  IL_0008  ret 
+
+// BigDoubleCacher::.ctor  0x6001b01  void (this, class 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  ldarg.1 
+  IL_0003  call BigDoubleCacher::.ctor
+  IL_0008  ret 
+
+// BigDoubleCacher::.ctor  0x6001b02  void (this, class 0x00049415, ?c0)
+//   maxstack=8 locals=0x00000000 codesize=43
+  IL_0000  ldarg.0 
+  IL_0001  call System.Object::.ctor
+  IL_0006  ldarg.1 
+  IL_0007  brtrue.s IL_0017
+  IL_0009  ldnull 
+  IL_000A  ldftn BigDoubleCacher::ReadableNumberFormatFunction
+  IL_0010  newobj FormatFunc::.ctor
+  IL_0015  starg.s 1
+  IL_0017  ldarg.0 
+  IL_0018  ldarg.1 
+  IL_0019  stfld BigDoubleCacher::func
+  IL_001E  ldarg.0 
+  IL_001F  ldarg.2 
+  IL_0020  call Lunch.Util.ILightweightChangeNotifier::CreateOrUse
+  IL_0025  stfld BigDoubleCacher::invalidator
+  IL_002A  ret 
+
+// BigDoubleCacher::AreEqual  0x6001b03  bool (this, ref struct 0x00000040, ?40)
+//   maxstack=2 locals=0x1100018f codesize=33
+  IL_0000  ldarg.1 
+  IL_0001  ldarg.2 
+  IL_0002  call BigDoubleUtil::AbsDiff
+  IL_0007  stloc.0 
+  IL_0008  ldloca.s 0
+  IL_000A  ldc.r8 1e-06
+  IL_0013  call BreakInfinity.BigDouble::op_Implicit
+  IL_0018  stloc.1 
+  IL_0019  ldloca.s 1
+  IL_001B  call BreakInfinity.BigDouble::op_LessThan
+  IL_0020  ret 
+
+// BigDoubleCacher::GetReadable  0x6001b04  string (this, ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.2 
+  IL_0003  call BigDoubleCacher::GetReadableAdvanced
+  IL_0008  ldfld TypeSpec<1511820d020e02>::Item1
+  IL_000D  ret 
+
+// BigDoubleCacher::GetReadableAdvanced  0x6001b05  0x00000682<string, bool> (this, ref struct 0x00000040, ?40)
+//   maxstack=3 locals=0x1100001a codesize=149
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldarg.0 
+  IL_0003  ldflda BigDoubleCacher::invalidator
+  IL_0008  call Lunch.Util.ILightweightChangeNotifier::Peek
+  IL_000D  stloc.0 
+  IL_000E  ldarg.2 
+  IL_000F  brtrue.s IL_002C
+  IL_0011  ldc.i4.1 
+  IL_0012  stloc.0 
+  IL_0013  ldarg.0 
+  IL_0014  ldfld BigDoubleCacher::func
+  IL_0019  starg.s 2
+  IL_001B  ldarg.2 
+  IL_001C  brtrue.s IL_002C
+  IL_001E  ldnull 
+  IL_001F  ldftn BigDoubleCacher::ReadableNumberFormatFunction
+  IL_0025  newobj FormatFunc::.ctor
+  IL_002A  starg.s 2
+  IL_002C  ldarg.0 
+  IL_002D  ldfld BigDoubleCacher::lastReadable
+  IL_0032  brfalse.s IL_0051
+  IL_0034  ldarg.0 
+  IL_0035  ldarg.1 
+  IL_0036  ldarg.0 
+  IL_0037  ldflda BigDoubleCacher::lastValue
+  IL_003C  call BigDoubleCacher::AreEqual
+  IL_0041  brfalse.s IL_0051
+  IL_0043  ldarg.2 
+  IL_0044  ldarg.0 
+  IL_0045  ldfld BigDoubleCacher::func
+  IL_004A  call System.Delegate::op_Inequality
+  IL_004F  br.s IL_0052
+  IL_0051  ldc.i4.1 
+  IL_0052  ldloc.0 
+  IL_0053  or 
+  IL_0054  brfalse.s IL_0088
+  IL_0056  ldarg.0 
+  IL_0057  ldflda BigDoubleCacher::invalidator
+  IL_005C  call Lunch.Util.ILightweightChangeNotifier::TryConsume
+  IL_0061  ldc.i4.1 
+  IL_0062  stloc.0 
+  IL_0063  ldarg.0 
+  IL_0064  ldarg.2 
+  IL_0065  stfld BigDoubleCacher::func
+  IL_006A  ldarg.0 
+  IL_006B  ldarg.1 
+  IL_006C  ldobj BreakInfinity.BigDouble
+  IL_0071  stfld BigDoubleCacher::lastValue
+  IL_0076  ldarg.0 
+  IL_0077  ldarg.0 
+  IL_0078  ldfld BigDoubleCacher::func
+  IL_007D  ldarg.1 
+  IL_007E  callvirt FormatFunc::Invoke
+  IL_0083  stfld BigDoubleCacher::lastReadable
+  IL_0088  ldarg.0 
+  IL_0089  ldfld BigDoubleCacher::lastReadable
+  IL_008E  ldloc.0 
+  IL_008F  newobj TypeSpec<1511820d020e02>::.ctor
+  IL_0094  ret 
+
+// BigDoubleCacher::Reset  0x6001b06  void (this)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.0 
+  IL_0002  call BreakInfinity.BigDouble::op_Implicit
+  IL_0007  stfld BigDoubleCacher::lastValue
+  IL_000C  ldarg.0 
+  IL_000D  ldnull 
+  IL_000E  stfld BigDoubleCacher::lastReadable
+  IL_0013  ret 
+
+// BigDoubleCacher::DidChange  0x6001b07  bool (this, ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=37
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BigDoubleCacher::lastReadable
+  IL_0006  brfalse.s IL_0023
+  IL_0008  ldarg.0 
+  IL_0009  ldarg.1 
+  IL_000A  ldarg.0 
+  IL_000B  ldflda BigDoubleCacher::lastValue
+  IL_0010  call BigDoubleCacher::AreEqual
+  IL_0015  brfalse.s IL_0023
+  IL_0017  ldarg.0 
+  IL_0018  ldflda BigDoubleCacher::invalidator
+  IL_001D  call Lunch.Util.ILightweightChangeNotifier::Peek
+  IL_0022  ret 
+  IL_0023  ldc.i4.1 
+  IL_0024  ret 
+
+// BigDoubleCacher::UpdateText  0x6001b08  void (this, class 0x00042c81, struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.2 
+  IL_0002  call BigDoubleCacher::DidChange
+  IL_0007  brfalse.s IL_0017
+  IL_0009  ldarg.1 
+  IL_000A  ldarg.0 
+  IL_000B  ldarg.2 
+  IL_000C  ldnull 
+  IL_000D  call BigDoubleCacher::GetReadable
+  IL_0012  callvirt TMPro.TMP_Text::SetText
+  IL_0017  ret 
+
+// BigDoubleReadableFractionCache::.ctor  0x6001b0d  void (this, string)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  ldarg.1 
+  IL_0003  call BigDoubleReadableFractionCache::.ctor
+  IL_0008  ret 
+
+// BigDoubleReadableFractionCache::.ctor  0x6001b0e  void (this, class 0x00000040, ?43)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.2 
+  IL_0003  call TypeSpec<151295b00111c000402c>::.ctor
+  IL_0008  ret 
+
+// BigDoubleReadableFractionCache::TryCachedReadable  0x6001b0f  bool (this, ref struct 0x00000040[], ?40, ?2c)
+//   maxstack=5 locals=0x1100001a codesize=55
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldarg.3 
+  IL_0003  ldind.ref 
+  IL_0004  brfalse.s IL_001C
+  IL_0006  ldarg.2 
+  IL_0007  ldarg.1 
+  IL_0008  call BreakInfinity.BigDouble::op_Inequality
+  IL_000D  brtrue.s IL_001C
+  IL_000F  ldarg.0 
+  IL_0010  ldflda TypeSpec<151295b00111c000402c>::invalidator
+  IL_0015  call Lunch.Util.ILightweightChangeNotifier::Peek
+  IL_001A  brfalse.s IL_0035
+  IL_001C  ldarg.2 
+  IL_001D  ldarg.1 
+  IL_001E  ldobj BreakInfinity.BigDouble
+  IL_0023  stobj BreakInfinity.BigDouble
+  IL_0028  ldarg.3 
+  IL_0029  ldarg.1 
+  IL_002A  ldc.i4.1 
+  IL_002B  ldc.i4.1 
+  IL_002C  ldc.i4.0 
+  IL_002D  call BigDoubleUtil::MakeReadableNumber
+  IL_0032  stind.ref 
+  IL_0033  ldc.i4.1 
+  IL_0034  stloc.0 
+  IL_0035  ldloc.0 
+  IL_0036  ret 
+
+// BigDoubleUtil::CheckForDowncastErrorsAndClear  0x60048bd  void ()
+//   maxstack=4 locals=0x00000000 codesize=69
+  IL_0000  ldsfld BigDoubleUtil::downCastErrors
+  IL_0005  ldc.i4.0 
+  IL_0006  bgt.s IL_0010
+  IL_0008  ldsfld BigDoubleUtil::downCastSilenced
+  IL_000D  ldc.i4.0 
+  IL_000E  ble.s IL_0044
+  IL_0010  ldstr "downCastErrors: "
+  IL_0015  ldsflda BigDoubleUtil::downCastErrors
+  IL_001A  call System.Int32::ToString
+  IL_001F  ldstr ", silenced = "
+  IL_0024  ldsflda BigDoubleUtil::downCastSilenced
+  IL_0029  call System.Int32::ToString
+  IL_002E  call System.String::Concat
+  IL_0033  call UnityEngine.Debug::LogError
+  IL_0038  ldc.i4.0 
+  IL_0039  stsfld BigDoubleUtil::downCastErrors
+  IL_003E  ldc.i4.0 
+  IL_003F  stsfld BigDoubleUtil::downCastSilenced
+  IL_0044  ret 
+
+// BigDoubleUtil::ExportDowncast_SilenceOverflow  0x60048be  double (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BigDoubleUtil::DowncastAdvanced2
+  IL_0007  ldfld TypeSpec<1511820d02020d>::Item2
+  IL_000C  ret 
+
+// BigDoubleUtil::SafeDowncastInt  0x60048bf  int (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastIntAdvanced
+  IL_0006  ldfld TypeSpec<1511820d020208>::Item2
+  IL_000B  ret 
+
+// BigDoubleUtil::SafeDowncastIntAdvanced  0x60048c0  0x00000682<bool, int> (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastIntAdvanced
+  IL_0006  ret 
+
+// BigDoubleUtil::ExportDowncastInt  0x60048c1  int (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastIntAdvanced
+  IL_0006  ldfld TypeSpec<1511820d020208>::Item2
+  IL_000B  ret 
+
+// BigDoubleUtil::DowncastIntAdvanced  0x60048c2  0x00000682<bool, int> (ref struct 0x00000040)
+//   maxstack=4 locals=0x11000a55 codesize=200
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastAdvanced
+  IL_0006  dup 
+  IL_0007  ldfld TypeSpec<1511820d02020d>::Item1
+  IL_000C  stloc.0 
+  IL_000D  ldfld TypeSpec<1511820d02020d>::Item2
+  IL_0012  stloc.1 
+  IL_0013  ldloc.0 
+  IL_0014  brtrue.s IL_0049
+  IL_0016  ldsfld BigDoubleUtil::downCastErrors
+  IL_001B  ldc.i4.1 
+  IL_001C  add 
+  IL_001D  stsfld BigDoubleUtil::downCastErrors
+  IL_0022  ldstr "DowncastIntAdvanced: downcast to double was NOT OKAY: "
+  IL_0027  ldloca.s 1
+  IL_0029  call System.Double::ToString
+  IL_002E  ldstr ", value="
+  IL_0033  ldarg.0 
+  IL_0034  constrained. BreakInfinity.BigDouble
+  IL_003A  callvirt System.Object::ToString
+  IL_003F  call System.String::Concat
+  IL_0044  call UnityEngine.Debug::LogError
+  IL_0049  ldloc.1 
+  IL_004A  ldc.r8 2147483647.0
+  IL_0053  ble.un.s IL_0083
+  IL_0055  ldsfld BigDoubleUtil::downCastErrors
+  IL_005A  ldc.i4.1 
+  IL_005B  add 
+  IL_005C  stsfld BigDoubleUtil::downCastErrors
+  IL_0061  ldstr "DowncastIntAdvanced: double value > max int!: "
+  IL_0066  ldloca.s 1
+  IL_0068  call System.Double::ToString
+  IL_006D  call System.String::Concat
+  IL_0072  call UnityEngine.Debug::LogError
+  IL_0077  ldc.i4.0 
+  IL_0078  ldc.i4 2147483647
+  IL_007D  newobj TypeSpec<1511820d020208>::.ctor
+  IL_0082  ret 
+  IL_0083  ldloc.1 
+  IL_0084  ldc.r8 -2147483648.0
+  IL_008D  bge.un.s IL_00BD
+  IL_008F  ldsfld BigDoubleUtil::downCastErrors
+  IL_0094  ldc.i4.1 
+  IL_0095  add 
+  IL_0096  stsfld BigDoubleUtil::downCastErrors
+  IL_009B  ldstr "DowncastIntAdvanced: double value < -min int!: "
+  IL_00A0  ldloca.s 1
+  IL_00A2  call System.Double::ToString
+  IL_00A7  call System.String::Concat
+  IL_00AC  call UnityEngine.Debug::LogError
+  IL_00B1  ldc.i4.0 
+  IL_00B2  ldc.i4 -2147483648
+  IL_00B7  newobj TypeSpec<1511820d020208>::.ctor
+  IL_00BC  ret 
+  IL_00BD  ldloc.1 
+  IL_00BE  conv.i4 
+  IL_00BF  stloc.2 
+  IL_00C0  ldc.i4.1 
+  IL_00C1  ldloc.2 
+  IL_00C2  newobj TypeSpec<1511820d020208>::.ctor
+  IL_00C7  ret 
+
+// BigDoubleUtil::ExportPlaceholderDowncastFloat  0x60048c3  float (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastFloat
+  IL_0006  ret 
+
+// BigDoubleUtil::DubiousPlaceholderDowncastFloat  0x60048c4  float (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastFloat
+  IL_0006  ret 
+
+// BigDoubleUtil::DowncastFloat  0x60048c5  float (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastFloatAdvanced
+  IL_0006  ldfld TypeSpec<1511820d02020c>::Item2
+  IL_000B  ret 
+
+// BigDoubleUtil::DowncastFloatAdvanced  0x60048c6  0x00000682<bool, float> (ref struct 0x00000040)
+//   maxstack=4 locals=0x11000a56 codesize=274
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastAdvanced
+  IL_0006  dup 
+  IL_0007  ldfld TypeSpec<1511820d02020d>::Item1
+  IL_000C  stloc.0 
+  IL_000D  ldfld TypeSpec<1511820d02020d>::Item2
+  IL_0012  stloc.1 
+  IL_0013  ldloc.0 
+  IL_0014  brtrue.s IL_0049
+  IL_0016  ldsfld BigDoubleUtil::downCastErrors
+  IL_001B  ldc.i4.1 
+  IL_001C  add 
+  IL_001D  stsfld BigDoubleUtil::downCastErrors
+  IL_0022  ldstr "DowncastFloat: downcast to double was NOT OKAY: "
+  IL_0027  ldloca.s 1
+  IL_0029  call System.Double::ToString
+  IL_002E  ldstr ", value="
+  IL_0033  ldarg.0 
+  IL_0034  constrained. BreakInfinity.BigDouble
+  IL_003A  callvirt System.Object::ToString
+  IL_003F  call System.String::Concat
+  IL_0044  call UnityEngine.Debug::Log
+  IL_0049  ldloc.1 
+  IL_004A  ldc.r8 3.4028234663852886e+38
+  IL_0053  ble.un.s IL_0083
+  IL_0055  ldsfld BigDoubleUtil::downCastErrors
+  IL_005A  ldc.i4.1 
+  IL_005B  add 
+  IL_005C  stsfld BigDoubleUtil::downCastErrors
+  IL_0061  ldstr "DowncastFloat: double value > max float!: "
+  IL_0066  ldloca.s 1
+  IL_0068  call System.Double::ToString
+  IL_006D  call System.String::Concat
+  IL_0072  call UnityEngine.Debug::Log
+  IL_0077  ldc.i4.0 
+  IL_0078  ldc.r4 3.4028234663852886e+38
+  IL_007D  newobj TypeSpec<1511820d02020c>::.ctor
+  IL_0082  ret 
+  IL_0083  ldloc.1 
+  IL_0084  ldc.r8 -3.4028234663852886e+38
+  IL_008D  bge.un.s IL_00BD
+  IL_008F  ldsfld BigDoubleUtil::downCastErrors
+  IL_0094  ldc.i4.1 
+  IL_0095  add 
+  IL_0096  stsfld BigDoubleUtil::downCastErrors
+  IL_009B  ldstr "DowncastFloat: double value < -max float!: "
+  IL_00A0  ldloca.s 1
+  IL_00A2  call System.Double::ToString
+  IL_00A7  call System.String::Concat
+  IL_00AC  call UnityEngine.Debug::Log
+  IL_00B1  ldc.i4.0 
+  IL_00B2  ldc.r4 -3.4028234663852886e+38
+  IL_00B7  newobj TypeSpec<1511820d02020c>::.ctor
+  IL_00BC  ret 
+  IL_00BD  ldloc.1 
+  IL_00BE  conv.r4 
+  IL_00BF  stloc.2 
+  IL_00C0  ldloc.2 
+  IL_00C1  call System.Single::IsNaN
+  IL_00C6  brtrue.s IL_00D0
+  IL_00C8  ldloc.2 
+  IL_00C9  call System.Single::IsInfinity
+  IL_00CE  brfalse.s IL_010A
+  IL_00D0  ldsfld BigDoubleUtil::downCastErrors
+  IL_00D5  ldc.i4.1 
+  IL_00D6  add 
+  IL_00D7  stsfld BigDoubleUtil::downCastErrors
+  IL_00DC  ldstr "DowncastFloat: float value became NaN/+-Infinity! rawdouble="
+  IL_00E1  ldloca.s 1
+  IL_00E3  call System.Double::ToString
+  IL_00E8  ldstr ", retfloat="
+  IL_00ED  ldloca.s 2
+  IL_00EF  call System.Single::ToString
+  IL_00F4  call System.String::Concat
+  IL_00F9  call UnityEngine.Debug::Log
+  IL_00FE  ldc.i4.0 
+  IL_00FF  ldc.r4 0.0
+  IL_0104  newobj TypeSpec<1511820d02020c>::.ctor
+  IL_0109  ret 
+  IL_010A  ldc.i4.1 
+  IL_010B  ldloc.2 
+  IL_010C  newobj TypeSpec<1511820d02020c>::.ctor
+  IL_0111  ret 
+
+// BigDoubleUtil::DeprecatedDowncast  0x60048c7  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Downcast
+  IL_0006  ret 
+
+// BigDoubleUtil::DubiousPlaceholderDowncast  0x60048c8  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Downcast
+  IL_0006  ret 
+
+// BigDoubleUtil::SafeDowncast  0x60048c9  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Downcast
+  IL_0006  ret 
+
+// BigDoubleUtil::SafeDowncastAdvanced  0x60048ca  0x00000682<bool, double> (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastAdvanced
+  IL_0006  ret 
+
+// BigDoubleUtil::ExportDowncast  0x60048cb  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Downcast
+  IL_0006  ret 
+
+// BigDoubleUtil::PlaceholderDowncast  0x60048cc  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Downcast
+  IL_0006  ret 
+
+// BigDoubleUtil::PlaceholderDowncastAdvanced  0x60048cd  0x00000682<bool, double> (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastAdvanced
+  IL_0006  ret 
+
+// BigDoubleUtil::FallbackDowncastAdvanced  0x60048ce  0x00000682<bool, double> (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastAdvanced
+  IL_0006  ret 
+
+// BigDoubleUtil::TryDowncast  0x60048cf  0x00000682<bool, double> (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  brtrue.s IL_0007
+  IL_0004  ldc.i4.0 
+  IL_0005  br.s IL_0008
+  IL_0007  ldc.i4.2 
+  IL_0008  call BigDoubleUtil::DowncastAdvanced2
+  IL_000D  ret 
+
+// BigDoubleUtil::DowncastInt  0x60048d0  int (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Downcast
+  IL_0006  conv.i4 
+  IL_0007  ret 
+
+// BigDoubleUtil::Downcast  0x60048d1  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::DowncastAdvanced
+  IL_0006  ldfld TypeSpec<1511820d02020d>::Item2
+  IL_000B  ret 
+
+// BigDoubleUtil::DowncastAdvanced  0x60048d2  0x00000682<bool, double> (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.0 
+  IL_0002  call BigDoubleUtil::DowncastAdvanced2
+  IL_0007  ret 
+
+// BigDoubleUtil::DowncastAdvanced2  0x60048d3  0x00000682<bool, double> (ref struct 0x00000040, ?40)
+//   maxstack=4 locals=0x11000a57 codesize=493
+  IL_0000  ldsflda BigDoubleUtil::downCastMarker
+  IL_0005  call Unity.Profiling.ProfilerMarker::Auto
+  IL_000A  stloc.0 
+  IL_000B  ldarg.0 
+  IL_000C  call BreakInfinity.BigDouble::IsNaN
+  IL_0011  brfalse.s IL_0050
+  IL_0013  ldarg.1 
+  IL_0014  ldc.i4.2 
+  IL_0015  bgt.s IL_002F
+  IL_0017  ldsfld BigDoubleUtil::downCastErrors
+  IL_001C  ldc.i4.1 
+  IL_001D  add 
+  IL_001E  stsfld BigDoubleUtil::downCastErrors
+  IL_0023  ldstr "BigDouble(NaN) -> double!"
+  IL_0028  call UnityEngine.Debug::LogError
+  IL_002D  br.s IL_003B
+  IL_002F  ldsfld BigDoubleUtil::downCastSilenced
+  IL_0034  ldc.i4.1 
+  IL_0035  add 
+  IL_0036  stsfld BigDoubleUtil::downCastSilenced
+  IL_003B  ldc.i4.0 
+  IL_003C  ldc.r8 0.0
+  IL_0045  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_004A  stloc.1 
+  IL_004B  leave IL_01EB
+  IL_0050  ldarg.0 
+  IL_0051  call BreakInfinity.BigDouble::IsInfinity
+  IL_0056  brfalse.s IL_00C8
+  IL_0058  ldarg.1 
+  IL_0059  ldc.i4.2 
+  IL_005A  bgt.s IL_008A
+  IL_005C  ldsfld BigDoubleUtil::downCastErrors
+  IL_0061  ldc.i4.1 
+  IL_0062  add 
+  IL_0063  stsfld BigDoubleUtil::downCastErrors
+  IL_0068  ldstr "BigDouble("
+  IL_006D  ldarg.0 
+  IL_006E  constrained. BreakInfinity.BigDouble
+  IL_0074  callvirt System.Object::ToString
+  IL_0079  ldstr ")"
+  IL_007E  call System.String::Concat
+  IL_0083  call UnityEngine.Debug::LogError
+  IL_0088  br.s IL_0096
+  IL_008A  ldsfld BigDoubleUtil::downCastSilenced
+  IL_008F  ldc.i4.1 
+  IL_0090  add 
+  IL_0091  stsfld BigDoubleUtil::downCastSilenced
+  IL_0096  ldarg.0 
+  IL_0097  call BreakInfinity.BigDouble::IsPositiveInfinity
+  IL_009C  brfalse.s IL_00B3
+  IL_009E  ldc.i4.0 
+  IL_009F  ldc.r8 1.7976931348623157e+308
+  IL_00A8  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_00AD  stloc.1 
+  IL_00AE  leave IL_01EB
+  IL_00B3  ldc.i4.0 
+  IL_00B4  ldc.r8 -1.7976931348623157e+308
+  IL_00BD  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_00C2  stloc.1 
+  IL_00C3  leave IL_01EB
+  IL_00C8  ldarg.0 
+  IL_00C9  call BreakInfinity.BigDouble::get_Exponent
+  IL_00CE  ldc.i4 308
+  IL_00D3  conv.i8 
+  IL_00D4  bge.s IL_00E7
+  IL_00D6  ldarg.0 
+  IL_00D7  call BreakInfinity.BigDouble::get_Exponent
+  IL_00DC  ldc.i4 -324
+  IL_00E1  conv.i8 
+  IL_00E2  bgt IL_01CE
+  IL_00E7  ldarg.0 
+  IL_00E8  call BreakInfinity.BigDouble::get_Exponent
+  IL_00ED  ldc.i4 308
+  IL_00F2  conv.i8 
+  IL_00F3  blt IL_01BC
+  IL_00F8  ldarg.0 
+  IL_00F9  call BreakInfinity.BigDouble::get_Exponent
+  IL_00FE  ldc.i4 308
+  IL_0103  conv.i8 
+  IL_0104  bgt.s IL_012D
+  IL_0106  ldarg.0 
+  IL_0107  call BreakInfinity.BigDouble::get_Mantissa
+  IL_010C  ldc.r8 1.7976931348623157
+  IL_0115  bgt.s IL_012A
+  IL_0117  ldarg.0 
+  IL_0118  call BreakInfinity.BigDouble::get_Mantissa
+  IL_011D  ldc.r8 -1.7976931348623157
+  IL_0126  clt 
+  IL_0128  br.s IL_012E
+  IL_012A  ldc.i4.1 
+  IL_012B  br.s IL_012E
+  IL_012D  ldc.i4.1 
+  IL_012E  brfalse IL_01CE
+  IL_0133  ldarg.1 
+  IL_0134  ldc.i4.1 
+  IL_0135  bgt.s IL_0182
+  IL_0137  ldsfld BigDoubleUtil::downCastErrors
+  IL_013C  ldc.i4.1 
+  IL_013D  add 
+  IL_013E  stsfld BigDoubleUtil::downCastErrors
+  IL_0143  ldstr "overflow "
+  IL_0148  ldarg.0 
+  IL_0149  call BreakInfinity.BigDouble::get_Mantissa
+  IL_014E  ldc.r8 0.0
+  IL_0157  bge.s IL_0160
+  IL_0159  ldstr "negative "
+  IL_015E  br.s IL_0165
+  IL_0160  ldstr ""
+  IL_0165  ldstr "double: "
+  IL_016A  ldarg.0 
+  IL_016B  constrained. BreakInfinity.BigDouble
+  IL_0171  callvirt System.Object::ToString
+  IL_0176  call System.String::Concat
+  IL_017B  call UnityEngine.Debug::LogError
+  IL_0180  br.s IL_018E
+  IL_0182  ldsfld BigDoubleUtil::downCastSilenced
+  IL_0187  ldc.i4.1 
+  IL_0188  add 
+  IL_0189  stsfld BigDoubleUtil::downCastSilenced
+  IL_018E  ldc.i4.0 
+  IL_018F  ldarg.0 
+  IL_0190  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0195  ldc.r8 0.0
+  IL_019E  bge.s IL_01AB
+  IL_01A0  ldc.r8 -1.7976931348623157e+308
+  IL_01A9  br.s IL_01B4
+  IL_01AB  ldc.r8 1.7976931348623157e+308
+  IL_01B4  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_01B9  stloc.1 
+  IL_01BA  leave.s IL_01EB
+  IL_01BC  ldc.i4.0 
+  IL_01BD  ldc.r8 0.0
+  IL_01C6  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_01CB  stloc.1 
+  IL_01CC  leave.s IL_01EB
+  IL_01CE  ldc.i4.1 
+  IL_01CF  ldarg.0 
+  IL_01D0  call BreakInfinity.BigDouble::BigDoubleToDouble__OnlyCallFromBigDoubleUtil
+  IL_01D5  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_01DA  stloc.1 
+  IL_01DB  leave.s IL_01EB
+  IL_01DD  ldloca.s 0
+  IL_01DF  constrained. AutoScope
+  IL_01E5  callvirt System.IDisposable::Dispose
+  IL_01EA  endfinally 
+  IL_01EB  ldloc.1 
+  IL_01EC  ret 
+
+// BigDoubleUtil::FractionfClamped01  0x60048d4  float (ref struct 0x00000040, ?40)
+//   maxstack=2 locals=0x1100018e codesize=51
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::op_GreaterThanOrEqual
+  IL_0007  brfalse.s IL_000F
+  IL_0009  ldc.r4 1.0
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  ldc.i4.0 
+  IL_0011  call BreakInfinity.BigDouble::op_Implicit
+  IL_0016  stloc.0 
+  IL_0017  ldloca.s 0
+  IL_0019  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_001E  brfalse.s IL_0026
+  IL_0020  ldc.r4 0.0
+  IL_0025  ret 
+  IL_0026  ldarg.0 
+  IL_0027  ldarg.1 
+  IL_0028  call BigDoubleUtil::Fractionf
+  IL_002D  call UnityEngine.Mathf::Clamp01
+  IL_0032  ret 
+
+// BigDoubleUtil::FractiondClamped01  0x60048d5  double (ref struct 0x00000040, ?40)
+//   maxstack=3 locals=0x1100018e codesize=77
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::op_GreaterThanOrEqual
+  IL_0007  brfalse.s IL_0013
+  IL_0009  ldc.r8 1.0
+  IL_0012  ret 
+  IL_0013  ldarg.0 
+  IL_0014  ldc.i4.0 
+  IL_0015  call BreakInfinity.BigDouble::op_Implicit
+  IL_001A  stloc.0 
+  IL_001B  ldloca.s 0
+  IL_001D  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_0022  brfalse.s IL_002E
+  IL_0024  ldc.r8 0.0
+  IL_002D  ret 
+  IL_002E  ldarg.0 
+  IL_002F  ldarg.1 
+  IL_0030  call BigDoubleUtil::Fractiond
+  IL_0035  ldc.r8 0.0
+  IL_003E  ldc.r8 1.0
+  IL_0047  call System.Math::Clamp
+  IL_004C  ret 
+
+// BigDoubleUtil::Fractiond  0x60048d6  double (float, float)
+//   maxstack=8 locals=0x00000000 codesize=23
+  IL_0000  ldarg.1 
+  IL_0001  ldc.r4 0.0
+  IL_0006  bne.un.s IL_0012
+  IL_0008  ldc.r8 0.0
+  IL_0011  ret 
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.1 
+  IL_0014  div 
+  IL_0015  conv.r8 
+  IL_0016  ret 
+
+// BigDoubleUtil::Fractiond  0x60048d7  double (double, double)
+//   maxstack=8 locals=0x00000000 codesize=26
+  IL_0000  ldarg.1 
+  IL_0001  ldc.r8 0.0
+  IL_000A  bne.un.s IL_0016
+  IL_000C  ldc.r8 0.0
+  IL_0015  ret 
+  IL_0016  ldarg.0 
+  IL_0017  ldarg.1 
+  IL_0018  div 
+  IL_0019  ret 
+
+// BigDoubleUtil::Fractiond  0x60048d8  double (ref struct 0x00000040, ?40)
+//   maxstack=2 locals=0x1100018f codesize=43
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.0 
+  IL_0002  call BreakInfinity.BigDouble::op_Implicit
+  IL_0007  stloc.1 
+  IL_0008  ldloca.s 1
+  IL_000A  call BreakInfinity.BigDouble::op_Equality
+  IL_000F  brfalse.s IL_001B
+  IL_0011  ldc.r8 0.0
+  IL_001A  ret 
+  IL_001B  ldarg.0 
+  IL_001C  ldarg.1 
+  IL_001D  call BreakInfinity.BigDouble::op_Division
+  IL_0022  stloc.0 
+  IL_0023  ldloca.s 0
+  IL_0025  call BigDoubleUtil::Downcast
+  IL_002A  ret 
+
+// BigDoubleUtil::FractionBD  0x60048d9  struct 0x00000040 (?40, ?2c)
+//   maxstack=2 locals=0x1100018e codesize=32
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.0 
+  IL_0002  call BreakInfinity.BigDouble::op_Implicit
+  IL_0007  stloc.0 
+  IL_0008  ldloca.s 0
+  IL_000A  call BreakInfinity.BigDouble::op_Equality
+  IL_000F  brfalse.s IL_0018
+  IL_0011  ldc.i4.0 
+  IL_0012  call BreakInfinity.BigDouble::op_Implicit
+  IL_0017  ret 
+  IL_0018  ldarg.0 
+  IL_0019  ldarg.1 
+  IL_001A  call BreakInfinity.BigDouble::op_Division
+  IL_001F  ret 
+
+// BigDoubleUtil::Fractionf  0x60048da  float (ref struct 0x00000040, ?40)
+//   maxstack=2 locals=0x1100018f codesize=39
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.0 
+  IL_0002  call BreakInfinity.BigDouble::op_Implicit
+  IL_0007  stloc.1 
+  IL_0008  ldloca.s 1
+  IL_000A  call BreakInfinity.BigDouble::op_Equality
+  IL_000F  brfalse.s IL_0017
+  IL_0011  ldc.r4 0.0
+  IL_0016  ret 
+  IL_0017  ldarg.0 
+  IL_0018  ldarg.1 
+  IL_0019  call BreakInfinity.BigDouble::op_Division
+  IL_001E  stloc.0 
+  IL_001F  ldloca.s 0
+  IL_0021  call BigDoubleUtil::DowncastFloat
+  IL_0026  ret 
+
+// BigDoubleUtil::Clamp  0x60048db  struct 0x00000040 (?40, ?2c, ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=39
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::op_LessThan
+  IL_0007  brfalse.s IL_0010
+  IL_0009  ldarg.1 
+  IL_000A  ldobj BreakInfinity.BigDouble
+  IL_000F  ret 
+  IL_0010  ldarg.0 
+  IL_0011  ldarg.2 
+  IL_0012  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0017  brfalse.s IL_0020
+  IL_0019  ldarg.2 
+  IL_001A  ldobj BreakInfinity.BigDouble
+  IL_001F  ret 
+  IL_0020  ldarg.0 
+  IL_0021  ldobj BreakInfinity.BigDouble
+  IL_0026  ret 
+
+// BigDoubleUtil::LerpClamped  0x60048dc  struct 0x00000040 (?40, ?2c, ref struct 0x00000040)
+//   maxstack=5 locals=0x110001ef codesize=53
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.0 
+  IL_0003  call BreakInfinity.BigDouble::op_Subtraction
+  IL_0008  stloc.0 
+  IL_0009  ldloca.s 0
+  IL_000B  ldarg.2 
+  IL_000C  ldc.i4.0 
+  IL_000D  call BreakInfinity.BigDouble::op_Implicit
+  IL_0012  stloc.1 
+  IL_0013  ldloca.s 1
+  IL_0015  ldc.i4.1 
+  IL_0016  call BreakInfinity.BigDouble::op_Implicit
+  IL_001B  stloc.2 
+  IL_001C  ldloca.s 2
+  IL_001E  call BigDoubleUtil::Clamp
+  IL_0023  stloc.3 
+  IL_0024  ldloca.s 3
+  IL_0026  call BreakInfinity.BigDouble::op_Multiply
+  IL_002B  stloc.s 4
+  IL_002D  ldloca.s 4
+  IL_002F  call BreakInfinity.BigDouble::op_Addition
+  IL_0034  ret 
+
+// BigDoubleUtil::MakeScientificNotation  0x60048dd  string (ref struct 0x00000040)
+//   maxstack=2 locals=0x1100018f codesize=58
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Abs
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldc.r8 1.7976931348623157e+308
+  IL_0012  call BreakInfinity.BigDouble::op_Implicit
+  IL_0017  stloc.1 
+  IL_0018  ldloca.s 1
+  IL_001A  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_001F  brfalse.s IL_002D
+  IL_0021  ldarg.0 
+  IL_0022  call BigDoubleUtil::Downcast
+  IL_0027  call Calculator::MakeScientificNotation
+  IL_002C  ret 
+  IL_002D  ldarg.0 
+  IL_002E  constrained. BreakInfinity.BigDouble
+  IL_0034  callvirt System.Object::ToString
+  IL_0039  ret 
+
+// BigDoubleUtil::MakeReadableNumber  0x60048de  string (ref struct 0x00000040, ?40, ?2c, bool)
+//   maxstack=6 locals=0x110001eb codesize=84
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Abs
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldc.r8 1.7976931348623157e+308
+  IL_0012  call BreakInfinity.BigDouble::op_Implicit
+  IL_0017  stloc.1 
+  IL_0018  ldloca.s 1
+  IL_001A  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_001F  brfalse.s IL_0047
+  IL_0021  ldarg.0 
+  IL_0022  call BigDoubleUtil::Downcast
+  IL_0027  stloc.2 
+  IL_0028  ldloc.2 
+  IL_0029  ldc.r8 100.0
+  IL_0032  ble.un.s IL_003B
+  IL_0034  ldloc.2 
+  IL_0035  call System.Math::Round
+  IL_003A  stloc.2 
+  IL_003B  ldloc.2 
+  IL_003C  ldarg.1 
+  IL_003D  ldarg.2 
+  IL_003E  ldarg.3 
+  IL_003F  ldc.i4.0 
+  IL_0040  ldc.i4.0 
+  IL_0041  call Calculator::MakeReadableNumber
+  IL_0046  ret 
+  IL_0047  ldarg.0 
+  IL_0048  constrained. BreakInfinity.BigDouble
+  IL_004E  callvirt System.Object::ToString
+  IL_0053  ret 
+
+// BigDoubleUtil::Fractionf  0x60048df  float (float, float)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.1 
+  IL_0001  ldc.r4 0.0
+  IL_0006  bne.un.s IL_000E
+  IL_0008  ldc.r4 0.0
+  IL_000D  ret 
+  IL_000E  ldarg.0 
+  IL_000F  ldarg.1 
+  IL_0010  div 
+  IL_0011  ret 
+
+// BigDoubleUtil::Fractionf  0x60048e0  float (double, double)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BigDoubleUtil::Fractiond
+  IL_0007  conv.r4 
+  IL_0008  ret 
+
+// BigDoubleUtil::MakeDictionary  0x60048e1  ()
+//   maxstack=3 locals=0x11000a58 codesize=50
+  IL_0000  newobj TypeSpec<15128189021e001e01>::.ctor
+  IL_0005  stloc.0 
+  IL_0006  ldarg.0 
+  IL_0007  stloc.1 
+  IL_0008  ldc.i4.0 
+  IL_0009  stloc.2 
+  IL_000A  br.s IL_002A
+  IL_000C  ldloc.1 
+  IL_000D  ldloc.2 
+  IL_000E  ldelem TypeSpec<1511820d021e001e01>
+  IL_0013  stloc.3 
+  IL_0014  ldloc.0 
+  IL_0015  ldloc.3 
+  IL_0016  ldfld TypeSpec<1511820d021e001e01>::Item1
+  IL_001B  ldloc.3 
+  IL_001C  ldfld TypeSpec<1511820d021e001e01>::Item2
+  IL_0021  callvirt TypeSpec<15128189021e001e01>::set_Item
+  IL_0026  ldloc.2 
+  IL_0027  ldc.i4.1 
+  IL_0028  add 
+  IL_0029  stloc.2 
+  IL_002A  ldloc.2 
+  IL_002B  ldloc.1 
+  IL_002C  ldlen 
+  IL_002D  conv.i4 
+  IL_002E  blt.s IL_000C
+  IL_0030  ldloc.0 
+  IL_0031  ret 
+
+// BigDoubleUtil::IsNaN  0x60048e2  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  ret 
+
+// BigDoubleUtil::IsNaN  0x60048e3  bool (double)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call System.Double::IsNaN
+  IL_0006  ret 
+
+// BigDoubleUtil::IsNaN  0x60048e4  bool (float)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call System.Single::IsNaN
+  IL_0006  ret 
+
+// BigDoubleUtil::DivideIfValid  0x60048e5  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BigDoubleUtil::FractionBD
+  IL_0007  ret 
+
+// BigDoubleUtil::CeilingBD  0x60048e6  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Ceiling
+  IL_0006  ret 
+
+// BigDoubleUtil::CeilingI  0x60048e7  int (ref struct 0x00000040)
+//   maxstack=1 locals=0x1100018e codesize=15
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Ceiling
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  call BigDoubleUtil::DowncastInt
+  IL_000E  ret 
+
+// BigDoubleUtil::FormatTimeSeconds  0x60048e8  string (ref struct 0x00000040)
+//   maxstack=1 locals=0x11000a59 codesize=15
+  IL_0000  ldarg.0 
+  IL_0001  call BigTimeSpan::FromSeconds
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  call BigDoubleUtil::FormatSeconds
+  IL_000E  ret 
+
+// BigDoubleUtil::FormatSeconds  0x60048e9  ()
+//   maxstack=2 locals=0x11000a5a codesize=71
+  IL_0000  ldarg.0 
+  IL_0001  call BigTimeSpan::get_TotalHours
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldc.i4.1 
+  IL_000A  call BreakInfinity.BigDouble::op_Implicit
+  IL_000F  stloc.1 
+  IL_0010  ldloca.s 1
+  IL_0012  call BreakInfinity.BigDouble::op_GreaterThanOrEqual
+  IL_0017  brfalse.s IL_002F
+  IL_0019  ldstr "{0:0}:{1:00}:{2:00}"
+  IL_001E  stloc.2 
+  IL_001F  ldarg.0 
+  IL_0020  ldobj BigTimeSpan
+  IL_0025  stloc.3 
+  IL_0026  ldloca.s 3
+  IL_0028  ldloc.2 
+  IL_0029  call BigTimeSpan::FormatThMS
+  IL_002E  ret 
+  IL_002F  ldstr "{1:0}:{2:00}"
+  IL_0034  stloc.s 4
+  IL_0036  ldarg.0 
+  IL_0037  ldobj BigTimeSpan
+  IL_003C  stloc.3 
+  IL_003D  ldloca.s 3
+  IL_003F  ldloc.s 4
+  IL_0041  call BigTimeSpan::FormatThMS
+  IL_0046  ret 
+
+// BigDoubleUtil::FormatBigTimeSpan  0x60048ea  ()
+//   maxstack=5 locals=0x00000000 codesize=69
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.4 
+  IL_0002  newarr System.Object
+  IL_0007  dup 
+  IL_0008  ldc.i4.0 
+  IL_0009  ldarg.1 
+  IL_000A  call BigTimeSpan::get_Days
+  IL_000F  box BreakInfinity.BigDouble
+  IL_0014  stelem.ref 
+  IL_0015  dup 
+  IL_0016  ldc.i4.1 
+  IL_0017  ldarg.1 
+  IL_0018  call BigTimeSpan::get_Hours
+  IL_001D  box System.Int32
+  IL_0022  stelem.ref 
+  IL_0023  dup 
+  IL_0024  ldc.i4.2 
+  IL_0025  ldarg.1 
+  IL_0026  call BigTimeSpan::get_Minutes
+  IL_002B  box System.Int32
+  IL_0030  stelem.ref 
+  IL_0031  dup 
+  IL_0032  ldc.i4.3 
+  IL_0033  ldarg.1 
+  IL_0034  call BigTimeSpan::get_Seconds
+  IL_0039  box System.Int32
+  IL_003E  stelem.ref 
+  IL_003F  call System.String::Format
+  IL_0044  ret 
+
+// BigDoubleUtil::FormatSecondsDHMS  0x60048eb  string (ref struct 0x00000040)
+//   maxstack=2 locals=0x11000a59 codesize=20
+  IL_0000  ldarg.0 
+  IL_0001  call BigTimeSpan::FromSeconds
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldstr "{0}d:{1:D2}h:{2:D2}m:{3:D2}s"
+  IL_000E  call BigTimeSpan::FormatDHMS
+  IL_0013  ret 
+
+// BigDoubleUtil::IntegerSum  0x60048ec  double (int)
+//   maxstack=3 locals=0x11000083 codesize=37
+  IL_0000  ldarg.0 
+  IL_0001  conv.r8 
+  IL_0002  stloc.0 
+  IL_0003  ldloc.0 
+  IL_0004  ldc.r8 1.0
+  IL_000D  add 
+  IL_000E  ldloc.0 
+  IL_000F  ldc.r8 2.0
+  IL_0018  add 
+  IL_0019  mul 
+  IL_001A  ldc.r8 0.5
+  IL_0023  mul 
+  IL_0024  ret 
+
+// BigDoubleUtil::IntegerSum  0x60048ed  double (int, int)
+//   maxstack=3 locals=0x11000083 codesize=18
+  IL_0000  ldarg.1 
+  IL_0001  call BigDoubleUtil::IntegerSum
+  IL_0006  ldarg.0 
+  IL_0007  ldc.i4.1 
+  IL_0008  sub 
+  IL_0009  call BigDoubleUtil::IntegerSum
+  IL_000E  stloc.0 
+  IL_000F  ldloc.0 
+  IL_0010  sub 
+  IL_0011  ret 
+
+// BigDoubleUtil::IntegerSumFromPlusCount  0x60048ee  double (int, int)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldarg.1 
+  IL_0003  add 
+  IL_0004  ldc.i4.1 
+  IL_0005  sub 
+  IL_0006  call BigDoubleUtil::IntegerSum
+  IL_000B  ret 
+
+// BigDoubleUtil::AbsDiff  0x60048ef  long (long, long)
+//   maxstack=8 locals=0x00000000 codesize=21
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call System.Math::Max
+  IL_0007  ldarg.0 
+  IL_0008  ldarg.1 
+  IL_0009  call System.Math::Min
+  IL_000E  sub 
+  IL_000F  call System.Math::Abs
+  IL_0014  ret 
+
+// BigDoubleUtil::AbsDiff  0x60048f0  double (double, double)
+//   maxstack=8 locals=0x00000000 codesize=21
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call System.Math::Max
+  IL_0007  ldarg.0 
+  IL_0008  ldarg.1 
+  IL_0009  call System.Math::Min
+  IL_000E  sub 
+  IL_000F  call System.Math::Abs
+  IL_0014  ret 
+
+// BigDoubleUtil::AbsDiff  0x60048f1  float (float, float)
+//   maxstack=8 locals=0x00000000 codesize=21
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call UnityEngine.Mathf::Max
+  IL_0007  ldarg.0 
+  IL_0008  ldarg.1 
+  IL_0009  call UnityEngine.Mathf::Min
+  IL_000E  sub 
+  IL_000F  call UnityEngine.Mathf::Abs
+  IL_0014  ret 
+
+// BigDoubleUtil::AbsDiff  0x60048f2  struct 0x00000040 (?40, ?2c)
+//   maxstack=3 locals=0x110001e6 codesize=34
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Max
+  IL_0007  stloc.0 
+  IL_0008  ldloca.s 0
+  IL_000A  ldarg.0 
+  IL_000B  ldarg.1 
+  IL_000C  call BreakInfinity.BigDouble::Min
+  IL_0011  stloc.1 
+  IL_0012  ldloca.s 1
+  IL_0014  call BreakInfinity.BigDouble::op_Subtraction
+  IL_0019  stloc.2 
+  IL_001A  ldloca.s 2
+  IL_001C  call BreakInfinity.BigDouble::Abs
+  IL_0021  ret 
+
+// BigDoubleUtil::AbsDiff  0x60048f3  int (int, int)
+//   maxstack=8 locals=0x00000000 codesize=21
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call System.Math::Max
+  IL_0007  ldarg.0 
+  IL_0008  ldarg.1 
+  IL_0009  call System.Math::Min
+  IL_000E  sub 
+  IL_000F  call System.Math::Abs
+  IL_0014  ret 
+
+// BigDoubleUtil::CheckBadScalar  0x60048f4  void (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// BigDoubleUtil::CheckBadScalar  0x60048f5  void (double)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// BigDoubleUtil::CheckNotBadScalar  0x60048f6  void (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// BigDoubleUtil::CheckNotBadScalar  0x60048f7  void (double)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// BigDoubleUtil::IsBadNumber  0x60048f8  bool (double)
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldarg.0 
+  IL_0001  call System.Double::IsNaN
+  IL_0006  brtrue.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  call System.Double::IsInfinity
+  IL_000E  ret 
+  IL_000F  ldc.i4.1 
+  IL_0010  ret 
+
+// BigDoubleUtil::IsBadNumber  0x60048f9  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  call BreakInfinity.BigDouble::IsInfinity
+  IL_000E  ret 
+  IL_000F  ldc.i4.1 
+  IL_0010  ret 
+
+// BigDoubleUtil::IsBadNumber  0x60048fa  bool (ref struct 0x00000075)
+//   maxstack=8 locals=0x00000000 codesize=57
+  IL_0000  ldarg.0 
+  IL_0001  ldfld UnityEngine.Quaternion::x
+  IL_0006  conv.r8 
+  IL_0007  call BigDoubleUtil::IsBadNumber
+  IL_000C  brtrue.s IL_0037
+  IL_000E  ldarg.0 
+  IL_000F  ldfld UnityEngine.Quaternion::y
+  IL_0014  conv.r8 
+  IL_0015  call BigDoubleUtil::IsBadNumber
+  IL_001A  brtrue.s IL_0037
+  IL_001C  ldarg.0 
+  IL_001D  ldfld UnityEngine.Quaternion::z
+  IL_0022  conv.r8 
+  IL_0023  call BigDoubleUtil::IsBadNumber
+  IL_0028  brtrue.s IL_0037
+  IL_002A  ldarg.0 
+  IL_002B  ldfld UnityEngine.Quaternion::w
+  IL_0030  conv.r8 
+  IL_0031  call BigDoubleUtil::IsBadNumber
+  IL_0036  ret 
+  IL_0037  ldc.i4.1 
+  IL_0038  ret 
+
+// BigDoubleUtil::IsBadNumber  0x60048fb  bool (ref struct 0x0000005d)
+//   maxstack=8 locals=0x00000000 codesize=43
+  IL_0000  ldarg.0 
+  IL_0001  ldfld UnityEngine.Vector3::x
+  IL_0006  conv.r8 
+  IL_0007  call BigDoubleUtil::IsBadNumber
+  IL_000C  brtrue.s IL_0029
+  IL_000E  ldarg.0 
+  IL_000F  ldfld UnityEngine.Vector3::y
+  IL_0014  conv.r8 
+  IL_0015  call BigDoubleUtil::IsBadNumber
+  IL_001A  brtrue.s IL_0029
+  IL_001C  ldarg.0 
+  IL_001D  ldfld UnityEngine.Vector3::z
+  IL_0022  conv.r8 
+  IL_0023  call BigDoubleUtil::IsBadNumber
+  IL_0028  ret 
+  IL_0029  ldc.i4.1 
+  IL_002A  ret 
+
+// BigDoubleUtil::AlreadyRanThisFrame  0x60048fc  bool (ref int)
+//   maxstack=3 locals=0x1100000f codesize=15
+  IL_0000  call UnityEngine.Time::get_frameCount
+  IL_0005  stloc.0 
+  IL_0006  ldloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldind.i4 
+  IL_0009  ceq 
+  IL_000B  ldarg.0 
+  IL_000C  ldloc.0 
+  IL_000D  stind.i4 
+  IL_000E  ret 
+
+// BigDoubleUtil::Clamp01f  0x60048fd  float (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  call BigDoubleUtil::Clamp01
+  IL_0006  conv.r4 
+  IL_0007  ret 
+
+// BigDoubleUtil::Clamp01  0x60048fe  double (ref struct 0x00000040)
+//   maxstack=3 locals=0x110001a5 codesize=148
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  ldc.r8 0.0
+  IL_000F  blt.un.s IL_008A
+  IL_0011  ldarg.0 
+  IL_0012  call BreakInfinity.BigDouble::get_Exponent
+  IL_0017  brtrue.s IL_002A
+  IL_0019  ldarg.0 
+  IL_001A  call BreakInfinity.BigDouble::get_Mantissa
+  IL_001F  ldc.r8 1.0
+  IL_0028  bgt.s IL_0034
+  IL_002A  ldarg.0 
+  IL_002B  call BreakInfinity.BigDouble::get_Exponent
+  IL_0030  ldc.i4.1 
+  IL_0031  conv.i8 
+  IL_0032  ble.s IL_003E
+  IL_0034  ldc.r8 1.0
+  IL_003D  ret 
+  IL_003E  ldarg.0 
+  IL_003F  call BreakInfinity.BigDouble::get_Exponent
+  IL_0044  brtrue.s IL_004D
+  IL_0046  ldarg.0 
+  IL_0047  call BreakInfinity.BigDouble::get_Mantissa
+  IL_004C  ret 
+  IL_004D  ldarg.0 
+  IL_004E  ldc.i4.1 
+  IL_004F  call BigDoubleUtil::TryDowncast
+  IL_0054  dup 
+  IL_0055  ldfld TypeSpec<1511820d02020d>::Item1
+  IL_005A  stloc.0 
+  IL_005B  ldfld TypeSpec<1511820d02020d>::Item2
+  IL_0060  stloc.1 
+  IL_0061  ldloc.0 
+  IL_0062  brtrue.s IL_0088
+  IL_0064  ldstr "ASSERTION FAILED: failed to downcast number expected to be in [0,1]. val="
+  IL_0069  ldarg.0 
+  IL_006A  ldstr "G17"
+  IL_006F  call BreakInfinity.BigDouble::ToString
+  IL_0074  call System.String::Concat
+  IL_0079  call UnityEngine.Debug::LogError
+  IL_007E  ldc.r8 1.0
+  IL_0087  ret 
+  IL_0088  ldloc.1 
+  IL_0089  ret 
+  IL_008A  ldc.r8 0.0
+  IL_0093  ret 
+
+// BigDoubleUtil::.cctor  0x60048ff  void ()
+//   maxstack=1 locals=0x00000000 codesize=66
+  IL_0000  ldstr "BigDoubleUtil::Downcasts"
+  IL_0005  newobj Unity.Profiling.ProfilerMarker::.ctor
+  IL_000A  stsfld BigDoubleUtil::downCastMarker
+  IL_000F  ldc.i4.0 
+  IL_0010  stsfld BigDoubleUtil::downCastErrors
+  IL_0015  ldc.i4.0 
+  IL_0016  stsfld BigDoubleUtil::downCastSilenced
+  IL_001B  ldc.r8 1.7976931348623157e+308
+  IL_0024  call BreakInfinity.BigDouble::op_Implicit
+  IL_0029  stsfld BigDoubleUtil::MaxDouble
+  IL_002E  ldc.r8 -1.7976931348623157e+308
+  IL_0037  call BreakInfinity.BigDouble::op_Implicit
+  IL_003C  stsfld BigDoubleUtil::NegMaxDouble
+  IL_0041  ret 
+
+// BreakInfinity.BigDouble::.ctor  0x60067ce  void (this, double, long, bool)
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldarg.3 
+  IL_0001  pop 
+  IL_0002  ldarg.0 
+  IL_0003  ldarg.1 
+  IL_0004  stfld BreakInfinity.BigDouble::mantissa
+  IL_0009  ldarg.0 
+  IL_000A  ldarg.2 
+  IL_000B  stfld BreakInfinity.BigDouble::exponent
+  IL_0010  ret 
+
+// BreakInfinity.BigDouble::IsValidMantissaValue  0x60067cf  bool (double)
+//   maxstack=2 locals=0x00000000 codesize=83
+  IL_0000  ldarg.0 
+  IL_0001  call System.Double::IsNaN
+  IL_0006  brtrue.s IL_0051
+  IL_0008  ldarg.0 
+  IL_0009  call System.Double::IsInfinity
+  IL_000E  brtrue.s IL_0051
+  IL_0010  ldarg.0 
+  IL_0011  ldc.r8 0.0
+  IL_001A  beq.s IL_0051
+  IL_001C  ldc.r8 -10.0
+  IL_0025  ldarg.0 
+  IL_0026  bge.un.s IL_0034
+  IL_0028  ldarg.0 
+  IL_0029  ldc.r8 -1.0
+  IL_0032  ble.s IL_004F
+  IL_0034  ldc.r8 1.0
+  IL_003D  ldarg.0 
+  IL_003E  bgt.un.s IL_004D
+  IL_0040  ldarg.0 
+  IL_0041  ldc.r8 10.0
+  IL_004A  clt 
+  IL_004C  ret 
+  IL_004D  ldc.i4.0 
+  IL_004E  ret 
+  IL_004F  ldc.i4.1 
+  IL_0050  ret 
+  IL_0051  ldc.i4.1 
+  IL_0052  ret 
+
+// BreakInfinity.BigDouble::.ctor  0x60067d0  void (this, double, long)
+//   maxstack=2 locals=0x1100018e codesize=55
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld BreakInfinity.BigDouble::mantissa
+  IL_0007  ldarg.0 
+  IL_0008  ldarg.2 
+  IL_0009  stfld BreakInfinity.BigDouble::exponent
+  IL_000E  ldarg.1 
+  IL_000F  call BreakInfinity.BigDouble::IsValidMantissaValue
+  IL_0014  brtrue.s IL_0036
+  IL_0016  ldarg.1 
+  IL_0017  ldarg.2 
+  IL_0018  call BreakInfinity.BigDouble::Normalize
+  IL_001D  stloc.0 
+  IL_001E  ldarg.0 
+  IL_001F  ldloc.0 
+  IL_0020  ldfld BreakInfinity.BigDouble::mantissa
+  IL_0025  stfld BreakInfinity.BigDouble::mantissa
+  IL_002A  ldarg.0 
+  IL_002B  ldloc.0 
+  IL_002C  ldfld BreakInfinity.BigDouble::exponent
+  IL_0031  stfld BreakInfinity.BigDouble::exponent
+  IL_0036  ret 
+
+// BreakInfinity.BigDouble::.ctor  0x60067d1  void (this, double, long, class 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=22
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld BreakInfinity.BigDouble::mantissa
+  IL_0007  ldarg.0 
+  IL_0008  ldarg.2 
+  IL_0009  stfld BreakInfinity.BigDouble::exponent
+  IL_000E  ldarg.1 
+  IL_000F  call BreakInfinity.BigDouble::IsValidMantissaValue
+  IL_0014  pop 
+  IL_0015  ret 
+
+// BreakInfinity.BigDouble::.ctor  0x60067d2  void (this, ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldfld BreakInfinity.BigDouble::mantissa
+  IL_0007  stfld BreakInfinity.BigDouble::mantissa
+  IL_000C  ldarg.0 
+  IL_000D  ldarg.1 
+  IL_000E  ldfld BreakInfinity.BigDouble::exponent
+  IL_0013  stfld BreakInfinity.BigDouble::exponent
+  IL_0018  ret 
+
+// BreakInfinity.BigDouble::.ctor  0x60067d3  void (this, double)
+//   maxstack=3 locals=0x00000000 codesize=95
+  IL_0000  ldarg.1 
+  IL_0001  call System.Double::IsNaN
+  IL_0006  brfalse.s IL_0014
+  IL_0008  ldarg.0 
+  IL_0009  ldsfld BreakInfinity.BigDouble::NaN
+  IL_000E  stobj BreakInfinity.BigDouble
+  IL_0013  ret 
+  IL_0014  ldarg.1 
+  IL_0015  call System.Double::IsPositiveInfinity
+  IL_001A  brfalse.s IL_0028
+  IL_001C  ldarg.0 
+  IL_001D  ldsfld BreakInfinity.BigDouble::PositiveInfinity
+  IL_0022  stobj BreakInfinity.BigDouble
+  IL_0027  ret 
+  IL_0028  ldarg.1 
+  IL_0029  call System.Double::IsNegativeInfinity
+  IL_002E  brfalse.s IL_003C
+  IL_0030  ldarg.0 
+  IL_0031  ldsfld BreakInfinity.BigDouble::NegativeInfinity
+  IL_0036  stobj BreakInfinity.BigDouble
+  IL_003B  ret 
+  IL_003C  ldarg.1 
+  IL_003D  call BreakInfinity.BigDouble::IsZero
+  IL_0042  brfalse.s IL_0050
+  IL_0044  ldarg.0 
+  IL_0045  ldsfld BreakInfinity.BigDouble::Zero
+  IL_004A  stobj BreakInfinity.BigDouble
+  IL_004F  ret 
+  IL_0050  ldarg.0 
+  IL_0051  ldarg.1 
+  IL_0052  ldc.i4.0 
+  IL_0053  conv.i8 
+  IL_0054  call BreakInfinity.BigDouble::Normalize
+  IL_0059  stobj BreakInfinity.BigDouble
+  IL_005E  ret 
+
+// BreakInfinity.BigDouble::Normalize  0x60067d4  struct 0x00000040 (?40, ?2c)
+//   maxstack=3 locals=0x11000e50 codesize=204
+  IL_0000  ldarg.0 
+  IL_0001  ldc.r8 1.0
+  IL_000A  blt.un.s IL_0018
+  IL_000C  ldarg.0 
+  IL_000D  ldc.r8 10.0
+  IL_0016  blt.s IL_0020
+  IL_0018  ldarg.0 
+  IL_0019  call BreakInfinity.BigDouble::IsFinite
+  IL_001E  brtrue.s IL_002D
+  IL_0020  ldarg.0 
+  IL_0021  ldarg.1 
+  IL_0022  ldsfld BreakInfinity.BigDouble::ArgInternal
+  IL_0027  newobj BreakInfinity.BigDouble::.ctor
+  IL_002C  ret 
+  IL_002D  ldarg.0 
+  IL_002E  call BreakInfinity.BigDouble::IsZero
+  IL_0033  brfalse.s IL_003B
+  IL_0035  ldsfld BreakInfinity.BigDouble::Zero
+  IL_003A  ret 
+  IL_003B  ldarg.0 
+  IL_003C  call System.Math::Abs
+  IL_0041  stloc.1 
+  IL_0042  ldloc.1 
+  IL_0043  ldc.r8 1.0
+  IL_004C  blt.un.s IL_005C
+  IL_004E  ldloc.1 
+  IL_004F  ldc.r8 10.0
+  IL_0058  clt 
+  IL_005A  br.s IL_005D
+  IL_005C  ldc.i4.0 
+  IL_005D  stloc.2 
+  IL_005E  ldloc.2 
+  IL_005F  brtrue.s IL_0079
+  IL_0061  ldloc.1 
+  IL_0062  ldc.r8 10.0
+  IL_006B  blt.un.s IL_0084
+  IL_006D  ldloc.1 
+  IL_006E  ldc.r8 100.0
+  IL_0077  bge.un.s IL_0084
+  IL_0079  ldloc.2 
+  IL_007A  brtrue.s IL_007F
+  IL_007C  ldc.i4.1 
+  IL_007D  br.s IL_0080
+  IL_007F  ldc.i4.0 
+  IL_0080  conv.i8 
+  IL_0081  stloc.0 
+  IL_0082  br.s IL_0091
+  IL_0084  ldloc.1 
+  IL_0085  call System.Math::Log10
+  IL_008A  call System.Math::Floor
+  IL_008F  conv.i8 
+  IL_0090  stloc.0 
+  IL_0091  ldloc.0 
+  IL_0092  ldc.i4 -324
+  IL_0097  conv.i8 
+  IL_0098  bne.un.s IL_00B3
+  IL_009A  ldarg.0 
+  IL_009B  ldc.r8 10.0
+  IL_00A4  mul 
+  IL_00A5  ldc.r8 1e-323
+  IL_00AE  div 
+  IL_00AF  starg.s 0
+  IL_00B1  br.s IL_00BD
+  IL_00B3  ldarg.0 
+  IL_00B4  ldloc.0 
+  IL_00B5  call PowersOf10::Lookup
+  IL_00BA  div 
+  IL_00BB  starg.s 0
+  IL_00BD  ldarg.0 
+  IL_00BE  ldarg.1 
+  IL_00BF  ldloc.0 
+  IL_00C0  add 
+  IL_00C1  ldsfld BreakInfinity.BigDouble::ArgInternal
+  IL_00C6  newobj BreakInfinity.BigDouble::.ctor
+  IL_00CB  ret 
+
+// BreakInfinity.BigDouble::get_Mantissa  0x60067d5  double (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BreakInfinity.BigDouble::mantissa
+  IL_0006  ret 
+
+// BreakInfinity.BigDouble::set_Mantissa  0x60067d6  void (this, double)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld BreakInfinity.BigDouble::mantissa
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::get_Exponent  0x60067d7  long (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BreakInfinity.BigDouble::exponent
+  IL_0006  ret 
+
+// BreakInfinity.BigDouble::set_Exponent  0x60067d8  void (this, long)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld BreakInfinity.BigDouble::exponent
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::IsNaN  0x60067d9  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call System.Double::IsNaN
+  IL_000B  ret 
+
+// BreakInfinity.BigDouble::IsPositiveInfinity  0x60067da  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call System.Double::IsPositiveInfinity
+  IL_000B  ret 
+
+// BreakInfinity.BigDouble::IsNegativeInfinity  0x60067db  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call System.Double::IsNegativeInfinity
+  IL_000B  ret 
+
+// BreakInfinity.BigDouble::IsInfinity  0x60067dc  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call System.Double::IsInfinity
+  IL_000B  ret 
+
+// BreakInfinity.BigDouble::Parse  0x60067dd  struct 0x00000040 (?40, ?2c)
+//   maxstack=3 locals=0x1100001a codesize=40
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::ParseAdvanced
+  IL_0007  dup 
+  IL_0008  ldfld TypeSpec<1511820d020211c000402c>::Item1
+  IL_000D  stloc.0 
+  IL_000E  ldfld TypeSpec<1511820d020211c000402c>::Item2
+  IL_0013  ldloc.0 
+  IL_0014  brtrue.s IL_0027
+  IL_0016  ldstr "Invalid argument: "
+  IL_001B  ldarg.0 
+  IL_001C  call System.String::Concat
+  IL_0021  newobj System.Exception::.ctor
+  IL_0026  throw 
+  IL_0027  ret 
+
+// BreakInfinity.BigDouble::ParseAdvanced  0x60067de  0x00000682<bool, struct 0x00000040> (?40, ?2c)
+//   maxstack=3 locals=0x11000e51 codesize=150
+  IL_0000  ldarg.1 
+  IL_0001  brtrue.s IL_000A
+  IL_0003  ldsfld BreakInfinity.BigDouble::USACulture
+  IL_0008  starg.s 1
+  IL_000A  ldarg.0 
+  IL_000B  callvirt System.String::ToLower
+  IL_0010  stloc.0 
+  IL_0011  ldloc.0 
+  IL_0012  ldc.i4.s 0x65 (101)
+  IL_0014  callvirt System.String::IndexOf
+  IL_0019  ldc.i4.m1 
+  IL_001A  beq.s IL_004E
+  IL_001C  ldloc.0 
+  IL_001D  ldc.i4.s 0x65 (101)
+  IL_001F  ldc.i4.0 
+  IL_0020  callvirt System.String::Split
+  IL_0025  dup 
+  IL_0026  ldc.i4.0 
+  IL_0027  ldelem.ref 
+  IL_0028  ldsfld BreakInfinity.BigDouble::defaultCulture
+  IL_002D  call System.Double::Parse
+  IL_0032  stloc.2 
+  IL_0033  ldc.i4.1 
+  IL_0034  ldelem.ref 
+  IL_0035  ldsfld BreakInfinity.BigDouble::defaultCulture
+  IL_003A  call System.Int64::Parse
+  IL_003F  stloc.3 
+  IL_0040  ldc.i4.1 
+  IL_0041  ldloc.2 
+  IL_0042  ldloc.3 
+  IL_0043  call BreakInfinity.BigDouble::Normalize
+  IL_0048  newobj TypeSpec<1511820d020211c000402c>::.ctor
+  IL_004D  ret 
+  IL_004E  ldarg.0 
+  IL_004F  ldstr "NaN"
+  IL_0054  call System.String::op_Equality
+  IL_0059  brfalse.s IL_0067
+  IL_005B  ldc.i4.1 
+  IL_005C  ldsfld BreakInfinity.BigDouble::NaN
+  IL_0061  newobj TypeSpec<1511820d020211c000402c>::.ctor
+  IL_0066  ret 
+  IL_0067  ldloca.s 1
+  IL_0069  ldarg.0 
+  IL_006A  ldsfld BreakInfinity.BigDouble::defaultCulture
+  IL_006F  call System.Double::Parse
+  IL_0074  call BreakInfinity.BigDouble::.ctor
+  IL_0079  ldloca.s 1
+  IL_007B  call BreakInfinity.BigDouble::IsNaN
+  IL_0080  brfalse.s IL_008E
+  IL_0082  ldc.i4.0 
+  IL_0083  ldsfld BreakInfinity.BigDouble::Zero
+  IL_0088  newobj TypeSpec<1511820d020211c000402c>::.ctor
+  IL_008D  ret 
+  IL_008E  ldc.i4.1 
+  IL_008F  ldloc.1 
+  IL_0090  newobj TypeSpec<1511820d020211c000402c>::.ctor
+  IL_0095  ret 
+
+// BreakInfinity.BigDouble::BigDoubleToDouble__OnlyCallFromBigDoubleUtil  0x60067df  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.1 
+  IL_0002  call BreakInfinity.BigDouble::ToDoubleImpl
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::BigDoubleToFloat__OnlyCallFromBigDoubleUtil  0x60067e0  float (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::ToFloat
+  IL_0006  ret 
+
+// BreakInfinity.BigDouble::BigDoubleToInt__OnlyCallFromBigDoubleUtil  0x60067e1  int (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::ToInt
+  IL_0006  ret 
+
+// BreakInfinity.BigDouble::ToDoubleImpl  0x60067e2  double (this, bool)
+//   maxstack=2 locals=0x1100033a codesize=216
+  IL_0000  ldarg.1 
+  IL_0001  brtrue.s IL_0015
+  IL_0003  ldarg.0 
+  IL_0004  call BreakInfinity.BigDouble::IsNaN
+  IL_0009  brfalse.s IL_0015
+  IL_000B  ldc.r8 nan
+  IL_0014  ret 
+  IL_0015  ldarg.0 
+  IL_0016  call BreakInfinity.BigDouble::get_Exponent
+  IL_001B  ldc.i4 308
+  IL_0020  conv.i8 
+  IL_0021  ble.s IL_0048
+  IL_0023  ldarg.0 
+  IL_0024  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0029  ldc.r8 0.0
+  IL_0032  bgt.s IL_003E
+  IL_0034  ldc.r8 -inf
+  IL_003D  ret 
+  IL_003E  ldc.r8 inf
+  IL_0047  ret 
+  IL_0048  ldarg.0 
+  IL_0049  call BreakInfinity.BigDouble::get_Exponent
+  IL_004E  ldc.i4 -324
+  IL_0053  conv.i8 
+  IL_0054  bge.s IL_0060
+  IL_0056  ldc.r8 0.0
+  IL_005F  ret 
+  IL_0060  ldarg.0 
+  IL_0061  call BreakInfinity.BigDouble::get_Exponent
+  IL_0066  ldc.i4 -324
+  IL_006B  conv.i8 
+  IL_006C  bne.un.s IL_0093
+  IL_006E  ldarg.0 
+  IL_006F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0074  ldc.r8 0.0
+  IL_007D  bgt.s IL_0089
+  IL_007F  ldc.r8 -5e-324
+  IL_0088  ret 
+  IL_0089  ldc.r8 5e-324
+  IL_0092  ret 
+  IL_0093  ldarg.0 
+  IL_0094  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0099  ldarg.0 
+  IL_009A  call BreakInfinity.BigDouble::get_Exponent
+  IL_009F  call PowersOf10::Lookup
+  IL_00A4  mul 
+  IL_00A5  stloc.0 
+  IL_00A6  ldloc.0 
+  IL_00A7  call BreakInfinity.BigDouble::IsFinite
+  IL_00AC  brfalse.s IL_00B8
+  IL_00AE  ldarg.0 
+  IL_00AF  call BreakInfinity.BigDouble::get_Exponent
+  IL_00B4  ldc.i4.0 
+  IL_00B5  conv.i8 
+  IL_00B6  bge.s IL_00BA
+  IL_00B8  ldloc.0 
+  IL_00B9  ret 
+  IL_00BA  ldloc.0 
+  IL_00BB  call System.Math::Round
+  IL_00C0  stloc.1 
+  IL_00C1  ldloc.1 
+  IL_00C2  ldloc.0 
+  IL_00C3  sub 
+  IL_00C4  call System.Math::Abs
+  IL_00C9  ldc.r8 1e-10
+  IL_00D2  bge.un.s IL_00D6
+  IL_00D4  ldloc.1 
+  IL_00D5  ret 
+  IL_00D6  ldloc.0 
+  IL_00D7  ret 
+
+// BreakInfinity.BigDouble::ToString  0x60067e3  ()
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  ldarg.1 
+  IL_0003  call BigNumber::FormatBigDouble
+  IL_0008  ret 
+
+// BreakInfinity.BigDouble::ToString  0x60067e4  string (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  ldnull 
+  IL_0003  call BigNumber::FormatBigDouble
+  IL_0008  ret 
+
+// BreakInfinity.BigDouble::ToString  0x60067e5  string (this, string)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldnull 
+  IL_0003  call BigNumber::FormatBigDouble
+  IL_0008  ret 
+
+// BreakInfinity.BigDouble::ToString  0x60067e6  string (this, string, class 0x0000001d)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.2 
+  IL_0003  call BigNumber::FormatBigDouble
+  IL_0008  ret 
+
+// BreakInfinity.BigDouble::Abs  0x60067e7  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call System.Math::Abs
+  IL_000B  ldarg.0 
+  IL_000C  call BreakInfinity.BigDouble::get_Exponent
+  IL_0011  ldsfld BreakInfinity.BigDouble::ArgInternal
+  IL_0016  newobj BreakInfinity.BigDouble::.ctor
+  IL_001B  ret 
+
+// BreakInfinity.BigDouble::Negate  0x60067e8  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  neg 
+  IL_0007  ldarg.0 
+  IL_0008  call BreakInfinity.BigDouble::get_Exponent
+  IL_000D  ldsfld BreakInfinity.BigDouble::ArgInternal
+  IL_0012  newobj BreakInfinity.BigDouble::.ctor
+  IL_0017  ret 
+
+// BreakInfinity.BigDouble::Sign  0x60067e9  int (ref struct 0x00000040)
+//   maxstack=1 locals=0x1100000f codesize=21
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call System.Math::Sign
+  IL_000B  stloc.0 
+  IL_000C  leave.s IL_0013
+  IL_000E  pop 
+  IL_000F  ldc.i4.0 
+  IL_0010  stloc.0 
+  IL_0011  leave.s IL_0013
+  IL_0013  ldloc.0 
+  IL_0014  ret 
+
+// BreakInfinity.BigDouble::Round  0x60067ea  struct 0x00000040 (?40, ?2c)
+//   maxstack=3 locals=0x1100018e codesize=72
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.0 
+  IL_0002  bge.s IL_001D
+  IL_0004  ldstr "BigDouble::Round(BigDouble, int): numDigits < 0: "
+  IL_0009  ldarga.s 1
+  IL_000B  call System.Int32::ToString
+  IL_0010  call System.String::Concat
+  IL_0015  call UnityEngine.Debug::LogError
+  IL_001A  ldc.i4.0 
+  IL_001B  starg.s 1
+  IL_001D  ldarg.0 
+  IL_001E  ldobj BreakInfinity.BigDouble
+  IL_0023  stloc.0 
+  IL_0024  ldloca.s 0
+  IL_0026  ldflda BreakInfinity.BigDouble::exponent
+  IL_002B  dup 
+  IL_002C  ldind.i8 
+  IL_002D  ldarg.1 
+  IL_002E  conv.i8 
+  IL_002F  add 
+  IL_0030  stind.i8 
+  IL_0031  ldloca.s 0
+  IL_0033  call BreakInfinity.BigDouble::Round
+  IL_0038  stloc.0 
+  IL_0039  ldloca.s 0
+  IL_003B  ldflda BreakInfinity.BigDouble::exponent
+  IL_0040  dup 
+  IL_0041  ldind.i8 
+  IL_0042  ldarg.1 
+  IL_0043  conv.i8 
+  IL_0044  sub 
+  IL_0045  stind.i8 
+  IL_0046  ldloc.0 
+  IL_0047  ret 
+
+// BreakInfinity.BigDouble::Round  0x60067eb  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x00000000 codesize=66
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brfalse.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  ldobj BreakInfinity.BigDouble
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  call BreakInfinity.BigDouble::get_Exponent
+  IL_0015  ldc.i4.m1 
+  IL_0016  conv.i8 
+  IL_0017  bge.s IL_001F
+  IL_0019  ldsfld BreakInfinity.BigDouble::Zero
+  IL_001E  ret 
+  IL_001F  ldarg.0 
+  IL_0020  call BreakInfinity.BigDouble::get_Exponent
+  IL_0025  ldc.i4.s 0x0b (11)
+  IL_0027  conv.i8 
+  IL_0028  bge.s IL_003B
+  IL_002A  ldarg.0 
+  IL_002B  call BreakInfinity.BigDouble::ToDouble
+  IL_0030  call System.Math::Round
+  IL_0035  newobj BreakInfinity.BigDouble::.ctor
+  IL_003A  ret 
+  IL_003B  ldarg.0 
+  IL_003C  ldobj BreakInfinity.BigDouble
+  IL_0041  ret 
+
+// BreakInfinity.BigDouble::RoundMantissa  0x60067ec  struct 0x00000040 (?40, ?2c)
+//   maxstack=3 locals=0x00000000 codesize=74
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brfalse.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  ldobj BreakInfinity.BigDouble
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  call BreakInfinity.BigDouble::get_Exponent
+  IL_0015  ldc.i4.m1 
+  IL_0016  conv.i8 
+  IL_0017  bge.s IL_001F
+  IL_0019  ldsfld BreakInfinity.BigDouble::Zero
+  IL_001E  ret 
+  IL_001F  ldarg.0 
+  IL_0020  call BreakInfinity.BigDouble::get_Exponent
+  IL_0025  ldarg.1 
+  IL_0026  ldc.i4.3 
+  IL_0027  add 
+  IL_0028  conv.i8 
+  IL_0029  blt.s IL_0043
+  IL_002B  ldarg.0 
+  IL_002C  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0031  ldarg.1 
+  IL_0032  call System.Math::Round
+  IL_0037  ldarg.0 
+  IL_0038  call BreakInfinity.BigDouble::get_Exponent
+  IL_003D  newobj BreakInfinity.BigDouble::.ctor
+  IL_0042  ret 
+  IL_0043  ldarg.0 
+  IL_0044  ldobj BreakInfinity.BigDouble
+  IL_0049  ret 
+
+// BreakInfinity.BigDouble::Floor  0x60067ed  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x00000000 codesize=91
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brfalse.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  ldobj BreakInfinity.BigDouble
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  call BreakInfinity.BigDouble::get_Exponent
+  IL_0015  ldc.i4.m1 
+  IL_0016  conv.i8 
+  IL_0017  bge.s IL_0038
+  IL_0019  ldarg.0 
+  IL_001A  call BreakInfinity.BigDouble::get_Mantissa
+  IL_001F  call System.Math::Sign
+  IL_0024  ldc.i4.0 
+  IL_0025  bge.s IL_0032
+  IL_0027  ldsflda BreakInfinity.BigDouble::One
+  IL_002C  call BreakInfinity.BigDouble::op_UnaryNegation
+  IL_0031  ret 
+  IL_0032  ldsfld BreakInfinity.BigDouble::Zero
+  IL_0037  ret 
+  IL_0038  ldarg.0 
+  IL_0039  call BreakInfinity.BigDouble::get_Exponent
+  IL_003E  ldc.i4.s 0x0b (11)
+  IL_0040  conv.i8 
+  IL_0041  bge.s IL_0054
+  IL_0043  ldarg.0 
+  IL_0044  call BreakInfinity.BigDouble::ToDouble
+  IL_0049  call System.Math::Floor
+  IL_004E  newobj BreakInfinity.BigDouble::.ctor
+  IL_0053  ret 
+  IL_0054  ldarg.0 
+  IL_0055  ldobj BreakInfinity.BigDouble
+  IL_005A  ret 
+
+// BreakInfinity.BigDouble::Ceiling  0x60067ee  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x00000000 codesize=86
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brfalse.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  ldobj BreakInfinity.BigDouble
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  call BreakInfinity.BigDouble::get_Exponent
+  IL_0015  ldc.i4.m1 
+  IL_0016  conv.i8 
+  IL_0017  bge.s IL_0033
+  IL_0019  ldarg.0 
+  IL_001A  call BreakInfinity.BigDouble::get_Mantissa
+  IL_001F  call System.Math::Sign
+  IL_0024  ldc.i4.0 
+  IL_0025  bgt.s IL_002D
+  IL_0027  ldsfld BreakInfinity.BigDouble::Zero
+  IL_002C  ret 
+  IL_002D  ldsfld BreakInfinity.BigDouble::One
+  IL_0032  ret 
+  IL_0033  ldarg.0 
+  IL_0034  call BreakInfinity.BigDouble::get_Exponent
+  IL_0039  ldc.i4.s 0x0b (11)
+  IL_003B  conv.i8 
+  IL_003C  bge.s IL_004F
+  IL_003E  ldarg.0 
+  IL_003F  call BreakInfinity.BigDouble::ToDouble
+  IL_0044  call System.Math::Ceiling
+  IL_0049  newobj BreakInfinity.BigDouble::.ctor
+  IL_004E  ret 
+  IL_004F  ldarg.0 
+  IL_0050  ldobj BreakInfinity.BigDouble
+  IL_0055  ret 
+
+// BreakInfinity.BigDouble::Truncate  0x60067ef  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x00000000 codesize=66
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brfalse.s IL_000F
+  IL_0008  ldarg.0 
+  IL_0009  ldobj BreakInfinity.BigDouble
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  call BreakInfinity.BigDouble::get_Exponent
+  IL_0015  ldc.i4.0 
+  IL_0016  conv.i8 
+  IL_0017  bge.s IL_001F
+  IL_0019  ldsfld BreakInfinity.BigDouble::Zero
+  IL_001E  ret 
+  IL_001F  ldarg.0 
+  IL_0020  call BreakInfinity.BigDouble::get_Exponent
+  IL_0025  ldc.i4.s 0x0b (11)
+  IL_0027  conv.i8 
+  IL_0028  bge.s IL_003B
+  IL_002A  ldarg.0 
+  IL_002B  call BreakInfinity.BigDouble::ToDouble
+  IL_0030  call System.Math::Truncate
+  IL_0035  newobj BreakInfinity.BigDouble::.ctor
+  IL_003A  ret 
+  IL_003B  ldarg.0 
+  IL_003C  ldobj BreakInfinity.BigDouble
+  IL_0041  ret 
+
+// BreakInfinity.BigDouble::Add  0x60067f0  struct 0x00000040 (?40, ?2c)
+//   maxstack=4 locals=0x1100018f codesize=235
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call BreakInfinity.BigDouble::IsZero
+  IL_000B  brfalse.s IL_0014
+  IL_000D  ldarg.1 
+  IL_000E  ldobj BreakInfinity.BigDouble
+  IL_0013  ret 
+  IL_0014  ldarg.1 
+  IL_0015  call BreakInfinity.BigDouble::get_Mantissa
+  IL_001A  call BreakInfinity.BigDouble::IsZero
+  IL_001F  brfalse.s IL_0028
+  IL_0021  ldarg.0 
+  IL_0022  ldobj BreakInfinity.BigDouble
+  IL_0027  ret 
+  IL_0028  ldarg.0 
+  IL_0029  call BreakInfinity.BigDouble::IsNaN
+  IL_002E  brtrue.s IL_0048
+  IL_0030  ldarg.1 
+  IL_0031  call BreakInfinity.BigDouble::IsNaN
+  IL_0036  brtrue.s IL_0048
+  IL_0038  ldarg.0 
+  IL_0039  call BreakInfinity.BigDouble::IsInfinity
+  IL_003E  brtrue.s IL_0048
+  IL_0040  ldarg.1 
+  IL_0041  call BreakInfinity.BigDouble::IsInfinity
+  IL_0046  brfalse.s IL_005B
+  IL_0048  ldarg.0 
+  IL_0049  call BreakInfinity.BigDouble::get_Mantissa
+  IL_004E  ldarg.1 
+  IL_004F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0054  add 
+  IL_0055  call BreakInfinity.BigDouble::op_Implicit
+  IL_005A  ret 
+  IL_005B  ldarg.0 
+  IL_005C  call BreakInfinity.BigDouble::get_Exponent
+  IL_0061  ldarg.1 
+  IL_0062  call BreakInfinity.BigDouble::get_Exponent
+  IL_0067  blt.s IL_0079
+  IL_0069  ldarg.0 
+  IL_006A  ldobj BreakInfinity.BigDouble
+  IL_006F  stloc.0 
+  IL_0070  ldarg.1 
+  IL_0071  ldobj BreakInfinity.BigDouble
+  IL_0076  stloc.1 
+  IL_0077  br.s IL_0087
+  IL_0079  ldarg.1 
+  IL_007A  ldobj BreakInfinity.BigDouble
+  IL_007F  stloc.0 
+  IL_0080  ldarg.0 
+  IL_0081  ldobj BreakInfinity.BigDouble
+  IL_0086  stloc.1 
+  IL_0087  ldloca.s 0
+  IL_0089  call BreakInfinity.BigDouble::get_Exponent
+  IL_008E  ldloca.s 1
+  IL_0090  call BreakInfinity.BigDouble::get_Exponent
+  IL_0095  sub 
+  IL_0096  ldc.i4.s 0x0b (11)
+  IL_0098  conv.i8 
+  IL_0099  ble.s IL_009D
+  IL_009B  ldloc.0 
+  IL_009C  ret 
+  IL_009D  ldc.r8 100000000000000.0
+  IL_00A6  ldloca.s 0
+  IL_00A8  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00AD  mul 
+  IL_00AE  ldc.r8 100000000000000.0
+  IL_00B7  ldloca.s 1
+  IL_00B9  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00BE  mul 
+  IL_00BF  ldloca.s 1
+  IL_00C1  call BreakInfinity.BigDouble::get_Exponent
+  IL_00C6  ldloca.s 0
+  IL_00C8  call BreakInfinity.BigDouble::get_Exponent
+  IL_00CD  sub 
+  IL_00CE  call PowersOf10::Lookup
+  IL_00D3  mul 
+  IL_00D4  add 
+  IL_00D5  call System.Math::Round
+  IL_00DA  ldloca.s 0
+  IL_00DC  call BreakInfinity.BigDouble::get_Exponent
+  IL_00E1  ldc.i4.s 0x0e (14)
+  IL_00E3  conv.i8 
+  IL_00E4  sub 
+  IL_00E5  call BreakInfinity.BigDouble::Normalize
+  IL_00EA  ret 
+
+// BreakInfinity.BigDouble::Subtract  0x60067f1  struct 0x00000040 (?40, ?2c)
+//   maxstack=2 locals=0x1100018e codesize=16
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::op_UnaryNegation
+  IL_0007  stloc.0 
+  IL_0008  ldloca.s 0
+  IL_000A  call BreakInfinity.BigDouble::op_Addition
+  IL_000F  ret 
+
+// BreakInfinity.BigDouble::Multiply  0x60067f2  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=32
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  ldarg.1 
+  IL_0007  call BreakInfinity.BigDouble::get_Mantissa
+  IL_000C  mul 
+  IL_000D  ldarg.0 
+  IL_000E  call BreakInfinity.BigDouble::get_Exponent
+  IL_0013  ldarg.1 
+  IL_0014  call BreakInfinity.BigDouble::get_Exponent
+  IL_0019  add 
+  IL_001A  call BreakInfinity.BigDouble::Normalize
+  IL_001F  ret 
+
+// BreakInfinity.BigDouble::Divide  0x60067f3  struct 0x00000040 (?40, ?2c)
+//   maxstack=2 locals=0x1100018e codesize=16
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Reciprocate
+  IL_0007  stloc.0 
+  IL_0008  ldloca.s 0
+  IL_000A  call BreakInfinity.BigDouble::op_Multiply
+  IL_000F  ret 
+
+// BreakInfinity.BigDouble::Reciprocate  0x60067f4  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=29
+  IL_0000  ldc.r8 1.0
+  IL_0009  ldarg.0 
+  IL_000A  call BreakInfinity.BigDouble::get_Mantissa
+  IL_000F  div 
+  IL_0010  ldarg.0 
+  IL_0011  call BreakInfinity.BigDouble::get_Exponent
+  IL_0016  neg 
+  IL_0017  call BreakInfinity.BigDouble::Normalize
+  IL_001C  ret 
+
+// BreakInfinity.BigDouble::op_Implicit  0x60067f5  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  newobj BreakInfinity.BigDouble::.ctor
+  IL_0006  ret 
+
+// BreakInfinity.BigDouble::op_Implicit  0x60067f6  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  conv.r8 
+  IL_0002  newobj BreakInfinity.BigDouble::.ctor
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::op_Implicit  0x60067f7  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  conv.r8 
+  IL_0002  newobj BreakInfinity.BigDouble::.ctor
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::op_Implicit  0x60067f8  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  conv.r8 
+  IL_0002  newobj BreakInfinity.BigDouble::.ctor
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::ToInt  0x60067f9  int (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldarg.0 
+  IL_0001  ldsflda BreakInfinity.BigDouble::MaxInt
+  IL_0006  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_000B  brfalse.s IL_0013
+  IL_000D  ldc.i4 2147483647
+  IL_0012  ret 
+  IL_0013  ldarg.0 
+  IL_0014  ldc.i4.0 
+  IL_0015  call BreakInfinity.BigDouble::ToDoubleImpl
+  IL_001A  conv.i4 
+  IL_001B  ret 
+
+// BreakInfinity.BigDouble::ToFloat  0x60067fa  float (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldarg.0 
+  IL_0001  ldsflda BreakInfinity.BigDouble::MaxFloat
+  IL_0006  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_000B  brfalse.s IL_0013
+  IL_000D  ldc.r4 3.4028234663852886e+38
+  IL_0012  ret 
+  IL_0013  ldarg.0 
+  IL_0014  ldc.i4.0 
+  IL_0015  call BreakInfinity.BigDouble::ToDoubleImpl
+  IL_001A  conv.r4 
+  IL_001B  ret 
+
+// BreakInfinity.BigDouble::ToDouble  0x60067fb  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldarg.0 
+  IL_0001  ldsflda BreakInfinity.BigDouble::MaxDouble
+  IL_0006  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_000B  brfalse.s IL_0017
+  IL_000D  ldc.r8 1.7976931348623157e+308
+  IL_0016  ret 
+  IL_0017  ldarg.0 
+  IL_0018  ldc.i4.0 
+  IL_0019  call BreakInfinity.BigDouble::ToDoubleImpl
+  IL_001E  ret 
+
+// BreakInfinity.BigDouble::op_UnaryNegation  0x60067fc  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Negate
+  IL_0006  ret 
+
+// BreakInfinity.BigDouble::op_Addition  0x60067fd  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Add
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::op_Subtraction  0x60067fe  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Subtract
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::op_Multiply  0x60067ff  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Multiply
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::op_Division  0x6006800  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Divide
+  IL_0007  ret 
+
+// BreakInfinity.BigDouble::op_Increment  0x6006801  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x1100018e codesize=17
+  IL_0000  ldarga.s 0
+  IL_0002  ldc.i4.1 
+  IL_0003  call BreakInfinity.BigDouble::op_Implicit
+  IL_0008  stloc.0 
+  IL_0009  ldloca.s 0
+  IL_000B  call BreakInfinity.BigDoubleExtensions::Add
+  IL_0010  ret 
+
+// BreakInfinity.BigDouble::op_Decrement  0x6006802  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x1100018e codesize=17
+  IL_0000  ldarga.s 0
+  IL_0002  ldc.i4.1 
+  IL_0003  call BreakInfinity.BigDouble::op_Implicit
+  IL_0008  stloc.0 
+  IL_0009  ldloca.s 0
+  IL_000B  call BreakInfinity.BigDoubleExtensions::Subtract
+  IL_0010  ret 
+
+// BreakInfinity.BigDouble::CompareTo  0x6006803  int (this, object)
+//   maxstack=8 locals=0x00000000 codesize=37
+  IL_0000  ldarg.1 
+  IL_0001  brtrue.s IL_0005
+  IL_0003  ldc.i4.1 
+  IL_0004  ret 
+  IL_0005  ldarg.1 
+  IL_0006  isinst BreakInfinity.BigDouble
+  IL_000B  brfalse.s IL_001A
+  IL_000D  ldarg.0 
+  IL_000E  ldarg.1 
+  IL_000F  unbox.any BreakInfinity.BigDouble
+  IL_0014  call BreakInfinity.BigDouble::CompareTo
+  IL_0019  ret 
+  IL_001A  ldstr "The parameter must be a BigDouble."
+  IL_001F  newobj System.ArgumentException::.ctor
+  IL_0024  throw 
+
+// BreakInfinity.BigDouble::CompareTo  0x6006804  int (this, struct 0x00000040)
+//   maxstack=2 locals=0x11000e52 codesize=226
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  call BreakInfinity.BigDouble::IsZero
+  IL_000B  brtrue.s IL_003D
+  IL_000D  ldarga.s 1
+  IL_000F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0014  call BreakInfinity.BigDouble::IsZero
+  IL_0019  brtrue.s IL_003D
+  IL_001B  ldarg.0 
+  IL_001C  call BreakInfinity.BigDouble::IsNaN
+  IL_0021  brtrue.s IL_003D
+  IL_0023  ldarga.s 1
+  IL_0025  call BreakInfinity.BigDouble::IsNaN
+  IL_002A  brtrue.s IL_003D
+  IL_002C  ldarg.0 
+  IL_002D  call BreakInfinity.BigDouble::IsInfinity
+  IL_0032  brtrue.s IL_003D
+  IL_0034  ldarga.s 1
+  IL_0036  call BreakInfinity.BigDouble::IsInfinity
+  IL_003B  brfalse.s IL_0053
+  IL_003D  ldarg.0 
+  IL_003E  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0043  stloc.1 
+  IL_0044  ldloca.s 1
+  IL_0046  ldarga.s 1
+  IL_0048  call BreakInfinity.BigDouble::get_Mantissa
+  IL_004D  call System.Double::CompareTo
+  IL_0052  ret 
+  IL_0053  ldarg.0 
+  IL_0054  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0059  ldc.r8 0.0
+  IL_0062  ble.un.s IL_0078
+  IL_0064  ldarga.s 1
+  IL_0066  call BreakInfinity.BigDouble::get_Mantissa
+  IL_006B  ldc.r8 0.0
+  IL_0074  bge.un.s IL_0078
+  IL_0076  ldc.i4.1 
+  IL_0077  ret 
+  IL_0078  ldarg.0 
+  IL_0079  call BreakInfinity.BigDouble::get_Mantissa
+  IL_007E  ldc.r8 0.0
+  IL_0087  bge.un.s IL_009D
+  IL_0089  ldarga.s 1
+  IL_008B  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0090  ldc.r8 0.0
+  IL_0099  ble.un.s IL_009D
+  IL_009B  ldc.i4.m1 
+  IL_009C  ret 
+  IL_009D  ldarg.0 
+  IL_009E  call BreakInfinity.BigDouble::get_Exponent
+  IL_00A3  stloc.2 
+  IL_00A4  ldloca.s 2
+  IL_00A6  ldarga.s 1
+  IL_00A8  call BreakInfinity.BigDouble::get_Exponent
+  IL_00AD  call System.Int64::CompareTo
+  IL_00B2  stloc.0 
+  IL_00B3  ldloc.0 
+  IL_00B4  brtrue.s IL_00CC
+  IL_00B6  ldarg.0 
+  IL_00B7  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00BC  stloc.1 
+  IL_00BD  ldloca.s 1
+  IL_00BF  ldarga.s 1
+  IL_00C1  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00C6  call System.Double::CompareTo
+  IL_00CB  ret 
+  IL_00CC  ldarg.0 
+  IL_00CD  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00D2  ldc.r8 0.0
+  IL_00DB  bgt.s IL_00E0
+  IL_00DD  ldloc.0 
+  IL_00DE  neg 
+  IL_00DF  ret 
+  IL_00E0  ldloc.0 
+  IL_00E1  ret 
+
+// BreakInfinity.BigDouble::Equals  0x6006805  bool (this, object)
+//   maxstack=8 locals=0x00000000 codesize=23
+  IL_0000  ldarg.1 
+  IL_0001  isinst BreakInfinity.BigDouble
+  IL_0006  brfalse.s IL_0015
+  IL_0008  ldarg.0 
+  IL_0009  ldarg.1 
+  IL_000A  unbox.any BreakInfinity.BigDouble
+  IL_000F  call BreakInfinity.BigDouble::Equals
+  IL_0014  ret 
+  IL_0015  ldc.i4.0 
+  IL_0016  ret 
+
+// BreakInfinity.BigDouble::GetHashCode  0x6006806  int (this)
+//   maxstack=2 locals=0x110001dc codesize=36
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  call System.Double::GetHashCode
+  IL_000E  ldc.i4 397
+  IL_0013  mul 
+  IL_0014  ldarg.0 
+  IL_0015  call BreakInfinity.BigDouble::get_Exponent
+  IL_001A  stloc.1 
+  IL_001B  ldloca.s 1
+  IL_001D  call System.Int64::GetHashCode
+  IL_0022  xor 
+  IL_0023  ret 
+
+// BreakInfinity.BigDouble::Equals  0x6006807  bool (this, struct 0x00000040)
+//   maxstack=2 locals=0x00000000 codesize=67
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0041
+  IL_0008  ldarga.s 1
+  IL_000A  call BreakInfinity.BigDouble::IsNaN
+  IL_000F  brtrue.s IL_0041
+  IL_0011  ldarg.0 
+  IL_0012  ldarga.s 1
+  IL_0014  call BreakInfinity.BigDouble::AreSameInfinity
+  IL_0019  brtrue.s IL_003F
+  IL_001B  ldarg.0 
+  IL_001C  call BreakInfinity.BigDouble::get_Exponent
+  IL_0021  ldarga.s 1
+  IL_0023  call BreakInfinity.BigDouble::get_Exponent
+  IL_0028  bne.un.s IL_003D
+  IL_002A  ldarg.0 
+  IL_002B  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0030  ldarga.s 1
+  IL_0032  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0037  call BreakInfinity.BigDouble::AreEqual
+  IL_003C  ret 
+  IL_003D  ldc.i4.0 
+  IL_003E  ret 
+  IL_003F  ldc.i4.1 
+  IL_0040  ret 
+  IL_0041  ldc.i4.0 
+  IL_0042  ret 
+
+// BreakInfinity.BigDouble::Equals  0x6006808  bool (this, ref struct 0x00000040, ?40)
+//   maxstack=3 locals=0x11000e53 codesize=99
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0061
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brtrue.s IL_0061
+  IL_0010  ldarg.0 
+  IL_0011  ldarg.1 
+  IL_0012  call BreakInfinity.BigDouble::AreSameInfinity
+  IL_0017  brtrue.s IL_005F
+  IL_0019  ldarg.0 
+  IL_001A  ldarg.1 
+  IL_001B  call BreakInfinity.BigDouble::op_Subtraction
+  IL_0020  stloc.0 
+  IL_0021  ldloca.s 0
+  IL_0023  call BreakInfinity.BigDouble::Abs
+  IL_0028  stloc.1 
+  IL_0029  ldloca.s 1
+  IL_002B  ldarg.0 
+  IL_002C  call BreakInfinity.BigDouble::Abs
+  IL_0031  stloc.2 
+  IL_0032  ldloca.s 2
+  IL_0034  ldarg.1 
+  IL_0035  call BreakInfinity.BigDouble::Abs
+  IL_003A  stloc.3 
+  IL_003B  ldloca.s 3
+  IL_003D  call BreakInfinity.BigDouble::Max
+  IL_0042  stloc.s 4
+  IL_0044  ldloca.s 4
+  IL_0046  ldarg.2 
+  IL_0047  call BreakInfinity.BigDouble::op_Implicit
+  IL_004C  stloc.s 5
+  IL_004E  ldloca.s 5
+  IL_0050  call BreakInfinity.BigDouble::op_Multiply
+  IL_0055  stloc.s 6
+  IL_0057  ldloca.s 6
+  IL_0059  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_005E  ret 
+  IL_005F  ldc.i4.1 
+  IL_0060  ret 
+  IL_0061  ldc.i4.0 
+  IL_0062  ret 
+
+// BreakInfinity.BigDouble::AreSameInfinity  0x6006809  bool (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=35
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsPositiveInfinity
+  IL_0006  brfalse.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsPositiveInfinity
+  IL_000E  brtrue.s IL_0021
+  IL_0010  ldarg.0 
+  IL_0011  call BreakInfinity.BigDouble::IsNegativeInfinity
+  IL_0016  brfalse.s IL_001F
+  IL_0018  ldarg.1 
+  IL_0019  call BreakInfinity.BigDouble::IsNegativeInfinity
+  IL_001E  ret 
+  IL_001F  ldc.i4.0 
+  IL_0020  ret 
+  IL_0021  ldc.i4.1 
+  IL_0022  ret 
+
+// BreakInfinity.BigDouble::op_Equality  0x600680a  bool (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldobj BreakInfinity.BigDouble
+  IL_0007  call BreakInfinity.BigDouble::Equals
+  IL_000C  ret 
+
+// BreakInfinity.BigDouble::op_Inequality  0x600680b  bool (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=11
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::op_Equality
+  IL_0007  ldc.i4.0 
+  IL_0008  ceq 
+  IL_000A  ret 
+
+// BreakInfinity.BigDouble::op_LessThan  0x600680c  bool (ref struct 0x00000040, ?40)
+//   maxstack=2 locals=0x00000000 codesize=194
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brfalse.s IL_0012
+  IL_0010  ldc.i4.0 
+  IL_0011  ret 
+  IL_0012  ldarg.0 
+  IL_0013  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0018  call BreakInfinity.BigDouble::IsZero
+  IL_001D  brfalse.s IL_0031
+  IL_001F  ldarg.1 
+  IL_0020  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0025  ldc.r8 0.0
+  IL_002E  cgt 
+  IL_0030  ret 
+  IL_0031  ldarg.1 
+  IL_0032  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0037  call BreakInfinity.BigDouble::IsZero
+  IL_003C  brfalse.s IL_0050
+  IL_003E  ldarg.0 
+  IL_003F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0044  ldc.r8 0.0
+  IL_004D  clt 
+  IL_004F  ret 
+  IL_0050  ldarg.0 
+  IL_0051  call BreakInfinity.BigDouble::get_Exponent
+  IL_0056  ldarg.1 
+  IL_0057  call BreakInfinity.BigDouble::get_Exponent
+  IL_005C  bne.un.s IL_006D
+  IL_005E  ldarg.0 
+  IL_005F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0064  ldarg.1 
+  IL_0065  call BreakInfinity.BigDouble::get_Mantissa
+  IL_006A  clt 
+  IL_006C  ret 
+  IL_006D  ldarg.0 
+  IL_006E  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0073  ldc.r8 0.0
+  IL_007C  ble.un.s IL_00A0
+  IL_007E  ldarg.1 
+  IL_007F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0084  ldc.r8 0.0
+  IL_008D  ble.un.s IL_009E
+  IL_008F  ldarg.0 
+  IL_0090  call BreakInfinity.BigDouble::get_Exponent
+  IL_0095  ldarg.1 
+  IL_0096  call BreakInfinity.BigDouble::get_Exponent
+  IL_009B  clt 
+  IL_009D  ret 
+  IL_009E  ldc.i4.0 
+  IL_009F  ret 
+  IL_00A0  ldarg.1 
+  IL_00A1  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00A6  ldc.r8 0.0
+  IL_00AF  bgt.s IL_00C0
+  IL_00B1  ldarg.0 
+  IL_00B2  call BreakInfinity.BigDouble::get_Exponent
+  IL_00B7  ldarg.1 
+  IL_00B8  call BreakInfinity.BigDouble::get_Exponent
+  IL_00BD  cgt 
+  IL_00BF  ret 
+  IL_00C0  ldc.i4.1 
+  IL_00C1  ret 
+
+// BreakInfinity.BigDouble::op_LessThanOrEqual  0x600680d  bool (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=29
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brfalse.s IL_0012
+  IL_0010  ldc.i4.0 
+  IL_0011  ret 
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.1 
+  IL_0014  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0019  ldc.i4.0 
+  IL_001A  ceq 
+  IL_001C  ret 
+
+// BreakInfinity.BigDouble::op_GreaterThan  0x600680e  bool (ref struct 0x00000040, ?40)
+//   maxstack=2 locals=0x00000000 codesize=194
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brfalse.s IL_0012
+  IL_0010  ldc.i4.0 
+  IL_0011  ret 
+  IL_0012  ldarg.0 
+  IL_0013  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0018  call BreakInfinity.BigDouble::IsZero
+  IL_001D  brfalse.s IL_0031
+  IL_001F  ldarg.1 
+  IL_0020  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0025  ldc.r8 0.0
+  IL_002E  clt 
+  IL_0030  ret 
+  IL_0031  ldarg.1 
+  IL_0032  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0037  call BreakInfinity.BigDouble::IsZero
+  IL_003C  brfalse.s IL_0050
+  IL_003E  ldarg.0 
+  IL_003F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0044  ldc.r8 0.0
+  IL_004D  cgt 
+  IL_004F  ret 
+  IL_0050  ldarg.0 
+  IL_0051  call BreakInfinity.BigDouble::get_Exponent
+  IL_0056  ldarg.1 
+  IL_0057  call BreakInfinity.BigDouble::get_Exponent
+  IL_005C  bne.un.s IL_006D
+  IL_005E  ldarg.0 
+  IL_005F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0064  ldarg.1 
+  IL_0065  call BreakInfinity.BigDouble::get_Mantissa
+  IL_006A  cgt 
+  IL_006C  ret 
+  IL_006D  ldarg.0 
+  IL_006E  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0073  ldc.r8 0.0
+  IL_007C  ble.un.s IL_00A0
+  IL_007E  ldarg.1 
+  IL_007F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0084  ldc.r8 0.0
+  IL_008D  blt.s IL_009E
+  IL_008F  ldarg.0 
+  IL_0090  call BreakInfinity.BigDouble::get_Exponent
+  IL_0095  ldarg.1 
+  IL_0096  call BreakInfinity.BigDouble::get_Exponent
+  IL_009B  cgt 
+  IL_009D  ret 
+  IL_009E  ldc.i4.1 
+  IL_009F  ret 
+  IL_00A0  ldarg.1 
+  IL_00A1  call BreakInfinity.BigDouble::get_Mantissa
+  IL_00A6  ldc.r8 0.0
+  IL_00AF  bge.un.s IL_00C0
+  IL_00B1  ldarg.0 
+  IL_00B2  call BreakInfinity.BigDouble::get_Exponent
+  IL_00B7  ldarg.1 
+  IL_00B8  call BreakInfinity.BigDouble::get_Exponent
+  IL_00BD  clt 
+  IL_00BF  ret 
+  IL_00C0  ldc.i4.0 
+  IL_00C1  ret 
+
+// BreakInfinity.BigDouble::op_GreaterThanOrEqual  0x600680f  bool (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=29
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brfalse.s IL_0012
+  IL_0010  ldc.i4.0 
+  IL_0011  ret 
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.1 
+  IL_0014  call BreakInfinity.BigDouble::op_LessThan
+  IL_0019  ldc.i4.0 
+  IL_001A  ceq 
+  IL_001C  ret 
+
+// BreakInfinity.BigDouble::Max  0x6006810  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=45
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brfalse.s IL_0016
+  IL_0010  ldsfld BreakInfinity.BigDouble::NaN
+  IL_0015  ret 
+  IL_0016  ldarg.0 
+  IL_0017  ldarg.1 
+  IL_0018  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_001D  brtrue.s IL_0026
+  IL_001F  ldarg.1 
+  IL_0020  ldobj BreakInfinity.BigDouble
+  IL_0025  ret 
+  IL_0026  ldarg.0 
+  IL_0027  ldobj BreakInfinity.BigDouble
+  IL_002C  ret 
+
+// BreakInfinity.BigDouble::Min  0x6006811  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=45
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsNaN
+  IL_0006  brtrue.s IL_0010
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::IsNaN
+  IL_000E  brfalse.s IL_0016
+  IL_0010  ldsfld BreakInfinity.BigDouble::NaN
+  IL_0015  ret 
+  IL_0016  ldarg.0 
+  IL_0017  ldarg.1 
+  IL_0018  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_001D  brtrue.s IL_0026
+  IL_001F  ldarg.0 
+  IL_0020  ldobj BreakInfinity.BigDouble
+  IL_0025  ret 
+  IL_0026  ldarg.1 
+  IL_0027  ldobj BreakInfinity.BigDouble
+  IL_002C  ret 
+
+// BreakInfinity.BigDouble::AbsLog10  0x6006812  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Exponent
+  IL_0006  conv.r8 
+  IL_0007  ldarg.0 
+  IL_0008  call BreakInfinity.BigDouble::get_Mantissa
+  IL_000D  call System.Math::Abs
+  IL_0012  call System.Math::Log10
+  IL_0017  add 
+  IL_0018  ret 
+
+// BreakInfinity.BigDouble::Log10  0x6006813  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Exponent
+  IL_0006  conv.r8 
+  IL_0007  ldarg.0 
+  IL_0008  call BreakInfinity.BigDouble::get_Mantissa
+  IL_000D  call System.Math::Log10
+  IL_0012  add 
+  IL_0013  ret 
+
+// BreakInfinity.BigDouble::BigLog10  0x6006814  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Exponent
+  IL_0006  conv.r8 
+  IL_0007  ldarg.0 
+  IL_0008  call BreakInfinity.BigDouble::get_Mantissa
+  IL_000D  call System.Math::Log10
+  IL_0012  add 
+  IL_0013  call BreakInfinity.BigDouble::op_Implicit
+  IL_0018  ret 
+
+// BreakInfinity.BigDouble::Log  0x6006815  double (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::ToDouble
+  IL_0007  call BreakInfinity.BigDouble::Log
+  IL_000C  ret 
+
+// BreakInfinity.BigDouble::Log  0x6006816  double (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=42
+  IL_0000  ldarg.1 
+  IL_0001  call BreakInfinity.BigDouble::IsZero
+  IL_0006  brfalse.s IL_0012
+  IL_0008  ldc.r8 nan
+  IL_0011  ret 
+  IL_0012  ldc.r8 2.302585092994046
+  IL_001B  ldarg.1 
+  IL_001C  call System.Math::Log
+  IL_0021  div 
+  IL_0022  ldarg.0 
+  IL_0023  call BreakInfinity.BigDouble::Log10
+  IL_0028  mul 
+  IL_0029  ret 
+
+// BreakInfinity.BigDouble::Log2  0x6006817  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldc.r8 3.321928094887362
+  IL_0009  ldarg.0 
+  IL_000A  call BreakInfinity.BigDouble::Log10
+  IL_000F  mul 
+  IL_0010  ret 
+
+// BreakInfinity.BigDouble::Ln  0x6006818  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldc.r8 2.302585092994046
+  IL_0009  ldarg.0 
+  IL_000A  call BreakInfinity.BigDouble::Log10
+  IL_000F  mul 
+  IL_0010  ret 
+
+// BreakInfinity.BigDouble::Pow10  0x6006819  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=54
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::IsInteger
+  IL_0006  brtrue.s IL_002E
+  IL_0008  ldc.r8 10.0
+  IL_0011  ldarg.0 
+  IL_0012  ldc.r8 1.0
+  IL_001B  rem 
+  IL_001C  call System.Math::Pow
+  IL_0021  ldarg.0 
+  IL_0022  call System.Math::Truncate
+  IL_0027  conv.i8 
+  IL_0028  call BreakInfinity.BigDouble::Normalize
+  IL_002D  ret 
+  IL_002E  ldarg.0 
+  IL_002F  conv.i8 
+  IL_0030  call BreakInfinity.BigDouble::Pow10
+  IL_0035  ret 
+
+// BreakInfinity.BigDouble::Pow10  0x600681a  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=21
+  IL_0000  ldc.r8 1.0
+  IL_0009  ldarg.0 
+  IL_000A  ldsfld BreakInfinity.BigDouble::ArgInternal
+  IL_000F  newobj BreakInfinity.BigDouble::.ctor
+  IL_0014  ret 
+
+// BreakInfinity.BigDouble::Pow  0x600681b  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::ToDouble
+  IL_0007  call BreakInfinity.BigDouble::Pow
+  IL_000C  ret 
+
+// BreakInfinity.BigDouble::Pow  0x600681c  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Is10
+  IL_0006  brfalse.s IL_000F
+  IL_0008  ldarg.1 
+  IL_0009  call BreakInfinity.BigDouble::Pow10
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  ldarg.1 
+  IL_0011  conv.r8 
+  IL_0012  call BreakInfinity.BigDouble::Pow
+  IL_0017  ret 
+
+// BreakInfinity.BigDouble::Pow  0x600681d  struct 0x00000040 (?40, ?2c)
+//   maxstack=2 locals=0x1100091b codesize=58
+  IL_0000  ldarg.1 
+  IL_0001  call BreakInfinity.BigDouble::IsInteger
+  IL_0006  stloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldc.i4.0 
+  IL_0009  call BreakInfinity.BigDouble::op_Implicit
+  IL_000E  stloc.1 
+  IL_000F  ldloca.s 1
+  IL_0011  call BreakInfinity.BigDouble::op_LessThan
+  IL_0016  brfalse.s IL_0021
+  IL_0018  ldloc.0 
+  IL_0019  brtrue.s IL_0021
+  IL_001B  ldsfld BreakInfinity.BigDouble::NaN
+  IL_0020  ret 
+  IL_0021  ldarg.0 
+  IL_0022  call BreakInfinity.BigDouble::Is10
+  IL_0027  ldloc.0 
+  IL_0028  and 
+  IL_0029  brtrue.s IL_0033
+  IL_002B  ldarg.0 
+  IL_002C  ldarg.1 
+  IL_002D  call BreakInfinity.BigDouble::PowInternal
+  IL_0032  ret 
+  IL_0033  ldarg.1 
+  IL_0034  call BreakInfinity.BigDouble::Pow10
+  IL_0039  ret 
+
+// BreakInfinity.BigDouble::Is10  0x600681e  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=40
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Exponent
+  IL_0006  ldc.i4.1 
+  IL_0007  conv.i8 
+  IL_0008  bne.un.s IL_0026
+  IL_000A  ldarg.0 
+  IL_000B  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0010  ldc.r8 1.0
+  IL_0019  sub 
+  IL_001A  ldc.r8 5e-324
+  IL_0023  clt 
+  IL_0025  ret 
+  IL_0026  ldc.i4.0 
+  IL_0027  ret 
+
+// BreakInfinity.BigDouble::PowInternal  0x600681f  struct 0x00000040 (?40, ?2c)
+//   maxstack=3 locals=0x11000e54 codesize=193
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Exponent
+  IL_0006  conv.r8 
+  IL_0007  ldarg.1 
+  IL_0008  mul 
+  IL_0009  stloc.0 
+  IL_000A  ldloc.0 
+  IL_000B  call BreakInfinity.BigDouble::IsInteger
+  IL_0010  brfalse.s IL_0049
+  IL_0012  ldloc.0 
+  IL_0013  call BreakInfinity.BigDouble::IsFinite
+  IL_0018  brfalse.s IL_0049
+  IL_001A  ldloc.0 
+  IL_001B  call System.Math::Abs
+  IL_0020  ldc.r8 2147483647.0
+  IL_0029  bge.un.s IL_0049
+  IL_002B  ldarg.0 
+  IL_002C  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0031  ldarg.1 
+  IL_0032  call System.Math::Pow
+  IL_0037  stloc.1 
+  IL_0038  ldloc.1 
+  IL_0039  call BreakInfinity.BigDouble::IsFinite
+  IL_003E  brfalse.s IL_0049
+  IL_0040  ldloc.1 
+  IL_0041  ldloc.0 
+  IL_0042  conv.i8 
+  IL_0043  call BreakInfinity.BigDouble::Normalize
+  IL_0048  ret 
+  IL_0049  ldloc.0 
+  IL_004A  call System.Math::Truncate
+  IL_004F  stloc.2 
+  IL_0050  ldloc.0 
+  IL_0051  ldloc.2 
+  IL_0052  sub 
+  IL_0053  stloc.3 
+  IL_0054  ldc.r8 10.0
+  IL_005D  ldarg.1 
+  IL_005E  ldarg.0 
+  IL_005F  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0064  call System.Math::Log10
+  IL_0069  mul 
+  IL_006A  ldloc.3 
+  IL_006B  add 
+  IL_006C  call System.Math::Pow
+  IL_0071  stloc.1 
+  IL_0072  ldloc.1 
+  IL_0073  call BreakInfinity.BigDouble::IsFinite
+  IL_0078  brfalse.s IL_0083
+  IL_007A  ldloc.1 
+  IL_007B  ldloc.2 
+  IL_007C  conv.i8 
+  IL_007D  call BreakInfinity.BigDouble::Normalize
+  IL_0082  ret 
+  IL_0083  ldarg.1 
+  IL_0084  ldarg.0 
+  IL_0085  call BreakInfinity.BigDouble::AbsLog10
+  IL_008A  mul 
+  IL_008B  call BreakInfinity.BigDouble::Pow10
+  IL_0090  stloc.s 4
+  IL_0092  ldarg.0 
+  IL_0093  call BreakInfinity.BigDouble::Sign
+  IL_0098  ldc.i4.m1 
+  IL_0099  bne.un.s IL_00BE
+  IL_009B  ldarg.1 
+  IL_009C  ldc.r8 2.0
+  IL_00A5  rem 
+  IL_00A6  ldc.r8 1.0
+  IL_00AF  call BreakInfinity.BigDouble::AreEqual
+  IL_00B4  brfalse.s IL_00BE
+  IL_00B6  ldloca.s 4
+  IL_00B8  call BreakInfinity.BigDouble::op_UnaryNegation
+  IL_00BD  ret 
+  IL_00BE  ldloc.s 4
+  IL_00C0  ret 
+
+// BreakInfinity.BigDouble::Factorial  0x6006820  struct 0x00000040 (?40)
+//   maxstack=6 locals=0x11000e55 codesize=135
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::ToDouble
+  IL_0006  ldc.r8 1.0
+  IL_000F  add 
+  IL_0010  stloc.0 
+  IL_0011  ldloc.0 
+  IL_0012  ldc.r8 2.718281828459045
+  IL_001B  div 
+  IL_001C  ldloc.0 
+  IL_001D  ldc.r8 1.0
+  IL_0026  ldloc.0 
+  IL_0027  div 
+  IL_0028  call System.Math::Sinh
+  IL_002D  mul 
+  IL_002E  ldc.r8 1.0
+  IL_0037  ldc.r8 810.0
+  IL_0040  ldloc.0 
+  IL_0041  ldc.r8 6.0
+  IL_004A  call System.Math::Pow
+  IL_004F  mul 
+  IL_0050  div 
+  IL_0051  add 
+  IL_0052  call System.Math::Sqrt
+  IL_0057  mul 
+  IL_0058  call BreakInfinity.BigDouble::op_Implicit
+  IL_005D  stloc.1 
+  IL_005E  ldloca.s 1
+  IL_0060  ldloc.0 
+  IL_0061  call BreakInfinity.BigDouble::Pow
+  IL_0066  stloc.2 
+  IL_0067  ldloca.s 2
+  IL_0069  ldc.r8 6.283185307179586
+  IL_0072  ldloc.0 
+  IL_0073  div 
+  IL_0074  call System.Math::Sqrt
+  IL_0079  call BreakInfinity.BigDouble::op_Implicit
+  IL_007E  stloc.3 
+  IL_007F  ldloca.s 3
+  IL_0081  call BreakInfinity.BigDouble::op_Multiply
+  IL_0086  ret 
+
+// BreakInfinity.BigDouble::Exp  0x6006821  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x1100018e codesize=24
+  IL_0000  ldc.r8 2.718281828459045
+  IL_0009  call BreakInfinity.BigDouble::op_Implicit
+  IL_000E  stloc.0 
+  IL_000F  ldloca.s 0
+  IL_0011  ldarg.0 
+  IL_0012  call BreakInfinity.BigDouble::Pow
+  IL_0017  ret 
+
+// BreakInfinity.BigDouble::Sqrt  0x6006822  struct 0x00000040 (?40)
+//   maxstack=3 locals=0x00000000 codesize=133
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0006  ldc.r8 0.0
+  IL_000F  bge.un.s IL_0020
+  IL_0011  ldc.r8 nan
+  IL_001A  newobj BreakInfinity.BigDouble::.ctor
+  IL_001F  ret 
+  IL_0020  ldarg.0 
+  IL_0021  call BreakInfinity.BigDouble::get_Exponent
+  IL_0026  ldc.i4.2 
+  IL_0027  conv.i8 
+  IL_0028  rem 
+  IL_0029  brfalse.s IL_005D
+  IL_002B  ldarg.0 
+  IL_002C  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0031  call System.Math::Sqrt
+  IL_0036  ldc.r8 3.16227766016838
+  IL_003F  mul 
+  IL_0040  ldarg.0 
+  IL_0041  call BreakInfinity.BigDouble::get_Exponent
+  IL_0046  conv.r8 
+  IL_0047  ldc.r8 2.0
+  IL_0050  div 
+  IL_0051  call System.Math::Floor
+  IL_0056  conv.i8 
+  IL_0057  call BreakInfinity.BigDouble::Normalize
+  IL_005C  ret 
+  IL_005D  ldarg.0 
+  IL_005E  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0063  call System.Math::Sqrt
+  IL_0068  ldarg.0 
+  IL_0069  call BreakInfinity.BigDouble::get_Exponent
+  IL_006E  conv.r8 
+  IL_006F  ldc.r8 2.0
+  IL_0078  div 
+  IL_0079  call System.Math::Floor
+  IL_007E  conv.i8 
+  IL_007F  call BreakInfinity.BigDouble::Normalize
+  IL_0084  ret 
+
+// BreakInfinity.BigDouble::Cbrt  0x6006823  struct 0x00000040 (?40)
+//   maxstack=3 locals=0x11000e56 codesize=178
+  IL_0000  ldc.i4.1 
+  IL_0001  stloc.0 
+  IL_0002  ldarg.0 
+  IL_0003  call BreakInfinity.BigDouble::get_Mantissa
+  IL_0008  stloc.1 
+  IL_0009  ldloc.1 
+  IL_000A  ldc.r8 0.0
+  IL_0013  bge.un.s IL_001A
+  IL_0015  ldc.i4.m1 
+  IL_0016  stloc.0 
+  IL_0017  ldloc.1 
+  IL_0018  neg 
+  IL_0019  stloc.1 
+  IL_001A  ldloc.0 
+  IL_001B  conv.r8 
+  IL_001C  ldloc.1 
+  IL_001D  ldc.r8 0.3333333333333333
+  IL_0026  call System.Math::Pow
+  IL_002B  mul 
+  IL_002C  stloc.2 
+  IL_002D  ldarg.0 
+  IL_002E  call BreakInfinity.BigDouble::get_Exponent
+  IL_0033  ldc.i4.3 
+  IL_0034  conv.i8 
+  IL_0035  rem 
+  IL_0036  stloc.3 
+  IL_0037  ldloc.3 
+  IL_0038  ldc.i4.1 
+  IL_0039  conv.i8 
+  IL_003A  beq.s IL_0041
+  IL_003C  ldloc.3 
+  IL_003D  ldc.i4.m1 
+  IL_003E  conv.i8 
+  IL_003F  bne.un.s IL_0069
+  IL_0041  ldloc.2 
+  IL_0042  ldc.r8 2.154434690031884
+  IL_004B  mul 
+  IL_004C  ldarg.0 
+  IL_004D  call BreakInfinity.BigDouble::get_Exponent
+  IL_0052  conv.r8 
+  IL_0053  ldc.r8 3.0
+  IL_005C  div 
+  IL_005D  call System.Math::Floor
+  IL_0062  conv.i8 
+  IL_0063  call BreakInfinity.BigDouble::Normalize
+  IL_0068  ret 
+  IL_0069  ldloc.3 
+  IL_006A  brfalse.s IL_0094
+  IL_006C  ldloc.2 
+  IL_006D  ldc.r8 4.641588833612779
+  IL_0076  mul 
+  IL_0077  ldarg.0 
+  IL_0078  call BreakInfinity.BigDouble::get_Exponent
+  IL_007D  conv.r8 
+  IL_007E  ldc.r8 3.0
+  IL_0087  div 
+  IL_0088  call System.Math::Floor
+  IL_008D  conv.i8 
+  IL_008E  call BreakInfinity.BigDouble::Normalize
+  IL_0093  ret 
+  IL_0094  ldloc.2 
+  IL_0095  ldarg.0 
+  IL_0096  call BreakInfinity.BigDouble::get_Exponent
+  IL_009B  conv.r8 
+  IL_009C  ldc.r8 3.0
+  IL_00A5  div 
+  IL_00A6  call System.Math::Floor
+  IL_00AB  conv.i8 
+  IL_00AC  call BreakInfinity.BigDouble::Normalize
+  IL_00B1  ret 
+
+// BreakInfinity.BigDouble::Sinh  0x6006824  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x110001ef codesize=50
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Exp
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldarg.0 
+  IL_000A  call BreakInfinity.BigDouble::op_UnaryNegation
+  IL_000F  stloc.1 
+  IL_0010  ldloca.s 1
+  IL_0012  call BreakInfinity.BigDouble::Exp
+  IL_0017  stloc.2 
+  IL_0018  ldloca.s 2
+  IL_001A  call BreakInfinity.BigDouble::op_Subtraction
+  IL_001F  stloc.3 
+  IL_0020  ldloca.s 3
+  IL_0022  ldc.i4.2 
+  IL_0023  call BreakInfinity.BigDouble::op_Implicit
+  IL_0028  stloc.s 4
+  IL_002A  ldloca.s 4
+  IL_002C  call BreakInfinity.BigDouble::op_Division
+  IL_0031  ret 
+
+// BreakInfinity.BigDouble::Cosh  0x6006825  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x110001ef codesize=50
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Exp
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldarg.0 
+  IL_000A  call BreakInfinity.BigDouble::op_UnaryNegation
+  IL_000F  stloc.1 
+  IL_0010  ldloca.s 1
+  IL_0012  call BreakInfinity.BigDouble::Exp
+  IL_0017  stloc.2 
+  IL_0018  ldloca.s 2
+  IL_001A  call BreakInfinity.BigDouble::op_Addition
+  IL_001F  stloc.3 
+  IL_0020  ldloca.s 3
+  IL_0022  ldc.i4.2 
+  IL_0023  call BreakInfinity.BigDouble::op_Implicit
+  IL_0028  stloc.s 4
+  IL_002A  ldloca.s 4
+  IL_002C  call BreakInfinity.BigDouble::op_Division
+  IL_0031  ret 
+
+// BreakInfinity.BigDouble::Tanh  0x6006826  struct 0x00000040 (?40)
+//   maxstack=2 locals=0x1100018f codesize=24
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Sinh
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldarg.0 
+  IL_000A  call BreakInfinity.BigDouble::Cosh
+  IL_000F  stloc.1 
+  IL_0010  ldloca.s 1
+  IL_0012  call BreakInfinity.BigDouble::op_Division
+  IL_0017  ret 
+
+// BreakInfinity.BigDouble::Asinh  0x6006827  double (ref struct 0x00000040)
+//   maxstack=3 locals=0x110001ef codesize=52
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldc.i4.2 
+  IL_0003  conv.i8 
+  IL_0004  call BreakInfinity.BigDouble::Pow
+  IL_0009  stloc.0 
+  IL_000A  ldloca.s 0
+  IL_000C  ldc.i4.1 
+  IL_000D  call BreakInfinity.BigDouble::op_Implicit
+  IL_0012  stloc.1 
+  IL_0013  ldloca.s 1
+  IL_0015  call BreakInfinity.BigDouble::op_Addition
+  IL_001A  stloc.2 
+  IL_001B  ldloca.s 2
+  IL_001D  call BreakInfinity.BigDouble::Sqrt
+  IL_0022  stloc.3 
+  IL_0023  ldloca.s 3
+  IL_0025  call BreakInfinity.BigDouble::op_Addition
+  IL_002A  stloc.s 4
+  IL_002C  ldloca.s 4
+  IL_002E  call BreakInfinity.BigDouble::Ln
+  IL_0033  ret 
+
+// BreakInfinity.BigDouble::Acosh  0x6006828  double (ref struct 0x00000040)
+//   maxstack=3 locals=0x110001ef codesize=52
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldc.i4.2 
+  IL_0003  conv.i8 
+  IL_0004  call BreakInfinity.BigDouble::Pow
+  IL_0009  stloc.0 
+  IL_000A  ldloca.s 0
+  IL_000C  ldc.i4.1 
+  IL_000D  call BreakInfinity.BigDouble::op_Implicit
+  IL_0012  stloc.1 
+  IL_0013  ldloca.s 1
+  IL_0015  call BreakInfinity.BigDouble::op_Subtraction
+  IL_001A  stloc.2 
+  IL_001B  ldloca.s 2
+  IL_001D  call BreakInfinity.BigDouble::Sqrt
+  IL_0022  stloc.3 
+  IL_0023  ldloca.s 3
+  IL_0025  call BreakInfinity.BigDouble::op_Addition
+  IL_002A  stloc.s 4
+  IL_002C  ldloca.s 4
+  IL_002E  call BreakInfinity.BigDouble::Ln
+  IL_0033  ret 
+
+// BreakInfinity.BigDouble::Atanh  0x6006829  double (ref struct 0x00000040)
+//   maxstack=3 locals=0x11000307 codesize=91
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Abs
+  IL_0006  stloc.0 
+  IL_0007  ldloca.s 0
+  IL_0009  ldc.i4.1 
+  IL_000A  call BreakInfinity.BigDouble::op_Implicit
+  IL_000F  stloc.1 
+  IL_0010  ldloca.s 1
+  IL_0012  call BreakInfinity.BigDouble::op_GreaterThanOrEqual
+  IL_0017  brfalse.s IL_0023
+  IL_0019  ldc.r8 nan
+  IL_0022  ret 
+  IL_0023  ldarg.0 
+  IL_0024  ldc.i4.1 
+  IL_0025  call BreakInfinity.BigDouble::op_Implicit
+  IL_002A  stloc.0 
+  IL_002B  ldloca.s 0
+  IL_002D  call BreakInfinity.BigDouble::op_Addition
+  IL_0032  stloc.1 
+  IL_0033  ldloca.s 1
+  IL_0035  ldsflda BreakInfinity.BigDouble::One
+  IL_003A  ldarg.0 
+  IL_003B  call BreakInfinity.BigDouble::op_Subtraction
+  IL_0040  stloc.2 
+  IL_0041  ldloca.s 2
+  IL_0043  call BreakInfinity.BigDouble::op_Division
+  IL_0048  stloc.3 
+  IL_0049  ldloca.s 3
+  IL_004B  call BreakInfinity.BigDouble::Ln
+  IL_0050  ldc.r8 2.0
+  IL_0059  div 
+  IL_005A  ret 
+
+// BreakInfinity.BigDouble::IsZero  0x600682a  bool (double)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  call System.Math::Abs
+  IL_0006  ldc.r8 5e-324
+  IL_000F  clt 
+  IL_0011  ret 
+
+// BreakInfinity.BigDouble::AreEqual  0x600682b  bool (double, double)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  sub 
+  IL_0003  call System.Math::Abs
+  IL_0008  ldc.r8 1e-12
+  IL_0011  clt 
+  IL_0013  ret 
+
+// BreakInfinity.BigDouble::IsInteger  0x600682c  bool (double)
+//   maxstack=8 locals=0x00000000 codesize=22
+  IL_0000  ldarg.0 
+  IL_0001  ldc.r8 1.0
+  IL_000A  rem 
+  IL_000B  call System.Math::Abs
+  IL_0010  call BreakInfinity.BigDouble::IsZero
+  IL_0015  ret 
+
+// BreakInfinity.BigDouble::IsFinite  0x600682d  bool (double)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldarg.0 
+  IL_0001  call System.Double::IsNaN
+  IL_0006  brtrue.s IL_0012
+  IL_0008  ldarg.0 
+  IL_0009  call System.Double::IsInfinity
+  IL_000E  ldc.i4.0 
+  IL_000F  ceq 
+  IL_0011  ret 
+  IL_0012  ldc.i4.0 
+  IL_0013  ret 
+
+// BreakInfinity.BigDouble::IsMantissaGreaterThanZeroFast  0x600682e  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BreakInfinity.BigDouble::mantissa
+  IL_0006  ldc.r8 0.0
+  IL_000F  cgt 
+  IL_0011  ret 
+
+// BreakInfinity.BigDouble::IsMantissaLessThanZeroFast  0x600682f  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BreakInfinity.BigDouble::mantissa
+  IL_0006  ldc.r8 0.0
+  IL_000F  clt 
+  IL_0011  ret 
+
+// BreakInfinity.BigDouble::IsMantissaZero  0x6006830  bool (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BreakInfinity.BigDouble::mantissa
+  IL_0006  ldc.r8 0.0
+  IL_000F  ceq 
+  IL_0011  ret 
+
+// BreakInfinity.BigDouble::.cctor  0x6006831  void ()
+//   maxstack=3 locals=0x00000000 codesize=258
+  IL_0000  ldc.i4 2147483647
+  IL_0005  call BreakInfinity.BigDouble::op_Implicit
+  IL_000A  stsfld BreakInfinity.BigDouble::MaxInt
+  IL_000F  ldc.i4 -2147483648
+  IL_0014  call BreakInfinity.BigDouble::op_Implicit
+  IL_0019  stsfld BreakInfinity.BigDouble::NegMaxInt
+  IL_001E  ldc.r8 1.7976931348623157e+308
+  IL_0027  call BreakInfinity.BigDouble::op_Implicit
+  IL_002C  stsfld BreakInfinity.BigDouble::MaxDouble
+  IL_0031  ldc.r8 -1.7976931348623157e+308
+  IL_003A  call BreakInfinity.BigDouble::op_Implicit
+  IL_003F  stsfld BreakInfinity.BigDouble::NegMaxDouble
+  IL_0044  ldstr "en-US"
+  IL_0049  newobj System.Globalization.CultureInfo::.ctor
+  IL_004E  stsfld BreakInfinity.BigDouble::USACulture
+  IL_0053  call System.Globalization.CultureInfo::get_InvariantCulture
+  IL_0058  stsfld BreakInfinity.BigDouble::defaultCulture
+  IL_005D  ldc.r8 0.0
+  IL_0066  newobj BreakInfinity.BigDouble::.ctor
+  IL_006B  stsfld BreakInfinity.BigDouble::Zero
+  IL_0070  ldc.r8 1.0
+  IL_0079  newobj BreakInfinity.BigDouble::.ctor
+  IL_007E  stsfld BreakInfinity.BigDouble::One
+  IL_0083  ldc.r8 2.718281828459045
+  IL_008C  newobj BreakInfinity.BigDouble::.ctor
+  IL_0091  stsfld BreakInfinity.BigDouble::E
+  IL_0096  ldc.r8 3.141592653589793
+  IL_009F  newobj BreakInfinity.BigDouble::.ctor
+  IL_00A4  stsfld BreakInfinity.BigDouble::Pi
+  IL_00A9  ldc.r8 nan
+  IL_00B2  ldc.i8 -9223372036854775808
+  IL_00BB  ldc.i4.1 
+  IL_00BC  newobj BreakInfinity.BigDouble::.ctor
+  IL_00C1  stsfld BreakInfinity.BigDouble::NaN
+  IL_00C6  ldc.r8 inf
+  IL_00CF  ldc.i4.0 
+  IL_00D0  conv.i8 
+  IL_00D1  ldc.i4.1 
+  IL_00D2  newobj BreakInfinity.BigDouble::.ctor
+  IL_00D7  stsfld BreakInfinity.BigDouble::PositiveInfinity
+  IL_00DC  ldc.r8 -inf
+  IL_00E5  ldc.i4.0 
+  IL_00E6  conv.i8 
+  IL_00E7  ldc.i4.1 
+  IL_00E8  newobj BreakInfinity.BigDouble::.ctor
+  IL_00ED  stsfld BreakInfinity.BigDouble::NegativeInfinity
+  IL_00F2  ldc.r4 3.4028234663852886e+38
+  IL_00F7  call BreakInfinity.BigDouble::op_Implicit
+  IL_00FC  stsfld BreakInfinity.BigDouble::MaxFloat
+  IL_0101  ret 
+
+// BreakInfinity.BigDoubleExtensions::Abs  0x6006843  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Abs
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Negate  0x6006844  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Negate
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Sign  0x6006845  int (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Sign
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Round  0x6006846  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Round
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Floor  0x6006847  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Floor
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Ceiling  0x6006848  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Ceiling
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Truncate  0x6006849  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Truncate
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Add  0x600684a  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Add
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Subtract  0x600684b  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Subtract
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Multiply  0x600684c  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Multiply
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Divide  0x600684d  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Divide
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Reciprocate  0x600684e  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Reciprocate
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Max  0x600684f  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Max
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Min  0x6006850  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Min
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::AbsLog10  0x6006851  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::AbsLog10
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Log10  0x6006852  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Log10
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Log  0x6006853  double (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Log
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Log  0x6006854  double (ref struct 0x00000040, ?40)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldind.r8 
+  IL_0003  call BreakInfinity.BigDouble::Log
+  IL_0008  ret 
+
+// BreakInfinity.BigDoubleExtensions::Log2  0x6006855  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Log2
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Ln  0x6006856  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Ln
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Exp  0x6006857  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Exp
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Sinh  0x6006858  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Sinh
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Cosh  0x6006859  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Cosh
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Tanh  0x600685a  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Tanh
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Asinh  0x600685b  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Asinh
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Acosh  0x600685c  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Acosh
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Atanh  0x600685d  double (ref struct 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Atanh
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Pow  0x600685e  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Pow
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Pow  0x600685f  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Pow
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Pow  0x6006860  struct 0x00000040 (?40, ?2c)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  call BreakInfinity.BigDouble::Pow
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleExtensions::Factorial  0x6006861  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Factorial
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Sqrt  0x6006862  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Sqrt
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Cbrt  0x6006863  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BreakInfinity.BigDouble::Cbrt
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleExtensions::Sqr  0x6006864  struct 0x00000040 (?40)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.2 
+  IL_0002  conv.i8 
+  IL_0003  call BreakInfinity.BigDouble::Pow
+  IL_0008  ret 
+
+// BreakInfinity.BigDoubleEditStyle::get_UseOldStyle  0x6006865  bool (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BreakInfinity.BigDoubleEditStyle::<UseOldStyle>k__BackingField
+  IL_0006  ret 
+
+// BreakInfinity.BigDoubleEditStyle::set_UseOldStyle  0x6006866  void (this, bool)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld BreakInfinity.BigDoubleEditStyle::<UseOldStyle>k__BackingField
+  IL_0007  ret 
+
+// BreakInfinity.BigDoubleEditStyle::.ctor  0x6006867  void (this, bool)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  call System.Attribute::.ctor
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.1 
+  IL_0008  call BreakInfinity.BigDoubleEditStyle::set_UseOldStyle
+  IL_000D  ret 
+
+// BreakInfinity.BigDoubleEditStyle::.cctor  0x6006868  void ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldc.i4.m1 
+  IL_0001  stsfld BreakInfinity.BigDoubleEditStyle::DEBUG_ACTIVE_CALL
+  IL_0006  ret 

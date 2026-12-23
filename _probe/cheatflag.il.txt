@@ -1,0 +1,306 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// CheatFlagManager::get_Instance  0x600061e  ()
+//   maxstack=8 locals=0x00000000 codesize=23
+  IL_0000  ldsfld CheatFlagManager::_instance
+  IL_0005  brtrue.s IL_0011
+  IL_0007  newobj CheatFlagManager::.ctor
+  IL_000C  stsfld CheatFlagManager::_instance
+  IL_0011  ldsfld CheatFlagManager::_instance
+  IL_0016  ret 
+
+// CheatFlagManager::.ctor  0x600061f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  newobj TypeSpec<15126d010e>::.ctor
+  IL_0006  stfld CheatFlagManager::<CheaterFlagReasons>k__BackingField
+  IL_000B  ldarg.0 
+  IL_000C  call System.Object::.ctor
+  IL_0011  ret 
+
+// CheatFlagManager::get_CheaterFlagReasons  0x6000620  0x0000006d<string> (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld CheatFlagManager::<CheaterFlagReasons>k__BackingField
+  IL_0006  ret 
+
+// CheatFlagManager::set_CheaterFlagReasons  0x6000621  void (this, 0x0000006d<string>)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld CheatFlagManager::<CheaterFlagReasons>k__BackingField
+  IL_0007  ret 
+
+// CheatFlagManager::IsCheater  0x6000622  bool (this)
+//   maxstack=3 locals=0x1100010a codesize=653
+  IL_0000  ldarg.0 
+  IL_0001  call CheatFlagManager::get_CheaterFlagReasons
+  IL_0006  callvirt TypeSpec<15126d010e>::Clear
+  IL_000B  call TypeSpec<15129e180112a05c>::get_instance
+  IL_0010  ldnull 
+  IL_0011  call UnityEngine.Object::op_Inequality
+  IL_0016  brfalse.s IL_0059
+  IL_0018  call TypeSpec<15129e180112a05c>::get_instance
+  IL_001D  callvirt PlayerLevel::get_currentLevel
+  IL_0022  stloc.2 
+  IL_0023  ldloc.2 
+  IL_0024  ldsfld CheatFlagManager::MaxLevel
+  IL_0029  conv.r8 
+  IL_002A  ble.un.s IL_0059
+  IL_002C  ldstr "level ({0}) > max {1}."
+  IL_0031  ldloc.2 
+  IL_0032  box System.Double
+  IL_0037  ldsfld CheatFlagManager::MaxLevel
+  IL_003C  box System.Int32
+  IL_0041  call System.String::Format
+  IL_0046  stloc.3 
+  IL_0047  ldarg.0 
+  IL_0048  call CheatFlagManager::get_CheaterFlagReasons
+  IL_004D  ldloc.3 
+  IL_004E  callvirt TypeSpec<15126d010e>::Add
+  IL_0053  ldloc.3 
+  IL_0054  call UnityEngine.Debug::LogWarning
+  IL_0059  call TypeSpec<15129e18011294a8>::get_instance
+  IL_005E  ldnull 
+  IL_005F  call UnityEngine.Object::op_Inequality
+  IL_0064  brfalse IL_0141
+  IL_0069  call Calculator::get_statTotal
+  IL_006E  stloc.s 4
+  IL_0070  ldloca.s 4
+  IL_0072  ldsflda CheatFlagManager::MaxLifetimeEntropy
+  IL_0077  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_007C  brfalse.s IL_00AF
+  IL_007E  ldstr "entropy ({0}) > max {1}."
+  IL_0083  ldloc.s 4
+  IL_0085  box BreakInfinity.BigDouble
+  IL_008A  ldsfld CheatFlagManager::MaxLifetimeEntropy
+  IL_008F  box BreakInfinity.BigDouble
+  IL_0094  call System.String::Format
+  IL_0099  stloc.s 7
+  IL_009B  ldarg.0 
+  IL_009C  call CheatFlagManager::get_CheaterFlagReasons
+  IL_00A1  ldloc.s 7
+  IL_00A3  callvirt TypeSpec<15126d010e>::Add
+  IL_00A8  ldloc.s 7
+  IL_00AA  call UnityEngine.Debug::LogWarning
+  IL_00AF  call Calculator::get_statTotalIdeas
+  IL_00B4  stloc.s 5
+  IL_00B6  ldloca.s 5
+  IL_00B8  ldsflda CheatFlagManager::MaxLifetimeIdeas
+  IL_00BD  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_00C2  brfalse.s IL_00F5
+  IL_00C4  ldstr "ideas ({0}) > max of {1}."
+  IL_00C9  ldloc.s 5
+  IL_00CB  box BreakInfinity.BigDouble
+  IL_00D0  ldsfld CheatFlagManager::MaxLifetimeIdeas
+  IL_00D5  box BreakInfinity.BigDouble
+  IL_00DA  call System.String::Format
+  IL_00DF  stloc.s 8
+  IL_00E1  ldarg.0 
+  IL_00E2  call CheatFlagManager::get_CheaterFlagReasons
+  IL_00E7  ldloc.s 8
+  IL_00E9  callvirt TypeSpec<15126d010e>::Add
+  IL_00EE  ldloc.s 8
+  IL_00F0  call UnityEngine.Debug::LogWarning
+  IL_00F5  call TypeSpec<15129e18011294a8>::get_instance
+  IL_00FA  callvirt Calculator::get_bank
+  IL_00FF  ldfld Cry::c
+  IL_0104  stloc.s 6
+  IL_0106  ldloc.s 6
+  IL_0108  ldsfld CheatFlagManager::MaxDarwinium
+  IL_010D  conv.r8 
+  IL_010E  ble.un.s IL_0141
+  IL_0110  ldstr "Darwinium ({0}) > max of {1}."
+  IL_0115  ldloc.s 6
+  IL_0117  box System.Double
+  IL_011C  ldsfld CheatFlagManager::MaxDarwinium
+  IL_0121  box System.Int64
+  IL_0126  call System.String::Format
+  IL_012B  stloc.s 9
+  IL_012D  ldarg.0 
+  IL_012E  call CheatFlagManager::get_CheaterFlagReasons
+  IL_0133  ldloc.s 9
+  IL_0135  callvirt TypeSpec<15126d010e>::Add
+  IL_013A  ldloc.s 9
+  IL_013C  call UnityEngine.Debug::LogWarning
+  IL_0141  ldstr "stat_total_entropy_bits_total_earned_lifetime"
+  IL_0146  call ItemInfo::FindItem
+  IL_014B  stloc.0 
+  IL_014C  ldloc.0 
+  IL_014D  brfalse.s IL_019B
+  IL_014F  ldloc.0 
+  IL_0150  callvirt ItemInfo::get_owned
+  IL_0155  call BreakInfinity.BigDouble::op_Implicit
+  IL_015A  stloc.s 10
+  IL_015C  ldloca.s 10
+  IL_015E  ldsflda CheatFlagManager::MaxLifetimeMetabits
+  IL_0163  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0168  brfalse.s IL_019B
+  IL_016A  ldstr "metabits ({0}) > max of {1}."
+  IL_016F  ldloc.s 10
+  IL_0171  box BreakInfinity.BigDouble
+  IL_0176  ldsfld CheatFlagManager::MaxLifetimeMetabits
+  IL_017B  box BreakInfinity.BigDouble
+  IL_0180  call System.String::Format
+  IL_0185  stloc.s 11
+  IL_0187  ldarg.0 
+  IL_0188  call CheatFlagManager::get_CheaterFlagReasons
+  IL_018D  ldloc.s 11
+  IL_018F  callvirt TypeSpec<15126d010e>::Add
+  IL_0194  ldloc.s 11
+  IL_0196  call UnityEngine.Debug::LogWarning
+  IL_019B  call DooberStore::GetDooberItemInfo
+  IL_01A0  stloc.1 
+  IL_01A1  ldloc.1 
+  IL_01A2  brfalse.s IL_01E7
+  IL_01A4  ldloc.1 
+  IL_01A5  callvirt ItemInfo::get_owned
+  IL_01AA  stloc.s 12
+  IL_01AC  ldloc.s 12
+  IL_01AE  ldsfld CheatFlagManager::MaxLogits
+  IL_01B3  conv.r8 
+  IL_01B4  ble.un.s IL_01E7
+  IL_01B6  ldstr "Logits ({0}) > max of {1}."
+  IL_01BB  ldloc.s 12
+  IL_01BD  box System.Double
+  IL_01C2  ldsfld CheatFlagManager::MaxLogits
+  IL_01C7  box System.Int64
+  IL_01CC  call System.String::Format
+  IL_01D1  stloc.s 13
+  IL_01D3  ldarg.0 
+  IL_01D4  call CheatFlagManager::get_CheaterFlagReasons
+  IL_01D9  ldloc.s 13
+  IL_01DB  callvirt TypeSpec<15126d010e>::Add
+  IL_01E0  ldloc.s 13
+  IL_01E2  call UnityEngine.Debug::LogWarning
+  IL_01E7  call GameController::get_time
+  IL_01EC  ldnull 
+  IL_01ED  call UnityEngine.Object::op_Inequality
+  IL_01F2  brfalse.s IL_0253
+  IL_01F4  call GameController::get_time
+  IL_01F9  ldflda TimeManager::totalTimePlayed
+  IL_01FE  call System.TimeSpan::get_TotalMinutes
+  IL_0203  ldc.r8 60.0
+  IL_020C  div 
+  IL_020D  ldc.r8 24.0
+  IL_0216  div 
+  IL_0217  stloc.s 14
+  IL_0219  ldloc.s 14
+  IL_021B  ldsfld CheatFlagManager::MaxDaysPlayed
+  IL_0220  ble.un.s IL_0253
+  IL_0222  ldstr "days played ({0}) > max of {1}."
+  IL_0227  ldloc.s 14
+  IL_0229  box System.Double
+  IL_022E  ldsfld CheatFlagManager::MaxDaysPlayed
+  IL_0233  box System.Double
+  IL_0238  call System.String::Format
+  IL_023D  stloc.s 15
+  IL_023F  ldarg.0 
+  IL_0240  call CheatFlagManager::get_CheaterFlagReasons
+  IL_0245  ldloc.s 15
+  IL_0247  callvirt TypeSpec<15126d010e>::Add
+  IL_024C  ldloc.s 15
+  IL_024E  call UnityEngine.Debug::LogWarning
+  IL_0253  ldsfld CheatFlagManager::IS_SHADOWBANNED
+  IL_0258  brfalse.s IL_0275
+  IL_025A  ldstr "Shadowbanned player!"
+  IL_025F  stloc.s 16
+  IL_0261  ldarg.0 
+  IL_0262  call CheatFlagManager::get_CheaterFlagReasons
+  IL_0267  ldloc.s 16
+  IL_0269  callvirt TypeSpec<15126d010e>::Add
+  IL_026E  ldloc.s 16
+  IL_0270  call UnityEngine.Debug::LogWarning
+  IL_0275  ldarg.0 
+  IL_0276  call CheatFlagManager::get_CheaterFlagReasons
+  IL_027B  callvirt TypeSpec<15126d010e>::get_Count
+  IL_0280  ldc.i4.0 
+  IL_0281  cgt 
+  IL_0283  dup 
+  IL_0284  brfalse.s IL_028C
+  IL_0286  ldarg.0 
+  IL_0287  call CheatFlagManager::SaveCheaterReasonsToPlayFab
+  IL_028C  ret 
+
+// CheatFlagManager::SaveCheaterReasonsToPlayFab  0x6000623  void (this)
+//   maxstack=7 locals=0x1100010b codesize=159
+  IL_0000  ldsfld PlayFabLogin::playerStats
+  IL_0005  brfalse.s IL_000E
+  IL_0007  ldsfld CheatFlagManager::IS_CHEAT_FLAG_SAVED
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  ldc.i4.1 
+  IL_0010  stsfld CheatFlagManager::IS_CHEAT_FLAG_SAVED
+  IL_0015  newobj PlayFab.ClientModels.UpdateUserDataRequest::.ctor
+  IL_001A  dup 
+  IL_001B  newobj TypeSpec<15128189020e0e>::.ctor
+  IL_0020  dup 
+  IL_0021  ldstr "CheatFlagReasons"
+  IL_0026  ldstr "; "
+  IL_002B  ldarg.0 
+  IL_002C  call CheatFlagManager::get_CheaterFlagReasons
+  IL_0031  call System.String::Join
+  IL_0036  callvirt TypeSpec<15128189020e0e>::Add
+  IL_003B  stfld PlayFab.ClientModels.UpdateUserDataRequest::Data
+  IL_0040  ldsfld <>c::<>9__18_0
+  IL_0045  dup 
+  IL_0046  brtrue.s IL_005F
+  IL_0048  pop 
+  IL_0049  ldsfld <>c::<>9
+  IL_004E  ldftn <>c::<SaveCheaterReasonsToPlayFab>b__18_0
+  IL_0054  newobj TypeSpec<15128119011283dd>::.ctor
+  IL_0059  dup 
+  IL_005A  stsfld <>c::<>9__18_0
+  IL_005F  ldsfld <>c::<>9__18_1
+  IL_0064  dup 
+  IL_0065  brtrue.s IL_007E
+  IL_0067  pop 
+  IL_0068  ldsfld <>c::<>9
+  IL_006D  ldftn <>c::<SaveCheaterReasonsToPlayFab>b__18_1
+  IL_0073  newobj TypeSpec<15128119011281c9>::.ctor
+  IL_0078  dup 
+  IL_0079  stsfld <>c::<>9__18_1
+  IL_007E  ldc.i4.0 
+  IL_007F  call PlayFabWrapper::UpdateUserData
+  IL_0084  leave.s IL_009E
+  IL_0086  stloc.0 
+  IL_0087  ldstr "Failed to save cheater flag reasons to PlayFab: "
+  IL_008C  ldloc.0 
+  IL_008D  callvirt System.Exception::get_Message
+  IL_0092  call System.String::Concat
+  IL_0097  call UnityEngine.Debug::LogWarning
+  IL_009C  leave.s IL_009E
+  IL_009E  ret 
+
+// CheatFlagManager::.cctor  0x6000624  void ()
+//   maxstack=2 locals=0x00000000 codesize=131
+  IL_0000  ldc.i4 150
+  IL_0005  stsfld CheatFlagManager::MaxLevel
+  IL_000A  ldc.r8 1.0
+  IL_0013  ldc.i4 500
+  IL_0018  conv.i8 
+  IL_0019  newobj BreakInfinity.BigDouble::.ctor
+  IL_001E  stsfld CheatFlagManager::MaxLifetimeEntropy
+  IL_0023  ldc.r8 1.0
+  IL_002C  ldc.i4 500
+  IL_0031  conv.i8 
+  IL_0032  newobj BreakInfinity.BigDouble::.ctor
+  IL_0037  stsfld CheatFlagManager::MaxLifetimeIdeas
+  IL_003C  ldc.r8 1.0
+  IL_0045  ldc.i4.s 0x4b (75)
+  IL_0047  conv.i8 
+  IL_0048  newobj BreakInfinity.BigDouble::.ctor
+  IL_004D  stsfld CheatFlagManager::MaxLifetimeMetabits
+  IL_0052  ldc.r8 3500.0
+  IL_005B  stsfld CheatFlagManager::MaxDaysPlayed
+  IL_0060  ldc.i4 500000
+  IL_0065  conv.i8 
+  IL_0066  stsfld CheatFlagManager::MaxDarwinium
+  IL_006B  ldc.i4 500000
+  IL_0070  conv.i8 
+  IL_0071  stsfld CheatFlagManager::MaxLogits
+  IL_0076  ldc.i4.0 
+  IL_0077  stsfld CheatFlagManager::IS_SHADOWBANNED
+  IL_007C  ldc.i4.0 
+  IL_007D  stsfld CheatFlagManager::IS_CHEAT_FLAG_SAVED
+  IL_0082  ret 

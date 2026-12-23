@@ -1,0 +1,4220 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// LteBeyond::GetMaxBeyondRank  0x6002a26  int (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::maxBeyondRank
+  IL_0006  ret 
+
+// LteBeyond::GetBeyondRank  0x6002a27  double (this)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::beyondRank
+  IL_0006  callvirt ItemInfo::get_owned
+  IL_000B  ret 
+
+// LteBeyond::Awake  0x6002a28  void (this)
+//   maxstack=9 locals=0x110005d7 codesize=693
+  IL_0000  ldarg.0 
+  IL_0001  stsfld LteBeyond::instance
+  IL_0006  ldc.i4.3 
+  IL_0007  call GameScene::SetSimulation
+  IL_000C  ldarg.0 
+  IL_000D  call GameControllerBase::Awake
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.0 
+  IL_0014  ldc.i4.1 
+  IL_0015  call UnityEngine.Component::GetComponentInChildren
+  IL_001A  stfld LteBeyond::missionController
+  IL_001F  ldarg.0 
+  IL_0020  ldc.i4.1 
+  IL_0021  call UnityEngine.Component::GetComponentInChildren
+  IL_0026  stsfld GameController::camHandler
+  IL_002B  ldarg.0 
+  IL_002C  ldc.i4.1 
+  IL_002D  call UnityEngine.Component::GetComponentInChildren
+  IL_0032  stsfld GameController::UI
+  IL_0037  ldarg.0 
+  IL_0038  ldc.i4.1 
+  IL_0039  call UnityEngine.Component::GetComponentInChildren
+  IL_003E  stsfld GameController::cinema
+  IL_0043  call TypeSpec<15129e180112b160>::get_instance
+  IL_0048  stsfld LteBeyond::time
+  IL_004D  ldsfld LteBeyond::time
+  IL_0052  callvirt TimeManager::InitWorld
+  IL_0057  ldarg.0 
+  IL_0058  call LteBeyond::InitData
+  IL_005D  call Analytics::getSingleton
+  IL_0062  pop 
+  IL_0063  ldarg.0 
+  IL_0064  ldfld LteBeyond::gardenGameView
+  IL_0069  ldnull 
+  IL_006A  call UnityEngine.Object::op_Equality
+  IL_006F  brfalse.s IL_007E
+  IL_0071  ldarg.0 
+  IL_0072  ldarg.0 
+  IL_0073  ldc.i4.1 
+  IL_0074  call UnityEngine.Component::GetComponentInChildren
+  IL_0079  stfld LteBeyond::gardenGameView
+  IL_007E  ldarg.0 
+  IL_007F  call UnityEngine.Component::GetComponent
+  IL_0084  callvirt SaveSystem::InitSave
+  IL_0089  ldarg.0 
+  IL_008A  ldstr "stat_beyond_rank"
+  IL_008F  call ItemInfo::FindItem
+  IL_0094  stfld LteBeyond::beyondRank
+  IL_0099  ldstr "stat_beyond_rank_1_intro"
+  IL_009E  call ItemInfo::FindItem
+  IL_00A3  stloc.0 
+  IL_00A4  ldarg.0 
+  IL_00A5  ldfld LteBeyond::beyondRank
+  IL_00AA  callvirt ItemInfo::get_owned
+  IL_00AF  ldc.r8 1.0
+  IL_00B8  ble.un.s IL_00DA
+  IL_00BA  ldloc.0 
+  IL_00BB  callvirt ItemInfo::get_owned
+  IL_00C0  ldc.r8 1.0
+  IL_00C9  bge.un.s IL_00DA
+  IL_00CB  ldloc.0 
+  IL_00CC  ldc.r8 1.0
+  IL_00D5  callvirt ItemInfo::set_owned
+  IL_00DA  ldarg.0 
+  IL_00DB  ldstr "stat_beyond_finalcs_watched"
+  IL_00E0  call ItemInfo::FindItem
+  IL_00E5  stfld LteBeyond::finalBeyondCSWatched
+  IL_00EA  ldarg.0 
+  IL_00EB  call LteBeyond::CheckBundlePurchase
+  IL_00F0  ldarg.0 
+  IL_00F1  ldfld GameControllerBase::initTracker
+  IL_00F6  ldsfld GameController::UI
+  IL_00FB  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_0100  ldarg.0 
+  IL_0101  ldfld LteBeyond::missionController
+  IL_0106  callvirt MissionController::ResetRank
+  IL_010B  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0110  callvirt Calculator::Setup
+  IL_0115  call AchievementSystem::get_Instance
+  IL_011A  callvirt AchievementSystem::setup
+  IL_011F  call SpecialOfferManager::GetInstance
+  IL_0124  callvirt SpecialOfferManager::SwitchSim
+  IL_0129  ldarg.0 
+  IL_012A  ldfld LteBeyond::OnBeyondResetFinished
+  IL_012F  ldnull 
+  IL_0130  ldftn GameStateManager::TriggerGSMRefresh
+  IL_0136  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_013B  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0140  ldarg.0 
+  IL_0141  ldfld GameControllerBase::initTracker
+  IL_0146  ldarg.0 
+  IL_0147  ldfld LteBeyond::treeGameView
+  IL_014C  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_0151  ldarg.0 
+  IL_0152  ldfld LteBeyond::gardenGameView
+  IL_0157  call UnityEngine.Object::op_Implicit
+  IL_015C  brfalse.s IL_016F
+  IL_015E  ldarg.0 
+  IL_015F  ldfld GameControllerBase::initTracker
+  IL_0164  ldarg.0 
+  IL_0165  ldfld LteBeyond::gardenGameView
+  IL_016A  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_016F  ldarg.0 
+  IL_0170  ldfld LteBeyond::constellationGameView
+  IL_0175  call UnityEngine.Object::op_Implicit
+  IL_017A  brfalse.s IL_018D
+  IL_017C  ldarg.0 
+  IL_017D  ldfld GameControllerBase::initTracker
+  IL_0182  ldarg.0 
+  IL_0183  ldfld LteBeyond::constellationGameView
+  IL_0188  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_018D  call DebugController::Clean
+  IL_0192  ldc.i4.1 
+  IL_0193  stsfld UIManager::bBackButtonActive
+  IL_0198  ldc.i4.1 
+  IL_0199  stsfld GameInfo::CURRENT_SIM
+  IL_019E  call Analytics::getSingleton
+  IL_01A3  callvirt Analytics::LogScreenView
+  IL_01A8  call Analytics::getSingleton
+  IL_01AD  callvirt Analytics::LogEnterSolarSystemGame
+  IL_01B2  ldstr "beyond_first_run"
+  IL_01B7  call UnityEngine.PlayerPrefs::HasKey
+  IL_01BC  brtrue.s IL_01D3
+  IL_01BE  ldstr "beyond_first_run"
+  IL_01C3  ldc.i4.1 
+  IL_01C4  call UnityEngine.PlayerPrefs::SetInt
+  IL_01C9  call Analytics::getSingleton
+  IL_01CE  callvirt Analytics::LogNewSolarSystemGame
+  IL_01D3  ldarg.0 
+  IL_01D4  call LteBeyond::CacheConstellationInfos
+  IL_01D9  ldarg.0 
+  IL_01DA  call LteBeyond::CacheRareInfos
+  IL_01DF  ldarg.0 
+  IL_01E0  call LteBeyond::CacheEpicInfos
+  IL_01E5  ldarg.0 
+  IL_01E6  call LteBeyond::InitializeBeyondUnlockExceptions
+  IL_01EB  ldc.i4.0 
+  IL_01EC  stsfld ShootingStarController::isClickBoosted
+  IL_01F1  ldstr "stat_stored_dark"
+  IL_01F6  call ItemInfo::FindItem
+  IL_01FB  stloc.1 
+  IL_01FC  ldloc.1 
+  IL_01FD  callvirt ItemInfo::get_owned
+  IL_0202  ldc.r8 0.0
+  IL_020B  ble.un IL_02AE
+  IL_0210  ldloca.s 2
+  IL_0212  ldc.r8 0.0
+  IL_021B  ldc.r8 0.0
+  IL_0224  ldc.r8 0.0
+  IL_022D  ldc.r8 0.0
+  IL_0236  ldloc.1 
+  IL_0237  callvirt ItemInfo::get_owned
+  IL_023C  ldc.r8 0.0
+  IL_0245  ldc.r8 0.0
+  IL_024E  ldc.r8 0.0
+  IL_0257  call Cry::.ctor
+  IL_025C  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0261  dup 
+  IL_0262  callvirt Calculator::get_bank
+  IL_0267  stloc.3 
+  IL_0268  ldloca.s 3
+  IL_026A  ldloca.s 2
+  IL_026C  call Cry::op_Addition
+  IL_0271  callvirt Calculator::set_bank
+  IL_0276  ldstr "PAYING OUT "
+  IL_027B  ldloc.1 
+  IL_027C  callvirt ItemInfo::get_owned
+  IL_0281  stloc.s 4
+  IL_0283  ldloca.s 4
+  IL_0285  call System.Double::ToString
+  IL_028A  ldstr " stored dark"
+  IL_028F  call System.String::Concat
+  IL_0294  call UnityEngine.Debug::Log
+  IL_0299  ldloc.1 
+  IL_029A  ldc.r8 0.0
+  IL_02A3  callvirt ItemInfo::set_owned
+  IL_02A8  call SaveSystem::SaveGame
+  IL_02AD  pop 
+  IL_02AE  ldarg.0 
+  IL_02AF  call LteBeyond::GetAchivementCount
+  IL_02B4  ret 
+
+// LteBeyond::FixedUpdate  0x6002a29  void (this)
+//   maxstack=3 locals=0x1100004b codesize=451
+  IL_0000  ldsfld LteBeyond::hasPrestiged
+  IL_0005  brfalse.s IL_0012
+  IL_0007  ldsfld LootBoxController::instance
+  IL_000C  call UnityEngine.Object::op_Implicit
+  IL_0011  pop 
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.0 
+  IL_0014  ldfld LteBeyond::timeDelta
+  IL_0019  call UnityEngine.Time::get_fixedDeltaTime
+  IL_001E  add 
+  IL_001F  stfld LteBeyond::timeDelta
+  IL_0024  ldarg.0 
+  IL_0025  ldfld LteBeyond::timeDelta
+  IL_002A  ldc.r4 1.0
+  IL_002F  ble.un IL_00D9
+  IL_0034  call AchievementSystem::get_Instance
+  IL_0039  brfalse.s IL_0045
+  IL_003B  call AchievementSystem::get_Instance
+  IL_0040  callvirt AchievementSystem::Status
+  IL_0045  ldarg.0 
+  IL_0046  ldc.r4 0.0
+  IL_004B  stfld LteBeyond::timeDelta
+  IL_0050  ldsfld GameController::clickValuePerSec
+  IL_0055  stsfld GameController::curTapValuePerSec
+  IL_005A  ldsflda GameController::clickValuePerSec
+  IL_005F  ldc.i4.0 
+  IL_0060  call BreakInfinity.BigDouble::op_Implicit
+  IL_0065  call Cry::set_a
+  IL_006A  ldsflda GameController::clickValuePerSec
+  IL_006F  ldc.i4.0 
+  IL_0070  call BreakInfinity.BigDouble::op_Implicit
+  IL_0075  call Cry::set_b
+  IL_007A  ldsflda GameController::clickValuePerSec
+  IL_007F  ldc.r8 0.0
+  IL_0088  stfld Cry::c
+  IL_008D  ldsflda GameController::clickValuePerSec
+  IL_0092  ldc.r8 0.0
+  IL_009B  stfld Cry::d
+  IL_00A0  ldsflda GameController::clickValuePerSec
+  IL_00A5  ldc.r8 0.0
+  IL_00AE  stfld Cry::f
+  IL_00B3  ldsflda GameController::clickValuePerSec
+  IL_00B8  ldc.r8 0.0
+  IL_00C1  stfld Cry::g
+  IL_00C6  ldsflda GameController::clickValuePerSec
+  IL_00CB  ldc.r8 0.0
+  IL_00D4  stfld Cry::h
+  IL_00D9  call I2.Loc.LocalizationManager::get_CurrentLanguage
+  IL_00DE  ldarg.0 
+  IL_00DF  ldfld LteBeyond::currentLanguage
+  IL_00E4  call System.String::op_Inequality
+  IL_00E9  brfalse.s IL_0101
+  IL_00EB  ldarg.0 
+  IL_00EC  call I2.Loc.LocalizationManager::get_CurrentLanguage
+  IL_00F1  stfld LteBeyond::currentLanguage
+  IL_00F6  ldarg.0 
+  IL_00F7  ldfld LteBeyond::OnLanguageChange
+  IL_00FC  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0101  ldstr "achievement_constellation"
+  IL_0106  call ItemInfo::FindItem
+  IL_010B  stloc.0 
+  IL_010C  ldarg.0 
+  IL_010D  ldfld LteBeyond::currencyInfo
+  IL_0112  callvirt ItemInfo::get_owned
+  IL_0117  ldc.r8 0.0
+  IL_0120  ble.un.s IL_018F
+  IL_0122  call Constellation_Controller::CheckUnlockRank
+  IL_0127  brfalse.s IL_018F
+  IL_0129  ldarg.0 
+  IL_012A  ldfld LteBeyond::notice
+  IL_012F  ldc.i4.1 
+  IL_0130  callvirt UnityEngine.GameObject::SetActive
+  IL_0135  ldarg.0 
+  IL_0136  ldfld LteBeyond::noticeText
+  IL_013B  ldarg.0 
+  IL_013C  ldfld LteBeyond::currencyInfo
+  IL_0141  callvirt ItemInfo::get_owned
+  IL_0146  stloc.1 
+  IL_0147  ldloca.s 1
+  IL_0149  call System.Double::ToString
+  IL_014E  callvirt TMPro.TMP_Text::set_text
+  IL_0153  ldarg.0 
+  IL_0154  ldfld LteBeyond::btnConstellation
+  IL_0159  ldc.i4.1 
+  IL_015A  callvirt UnityEngine.GameObject::SetActive
+  IL_015F  ldloc.0 
+  IL_0160  callvirt ItemInfo::get_purchased
+  IL_0165  brtrue.s IL_01A7
+  IL_0167  ldloc.0 
+  IL_0168  ldc.r8 1.0
+  IL_0171  callvirt ItemInfo::set_owned
+  IL_0176  ldc.r4 5.0
+  IL_017B  ldarg.0 
+  IL_017C  ldftn LteBeyond::<FixedUpdate>b__70_0
+  IL_0182  newobj System.Action::.ctor
+  IL_0187  call LeanTween::delayedCall
+  IL_018C  pop 
+  IL_018D  br.s IL_01A7
+  IL_018F  ldarg.0 
+  IL_0190  ldfld LteBeyond::notice
+  IL_0195  ldc.i4.0 
+  IL_0196  callvirt UnityEngine.GameObject::SetActive
+  IL_019B  ldarg.0 
+  IL_019C  ldfld LteBeyond::btnConstellation
+  IL_01A1  ldc.i4.0 
+  IL_01A2  callvirt UnityEngine.GameObject::SetActive
+  IL_01A7  ldloc.0 
+  IL_01A8  callvirt ItemInfo::get_purchased
+  IL_01AD  brfalse.s IL_01C2
+  IL_01AF  call Constellation_Controller::CheckUnlockRank
+  IL_01B4  brfalse.s IL_01C2
+  IL_01B6  ldarg.0 
+  IL_01B7  ldfld LteBeyond::btnConstellation
+  IL_01BC  ldc.i4.1 
+  IL_01BD  callvirt UnityEngine.GameObject::SetActive
+  IL_01C2  ret 
+
+// LteBeyond::Update  0x6002a2a  void (this)
+//   maxstack=4 locals=0x110005d8 codesize=401
+  IL_0000  ldarg.0 
+  IL_0001  call GameControllerBase::OnHandleDebugKeys
+  IL_0006  call PointerInput::get_backDown
+  IL_000B  brfalse.s IL_0051
+  IL_000D  ldsfld UIManager::bBackButtonActive
+  IL_0012  brfalse.s IL_0051
+  IL_0014  ldsfld GameController::UI
+  IL_0019  ldfld UIManager::photos
+  IL_001E  callvirt PhotoManager::get_IsLoaded
+  IL_0023  brfalse.s IL_0036
+  IL_0025  ldsfld GameController::UI
+  IL_002A  ldfld UIManager::photos
+  IL_002F  callvirt PhotoManager::Unload
+  IL_0034  br.s IL_0051
+  IL_0036  ldsfld GameController::UI
+  IL_003B  callvirt UnityEngine.Component::get_transform
+  IL_0040  callvirt UnityEngine.Component::GetComponentInChildren
+  IL_0045  call UnityEngine.Object::op_Implicit
+  IL_004A  brtrue.s IL_0051
+  IL_004C  call UIManager::ShowOptions
+  IL_0051  ldarg.0 
+  IL_0052  ldftn LteBeyond::CustomKeyFilter
+  IL_0058  newobj TypeSpec<1512c000435001119dac>::.ctor
+  IL_005D  ldarg.0 
+  IL_005E  call LteBeyond::GetKeyFilterState
+  IL_0063  call Lunch.GameControllerUtil::CheckAnyKeyboardButtonDownCustom
+  IL_0068  brfalse.s IL_0084
+  IL_006A  call PointerInput::get_mousePosition
+  IL_006F  call UnityEngine.Vector2::op_Implicit
+  IL_0074  ldc.i4.0 
+  IL_0075  ldc.r4 1.0
+  IL_007A  newobj ForceTapParams::.ctor
+  IL_007F  call LteBeyond::DoBGTap
+  IL_0084  ldc.i4.s 0x09 (9)
+  IL_0086  call UnityEngine.Input::GetKeyDown
+  IL_008B  brfalse IL_0143
+  IL_0090  ldsfld GameController::UI
+  IL_0095  ldfld UIManager::hud
+  IL_009A  ldfld HudBase::state
+  IL_009F  ldc.i4.3 
+  IL_00A0  beq.s IL_00B4
+  IL_00A2  ldsfld GameController::UI
+  IL_00A7  ldfld UIManager::hud
+  IL_00AC  ldfld HudBase::state
+  IL_00B1  ldc.i4.2 
+  IL_00B2  bne.un.s IL_00E7
+  IL_00B4  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_00B9  call UnityEngine.Object::op_Implicit
+  IL_00BE  brfalse IL_0143
+  IL_00C3  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_00C8  ldfld Beyond_Dispatch_Tutorial::inTutorial
+  IL_00CD  brtrue.s IL_0143
+  IL_00CF  ldsfld GameController::UI
+  IL_00D4  ldfld UIManager::hud
+  IL_00D9  ldc.i4.1 
+  IL_00DA  ldc.r4 -1.0
+  IL_00DF  ldc.i4.1 
+  IL_00E0  callvirt HudBase::SetState
+  IL_00E5  br.s IL_0143
+  IL_00E7  ldsfld GameController::UI
+  IL_00EC  ldfld UIManager::hud
+  IL_00F1  ldfld HudBase::state
+  IL_00F6  ldc.i4.1 
+  IL_00F7  bne.un.s IL_0143
+  IL_00F9  ldsfld GameController::UI
+  IL_00FE  ldfld UIManager::hud
+  IL_0103  ldc.i4.2 
+  IL_0104  ldc.r4 -1.0
+  IL_0109  ldc.i4.1 
+  IL_010A  callvirt HudBase::SetState
+  IL_010F  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0114  call UnityEngine.Object::op_Implicit
+  IL_0119  brfalse.s IL_0143
+  IL_011B  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0120  ldfld Beyond_Dispatch_Tutorial::inTutorial
+  IL_0125  brfalse.s IL_0143
+  IL_0127  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_012C  ldfld Beyond_Dispatch_Tutorial::currentState
+  IL_0131  ldc.i4.1 
+  IL_0132  bne.un.s IL_0143
+  IL_0134  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0139  ldfld Beyond_Dispatch_Tutorial::slidePanelClicked
+  IL_013E  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0143  ldarg.0 
+  IL_0144  call LteBeyond::IsZoomAllowed
+  IL_0149  brfalse.s IL_0190
+  IL_014B  ldc.i4.0 
+  IL_014C  stloc.0 
+  IL_014D  ldc.i4.s 0x3d (61)
+  IL_014F  call UnityEngine.Input::GetKey
+  IL_0154  brfalse.s IL_015A
+  IL_0156  ldloc.0 
+  IL_0157  ldc.i4.1 
+  IL_0158  add 
+  IL_0159  stloc.0 
+  IL_015A  ldc.i4.s 0x2d (45)
+  IL_015C  call UnityEngine.Input::GetKey
+  IL_0161  brfalse.s IL_0167
+  IL_0163  ldloc.0 
+  IL_0164  ldc.i4.1 
+  IL_0165  sub 
+  IL_0166  stloc.0 
+  IL_0167  ldloc.0 
+  IL_0168  brfalse.s IL_0190
+  IL_016A  ldarg.0 
+  IL_016B  call LteBeyond::get_CurrentView
+  IL_0170  stloc.1 
+  IL_0171  ldloc.1 
+  IL_0172  ldnull 
+  IL_0173  call UnityEngine.Object::op_Inequality
+  IL_0178  brfalse.s IL_0190
+  IL_017A  call UnityEngine.Time::get_unscaledDeltaTime
+  IL_017F  stloc.2 
+  IL_0180  ldloc.1 
+  IL_0181  ldloc.0 
+  IL_0182  conv.r4 
+  IL_0183  ldarg.0 
+  IL_0184  ldfld LteBeyond::keyboardZoomPower
+  IL_0189  ldloc.2 
+  IL_018A  mul 
+  IL_018B  callvirt GameView::DoZoomOperation
+  IL_0190  ret 
+
+// LteBeyond::IsZoomAllowed  0x6002a2b  bool (this)
+//   maxstack=8 locals=0x00000000 codesize=2
+  IL_0000  ldc.i4.1 
+  IL_0001  ret 
+
+// LteBeyond::DoBGTap  0x6002a2c  ()
+//   maxstack=8 locals=0x1100041b codesize=171
+  IL_0000  ldloca.s 0
+  IL_0002  initobj Cry
+  IL_0008  ldarg.1 
+  IL_0009  brtrue.s IL_0026
+  IL_000B  ldc.r8 1.0
+  IL_0014  stloc.2 
+  IL_0015  ldloca.s 0
+  IL_0017  ldloc.2 
+  IL_0018  call GameController::CalTapDinoValue
+  IL_001D  stfld Cry::f
+  IL_0022  ldc.i4.3 
+  IL_0023  stloc.1 
+  IL_0024  br.s IL_0045
+  IL_0026  ldarg.1 
+  IL_0027  ldfld ForceTapParams::currency
+  IL_002C  stloc.1 
+  IL_002D  ldloc.1 
+  IL_002E  ldarg.1 
+  IL_002F  ldfld ForceTapParams::scale
+  IL_0034  ldloca.s 0
+  IL_0036  ldloca.s 3
+  IL_0038  initobj UnityEngine.Vector3
+  IL_003E  ldloc.3 
+  IL_003F  ldc.i4.1 
+  IL_0040  call TapEmptySpace::DoCurrencyHelper
+  IL_0045  call AudioController::getSingleton
+  IL_004A  call Sound_Pack_Manager::instance
+  IL_004F  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_0054  ldfld Sound_Pack::tap
+  IL_0059  callvirt UnityEngine.Object::get_name
+  IL_005E  ldc.r4 1.0
+  IL_0063  ldc.r4 1.0
+  IL_0068  ldc.r4 0.0
+  IL_006D  ldc.i4.0 
+  IL_006E  ldnull 
+  IL_006F  callvirt AudioController::PlaySfx
+  IL_0074  pop 
+  IL_0075  ldsfld GameController::UI
+  IL_007A  callvirt UIManager::get_Popups
+  IL_007F  ldloc.0 
+  IL_0080  ldc.i4.1 
+  IL_0081  ldc.i4.1 
+  IL_0082  ldc.i4.0 
+  IL_0083  ldc.i4.0 
+  IL_0084  ldc.i4.0 
+  IL_0085  call Calculator::MakeReadableCry
+  IL_008A  ldarg.0 
+  IL_008B  call UnityEngine.Vector2::op_Implicit
+  IL_0090  ldloc.1 
+  IL_0091  ldc.r4 1.0
+  IL_0096  ldc.r4 1.0
+  IL_009B  ldc.r4 -1.0
+  IL_00A0  ldc.r4 30.0
+  IL_00A5  callvirt UIPopupManager::ShowCurrencyMessage
+  IL_00AA  ret 
+
+// LteBeyond::GetKeyFilterState  0x6002a2d  ()
+//   maxstack=2 locals=0x110005d9 codesize=67
+  IL_0000  ldloca.s 0
+  IL_0002  initobj KeyFilterState
+  IL_0008  ldloca.s 0
+  IL_000A  ldarg.0 
+  IL_000B  call LteBeyond::IsZoomAllowed
+  IL_0010  stfld KeyFilterState::bZoomAllowed
+  IL_0015  ldc.i4.0 
+  IL_0016  stloc.1 
+  IL_0017  ldsfld LteBeyond::KeyModifiersDisallowed
+  IL_001C  stloc.2 
+  IL_001D  ldc.i4.0 
+  IL_001E  stloc.3 
+  IL_001F  br.s IL_0033
+  IL_0021  ldloc.2 
+  IL_0022  ldloc.3 
+  IL_0023  ldelem.i4 
+  IL_0024  call UnityEngine.Input::GetKey
+  IL_0029  brfalse.s IL_002F
+  IL_002B  ldc.i4.1 
+  IL_002C  stloc.1 
+  IL_002D  br.s IL_0039
+  IL_002F  ldloc.3 
+  IL_0030  ldc.i4.1 
+  IL_0031  add 
+  IL_0032  stloc.3 
+  IL_0033  ldloc.3 
+  IL_0034  ldloc.2 
+  IL_0035  ldlen 
+  IL_0036  conv.i4 
+  IL_0037  blt.s IL_0021
+  IL_0039  ldloca.s 0
+  IL_003B  ldloc.1 
+  IL_003C  stfld KeyFilterState::bIllegalModifiers
+  IL_0041  ldloc.0 
+  IL_0042  ret 
+
+// LteBeyond::CustomKeyFilter  0x6002a2e  bool (this, struct 0x00046483, ?9d)
+//   maxstack=2 locals=0x110005da codesize=54
+  IL_0000  ldarg.2 
+  IL_0001  ldfld KeyFilterState::bIllegalModifiers
+  IL_0006  brfalse.s IL_000A
+  IL_0008  ldc.i4.0 
+  IL_0009  ret 
+  IL_000A  ldarg.2 
+  IL_000B  ldfld KeyFilterState::bZoomAllowed
+  IL_0010  brfalse.s IL_0024
+  IL_0012  ldsfld LteBeyond::KeysAlwaysExcludedWithZoom
+  IL_0017  stloc.0 
+  IL_0018  ldloca.s 0
+  IL_001A  ldarg.1 
+  IL_001B  call Lunch.KeyExclusion::CheckKey
+  IL_0020  ldc.i4.0 
+  IL_0021  ceq 
+  IL_0023  ret 
+  IL_0024  ldsfld LteBeyond::KeysAlwaysExcluded
+  IL_0029  stloc.0 
+  IL_002A  ldloca.s 0
+  IL_002C  ldarg.1 
+  IL_002D  call Lunch.KeyExclusion::CheckKey
+  IL_0032  ldc.i4.0 
+  IL_0033  ceq 
+  IL_0035  ret 
+
+// LteBeyond::Start  0x6002a2f  ()
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldc.i4.0 
+  IL_0001  newobj <Start>d__84::.ctor
+  IL_0006  dup 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <Start>d__84::<>4__this
+  IL_000D  ret 
+
+// LteBeyond::ShowRank1Message  0x6002a30  void (this)
+//   maxstack=3 locals=0x11000047 codesize=67
+  IL_0000  ldstr "stat_beyond_rank_1_intro"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldloc.0 
+  IL_000C  callvirt ItemInfo::get_owned
+  IL_0011  ldc.r8 1.0
+  IL_001A  bge.un.s IL_0042
+  IL_001C  ldloc.0 
+  IL_001D  ldc.r8 1.0
+  IL_0026  callvirt ItemInfo::set_owned
+  IL_002B  ldstr "ui/LteTransitionBeyond"
+  IL_0030  call UnityEngine.Resources::Load
+  IL_0035  call UnityEngine.Object::Instantiate
+  IL_003A  ldnull 
+  IL_003B  ldnull 
+  IL_003C  callvirt TransitionUIBeyond::Load
+  IL_0041  pop 
+  IL_0042  ret 
+
+// LteBeyond::OnDestroy  0x6002a31  void (this)
+//   maxstack=8 locals=0x00000000 codesize=60
+  IL_0000  call Tutorial_Manager::ClearRemoteVarsCallback
+  IL_0005  call LootBoxController::Save
+  IL_000A  call ActualCardStore::Save
+  IL_000F  ldarg.0 
+  IL_0010  call LteBeyond::ClearItemInfoCaches
+  IL_0015  call Cells.TheBeyond.OrbitBindings::UnloadCleanup
+  IL_001A  call Cells.TheBeyond.Orbital.BeyondLineOrbit::UnloadCleanup
+  IL_001F  call Cells.TheBeyond.BeyondLabelFontPatcher::UnloadCleanup
+  IL_0024  ldarg.0 
+  IL_0025  call GameControllerBase::OnDestroy
+  IL_002A  ldnull 
+  IL_002B  stsfld LteBeyond::instance
+  IL_0030  ldnull 
+  IL_0031  stsfld LteBeyond::time
+  IL_0036  call GameScene::InvalidateSimulation
+  IL_003B  ret 
+
+// LteBeyond::get_CurrentView  0x6002a32  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::<CurrentView>k__BackingField
+  IL_0006  ret 
+
+// LteBeyond::set_CurrentView  0x6002a33  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld LteBeyond::<CurrentView>k__BackingField
+  IL_0007  ret 
+
+// LteBeyond::LoadView  0x6002a34  ()
+//   maxstack=3 locals=0x00000000 codesize=269
+  IL_0000  ldarg.0 
+  IL_0001  call LteBeyond::get_CurrentView
+  IL_0006  call UnityEngine.Object::op_Implicit
+  IL_000B  brfalse.s IL_0026
+  IL_000D  ldarg.0 
+  IL_000E  call LteBeyond::get_CurrentView
+  IL_0013  ldfld GameView::viewID
+  IL_0018  ldarg.1 
+  IL_0019  beq.s IL_0026
+  IL_001B  ldarg.0 
+  IL_001C  call LteBeyond::get_CurrentView
+  IL_0021  callvirt GameView::Unload
+  IL_0026  ldarg.0 
+  IL_0027  ldarg.1 
+  IL_0028  stfld LteBeyond::viewID
+  IL_002D  ldarg.1 
+  IL_002E  ldc.i4.s 0x0d (13)
+  IL_0030  bgt.s IL_0040
+  IL_0032  ldarg.1 
+  IL_0033  ldc.i4.1 
+  IL_0034  beq.s IL_004F
+  IL_0036  ldarg.1 
+  IL_0037  ldc.i4.s 0x0d (13)
+  IL_0039  beq.s IL_0073
+  IL_003B  br IL_00DE
+  IL_0040  ldarg.1 
+  IL_0041  ldc.i4.s 0x12 (18)
+  IL_0043  beq.s IL_0095
+  IL_0045  ldarg.1 
+  IL_0046  ldc.i4.s 0x13 (19)
+  IL_0048  beq.s IL_00B7
+  IL_004A  br IL_00DE
+  IL_004F  ldarg.0 
+  IL_0050  ldfld LteBeyond::treeGameView
+  IL_0055  ldarg.2 
+  IL_0056  callvirt GameView::Load
+  IL_005B  ldarg.0 
+  IL_005C  ldarg.0 
+  IL_005D  ldfld LteBeyond::treeGameView
+  IL_0062  call LteBeyond::set_CurrentView
+  IL_0067  ldarg.0 
+  IL_0068  ldc.i4.1 
+  IL_0069  stfld LteBeyond::lastView
+  IL_006E  br IL_00FA
+  IL_0073  ldarg.0 
+  IL_0074  ldfld LteBeyond::gardenGameView
+  IL_0079  ldnull 
+  IL_007A  callvirt GameView::Load
+  IL_007F  ldarg.0 
+  IL_0080  ldarg.0 
+  IL_0081  ldfld LteBeyond::gardenGameView
+  IL_0086  call LteBeyond::set_CurrentView
+  IL_008B  ldarg.0 
+  IL_008C  ldc.i4.s 0x0d (13)
+  IL_008E  stfld LteBeyond::lastView
+  IL_0093  br.s IL_00FA
+  IL_0095  ldarg.0 
+  IL_0096  ldfld LteBeyond::constellationGameView
+  IL_009B  ldnull 
+  IL_009C  callvirt GameView::Load
+  IL_00A1  ldarg.0 
+  IL_00A2  ldarg.0 
+  IL_00A3  ldfld LteBeyond::constellationGameView
+  IL_00A8  call LteBeyond::set_CurrentView
+  IL_00AD  ldarg.0 
+  IL_00AE  ldc.i4.s 0x12 (18)
+  IL_00B0  stfld LteBeyond::lastView
+  IL_00B5  br.s IL_00FA
+  IL_00B7  ldarg.0 
+  IL_00B8  ldfld LteBeyond::gardenGameView
+  IL_00BD  ldc.r4 832703680.0
+  IL_00C2  ldnull 
+  IL_00C3  callvirt GameView::Load
+  IL_00C8  ldarg.0 
+  IL_00C9  ldarg.0 
+  IL_00CA  ldfld LteBeyond::gardenGameView
+  IL_00CF  call LteBeyond::set_CurrentView
+  IL_00D4  ldarg.0 
+  IL_00D5  ldc.i4.s 0x0d (13)
+  IL_00D7  stfld LteBeyond::lastView
+  IL_00DC  br.s IL_00FA
+  IL_00DE  ldarga.s 1
+  IL_00E0  constrained. GameViewID
+  IL_00E6  callvirt System.Object::ToString
+  IL_00EB  ldstr " not supported"
+  IL_00F0  call System.String::Concat
+  IL_00F5  call UnityEngine.Debug::LogError
+  IL_00FA  ldsfld LteBeyond::OnViewChange
+  IL_00FF  brfalse.s IL_010C
+  IL_0101  ldsfld LteBeyond::OnViewChange
+  IL_0106  ldarg.1 
+  IL_0107  callvirt TypeSpec<1512811901119860>::Invoke
+  IL_010C  ret 
+
+// LteBeyond::ToggleView  0x6002a35  void (this)
+//   maxstack=8 locals=0x00000000 codesize=37
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::gardenGameView
+  IL_0006  callvirt UnityEngine.Component::get_gameObject
+  IL_000B  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0010  brfalse.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.1 
+  IL_0014  ldnull 
+  IL_0015  call LteBeyond::LoadView
+  IL_001A  ret 
+  IL_001B  ldarg.0 
+  IL_001C  ldc.i4.s 0x0d (13)
+  IL_001E  ldnull 
+  IL_001F  call LteBeyond::LoadView
+  IL_0024  ret 
+
+// LteBeyond::FlagDuplicateDefs  0x6002a36  ()
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// LteBeyond::InitData  0x6002a37  void (this)
+//   maxstack=3 locals=0x110005db codesize=409
+  IL_0000  ldc.i4.0 
+  IL_0001  call ItemInfo::Clean
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.0 
+  IL_0008  call UnityEngine.Component::GetComponent
+  IL_000D  stfld LteBeyond::treebuilder
+  IL_0012  ldarg.0 
+  IL_0013  ldfld LteBeyond::loadRom
+  IL_0018  stloc.0 
+  IL_0019  ldloc.0 
+  IL_001A  call UnityEngine.Object::Instantiate
+  IL_001F  stloc.0 
+  IL_0020  ldarg.0 
+  IL_0021  ldnull 
+  IL_0022  stfld LteBeyond::loadRom
+  IL_0027  ldloc.0 
+  IL_0028  ldfld LTE_Tree::nodes
+  IL_002D  newobj TypeSpec<15126d01129c84>::.ctor
+  IL_0032  stloc.1 
+  IL_0033  ldloc.1 
+  IL_0034  ldloc.0 
+  IL_0035  ldfld LTE_Tree::nodes
+  IL_003A  ldlen 
+  IL_003B  conv.i4 
+  IL_003C  ldarg.0 
+  IL_003D  ldfld LteBeyond::ascensionTree
+  IL_0042  ldfld LTE_Tree::nodes
+  IL_0047  ldlen 
+  IL_0048  conv.i4 
+  IL_0049  add 
+  IL_004A  callvirt TypeSpec<15126d01129c84>::set_Capacity
+  IL_004F  ldloc.1 
+  IL_0050  ldstr "init with rom.nodes"
+  IL_0055  call LteBeyond::FlagDuplicateDefs
+  IL_005A  ldloc.1 
+  IL_005B  call LteBeyond::GetMetaDefsForBeyondRuntime
+  IL_0060  callvirt TypeSpec<15126d01129c84>::AddRange
+  IL_0065  ldloc.1 
+  IL_0066  ldstr "getmetadefs"
+  IL_006B  call LteBeyond::FlagDuplicateDefs
+  IL_0070  call ItemDefs::GetBeyondAchievementDefs
+  IL_0075  stloc.2 
+  IL_0076  ldloc.2 
+  IL_0077  stloc.s 6
+  IL_0079  ldc.i4.0 
+  IL_007A  stloc.s 7
+  IL_007C  br.s IL_008F
+  IL_007E  ldloc.s 6
+  IL_0080  ldloc.s 7
+  IL_0082  ldelem.ref 
+  IL_0083  ldc.i4.3 
+  IL_0084  stfld ItemInfo::origin
+  IL_0089  ldloc.s 7
+  IL_008B  ldc.i4.1 
+  IL_008C  add 
+  IL_008D  stloc.s 7
+  IL_008F  ldloc.s 7
+  IL_0091  ldloc.s 6
+  IL_0093  ldlen 
+  IL_0094  conv.i4 
+  IL_0095  blt.s IL_007E
+  IL_0097  ldloc.1 
+  IL_0098  ldloc.2 
+  IL_0099  callvirt TypeSpec<15126d01129c84>::AddRange
+  IL_009E  ldloc.1 
+  IL_009F  ldstr "beyond achievements"
+  IL_00A4  call LteBeyond::FlagDuplicateDefs
+  IL_00A9  ldarg.0 
+  IL_00AA  ldfld LteBeyond::ascensionTree
+  IL_00AF  stloc.3 
+  IL_00B0  ldloc.3 
+  IL_00B1  call UnityEngine.Object::Instantiate
+  IL_00B6  stloc.3 
+  IL_00B7  ldloc.1 
+  IL_00B8  ldloc.3 
+  IL_00B9  ldfld LTE_Tree::nodes
+  IL_00BE  call LteBeyond::CollectAscensionDependenciesForRuntime
+  IL_00C3  callvirt TypeSpec<15126d01129c84>::AddRange
+  IL_00C8  ldloc.1 
+  IL_00C9  ldstr "ascension dependency projection"
+  IL_00CE  call LteBeyond::FlagDuplicateDefs
+  IL_00D3  ldloc.0 
+  IL_00D4  ldloc.1 
+  IL_00D5  callvirt TypeSpec<15126d01129c84>::ToArray
+  IL_00DA  stfld LTE_Tree::nodes
+  IL_00DF  ldnull 
+  IL_00E0  stloc.1 
+  IL_00E1  ldarg.0 
+  IL_00E2  ldnull 
+  IL_00E3  stfld LteBeyond::ascensionTree
+  IL_00E8  ldarg.0 
+  IL_00E9  ldfld LteBeyond::LoadRankRule
+  IL_00EE  call UnityEngine.Object::Instantiate
+  IL_00F3  stloc.s 4
+  IL_00F5  ldloc.0 
+  IL_00F6  ldloc.s 4
+  IL_00F8  ldfld RankRule::ranks
+  IL_00FD  stfld LTE_Tree::rankRule
+  IL_0102  ldarg.0 
+  IL_0103  ldfld LteBeyond::loadStarData
+  IL_0108  call UnityEngine.Object::Instantiate
+  IL_010D  stloc.s 5
+  IL_010F  ldloc.s 5
+  IL_0111  callvirt StarDatabase::LoadFromCSV
+  IL_0116  ldarg.0 
+  IL_0117  ldloc.s 5
+  IL_0119  stfld LteBeyond::lootBoxStarData
+  IL_011E  ldarg.0 
+  IL_011F  ldfld LteBeyond::loadStarData2
+  IL_0124  ldnull 
+  IL_0125  call UnityEngine.Object::op_Inequality
+  IL_012A  brfalse.s IL_014A
+  IL_012C  ldarg.0 
+  IL_012D  ldfld LteBeyond::loadStarData2
+  IL_0132  call UnityEngine.Object::Instantiate
+  IL_0137  stloc.s 8
+  IL_0139  ldloc.s 8
+  IL_013B  callvirt StarDatabase_Lootbox::LoadFromCSV
+  IL_0140  ldarg.0 
+  IL_0141  ldloc.s 8
+  IL_0143  stfld LteBeyond::lootBoxStarData2
+  IL_0148  br.s IL_0154
+  IL_014A  ldstr "FIXME: loadStarData2 is null!"
+  IL_014F  call UnityEngine.Debug::LogError
+  IL_0154  ldloc.0 
+  IL_0155  ldfld LTE_Tree::nodes
+  IL_015A  stsfld ItemDefs::defs
+  IL_015F  ldarg.0 
+  IL_0160  ldfld LteBeyond::treebuilder
+  IL_0165  call UnityEngine.Object::op_Implicit
+  IL_016A  brfalse.s IL_0177
+  IL_016C  ldarg.0 
+  IL_016D  ldfld LteBeyond::treebuilder
+  IL_0172  callvirt ConvertItemToScriptObject::AddItemsActiveDictionary
+  IL_0177  call ItemInfo::OverwriteSpriteIndexes
+  IL_017C  ldarg.0 
+  IL_017D  ldfld LteBeyond::missionController
+  IL_0182  ldloc.0 
+  IL_0183  ldfld LTE_Tree::rankRule
+  IL_0188  stfld MissionController::rankRule
+  IL_018D  ldarg.0 
+  IL_018E  ldfld LteBeyond::missionController
+  IL_0193  callvirt MissionController::RefreshMissionGroups
+  IL_0198  ret 
+
+// LteBeyond::CollectAscensionDependenciesForRuntime  0x6002a38  ()
+//   maxstack=3 locals=0x110005dc codesize=179
+  IL_0000  newobj TypeSpec<15126d01129c84>::.ctor
+  IL_0005  stloc.0 
+  IL_0006  newobj TypeSpec<1512821501129c84>::.ctor
+  IL_000B  stloc.1 
+  IL_000C  ldarg.0 
+  IL_000D  stloc.2 
+  IL_000E  ldc.i4.0 
+  IL_000F  stloc.3 
+  IL_0010  br.s IL_0067
+  IL_0012  ldloc.2 
+  IL_0013  ldloc.3 
+  IL_0014  ldelem.ref 
+  IL_0015  stloc.s 4
+  IL_0017  ldloc.s 4
+  IL_0019  brfalse.s IL_0063
+  IL_001B  ldloc.s 4
+  IL_001D  ldfld ItemInfo::tags
+  IL_0022  brfalse.s IL_0063
+  IL_0024  ldloc.s 4
+  IL_0026  ldfld ItemInfo::effects
+  IL_002B  brfalse.s IL_0063
+  IL_002D  ldloc.s 4
+  IL_002F  ldfld ItemInfo::effects
+  IL_0034  ldsfld <>c::<>9__96_0
+  IL_0039  dup 
+  IL_003A  brtrue.s IL_0053
+  IL_003C  pop 
+  IL_003D  ldsfld <>c::<>9
+  IL_0042  ldftn <>c::<CollectAscensionDependenciesForRuntime>b__96_0
+  IL_0048  newobj TypeSpec<151281e502129c3c02>::.ctor
+  IL_004D  dup 
+  IL_004E  stsfld <>c::<>9__96_0
+  IL_0053  call System.Linq.Enumerable::Any
+  IL_0058  brfalse.s IL_0063
+  IL_005A  ldloc.s 4
+  IL_005C  ldloc.1 
+  IL_005D  ldloc.0 
+  IL_005E  call LteBeyond::AddAscensionDependencyProjection
+  IL_0063  ldloc.3 
+  IL_0064  ldc.i4.1 
+  IL_0065  add 
+  IL_0066  stloc.3 
+  IL_0067  ldloc.3 
+  IL_0068  ldloc.2 
+  IL_0069  ldlen 
+  IL_006A  conv.i4 
+  IL_006B  blt.s IL_0012
+  IL_006D  ldarg.0 
+  IL_006E  stloc.2 
+  IL_006F  ldc.i4.0 
+  IL_0070  stloc.3 
+  IL_0071  br.s IL_00AB
+  IL_0073  ldloc.2 
+  IL_0074  ldloc.3 
+  IL_0075  ldelem.ref 
+  IL_0076  stloc.s 5
+  IL_0078  ldloc.s 5
+  IL_007A  brfalse.s IL_00A7
+  IL_007C  ldloc.s 5
+  IL_007E  ldfld ItemInfo::category
+  IL_0083  ldc.i4.s 0x0f (15)
+  IL_0085  bne.un.s IL_00A7
+  IL_0087  ldloc.s 5
+  IL_0089  ldflda ItemInfo::baseCost
+  IL_008E  ldfld Cry::c
+  IL_0093  ldc.r8 0.0
+  IL_009C  ble.un.s IL_00A7
+  IL_009E  ldloc.s 5
+  IL_00A0  ldloc.1 
+  IL_00A1  ldloc.0 
+  IL_00A2  call LteBeyond::AddAscensionDependencyProjection
+  IL_00A7  ldloc.3 
+  IL_00A8  ldc.i4.1 
+  IL_00A9  add 
+  IL_00AA  stloc.3 
+  IL_00AB  ldloc.3 
+  IL_00AC  ldloc.2 
+  IL_00AD  ldlen 
+  IL_00AE  conv.i4 
+  IL_00AF  blt.s IL_0073
+  IL_00B1  ldloc.0 
+  IL_00B2  ret 
+
+// LteBeyond::GetMetaDefsForBeyondRuntime  0x6002a39  ()
+//   maxstack=4 locals=0x11000047 codesize=53
+  IL_0000  call ItemDefs::GetMetaDefs
+  IL_0005  dup 
+  IL_0006  ldsfld <>c::<>9__97_0
+  IL_000B  dup 
+  IL_000C  brtrue.s IL_0025
+  IL_000E  pop 
+  IL_000F  ldsfld <>c::<>9
+  IL_0014  ldftn <>c::<GetMetaDefsForBeyondRuntime>b__97_0
+  IL_001A  newobj TypeSpec<151282ed01129c84>::.ctor
+  IL_001F  dup 
+  IL_0020  stsfld <>c::<>9__97_0
+  IL_0025  call System.Array::Find
+  IL_002A  stloc.0 
+  IL_002B  ldloc.0 
+  IL_002C  brfalse.s IL_0034
+  IL_002E  ldloc.0 
+  IL_002F  callvirt ItemInfo::SuppressSpriteForRuntimeProjection
+  IL_0034  ret 
+
+// LteBeyond::AddAscensionDependencyProjection  0x6002a3a  void (class 0x0005421c, class 0x00000a82, void)
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldarg.1 
+  IL_0001  ldarg.0 
+  IL_0002  callvirt TypeSpec<1512821501129c84>::Add
+  IL_0007  brtrue.s IL_000A
+  IL_0009  ret 
+  IL_000A  ldarg.0 
+  IL_000B  callvirt ItemInfo::SuppressSpriteForRuntimeProjection
+  IL_0010  ldarg.2 
+  IL_0011  ldarg.0 
+  IL_0012  callvirt TypeSpec<15126d01129c84>::Add
+  IL_0017  ret 
+
+// LteBeyond::IntroDialogPart1  0x6002a3b  void (this)
+//   maxstack=14 locals=0x11000026 codesize=155
+  IL_0000  newobj UIDecisionPanelParams::.ctor
+  IL_0005  dup 
+  IL_0006  ldstr "d_enter_1"
+  IL_000B  ldc.i4.1 
+  IL_000C  ldc.i4.0 
+  IL_000D  ldc.i4.1 
+  IL_000E  ldc.i4.0 
+  IL_000F  ldnull 
+  IL_0010  ldnull 
+  IL_0011  ldc.i4.1 
+  IL_0012  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0017  stfld UIDecisionPanelParams::bodyText
+  IL_001C  dup 
+  IL_001D  ldstr "sprites/ach/dino/skull_dotted"
+  IL_0022  stfld UIDecisionPanelParams::spriteURL
+  IL_0027  dup 
+  IL_0028  ldc.i4.0 
+  IL_0029  stfld UIDecisionPanelParams::pause
+  IL_002E  dup 
+  IL_002F  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_0034  dup 
+  IL_0035  newobj UIDecisionPanelButtonParams::.ctor
+  IL_003A  dup 
+  IL_003B  ldstr "w_ok"
+  IL_0040  ldc.i4.1 
+  IL_0041  ldc.i4.0 
+  IL_0042  ldc.i4.1 
+  IL_0043  ldc.i4.0 
+  IL_0044  ldnull 
+  IL_0045  ldnull 
+  IL_0046  ldc.i4.1 
+  IL_0047  call I2.Loc.LocalizationManager::GetTranslation
+  IL_004C  stfld UIDecisionPanelButtonParams::text
+  IL_0051  dup 
+  IL_0052  ldsfld Constants::COLOR_BTN_DISMISS
+  IL_0057  stfld UIDecisionPanelButtonParams::color
+  IL_005C  dup 
+  IL_005D  ldc.i4.0 
+  IL_005E  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_0063  dup 
+  IL_0064  ldc.i4.1 
+  IL_0065  stfld UIDecisionPanelButtonParams::controllerContinue
+  IL_006A  dup 
+  IL_006B  ldarg.0 
+  IL_006C  ldftn LteBeyond::IntroDialogPart2
+  IL_0072  newobj System.Action::.ctor
+  IL_0077  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_007C  dup 
+  IL_007D  ldc.i4.1 
+  IL_007E  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0083  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_0088  stfld UIDecisionPanelParams::buttonParams
+  IL_008D  stloc.0 
+  IL_008E  ldsfld GameController::UI
+  IL_0093  ldloc.0 
+  IL_0094  callvirt UIManager::ShowDecisionPanel
+  IL_0099  pop 
+  IL_009A  ret 
+
+// LteBeyond::IntroDialogPart2  0x6002a3c  void (this)
+//   maxstack=14 locals=0x11000026 codesize=130
+  IL_0000  newobj UIDecisionPanelParams::.ctor
+  IL_0005  dup 
+  IL_0006  ldstr "d_enter_2"
+  IL_000B  ldc.i4.1 
+  IL_000C  ldc.i4.0 
+  IL_000D  ldc.i4.1 
+  IL_000E  ldc.i4.0 
+  IL_000F  ldnull 
+  IL_0010  ldnull 
+  IL_0011  ldc.i4.1 
+  IL_0012  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0017  stfld UIDecisionPanelParams::bodyText
+  IL_001C  dup 
+  IL_001D  ldstr "sprites/ach/dino/tree"
+  IL_0022  stfld UIDecisionPanelParams::spriteURL
+  IL_0027  dup 
+  IL_0028  ldc.i4.0 
+  IL_0029  stfld UIDecisionPanelParams::pause
+  IL_002E  dup 
+  IL_002F  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_0034  dup 
+  IL_0035  newobj UIDecisionPanelButtonParams::.ctor
+  IL_003A  dup 
+  IL_003B  ldstr "w_ok"
+  IL_0040  ldc.i4.1 
+  IL_0041  ldc.i4.0 
+  IL_0042  ldc.i4.1 
+  IL_0043  ldc.i4.0 
+  IL_0044  ldnull 
+  IL_0045  ldnull 
+  IL_0046  ldc.i4.1 
+  IL_0047  call I2.Loc.LocalizationManager::GetTranslation
+  IL_004C  stfld UIDecisionPanelButtonParams::text
+  IL_0051  dup 
+  IL_0052  ldsfld Constants::COLOR_BTN_DISMISS
+  IL_0057  stfld UIDecisionPanelButtonParams::color
+  IL_005C  dup 
+  IL_005D  ldc.i4.0 
+  IL_005E  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_0063  dup 
+  IL_0064  ldc.i4.1 
+  IL_0065  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_006A  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_006F  stfld UIDecisionPanelParams::buttonParams
+  IL_0074  stloc.0 
+  IL_0075  ldsfld GameController::UI
+  IL_007A  ldloc.0 
+  IL_007B  callvirt UIManager::ShowDecisionPanel
+  IL_0080  pop 
+  IL_0081  ret 
+
+// LteBeyond::DialogTutorialConstellation  0x6002a3d  void (this)
+//   maxstack=14 locals=0x11000026 codesize=153
+  IL_0000  newobj UIDecisionPanelParams::.ctor
+  IL_0005  dup 
+  IL_0006  ldstr "s_constellation_frag"
+  IL_000B  ldc.i4.1 
+  IL_000C  ldc.i4.0 
+  IL_000D  ldc.i4.1 
+  IL_000E  ldc.i4.0 
+  IL_000F  ldnull 
+  IL_0010  ldnull 
+  IL_0011  ldc.i4.1 
+  IL_0012  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0017  stfld UIDecisionPanelParams::headerText
+  IL_001C  dup 
+  IL_001D  ldstr "s_constellation_tut"
+  IL_0022  ldc.i4.1 
+  IL_0023  ldc.i4.0 
+  IL_0024  ldc.i4.1 
+  IL_0025  ldc.i4.0 
+  IL_0026  ldnull 
+  IL_0027  ldnull 
+  IL_0028  ldc.i4.1 
+  IL_0029  call I2.Loc.LocalizationManager::GetTranslation
+  IL_002E  stfld UIDecisionPanelParams::bodyText
+  IL_0033  dup 
+  IL_0034  ldstr "sprites/ui/icon_astralbaked"
+  IL_0039  stfld UIDecisionPanelParams::spriteURL
+  IL_003E  dup 
+  IL_003F  ldc.i4.0 
+  IL_0040  stfld UIDecisionPanelParams::pause
+  IL_0045  dup 
+  IL_0046  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_004B  dup 
+  IL_004C  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0051  dup 
+  IL_0052  ldstr "w_ok"
+  IL_0057  ldc.i4.1 
+  IL_0058  ldc.i4.0 
+  IL_0059  ldc.i4.1 
+  IL_005A  ldc.i4.0 
+  IL_005B  ldnull 
+  IL_005C  ldnull 
+  IL_005D  ldc.i4.1 
+  IL_005E  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0063  stfld UIDecisionPanelButtonParams::text
+  IL_0068  dup 
+  IL_0069  ldsfld Constants::COLOR_BTN_DISMISS
+  IL_006E  stfld UIDecisionPanelButtonParams::color
+  IL_0073  dup 
+  IL_0074  ldc.i4.0 
+  IL_0075  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_007A  dup 
+  IL_007B  ldc.i4.1 
+  IL_007C  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0081  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_0086  stfld UIDecisionPanelParams::buttonParams
+  IL_008B  stloc.0 
+  IL_008C  ldsfld GameController::UI
+  IL_0091  ldloc.0 
+  IL_0092  callvirt UIManager::ShowDecisionPanel
+  IL_0097  pop 
+  IL_0098  ret 
+
+// LteBeyond::ShowPrestigeCardProgress  0x6002a3e  void (this)
+//   maxstack=4 locals=0x110001d2 codesize=91
+  IL_0000  ldstr "s_prestige_speed"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldc.i4.0 
+  IL_000C  stsfld LteBeyond::hasPrestiged
+  IL_0011  ldstr "stat_beyond_rank"
+  IL_0016  call ItemInfo::FindItem
+  IL_001B  callvirt ItemInfo::get_owned
+  IL_0020  conv.i4 
+  IL_0021  ldc.i4.s 0x10 (16)
+  IL_0023  sub 
+  IL_0024  stloc.1 
+  IL_0025  ldloc.0 
+  IL_0026  ldloc.1 
+  IL_0027  conv.r8 
+  IL_0028  callvirt ItemInfo::set_owned
+  IL_002D  ldsfld LootBoxController::instance
+  IL_0032  ldloc.0 
+  IL_0033  callvirt ItemInfo::get_owned
+  IL_0038  conv.i4 
+  IL_0039  ldarg.0 
+  IL_003A  ldfld LteBeyond::missionController
+  IL_003F  ldftn MissionController::PlayStoryBeyond
+  IL_0045  newobj System.Action::.ctor
+  IL_004A  callvirt LootBoxController::GivePrestigeCard
+  IL_004F  ldarg.0 
+  IL_0050  ldfld LteBeyond::UpdateNodeText
+  IL_0055  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_005A  ret 
+
+// LteBeyond::ResetProgressDinoPrestage  0x6002a3f  void (this)
+//   maxstack=4 locals=0x1100041e codesize=163
+  IL_0000  ldarg.0 
+  IL_0001  call LteBeyond::InitData
+  IL_0006  ldarg.0 
+  IL_0007  ldfld LteBeyond::missionController
+  IL_000C  ldc.i4.1 
+  IL_000D  callvirt MissionController::ResetDinoData
+  IL_0012  ldstr "stat_dino_rank"
+  IL_0017  call ItemInfo::FindItem
+  IL_001C  ldc.r8 1.0
+  IL_0025  callvirt ItemInfo::set_owned
+  IL_002A  ldstr "stat_dino_prestige"
+  IL_002F  call ItemInfo::FindItem
+  IL_0034  stloc.0 
+  IL_0035  ldstr "d_mesozoic"
+  IL_003A  call ItemInfo::FindItem
+  IL_003F  ldloc.0 
+  IL_0040  dup 
+  IL_0041  callvirt ItemInfo::get_owned
+  IL_0046  stloc.1 
+  IL_0047  ldloc.1 
+  IL_0048  ldc.r8 1.0
+  IL_0051  add 
+  IL_0052  callvirt ItemInfo::set_owned
+  IL_0057  ldloc.0 
+  IL_0058  callvirt ItemInfo::get_owned
+  IL_005D  conv.i4 
+  IL_005E  conv.r8 
+  IL_005F  callvirt ItemInfo::set_owned
+  IL_0064  ldarg.0 
+  IL_0065  ldfld LteBeyond::missionController
+  IL_006A  ldc.i4.0 
+  IL_006B  newarr Rank
+  IL_0070  stfld MissionController::rankRule
+  IL_0075  ldsfld SaveSystem::save
+  IL_007A  ldfld SaveFile::beyondRanks
+  IL_007F  callvirt TypeSpec<15126d0112b10c>::Clear
+  IL_0084  call SaveSystem::SaveGame
+  IL_0089  pop 
+  IL_008A  ldc.i4.1 
+  IL_008B  stsfld LteBeyond::hasPrestiged
+  IL_0090  call UnityEngine.SceneManagement.SceneManager::GetActiveScene
+  IL_0095  stloc.2 
+  IL_0096  ldloca.s 2
+  IL_0098  call UnityEngine.SceneManagement.Scene::get_name
+  IL_009D  call UnityEngine.SceneManagement.SceneManager::LoadScene
+  IL_00A2  ret 
+
+// LteBeyond::ResetProgress  0x6002a40  void (this)
+//   maxstack=2 locals=0x110000f5 codesize=100
+  IL_0000  ldarg.0 
+  IL_0001  call LteBeyond::InitData
+  IL_0006  ldarg.0 
+  IL_0007  ldfld LteBeyond::missionController
+  IL_000C  ldc.i4.0 
+  IL_000D  callvirt MissionController::ResetDinoData
+  IL_0012  ldstr "stat_beyond_rank"
+  IL_0017  call ItemInfo::FindItem
+  IL_001C  ldc.r8 1.0
+  IL_0025  callvirt ItemInfo::set_owned
+  IL_002A  ldarg.0 
+  IL_002B  ldfld LteBeyond::missionController
+  IL_0030  ldc.i4.0 
+  IL_0031  newarr Rank
+  IL_0036  stfld MissionController::rankRule
+  IL_003B  ldsfld SaveSystem::save
+  IL_0040  ldfld SaveFile::beyondRanks
+  IL_0045  callvirt TypeSpec<15126d0112b10c>::Clear
+  IL_004A  call SaveSystem::SaveGame
+  IL_004F  pop 
+  IL_0050  call UnityEngine.SceneManagement.SceneManager::GetActiveScene
+  IL_0055  stloc.0 
+  IL_0056  ldloca.s 0
+  IL_0058  call UnityEngine.SceneManagement.Scene::get_name
+  IL_005D  call UnityEngine.SceneManagement.SceneManager::LoadSceneAsync
+  IL_0062  pop 
+  IL_0063  ret 
+
+// LteBeyond::IsConstellationFinished  0x6002a41  ()
+//   maxstack=8 locals=0x00000000 codesize=15
+  IL_0000  ldarg.1 
+  IL_0001  ldfld ItemInfo::levels
+  IL_0006  ldc.i4.2 
+  IL_0007  ldelem.i4 
+  IL_0008  ldc.i4.0 
+  IL_0009  ble.s IL_000D
+  IL_000B  ldc.i4.1 
+  IL_000C  ret 
+  IL_000D  ldc.i4.0 
+  IL_000E  ret 
+
+// LteBeyond::CheckConstellationProgress  0x6002a42  void (this)
+//   maxstack=3 locals=0x110005dd codesize=139
+  IL_0000  ldstr "stat_finished_constellation"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldstr "stat_finished_constellation_total"
+  IL_0010  call ItemInfo::FindItem
+  IL_0015  stloc.1 
+  IL_0016  ldc.i4.0 
+  IL_0017  stloc.2 
+  IL_0018  ldc.i4.0 
+  IL_0019  stloc.3 
+  IL_001A  ldarg.0 
+  IL_001B  ldfld LteBeyond::constellationObjs
+  IL_0020  callvirt TypeSpec<15126d011245>::get_Count
+  IL_0025  stloc.3 
+  IL_0026  ldc.i4.0 
+  IL_0027  stloc.s 4
+  IL_0029  br.s IL_006B
+  IL_002B  ldarg.0 
+  IL_002C  ldfld LteBeyond::constellationObjs
+  IL_0031  ldloc.s 4
+  IL_0033  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0038  callvirt UnityEngine.GameObject::GetComponent
+  IL_003D  ldfld Node::itemInfo
+  IL_0042  stloc.s 5
+  IL_0044  ldloc.s 5
+  IL_0046  callvirt ItemInfo::get_owned
+  IL_004B  ldloc.s 5
+  IL_004D  ldfld ItemInfo::levels
+  IL_0052  ldc.i4.1 
+  IL_0053  ldelem.i4 
+  IL_0054  conv.r8 
+  IL_0055  blt.un.s IL_0065
+  IL_0057  ldloc.s 5
+  IL_0059  ldfld ItemInfo::levels
+  IL_005E  ldc.i4.2 
+  IL_005F  ldc.i4.1 
+  IL_0060  stelem.i4 
+  IL_0061  ldloc.2 
+  IL_0062  ldc.i4.1 
+  IL_0063  add 
+  IL_0064  stloc.2 
+  IL_0065  ldloc.s 4
+  IL_0067  ldc.i4.1 
+  IL_0068  add 
+  IL_0069  stloc.s 4
+  IL_006B  ldloc.s 4
+  IL_006D  ldarg.0 
+  IL_006E  ldfld LteBeyond::constellationObjs
+  IL_0073  callvirt TypeSpec<15126d011245>::get_Count
+  IL_0078  blt.s IL_002B
+  IL_007A  ldloc.0 
+  IL_007B  ldloc.2 
+  IL_007C  conv.r8 
+  IL_007D  callvirt ItemInfo::set_owned
+  IL_0082  ldloc.1 
+  IL_0083  ldloc.3 
+  IL_0084  conv.r8 
+  IL_0085  callvirt ItemInfo::set_owned
+  IL_008A  ret 
+
+// LteBeyond::GetFinishedConstellationNum  0x6002a43  int (this)
+//   maxstack=2 locals=0x1100022d codesize=90
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldc.i4.0 
+  IL_0003  stloc.1 
+  IL_0004  br.s IL_004A
+  IL_0006  ldarg.0 
+  IL_0007  ldfld LteBeyond::constellationObjs
+  IL_000C  ldloc.1 
+  IL_000D  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0012  callvirt UnityEngine.GameObject::GetComponent
+  IL_0017  ldfld Node::itemInfo
+  IL_001C  stloc.2 
+  IL_001D  ldloc.2 
+  IL_001E  ldfld ItemInfo::levels
+  IL_0023  ldc.i4.2 
+  IL_0024  ldelem.i4 
+  IL_0025  ldc.i4.1 
+  IL_0026  bne.un.s IL_0046
+  IL_0028  ldloc.2 
+  IL_0029  callvirt ItemInfo::get_HasRequiredRank
+  IL_002E  brfalse.s IL_0046
+  IL_0030  ldloc.2 
+  IL_0031  ldfld ItemInfo::type
+  IL_0036  ldstr "constellation_argo_navis"
+  IL_003B  call System.String::op_Inequality
+  IL_0040  brfalse.s IL_0046
+  IL_0042  ldloc.0 
+  IL_0043  ldc.i4.1 
+  IL_0044  add 
+  IL_0045  stloc.0 
+  IL_0046  ldloc.1 
+  IL_0047  ldc.i4.1 
+  IL_0048  add 
+  IL_0049  stloc.1 
+  IL_004A  ldloc.1 
+  IL_004B  ldarg.0 
+  IL_004C  ldfld LteBeyond::constellationObjs
+  IL_0051  callvirt TypeSpec<15126d011245>::get_Count
+  IL_0056  blt.s IL_0006
+  IL_0058  ldloc.0 
+  IL_0059  ret 
+
+// LteBeyond::GetTotalNumberConstellations  0x6002a44  int (this)
+//   maxstack=2 locals=0x1100022d codesize=79
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldc.i4.0 
+  IL_0003  stloc.1 
+  IL_0004  br.s IL_003F
+  IL_0006  ldarg.0 
+  IL_0007  ldfld LteBeyond::constellationObjs
+  IL_000C  ldloc.1 
+  IL_000D  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0012  callvirt UnityEngine.GameObject::GetComponent
+  IL_0017  ldfld Node::itemInfo
+  IL_001C  stloc.2 
+  IL_001D  ldloc.2 
+  IL_001E  callvirt ItemInfo::get_locked
+  IL_0023  brtrue.s IL_003B
+  IL_0025  ldloc.2 
+  IL_0026  ldfld ItemInfo::type
+  IL_002B  ldstr "constellation_argo_navis"
+  IL_0030  call System.String::op_Inequality
+  IL_0035  brfalse.s IL_003B
+  IL_0037  ldloc.0 
+  IL_0038  ldc.i4.1 
+  IL_0039  add 
+  IL_003A  stloc.0 
+  IL_003B  ldloc.1 
+  IL_003C  ldc.i4.1 
+  IL_003D  add 
+  IL_003E  stloc.1 
+  IL_003F  ldloc.1 
+  IL_0040  ldarg.0 
+  IL_0041  ldfld LteBeyond::constellationObjs
+  IL_0046  callvirt TypeSpec<15126d011245>::get_Count
+  IL_004B  blt.s IL_0006
+  IL_004D  ldloc.0 
+  IL_004E  ret 
+
+// LteBeyond::CacheConstellationInfos  0x6002a45  void (this)
+//   maxstack=1 locals=0x00000000 codesize=616
+  IL_0000  ldstr "constellation_aries"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stsfld LteBeyond::constellationAries
+  IL_000F  ldstr "constellation_cancer"
+  IL_0014  call ItemInfo::FindItem
+  IL_0019  stsfld LteBeyond::constellationCancer
+  IL_001E  ldstr "constellation_libra"
+  IL_0023  call ItemInfo::FindItem
+  IL_0028  stsfld LteBeyond::constellationLibra
+  IL_002D  ldstr "constellation_capricorn"
+  IL_0032  call ItemInfo::FindItem
+  IL_0037  stsfld LteBeyond::constellationCapricorn
+  IL_003C  ldstr "constellation_taurus"
+  IL_0041  call ItemInfo::FindItem
+  IL_0046  stsfld LteBeyond::constellationTaurus
+  IL_004B  ldstr "constellation_leo"
+  IL_0050  call ItemInfo::FindItem
+  IL_0055  stsfld LteBeyond::constellationLeo
+  IL_005A  ldstr "constellation_virgo"
+  IL_005F  call ItemInfo::FindItem
+  IL_0064  stsfld LteBeyond::constellationVirgo
+  IL_0069  ldstr "constellation_sagittarius"
+  IL_006E  call ItemInfo::FindItem
+  IL_0073  stsfld LteBeyond::constellationSagittarius
+  IL_0078  ldstr "constellation_aquarius"
+  IL_007D  call ItemInfo::FindItem
+  IL_0082  stsfld LteBeyond::constellationAquarius
+  IL_0087  ldstr "constellation_gemini"
+  IL_008C  call ItemInfo::FindItem
+  IL_0091  stsfld LteBeyond::constellationGemini
+  IL_0096  ldstr "constellation_scorpio"
+  IL_009B  call ItemInfo::FindItem
+  IL_00A0  stsfld LteBeyond::constellationScorpio
+  IL_00A5  ldstr "constellation_pisces"
+  IL_00AA  call ItemInfo::FindItem
+  IL_00AF  stsfld LteBeyond::constellationPisces
+  IL_00B4  ldstr "constellation_ursamajor"
+  IL_00B9  call ItemInfo::FindItem
+  IL_00BE  stsfld LteBeyond::constellationUrsaMajor
+  IL_00C3  ldstr "constellation_perseus"
+  IL_00C8  call ItemInfo::FindItem
+  IL_00CD  stsfld LteBeyond::constellationPerseus
+  IL_00D2  ldstr "constellation_orion"
+  IL_00D7  call ItemInfo::FindItem
+  IL_00DC  stsfld LteBeyond::constellationOrion
+  IL_00E1  ldstr "constellation_lynx"
+  IL_00E6  call ItemInfo::FindItem
+  IL_00EB  stsfld LteBeyond::constellationLynx
+  IL_00F0  ldstr "constellation_ursaminor"
+  IL_00F5  call ItemInfo::FindItem
+  IL_00FA  stsfld LteBeyond::constellationUrsaMinor
+  IL_00FF  ldstr "constellation_hercules"
+  IL_0104  call ItemInfo::FindItem
+  IL_0109  stsfld LteBeyond::constellationHercules
+  IL_010E  ldstr "constellation_pegasus"
+  IL_0113  call ItemInfo::FindItem
+  IL_0118  stsfld LteBeyond::constellationPegasus
+  IL_011D  ldstr "constellation_cygnus"
+  IL_0122  call ItemInfo::FindItem
+  IL_0127  stsfld LteBeyond::constellationCygnus
+  IL_012C  ldstr "constellation_auriga"
+  IL_0131  call ItemInfo::FindItem
+  IL_0136  stsfld LteBeyond::constellationAuriga
+  IL_013B  ldstr "constellation_cassiopeia"
+  IL_0140  call ItemInfo::FindItem
+  IL_0145  stsfld LteBeyond::constellationCassiopeia
+  IL_014A  ldstr "constellation_lyra"
+  IL_014F  call ItemInfo::FindItem
+  IL_0154  stsfld LteBeyond::constellationLyra
+  IL_0159  ldstr "constellation_eridanus"
+  IL_015E  call ItemInfo::FindItem
+  IL_0163  stsfld LteBeyond::constellationEridanus
+  IL_0168  ldstr "constellation_canismajor"
+  IL_016D  call ItemInfo::FindItem
+  IL_0172  stsfld LteBeyond::constellationCanisMajor
+  IL_0177  ldstr "constellation_hydra"
+  IL_017C  call ItemInfo::FindItem
+  IL_0181  stsfld LteBeyond::constellationHydra
+  IL_0186  ldstr "constellation_ara"
+  IL_018B  call ItemInfo::FindItem
+  IL_0190  stsfld LteBeyond::constellationAra
+  IL_0195  ldstr "constellation_serpens"
+  IL_019A  call ItemInfo::FindItem
+  IL_019F  stsfld LteBeyond::constellationSerpens
+  IL_01A4  ldstr "constellation_carina"
+  IL_01A9  call ItemInfo::FindItem
+  IL_01AE  stsfld LteBeyond::constellationCarina
+  IL_01B3  ldstr "constellation_vela"
+  IL_01B8  call ItemInfo::FindItem
+  IL_01BD  stsfld LteBeyond::constellationVela
+  IL_01C2  ldstr "constellation_puppis"
+  IL_01C7  call ItemInfo::FindItem
+  IL_01CC  stsfld LteBeyond::constellationPuppis
+  IL_01D1  ldstr "constellation_ophiuchus"
+  IL_01D6  call ItemInfo::FindItem
+  IL_01DB  stsfld LteBeyond::constellationOphiuchus
+  IL_01E0  ldstr "constellation_andromeda"
+  IL_01E5  call ItemInfo::FindItem
+  IL_01EA  stsfld LteBeyond::constellationAndromeda
+  IL_01EF  ldstr "constellation_aquila"
+  IL_01F4  call ItemInfo::FindItem
+  IL_01F9  stsfld LteBeyond::constellationAquila
+  IL_01FE  ldstr "constellation_pavo"
+  IL_0203  call ItemInfo::FindItem
+  IL_0208  stsfld LteBeyond::constellationPavo
+  IL_020D  ldstr "constellation_draco"
+  IL_0212  call ItemInfo::FindItem
+  IL_0217  stsfld LteBeyond::constellationDraco
+  IL_021C  ldstr "constellation_bootes"
+  IL_0221  call ItemInfo::FindItem
+  IL_0226  stsfld LteBeyond::constellationBootes
+  IL_022B  ldstr "constellation_cetus"
+  IL_0230  call ItemInfo::FindItem
+  IL_0235  stsfld LteBeyond::constellationCetus
+  IL_023A  ldstr "constellation_centaurus"
+  IL_023F  call ItemInfo::FindItem
+  IL_0244  stsfld LteBeyond::constellationCentaurus
+  IL_0249  ldstr "constellation_dorado"
+  IL_024E  call ItemInfo::FindItem
+  IL_0253  stsfld LteBeyond::constellationDorado
+  IL_0258  ldstr "constellation_phoenix"
+  IL_025D  call ItemInfo::FindItem
+  IL_0262  stsfld LteBeyond::constellationPhoenix
+  IL_0267  ret 
+
+// LteBeyond::ClearItemInfoCaches  0x6002a46  void (this)
+//   maxstack=1 locals=0x00000000 codesize=289
+  IL_0000  ldnull 
+  IL_0001  stsfld LteBeyond::constellationAries
+  IL_0006  ldnull 
+  IL_0007  stsfld LteBeyond::constellationCancer
+  IL_000C  ldnull 
+  IL_000D  stsfld LteBeyond::constellationLibra
+  IL_0012  ldnull 
+  IL_0013  stsfld LteBeyond::constellationCapricorn
+  IL_0018  ldnull 
+  IL_0019  stsfld LteBeyond::constellationTaurus
+  IL_001E  ldnull 
+  IL_001F  stsfld LteBeyond::constellationLeo
+  IL_0024  ldnull 
+  IL_0025  stsfld LteBeyond::constellationVirgo
+  IL_002A  ldnull 
+  IL_002B  stsfld LteBeyond::constellationSagittarius
+  IL_0030  ldnull 
+  IL_0031  stsfld LteBeyond::constellationAquarius
+  IL_0036  ldnull 
+  IL_0037  stsfld LteBeyond::constellationGemini
+  IL_003C  ldnull 
+  IL_003D  stsfld LteBeyond::constellationScorpio
+  IL_0042  ldnull 
+  IL_0043  stsfld LteBeyond::constellationPisces
+  IL_0048  ldnull 
+  IL_0049  stsfld LteBeyond::constellationUrsaMajor
+  IL_004E  ldnull 
+  IL_004F  stsfld LteBeyond::constellationPerseus
+  IL_0054  ldnull 
+  IL_0055  stsfld LteBeyond::constellationOrion
+  IL_005A  ldnull 
+  IL_005B  stsfld LteBeyond::constellationLynx
+  IL_0060  ldnull 
+  IL_0061  stsfld LteBeyond::constellationUrsaMinor
+  IL_0066  ldnull 
+  IL_0067  stsfld LteBeyond::constellationHercules
+  IL_006C  ldnull 
+  IL_006D  stsfld LteBeyond::constellationPegasus
+  IL_0072  ldnull 
+  IL_0073  stsfld LteBeyond::constellationCygnus
+  IL_0078  ldnull 
+  IL_0079  stsfld LteBeyond::constellationAuriga
+  IL_007E  ldnull 
+  IL_007F  stsfld LteBeyond::constellationCassiopeia
+  IL_0084  ldnull 
+  IL_0085  stsfld LteBeyond::constellationLyra
+  IL_008A  ldnull 
+  IL_008B  stsfld LteBeyond::constellationEridanus
+  IL_0090  ldnull 
+  IL_0091  stsfld LteBeyond::constellationCanisMajor
+  IL_0096  ldnull 
+  IL_0097  stsfld LteBeyond::constellationHydra
+  IL_009C  ldnull 
+  IL_009D  stsfld LteBeyond::constellationAra
+  IL_00A2  ldnull 
+  IL_00A3  stsfld LteBeyond::constellationSerpens
+  IL_00A8  ldnull 
+  IL_00A9  stsfld LteBeyond::constellationCarina
+  IL_00AE  ldnull 
+  IL_00AF  stsfld LteBeyond::constellationVela
+  IL_00B4  ldnull 
+  IL_00B5  stsfld LteBeyond::constellationPuppis
+  IL_00BA  ldnull 
+  IL_00BB  stsfld LteBeyond::constellationOphiuchus
+  IL_00C0  ldnull 
+  IL_00C1  stsfld LteBeyond::constellationAndromeda
+  IL_00C6  ldnull 
+  IL_00C7  stsfld LteBeyond::constellationAquila
+  IL_00CC  ldnull 
+  IL_00CD  stsfld LteBeyond::constellationPavo
+  IL_00D2  ldnull 
+  IL_00D3  stsfld LteBeyond::constellationDraco
+  IL_00D8  ldnull 
+  IL_00D9  stsfld LteBeyond::constellationBootes
+  IL_00DE  ldnull 
+  IL_00DF  stsfld LteBeyond::constellationCetus
+  IL_00E4  ldnull 
+  IL_00E5  stsfld LteBeyond::constellationCentaurus
+  IL_00EA  ldnull 
+  IL_00EB  stsfld LteBeyond::constellationDorado
+  IL_00F0  ldnull 
+  IL_00F1  stsfld LteBeyond::constellationPhoenix
+  IL_00F6  ldnull 
+  IL_00F7  stsfld LteBeyond::epicSpeedLight
+  IL_00FC  ldnull 
+  IL_00FD  stsfld LteBeyond::epicCosmicGrav
+  IL_0102  ldnull 
+  IL_0103  stsfld LteBeyond::epicHabitable
+  IL_0108  ldnull 
+  IL_0109  stsfld LteBeyond::epicSpeed2
+  IL_010E  ldnull 
+  IL_010F  stsfld LteBeyond::epicPayout2
+  IL_0114  ldnull 
+  IL_0115  stsfld LteBeyond::epicDiscount2
+  IL_011A  ldnull 
+  IL_011B  stsfld LteBeyond::prestigeCard
+  IL_0120  ret 
+
+// LteBeyond::CacheEpicInfos  0x6002a47  void (this)
+//   maxstack=1 locals=0x00000000 codesize=106
+  IL_0000  ldstr "s_epic_speed"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stsfld LteBeyond::epicSpeedLight
+  IL_000F  ldstr "s_epic_payout"
+  IL_0014  call ItemInfo::FindItem
+  IL_0019  stsfld LteBeyond::epicCosmicGrav
+  IL_001E  ldstr "s_epic_discount"
+  IL_0023  call ItemInfo::FindItem
+  IL_0028  stsfld LteBeyond::epicHabitable
+  IL_002D  ldstr "s_epic_speed_2"
+  IL_0032  call ItemInfo::FindItem
+  IL_0037  stsfld LteBeyond::epicSpeed2
+  IL_003C  ldstr "s_epic_payout_2"
+  IL_0041  call ItemInfo::FindItem
+  IL_0046  stsfld LteBeyond::epicPayout2
+  IL_004B  ldstr "s_epic_discount_2"
+  IL_0050  call ItemInfo::FindItem
+  IL_0055  stsfld LteBeyond::epicDiscount2
+  IL_005A  ldstr "s_prestige_speed"
+  IL_005F  call ItemInfo::FindItem
+  IL_0064  stsfld LteBeyond::prestigeCard
+  IL_0069  ret 
+
+// LteBeyond::CacheRareInfos  0x6002a48  void (this)
+//   maxstack=1 locals=0x00000000 codesize=311
+  IL_0000  ldstr "s_solar_winds"
+  IL_0005  stsfld LteBeyond::rareSolarWind
+  IL_000A  ldstr "s_ecliptic"
+  IL_000F  stsfld LteBeyond::rareEcliptic
+  IL_0014  ldstr "s_solid_surface"
+  IL_0019  stsfld LteBeyond::rareSolidSurface
+  IL_001E  ldstr "s_asteroids"
+  IL_0023  stsfld LteBeyond::rareAsteroids
+  IL_0028  ldstr "s_failed_stars"
+  IL_002D  stsfld LteBeyond::rareFailedStar
+  IL_0032  ldstr "s_natural_satellites"
+  IL_0037  stsfld LteBeyond::rareNaturalSat
+  IL_003C  ldstr "s_comets"
+  IL_0041  stsfld LteBeyond::rareComet
+  IL_0046  ldstr "s_hydrostatic_equilibrium"
+  IL_004B  stsfld LteBeyond::rareHydrostatic
+  IL_0050  ldstr "s_spherical_shell"
+  IL_0055  stsfld LteBeyond::rareSphericalShell
+  IL_005A  ldstr "s_heavy_elements"
+  IL_005F  stsfld LteBeyond::rareHeavyEle
+  IL_0064  ldstr "s_webb"
+  IL_0069  stsfld LteBeyond::webb
+  IL_006E  ldstr "s_tea"
+  IL_0073  stsfld LteBeyond::tea
+  IL_0078  ldstr "s_iss"
+  IL_007D  stsfld LteBeyond::iss
+  IL_0082  ldstr "s_super_earth"
+  IL_0087  stsfld LteBeyond::rareSuperEarth
+  IL_008C  ldstr "s_neptune_like"
+  IL_0091  stsfld LteBeyond::rareNeptuneLike
+  IL_0096  ldstr "s_dark_nebula"
+  IL_009B  stsfld LteBeyond::rareDarkNebula
+  IL_00A0  ldstr "s_supernova_nebula"
+  IL_00A5  stsfld LteBeyond::rareSupernovaNebula
+  IL_00AA  ldstr "s_planetary_nebula"
+  IL_00AF  stsfld LteBeyond::rarePlanetaryNebula
+  IL_00B4  ldstr "s_emission_nebula"
+  IL_00B9  stsfld LteBeyond::rareEmissionNebula
+  IL_00BE  ldstr "s_reflection_nebula"
+  IL_00C3  stsfld LteBeyond::rareReflectionNebula
+  IL_00C8  ldstr "s_main_sequence_rare_payout"
+  IL_00CD  stsfld LteBeyond::rareMainSequence
+  IL_00D2  ldstr "s_late_stage_rare_payout"
+  IL_00D7  stsfld LteBeyond::rareLateStage
+  IL_00DC  ldstr "s_exoplanet_rare_payout"
+  IL_00E1  stsfld LteBeyond::rareExoplanet
+  IL_00E6  ldstr "s_nebula_rare_payout"
+  IL_00EB  stsfld LteBeyond::rareNebula
+  IL_00F0  ldstr "s_pioneer"
+  IL_00F5  stsfld LteBeyond::pioneer
+  IL_00FA  ldstr "s_galaxy_rare_payout"
+  IL_00FF  stsfld LteBeyond::rareGalaxy
+  IL_0104  ldstr "s_milkyway_rare_payout"
+  IL_0109  stsfld LteBeyond::rareMilkyway
+  IL_010E  ldstr "s_superstructure_rare_payout"
+  IL_0113  stsfld LteBeyond::rareSuperstructure
+  IL_0118  ldstr "s_quantum_rare_payout"
+  IL_011D  stsfld LteBeyond::rareQuantum
+  IL_0122  ldstr "s_voyager_1"
+  IL_0127  stsfld LteBeyond::voyager1
+  IL_012C  ldstr "s_voyager_2"
+  IL_0131  stsfld LteBeyond::voyager2
+  IL_0136  ret 
+
+// LteBeyond::GetAchivementCount  0x6002a49  void (this)
+//   maxstack=2 locals=0x1100041f codesize=199
+  IL_0000  ldstr "stat_beyond_ach"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldstr "stat_beyond_ach_total"
+  IL_0010  call ItemInfo::FindItem
+  IL_0015  stloc.1 
+  IL_0016  ldc.i4.0 
+  IL_0017  stloc.2 
+  IL_0018  ldc.i4.0 
+  IL_0019  stloc.3 
+  IL_001A  ldsfld ItemDefs::defs
+  IL_001F  stloc.s 4
+  IL_0021  ldc.i4.0 
+  IL_0022  stloc.s 5
+  IL_0024  br.s IL_00A5
+  IL_0026  ldloc.s 4
+  IL_0028  ldloc.s 5
+  IL_002A  ldelem.ref 
+  IL_002B  stloc.s 6
+  IL_002D  ldloc.s 6
+  IL_002F  ldfld ItemInfo::category
+  IL_0034  ldc.i4.3 
+  IL_0035  bne.un.s IL_009F
+  IL_0037  ldloc.s 6
+  IL_0039  ldfld ItemInfo::tags
+  IL_003E  ldc.i4.0 
+  IL_003F  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0044  brtrue.s IL_009F
+  IL_0046  ldloc.s 6
+  IL_0048  ldfld ItemInfo::tags
+  IL_004D  ldc.i4.4 
+  IL_004E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0053  brtrue.s IL_009F
+  IL_0055  ldloc.s 6
+  IL_0057  ldfld ItemInfo::tags
+  IL_005C  ldc.i4.s 0x23 (35)
+  IL_005E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0063  brtrue.s IL_009F
+  IL_0065  ldloc.s 6
+  IL_0067  ldfld ItemInfo::tags
+  IL_006C  ldc.i4.s 0x24 (36)
+  IL_006E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0073  brtrue.s IL_009F
+  IL_0075  ldloc.s 6
+  IL_0077  ldfld ItemInfo::tags
+  IL_007C  ldc.i4.s 0x49 (73)
+  IL_007E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0083  brtrue.s IL_009F
+  IL_0085  ldloc.3 
+  IL_0086  ldc.i4.1 
+  IL_0087  add 
+  IL_0088  stloc.3 
+  IL_0089  ldloc.s 6
+  IL_008B  callvirt ItemInfo::get_owned
+  IL_0090  ldc.r8 2.0
+  IL_0099  bne.un.s IL_009F
+  IL_009B  ldloc.2 
+  IL_009C  ldc.i4.1 
+  IL_009D  add 
+  IL_009E  stloc.2 
+  IL_009F  ldloc.s 5
+  IL_00A1  ldc.i4.1 
+  IL_00A2  add 
+  IL_00A3  stloc.s 5
+  IL_00A5  ldloc.s 5
+  IL_00A7  ldloc.s 4
+  IL_00A9  ldlen 
+  IL_00AA  conv.i4 
+  IL_00AB  blt IL_0026
+  IL_00B0  ldloc.0 
+  IL_00B1  ldloc.2 
+  IL_00B2  conv.r8 
+  IL_00B3  callvirt ItemInfo::set_owned
+  IL_00B8  ldloc.1 
+  IL_00B9  ldloc.3 
+  IL_00BA  conv.r8 
+  IL_00BB  callvirt ItemInfo::set_owned
+  IL_00C0  call SaveSystem::SaveGame
+  IL_00C5  pop 
+  IL_00C6  ret 
+
+// LteBeyond::GetContellationCount  0x6002a4a  void (this)
+//   maxstack=4 locals=0x1100041f codesize=152
+  IL_0000  ldstr "stat_finished_constellation"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldstr "stat_finished_constellation_total"
+  IL_0010  call ItemInfo::FindItem
+  IL_0015  stloc.1 
+  IL_0016  ldc.i4.0 
+  IL_0017  stloc.2 
+  IL_0018  ldc.i4.0 
+  IL_0019  stloc.3 
+  IL_001A  ldsfld ItemDefs::defs
+  IL_001F  stloc.s 4
+  IL_0021  ldc.i4.0 
+  IL_0022  stloc.s 5
+  IL_0024  br.s IL_0057
+  IL_0026  ldloc.s 4
+  IL_0028  ldloc.s 5
+  IL_002A  ldelem.ref 
+  IL_002B  stloc.s 6
+  IL_002D  ldloc.s 6
+  IL_002F  ldfld ItemInfo::tags
+  IL_0034  ldc.i4.s 0x1d (29)
+  IL_0036  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_003B  brfalse.s IL_0051
+  IL_003D  ldloc.3 
+  IL_003E  ldc.i4.1 
+  IL_003F  add 
+  IL_0040  stloc.3 
+  IL_0041  ldloc.s 6
+  IL_0043  ldfld ItemInfo::levels
+  IL_0048  ldc.i4.2 
+  IL_0049  ldelem.i4 
+  IL_004A  ldc.i4.1 
+  IL_004B  bne.un.s IL_0051
+  IL_004D  ldloc.2 
+  IL_004E  ldc.i4.1 
+  IL_004F  add 
+  IL_0050  stloc.2 
+  IL_0051  ldloc.s 5
+  IL_0053  ldc.i4.1 
+  IL_0054  add 
+  IL_0055  stloc.s 5
+  IL_0057  ldloc.s 5
+  IL_0059  ldloc.s 4
+  IL_005B  ldlen 
+  IL_005C  conv.i4 
+  IL_005D  blt.s IL_0026
+  IL_005F  ldloca.s 2
+  IL_0061  call System.Int32::ToString
+  IL_0066  ldstr "/"
+  IL_006B  ldloca.s 3
+  IL_006D  call System.Int32::ToString
+  IL_0072  ldstr " constellations unlocked"
+  IL_0077  call System.String::Concat
+  IL_007C  call UnityEngine.Debug::LogError
+  IL_0081  ldloc.0 
+  IL_0082  ldloc.2 
+  IL_0083  conv.r8 
+  IL_0084  callvirt ItemInfo::set_owned
+  IL_0089  ldloc.1 
+  IL_008A  ldloc.3 
+  IL_008B  conv.r8 
+  IL_008C  callvirt ItemInfo::set_owned
+  IL_0091  call SaveSystem::SaveGame
+  IL_0096  pop 
+  IL_0097  ret 
+
+// LteBeyond::GetSeries  0x6002a4b  ()
+//   maxstack=3 locals=0x1100000f codesize=88
+  IL_0000  ldarg.1 
+  IL_0001  ldfld ItemInfo::tags
+  IL_0006  brfalse.s IL_0056
+  IL_0008  ldc.i4.0 
+  IL_0009  stloc.0 
+  IL_000A  br.s IL_0048
+  IL_000C  ldarg.0 
+  IL_000D  ldfld LteBeyond::seriesOneTags
+  IL_0012  ldarg.1 
+  IL_0013  ldfld ItemInfo::tags
+  IL_0018  ldloc.0 
+  IL_0019  callvirt TypeSpec<15126d01119c2c>::get_Item
+  IL_001E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0023  brfalse.s IL_0028
+  IL_0025  ldc.i4.s 0x37 (55)
+  IL_0027  ret 
+  IL_0028  ldarg.0 
+  IL_0029  ldfld LteBeyond::seriesTwoTags
+  IL_002E  ldarg.1 
+  IL_002F  ldfld ItemInfo::tags
+  IL_0034  ldloc.0 
+  IL_0035  callvirt TypeSpec<15126d01119c2c>::get_Item
+  IL_003A  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_003F  brfalse.s IL_0044
+  IL_0041  ldc.i4.s 0x38 (56)
+  IL_0043  ret 
+  IL_0044  ldloc.0 
+  IL_0045  ldc.i4.1 
+  IL_0046  add 
+  IL_0047  stloc.0 
+  IL_0048  ldloc.0 
+  IL_0049  ldarg.1 
+  IL_004A  ldfld ItemInfo::tags
+  IL_004F  callvirt TypeSpec<15126d01119c2c>::get_Count
+  IL_0054  blt.s IL_000C
+  IL_0056  ldc.i4.0 
+  IL_0057  ret 
+
+// LteBeyond::isBeyondTag  0x6002a4c  bool (this, struct 0x0000161c)
+//   maxstack=2 locals=0x00000000 codesize=251
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.s 0x0e (14)
+  IL_0003  sub 
+  IL_0004  switch [IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F9, IL_00F7, IL_00F7, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F9, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F9, IL_00F9, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7, IL_00F7]
+  IL_00F5  br.s IL_00F9
+  IL_00F7  ldc.i4.1 
+  IL_00F8  ret 
+  IL_00F9  ldc.i4.0 
+  IL_00FA  ret 
+
+// LteBeyond::isBeyondRareTag  0x6002a4d  bool (this, struct 0x0000161c)
+//   maxstack=2 locals=0x00000000 codesize=243
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.s 0x10 (16)
+  IL_0003  sub 
+  IL_0004  switch [IL_00EF, IL_00EF, IL_00EF, IL_00F1, IL_00EF, IL_00EF, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00F1, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00F1, IL_00F1, IL_00F1, IL_00EF, IL_00F1, IL_00F1, IL_00F1, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF, IL_00EF]
+  IL_00ED  br.s IL_00F1
+  IL_00EF  ldc.i4.1 
+  IL_00F0  ret 
+  IL_00F1  ldc.i4.0 
+  IL_00F2  ret 
+
+// LteBeyond::InitializeBeyondUnlockExceptions  0x6002a4e  void (this)
+//   maxstack=1 locals=0x110005de codesize=57
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::beyondUnlockExceptions
+  IL_0006  callvirt TypeSpec<15128189020e129db8>::get_Values
+  IL_000B  callvirt TypeSpec<1512818d020e129db8>::GetEnumerator
+  IL_0010  stloc.0 
+  IL_0011  br.s IL_001F
+  IL_0013  ldloca.s 0
+  IL_0015  call TypeSpec<15118565020e129db8>::get_Current
+  IL_001A  callvirt BeyondUnlockException::GetCachedInfos
+  IL_001F  ldloca.s 0
+  IL_0021  call TypeSpec<15118565020e129db8>::MoveNext
+  IL_0026  brtrue.s IL_0013
+  IL_0028  leave.s IL_0038
+  IL_002A  ldloca.s 0
+  IL_002C  constrained. TypeSpec<15118565020e129db8>
+  IL_0032  callvirt System.IDisposable::Dispose
+  IL_0037  endfinally 
+  IL_0038  ret 
+
+// LteBeyond::CheckForBeyondUnlockException  0x6002a4f  ()
+//   maxstack=2 locals=0x110005df codesize=114
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::beyondUnlockExceptions
+  IL_0006  ldarg.1 
+  IL_0007  ldfld ItemInfo::type
+  IL_000C  callvirt TypeSpec<15128189020e129db8>::ContainsKey
+  IL_0011  brfalse.s IL_0071
+  IL_0013  ldarg.0 
+  IL_0014  ldfld LteBeyond::beyondUnlockExceptions
+  IL_0019  ldarg.1 
+  IL_001A  ldfld ItemInfo::type
+  IL_001F  callvirt TypeSpec<15128189020e129db8>::get_Item
+  IL_0024  stloc.0 
+  IL_0025  ldloc.0 
+  IL_0026  ldfld BeyondUnlockException::cachedCheckedInfo
+  IL_002B  brfalse.s IL_0071
+  IL_002D  ldloc.0 
+  IL_002E  ldfld BeyondUnlockException::cachedCheckedInfo
+  IL_0033  callvirt ItemInfo::get_owned
+  IL_0038  ldloc.0 
+  IL_0039  ldfld BeyondUnlockException::checkedAmt
+  IL_003E  conv.r8 
+  IL_003F  blt.un.s IL_0071
+  IL_0041  ldloc.0 
+  IL_0042  ldfld BeyondUnlockException::cachedRemapInfo
+  IL_0047  ldfld ItemInfo::didShowCutscene
+  IL_004C  brtrue.s IL_0071
+  IL_004E  ldloc.0 
+  IL_004F  ldfld BeyondUnlockException::cachedRemapInfo
+  IL_0054  ldloc.0 
+  IL_0055  ldfld BeyondUnlockException::remappedAmt
+  IL_005A  conv.r8 
+  IL_005B  callvirt ItemInfo::set_owned
+  IL_0060  ldarg.0 
+  IL_0061  ldfld LteBeyond::OnBeyondUnlockExceptionFound
+  IL_0066  ldloc.0 
+  IL_0067  ldfld BeyondUnlockException::cachedRemapInfo
+  IL_006C  callvirt TypeSpec<1512820501129c84>::Invoke
+  IL_0071  ret 
+
+// LteBeyond::CheckBundlePurchase  0x6002a50  void (this)
+//   maxstack=2 locals=0x11000047 codesize=70
+  IL_0000  ldstr "bundle_permanent_4"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldstr "s_beyond_bundle_1"
+  IL_000F  call ItemInfo::FindItem
+  IL_0014  stloc.0 
+  IL_0015  callvirt ItemInfo::get_owned
+  IL_001A  ldc.r8 0.0
+  IL_0023  ble.un.s IL_0045
+  IL_0025  ldloc.0 
+  IL_0026  callvirt ItemInfo::get_owned
+  IL_002B  ldc.r8 1.0
+  IL_0034  bge.un.s IL_0045
+  IL_0036  ldloc.0 
+  IL_0037  ldc.r8 1.0
+  IL_0040  callvirt ItemInfo::set_owned
+  IL_0045  ret 
+
+// LteBeyond::PlayBeyondCutscene  0x6002a51  ()
+//   maxstack=3 locals=0x110005e0 codesize=148
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyond::beyondRank
+  IL_0006  callvirt ItemInfo::get_owned
+  IL_000B  ldc.r8 30.0
+  IL_0014  blt.un.s IL_0093
+  IL_0016  ldarg.1 
+  IL_0017  ldfld ItemInfo::type
+  IL_001C  ldstr "s_cmb"
+  IL_0021  call System.String::op_Equality
+  IL_0026  brfalse.s IL_0071
+  IL_0028  ldsfld SaveSystem::statesDictionary
+  IL_002D  brfalse.s IL_005F
+  IL_002F  ldsfld SaveSystem::statesDictionary
+  IL_0034  stloc.0 
+  IL_0035  ldloc.0 
+  IL_0036  ldstr "Beyond30_MidCS"
+  IL_003B  callvirt TypeSpec<15128189020e08>::ContainsKey
+  IL_0040  brfalse.s IL_0051
+  IL_0042  ldloc.0 
+  IL_0043  ldstr "Beyond30_MidCS"
+  IL_0048  callvirt TypeSpec<15128189020e08>::get_Item
+  IL_004D  ldc.i4.1 
+  IL_004E  bne.un.s IL_0060
+  IL_0050  ret 
+  IL_0051  ldloc.0 
+  IL_0052  ldstr "Beyond30_MidCS"
+  IL_0057  ldc.i4.1 
+  IL_0058  callvirt TypeSpec<15128189020e08>::Add
+  IL_005D  br.s IL_0060
+  IL_005F  ret 
+  IL_0060  ldstr "PLAY CMB CS"
+  IL_0065  call UnityEngine.Debug::LogError
+  IL_006A  ldarg.0 
+  IL_006B  call LteBeyond::BeyondEp30CheckpointCS
+  IL_0070  ret 
+  IL_0071  ldarg.1 
+  IL_0072  ldfld ItemInfo::type
+  IL_0077  ldstr "s_limit_of_knowledge"
+  IL_007C  call System.String::op_Equality
+  IL_0081  brfalse.s IL_0093
+  IL_0083  ldstr "PLAY Ending CS"
+  IL_0088  call UnityEngine.Debug::LogError
+  IL_008D  ldarg.0 
+  IL_008E  call LteBeyond::BeyondEp30EndingCS
+  IL_0093  ret 
+
+// LteBeyond::BeyondEp30CheckpointCS  0x6002a52  void (this)
+//   maxstack=6 locals=0x00000000 codesize=108
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld Ab_Edge::disableAutoCheck
+  IL_0006  ldsfld GameController::UI
+  IL_000B  callvirt UIManager::DisableUIInput
+  IL_0010  ldsfld GameController::UI
+  IL_0015  ldfld UIManager::black
+  IL_001A  dup 
+  IL_001B  ldc.r4 0.0
+  IL_0020  ldc.r4 0.0
+  IL_0025  ldc.r4 0.0
+  IL_002A  ldc.r4 0.0
+  IL_002F  newobj UnityEngine.Color::.ctor
+  IL_0034  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0039  dup 
+  IL_003A  callvirt UnityEngine.Component::get_gameObject
+  IL_003F  ldc.i4.1 
+  IL_0040  callvirt UnityEngine.GameObject::SetActive
+  IL_0045  callvirt UnityEngine.UI.Graphic::get_rectTransform
+  IL_004A  call UnityEngine.Color::get_black
+  IL_004F  ldc.r4 1.0
+  IL_0054  call LeanTween::color
+  IL_0059  ldarg.0 
+  IL_005A  ldftn LteBeyond::<BeyondEp30CheckpointCS>b__204_0
+  IL_0060  newobj System.Action::.ctor
+  IL_0065  callvirt LTDescr::setOnComplete
+  IL_006A  pop 
+  IL_006B  ret 
+
+// LteBeyond::BeyondEp30EndingCS  0x6002a53  void (this)
+//   maxstack=6 locals=0x00000000 codesize=108
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld Ab_End::disableAutoCheck
+  IL_0006  ldsfld GameController::UI
+  IL_000B  callvirt UIManager::DisableUIInput
+  IL_0010  ldsfld GameController::UI
+  IL_0015  ldfld UIManager::black
+  IL_001A  dup 
+  IL_001B  ldc.r4 0.0
+  IL_0020  ldc.r4 0.0
+  IL_0025  ldc.r4 0.0
+  IL_002A  ldc.r4 0.0
+  IL_002F  newobj UnityEngine.Color::.ctor
+  IL_0034  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0039  dup 
+  IL_003A  callvirt UnityEngine.Component::get_gameObject
+  IL_003F  ldc.i4.1 
+  IL_0040  callvirt UnityEngine.GameObject::SetActive
+  IL_0045  callvirt UnityEngine.UI.Graphic::get_rectTransform
+  IL_004A  call UnityEngine.Color::get_black
+  IL_004F  ldc.r4 1.0
+  IL_0054  call LeanTween::color
+  IL_0059  ldarg.0 
+  IL_005A  ldftn LteBeyond::<BeyondEp30EndingCS>b__205_0
+  IL_0060  newobj System.Action::.ctor
+  IL_0065  callvirt LTDescr::setOnComplete
+  IL_006A  pop 
+  IL_006B  ret 
+
+// LteBeyond::.ctor  0x6002a54  void (this)
+//   maxstack=8 locals=0x00000000 codesize=584
+  IL_0000  ldarg.0 
+  IL_0001  newobj TypeSpec<15126d01129f9c>::.ctor
+  IL_0006  stfld LteBeyond::beyondNodes
+  IL_000B  ldarg.0 
+  IL_000C  newobj TypeSpec<15126d0112b098>::.ctor
+  IL_0011  stfld LteBeyond::dispatchNodes
+  IL_0016  ldarg.0 
+  IL_0017  newobj TypeSpec<15126d011245>::.ctor
+  IL_001C  stfld LteBeyond::constellationObjs
+  IL_0021  ldarg.0 
+  IL_0022  ldc.r4 1.0
+  IL_0027  stfld LteBeyond::currentConstellationBonus
+  IL_002C  ldarg.0 
+  IL_002D  ldc.r4 0.6000000238418579
+  IL_0032  stfld LteBeyond::keyboardZoomPower
+  IL_0037  ldarg.0 
+  IL_0038  ldc.i4.s 0x1e (30)
+  IL_003A  stfld LteBeyond::maxBeyondRank
+  IL_003F  ldarg.0 
+  IL_0040  ldc.i4.s 0x1e (30)
+  IL_0042  stfld LteBeyond::maxEditorBeyondRank
+  IL_0047  ldarg.0 
+  IL_0048  ldc.i4.s 0x1e (30)
+  IL_004A  stfld LteBeyond::DebugEditorResetRank
+  IL_004F  ldarg.0 
+  IL_0050  newobj TypeSpec<15126d01119c2c>::.ctor
+  IL_0055  dup 
+  IL_0056  ldc.i4.s 0x37 (55)
+  IL_0058  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_005D  dup 
+  IL_005E  ldc.i4.s 0x0e (14)
+  IL_0060  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0065  dup 
+  IL_0066  ldc.i4.s 0x14 (20)
+  IL_0068  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_006D  dup 
+  IL_006E  ldc.i4.s 0x10 (16)
+  IL_0070  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0075  dup 
+  IL_0076  ldc.i4.s 0x15 (21)
+  IL_0078  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_007D  dup 
+  IL_007E  ldc.i4.s 0x12 (18)
+  IL_0080  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0085  dup 
+  IL_0086  ldc.i4.s 0x20 (32)
+  IL_0088  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_008D  dup 
+  IL_008E  ldc.i4.s 0x1e (30)
+  IL_0090  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0095  dup 
+  IL_0096  ldc.i4.s 0x1f (31)
+  IL_0098  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_009D  dup 
+  IL_009E  ldc.i4.s 0x21 (33)
+  IL_00A0  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00A5  dup 
+  IL_00A6  ldc.i4.s 0x11 (17)
+  IL_00A8  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00AD  stfld LteBeyond::seriesOneTags
+  IL_00B2  ldarg.0 
+  IL_00B3  newobj TypeSpec<15126d01119c2c>::.ctor
+  IL_00B8  dup 
+  IL_00B9  ldc.i4.s 0x38 (56)
+  IL_00BB  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00C0  dup 
+  IL_00C1  ldc.i4.s 0x0f (15)
+  IL_00C3  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00C8  dup 
+  IL_00C9  ldc.i4.s 0x2c (44)
+  IL_00CB  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00D0  dup 
+  IL_00D1  ldc.i4.s 0x2d (45)
+  IL_00D3  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00D8  dup 
+  IL_00D9  ldc.i4.s 0x2e (46)
+  IL_00DB  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00E0  dup 
+  IL_00E1  ldc.i4.s 0x31 (49)
+  IL_00E3  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00E8  dup 
+  IL_00E9  ldc.i4.s 0x2f (47)
+  IL_00EB  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00F0  dup 
+  IL_00F1  ldc.i4.s 0x30 (48)
+  IL_00F3  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_00F8  dup 
+  IL_00F9  ldc.i4.s 0x35 (53)
+  IL_00FB  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0100  dup 
+  IL_0101  ldc.i4.s 0x33 (51)
+  IL_0103  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0108  dup 
+  IL_0109  ldc.i4.s 0x36 (54)
+  IL_010B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0110  dup 
+  IL_0111  ldc.i4.s 0x32 (50)
+  IL_0113  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0118  dup 
+  IL_0119  ldc.i4.s 0x34 (52)
+  IL_011B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0120  dup 
+  IL_0121  ldc.i4.s 0x3b (59)
+  IL_0123  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0128  dup 
+  IL_0129  ldc.i4.s 0x39 (57)
+  IL_012B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0130  dup 
+  IL_0131  ldc.i4.s 0x3a (58)
+  IL_0133  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0138  dup 
+  IL_0139  ldc.i4.s 0x3c (60)
+  IL_013B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0140  dup 
+  IL_0141  ldc.i4.s 0x3d (61)
+  IL_0143  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0148  dup 
+  IL_0149  ldc.i4.s 0x3e (62)
+  IL_014B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0150  dup 
+  IL_0151  ldc.i4.s 0x40 (64)
+  IL_0153  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0158  dup 
+  IL_0159  ldc.i4.s 0x3f (63)
+  IL_015B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0160  dup 
+  IL_0161  ldc.i4.s 0x41 (65)
+  IL_0163  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0168  dup 
+  IL_0169  ldc.i4.s 0x42 (66)
+  IL_016B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0170  dup 
+  IL_0171  ldc.i4.s 0x43 (67)
+  IL_0173  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0178  dup 
+  IL_0179  ldc.i4.s 0x44 (68)
+  IL_017B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0180  dup 
+  IL_0181  ldc.i4.s 0x45 (69)
+  IL_0183  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0188  dup 
+  IL_0189  ldc.i4.s 0x46 (70)
+  IL_018B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0190  dup 
+  IL_0191  ldc.i4.s 0x47 (71)
+  IL_0193  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_0198  dup 
+  IL_0199  ldc.i4.s 0x48 (72)
+  IL_019B  callvirt TypeSpec<15126d01119c2c>::Add
+  IL_01A0  stfld LteBeyond::seriesTwoTags
+  IL_01A5  ldarg.0 
+  IL_01A6  newobj TypeSpec<15128189020e129db8>::.ctor
+  IL_01AB  dup 
+  IL_01AC  ldstr "s_large_arms"
+  IL_01B1  ldstr "s_large_arms"
+  IL_01B6  ldc.i4.s 0x32 (50)
+  IL_01B8  ldstr "stat_nearfar_3kpc_arm"
+  IL_01BD  ldc.i4.1 
+  IL_01BE  newobj BeyondUnlockException::.ctor
+  IL_01C3  callvirt TypeSpec<15128189020e129db8>::Add
+  IL_01C8  dup 
+  IL_01C9  ldstr "s_omega_centauri"
+  IL_01CE  ldstr "s_omega_centauri"
+  IL_01D3  ldc.i4.s 0x32 (50)
+  IL_01D5  ldstr "stat_47tucanae"
+  IL_01DA  ldc.i4.1 
+  IL_01DB  newobj BeyondUnlockException::.ctor
+  IL_01E0  callvirt TypeSpec<15128189020e129db8>::Add
+  IL_01E5  dup 
+  IL_01E6  ldstr "s_milky_way"
+  IL_01EB  ldstr "s_milky_way"
+  IL_01F0  ldc.i4.s 0x32 (50)
+  IL_01F2  ldstr "stat_canis_major_dwarf"
+  IL_01F7  ldc.i4.1 
+  IL_01F8  newobj BeyondUnlockException::.ctor
+  IL_01FD  callvirt TypeSpec<15128189020e129db8>::Add
+  IL_0202  dup 
+  IL_0203  ldstr "s_sag_dwarf"
+  IL_0208  ldstr "s_sag_dwarf"
+  IL_020D  ldc.i4.s 0x32 (50)
+  IL_020F  ldstr "stat_virgo_stream"
+  IL_0214  ldc.i4.1 
+  IL_0215  newobj BeyondUnlockException::.ctor
+  IL_021A  callvirt TypeSpec<15128189020e129db8>::Add
+  IL_021F  dup 
+  IL_0220  ldstr "s_large_magellanic"
+  IL_0225  ldstr "s_large_magellanic"
+  IL_022A  ldc.i4.s 0x32 (50)
+  IL_022C  ldstr "stat_magellanic_stream"
+  IL_0231  ldc.i4.1 
+  IL_0232  newobj BeyondUnlockException::.ctor
+  IL_0237  callvirt TypeSpec<15128189020e129db8>::Add
+  IL_023C  stfld LteBeyond::beyondUnlockExceptions
+  IL_0241  ldarg.0 
+  IL_0242  call GameControllerBase::.ctor
+  IL_0247  ret 
+
+// LteBeyond::.cctor  0x6002a55  void ()
+//   maxstack=4 locals=0x00000000 codesize=228
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld LteBeyond::useNewBeyondCalc
+  IL_0006  ldsflda LteBeyond::curTapValuePerSec
+  IL_000B  initobj Cry
+  IL_0011  ldc.i4.0 
+  IL_0012  stsfld LteBeyond::hasPrestiged
+  IL_0017  ldsfld VectorUtility::NaNVector
+  IL_001C  stsfld LteBeyond::sessionTreeStartPos
+  IL_0021  ldc.r4 0.0
+  IL_0026  stsfld LteBeyond::sessionTreeStartZoom
+  IL_002B  ldc.i4.s 0x13 (19)
+  IL_002D  newarr UnityEngine.KeyCode
+  IL_0032  dup 
+  IL_0033  ldtoken field <PrivateImplementationDetails>::9E642CA23F2BBDE0188BD23B082FA7DA64BC0AED1BED8304098327CC277A3F15
+  IL_0038  call System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_003D  newobj Lunch.KeyExclusion::.ctor
+  IL_0042  stsfld LteBeyond::Partial_KeysExcludedAlways
+  IL_0047  ldc.i4.2 
+  IL_0048  newarr UnityEngine.KeyCode
+  IL_004D  dup 
+  IL_004E  ldc.i4.0 
+  IL_004F  ldc.i4.s 0x3d (61)
+  IL_0051  stelem.i4 
+  IL_0052  dup 
+  IL_0053  ldc.i4.1 
+  IL_0054  ldc.i4.s 0x2d (45)
+  IL_0056  stelem.i4 
+  IL_0057  newobj Lunch.KeyExclusion::.ctor
+  IL_005C  stsfld LteBeyond::Partial_KeysExcludeIfZoomAllowed
+  IL_0061  ldc.i4.3 
+  IL_0062  newarr UnityEngine.KeyCode
+  IL_0067  dup 
+  IL_0068  ldtoken field <PrivateImplementationDetails>::FE15297273670C49904A00D4FFD03A98591EA92985D1DB37E0905965C988D6D9
+  IL_006D  call System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0072  newobj Lunch.KeyExclusion::.ctor
+  IL_0077  stsfld LteBeyond::Partial_KeysExcludeIfStandalone
+  IL_007C  ldc.i4.2 
+  IL_007D  newarr Lunch.KeyExclusion
+  IL_0082  dup 
+  IL_0083  ldc.i4.0 
+  IL_0084  ldsfld LteBeyond::Partial_KeysExcludedAlways
+  IL_0089  stelem Lunch.KeyExclusion
+  IL_008E  dup 
+  IL_008F  ldc.i4.1 
+  IL_0090  ldsfld LteBeyond::Partial_KeysExcludeIfStandalone
+  IL_0095  stelem Lunch.KeyExclusion
+  IL_009A  newobj Lunch.KeyExclusion::.ctor
+  IL_009F  stsfld LteBeyond::KeysAlwaysExcluded
+  IL_00A4  ldc.i4.2 
+  IL_00A5  newarr Lunch.KeyExclusion
+  IL_00AA  dup 
+  IL_00AB  ldc.i4.0 
+  IL_00AC  ldsfld LteBeyond::KeysAlwaysExcluded
+  IL_00B1  stelem Lunch.KeyExclusion
+  IL_00B6  dup 
+  IL_00B7  ldc.i4.1 
+  IL_00B8  ldsfld LteBeyond::Partial_KeysExcludeIfZoomAllowed
+  IL_00BD  stelem Lunch.KeyExclusion
+  IL_00C2  newobj Lunch.KeyExclusion::.ctor
+  IL_00C7  stsfld LteBeyond::KeysAlwaysExcludedWithZoom
+  IL_00CC  ldc.i4.s 0x0a (10)
+  IL_00CE  newarr UnityEngine.KeyCode
+  IL_00D3  dup 
+  IL_00D4  ldtoken field <PrivateImplementationDetails>::F44960FF85AA5D0BA4BE520F067C6DB6CFEF3822393228FE0E76840F92B5F5E4
+  IL_00D9  call System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_00DE  stsfld LteBeyond::KeyModifiersDisallowed
+  IL_00E3  ret 
+
+// LteBeyond::<FixedUpdate>b__70_0  0x6002a56  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call LteBeyond::DialogTutorialConstellation
+  IL_0006  ret 
+
+// LteBeyond::<BeyondEp30CheckpointCS>b__204_0  0x6002a57  void (this)
+//   maxstack=8 locals=0x00000000 codesize=34
+  IL_0000  ldsfld GameController::UI
+  IL_0005  callvirt UIManager::EnableUIInput
+  IL_000A  call LeanTween::cancelAll
+  IL_000F  ldarg.0 
+  IL_0010  ldarg.0 
+  IL_0011  ldfld LteBeyond::missionController
+  IL_0016  callvirt MissionController::BeyondPart2MidCutscene
+  IL_001B  call UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0020  pop 
+  IL_0021  ret 
+
+// LteBeyond::<BeyondEp30EndingCS>b__205_0  0x6002a58  void (this)
+//   maxstack=8 locals=0x00000000 codesize=34
+  IL_0000  ldsfld GameController::UI
+  IL_0005  callvirt UIManager::EnableUIInput
+  IL_000A  call LeanTween::cancelAll
+  IL_000F  ldarg.0 
+  IL_0010  ldarg.0 
+  IL_0011  ldfld LteBeyond::missionController
+  IL_0016  callvirt MissionController::BeyondPart2EndCutscene
+  IL_001B  call UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0020  pop 
+  IL_0021  ret 
+
+// LteBeyondViewportNavUI::Init  0x60040e8  void (this)
+//   maxstack=3 locals=0x00000000 codesize=77
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  call UnityEngine.Component::GetComponent
+  IL_0007  stfld LteBeyondViewportNavUI::rect
+  IL_000C  ldsfld LteBeyond::OnViewChange
+  IL_0011  ldarg.0 
+  IL_0012  ldftn LteBeyondViewportNavUI::OnViewChange
+  IL_0018  newobj TypeSpec<1512811901119860>::.ctor
+  IL_001D  call System.Delegate::Combine
+  IL_0022  castclass TypeSpec<1512811901119860>
+  IL_0027  stsfld LteBeyond::OnViewChange
+  IL_002C  ldsfld HudBase::OnStateChanged
+  IL_0031  ldarg.0 
+  IL_0032  ldftn LteBeyondViewportNavUI::OnLayoutChange
+  IL_0038  newobj TypeSpec<1512811901119abc>::.ctor
+  IL_003D  call System.Delegate::Combine
+  IL_0042  castclass TypeSpec<1512811901119abc>
+  IL_0047  stsfld HudBase::OnStateChanged
+  IL_004C  ret 
+
+// LteBeyondViewportNavUI::OnDestroy  0x60040e9  void (this)
+//   maxstack=3 locals=0x00000000 codesize=65
+  IL_0000  ldsfld LteBeyond::OnViewChange
+  IL_0005  ldarg.0 
+  IL_0006  ldftn LteBeyondViewportNavUI::OnViewChange
+  IL_000C  newobj TypeSpec<1512811901119860>::.ctor
+  IL_0011  call System.Delegate::Remove
+  IL_0016  castclass TypeSpec<1512811901119860>
+  IL_001B  stsfld LteBeyond::OnViewChange
+  IL_0020  ldsfld HudBase::OnStateChanged
+  IL_0025  ldarg.0 
+  IL_0026  ldftn LteBeyondViewportNavUI::OnLayoutChange
+  IL_002C  newobj TypeSpec<1512811901119abc>::.ctor
+  IL_0031  call System.Delegate::Remove
+  IL_0036  castclass TypeSpec<1512811901119abc>
+  IL_003B  stsfld HudBase::OnStateChanged
+  IL_0040  ret 
+
+// LteBeyondViewportNavUI::OnEnable  0x60040ea  void (this)
+//   maxstack=4 locals=0x00000000 codesize=157
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyondViewportNavUI::btnInnerSolar
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonUp
+  IL_000C  ldarg.0 
+  IL_000D  ldftn LteBeyondViewportNavUI::OnPressedDinos
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonUp
+  IL_0027  ldarg.0 
+  IL_0028  ldfld LteBeyondViewportNavUI::btnTree
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn LteBeyondViewportNavUI::OnPressedTree
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld LteBeyondViewportNavUI::btnConstellation
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonUp
+  IL_005A  ldarg.0 
+  IL_005B  ldftn LteBeyondViewportNavUI::OnPressedConstellations
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonUp
+  IL_0075  ldarg.0 
+  IL_0076  ldfld LteBeyondViewportNavUI::btnInterstellar
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonUp
+  IL_0081  ldarg.0 
+  IL_0082  ldftn LteBeyondViewportNavUI::OnPressedInterstellar
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonUp
+  IL_009C  ret 
+
+// LteBeyondViewportNavUI::OnDisable  0x60040eb  void (this)
+//   maxstack=4 locals=0x00000000 codesize=157
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyondViewportNavUI::btnInnerSolar
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonUp
+  IL_000C  ldarg.0 
+  IL_000D  ldftn LteBeyondViewportNavUI::OnPressedDinos
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonUp
+  IL_0027  ldarg.0 
+  IL_0028  ldfld LteBeyondViewportNavUI::btnTree
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn LteBeyondViewportNavUI::OnPressedTree
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld LteBeyondViewportNavUI::btnConstellation
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonUp
+  IL_005A  ldarg.0 
+  IL_005B  ldftn LteBeyondViewportNavUI::OnPressedConstellations
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonUp
+  IL_0075  ldarg.0 
+  IL_0076  ldfld LteBeyondViewportNavUI::btnInterstellar
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonUp
+  IL_0081  ldarg.0 
+  IL_0082  ldftn LteBeyondViewportNavUI::OnPressedInterstellar
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonUp
+  IL_009C  ret 
+
+// LteBeyondViewportNavUI::OnPressedInterstellar  0x60040ec  void (this)
+//   maxstack=8 locals=0x00000000 codesize=45
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_002C
+  IL_000C  ldsfld LteBeyond::instance
+  IL_0011  callvirt LteBeyond::get_CurrentView
+  IL_0016  ldfld GameView::viewID
+  IL_001B  ldc.i4.s 0x13 (19)
+  IL_001D  beq.s IL_002C
+  IL_001F  ldsfld LteBeyond::instance
+  IL_0024  ldc.i4.s 0x13 (19)
+  IL_0026  ldnull 
+  IL_0027  callvirt LteBeyond::LoadView
+  IL_002C  ret 
+
+// LteBeyondViewportNavUI::OnPressedDinos  0x60040ed  void (this)
+//   maxstack=3 locals=0x00000000 codesize=135
+  IL_0000  ldsfld LteController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_002D
+  IL_000C  ldsfld LteController::instance
+  IL_0011  callvirt LteController::get_CurrentView
+  IL_0016  ldfld GameView::viewID
+  IL_001B  ldc.i4.s 0x10 (16)
+  IL_001D  beq.s IL_0086
+  IL_001F  ldsfld LteController::instance
+  IL_0024  ldc.i4.s 0x10 (16)
+  IL_0026  ldnull 
+  IL_0027  callvirt LteController::LoadView
+  IL_002C  ret 
+  IL_002D  ldsfld LteBeyond::instance
+  IL_0032  call UnityEngine.Object::op_Implicit
+  IL_0037  brfalse.s IL_005A
+  IL_0039  ldsfld LteBeyond::instance
+  IL_003E  callvirt LteBeyond::get_CurrentView
+  IL_0043  ldfld GameView::viewID
+  IL_0048  ldc.i4.s 0x0d (13)
+  IL_004A  beq.s IL_0086
+  IL_004C  ldsfld LteBeyond::instance
+  IL_0051  ldc.i4.s 0x0d (13)
+  IL_0053  ldnull 
+  IL_0054  callvirt LteBeyond::LoadView
+  IL_0059  ret 
+  IL_005A  ldsfld EventController::instance
+  IL_005F  call UnityEngine.Object::op_Implicit
+  IL_0064  brfalse.s IL_0086
+  IL_0066  ldsfld EventController::instance
+  IL_006B  callvirt EventController::get_CurrentView
+  IL_0070  ldfld GameView::viewID
+  IL_0075  ldc.i4.s 0x10 (16)
+  IL_0077  beq.s IL_0086
+  IL_0079  ldsfld EventController::instance
+  IL_007E  ldc.i4.s 0x10 (16)
+  IL_0080  ldnull 
+  IL_0081  callvirt EventController::LoadView
+  IL_0086  ret 
+
+// LteBeyondViewportNavUI::OnPressedTree  0x60040ee  void (this)
+//   maxstack=3 locals=0x00000000 codesize=86
+  IL_0000  ldsfld LteController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_002B
+  IL_000C  ldsfld LteController::instance
+  IL_0011  callvirt LteController::get_CurrentView
+  IL_0016  ldfld GameView::viewID
+  IL_001B  ldc.i4.1 
+  IL_001C  beq.s IL_0055
+  IL_001E  ldsfld LteController::instance
+  IL_0023  ldc.i4.1 
+  IL_0024  ldnull 
+  IL_0025  callvirt LteController::LoadView
+  IL_002A  ret 
+  IL_002B  ldsfld LteBeyond::instance
+  IL_0030  call UnityEngine.Object::op_Implicit
+  IL_0035  brfalse.s IL_0055
+  IL_0037  ldsfld LteBeyond::instance
+  IL_003C  callvirt LteBeyond::get_CurrentView
+  IL_0041  ldfld GameView::viewID
+  IL_0046  ldc.i4.1 
+  IL_0047  beq.s IL_0055
+  IL_0049  ldsfld LteBeyond::instance
+  IL_004E  ldc.i4.1 
+  IL_004F  ldnull 
+  IL_0050  callvirt LteBeyond::LoadView
+  IL_0055  ret 
+
+// LteBeyondViewportNavUI::OnPressedConstellations  0x60040ef  void (this)
+//   maxstack=8 locals=0x00000000 codesize=45
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_002C
+  IL_000C  ldsfld LteBeyond::instance
+  IL_0011  callvirt LteBeyond::get_CurrentView
+  IL_0016  ldfld GameView::viewID
+  IL_001B  ldc.i4.s 0x12 (18)
+  IL_001D  beq.s IL_002C
+  IL_001F  ldsfld LteBeyond::instance
+  IL_0024  ldc.i4.s 0x12 (18)
+  IL_0026  ldnull 
+  IL_0027  callvirt LteBeyond::LoadView
+  IL_002C  ret 
+
+// LteBeyondViewportNavUI::Refresh  0x60040f0  void (this)
+//   maxstack=3 locals=0x00000000 codesize=91
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.3 
+  IL_0010  beq.s IL_0023
+  IL_0012  ldsfld GameController::UI
+  IL_0017  ldfld UIManager::hud
+  IL_001C  ldfld HudBase::state
+  IL_0021  brtrue.s IL_002A
+  IL_0023  ldarg.0 
+  IL_0024  call LteBeyondViewportNavUI::Unload
+  IL_0029  ret 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld LteBeyondViewportNavUI::isLoaded
+  IL_0030  brtrue.s IL_005A
+  IL_0032  ldarg.0 
+  IL_0033  ldc.i4.1 
+  IL_0034  stfld LteBeyondViewportNavUI::isLoaded
+  IL_0039  ldarg.0 
+  IL_003A  ldfld LteBeyondViewportNavUI::rect
+  IL_003F  ldc.r4 0.0
+  IL_0044  ldc.r4 0.15000000596046448
+  IL_0049  call LeanTween::moveX
+  IL_004E  callvirt LTDescr::setEaseOutExpo
+  IL_0053  ldc.i4.1 
+  IL_0054  callvirt LTDescr::setIgnoreTimeScale
+  IL_0059  pop 
+  IL_005A  ret 
+
+// LteBeyondViewportNavUI::OnViewChange  0x60040f1  void (this, struct 0x00003018)
+//   maxstack=2 locals=0x00000000 codesize=137
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyondViewportNavUI::btnInnerSolar
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt UIToggleButton::SetActiveMenuItem
+  IL_000C  ldarg.0 
+  IL_000D  ldfld LteBeyondViewportNavUI::btnTree
+  IL_0012  ldc.i4.0 
+  IL_0013  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0018  ldarg.0 
+  IL_0019  ldfld LteBeyondViewportNavUI::btnConstellation
+  IL_001E  ldc.i4.0 
+  IL_001F  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0024  ldarg.0 
+  IL_0025  ldfld LteBeyondViewportNavUI::btnInterstellar
+  IL_002A  ldc.i4.0 
+  IL_002B  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0030  ldarg.1 
+  IL_0031  ldc.i4.s 0x0d (13)
+  IL_0033  bgt.s IL_0040
+  IL_0035  ldarg.1 
+  IL_0036  ldc.i4.1 
+  IL_0037  beq.s IL_005A
+  IL_0039  ldarg.1 
+  IL_003A  ldc.i4.s 0x0d (13)
+  IL_003C  beq.s IL_004C
+  IL_003E  br.s IL_0082
+  IL_0040  ldarg.1 
+  IL_0041  ldc.i4.s 0x12 (18)
+  IL_0043  beq.s IL_0068
+  IL_0045  ldarg.1 
+  IL_0046  ldc.i4.s 0x13 (19)
+  IL_0048  beq.s IL_0076
+  IL_004A  br.s IL_0082
+  IL_004C  ldarg.0 
+  IL_004D  ldfld LteBeyondViewportNavUI::btnInnerSolar
+  IL_0052  ldc.i4.1 
+  IL_0053  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0058  br.s IL_0082
+  IL_005A  ldarg.0 
+  IL_005B  ldfld LteBeyondViewportNavUI::btnTree
+  IL_0060  ldc.i4.1 
+  IL_0061  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0066  br.s IL_0082
+  IL_0068  ldarg.0 
+  IL_0069  ldfld LteBeyondViewportNavUI::btnConstellation
+  IL_006E  ldc.i4.1 
+  IL_006F  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0074  br.s IL_0082
+  IL_0076  ldarg.0 
+  IL_0077  ldfld LteBeyondViewportNavUI::btnInterstellar
+  IL_007C  ldc.i4.1 
+  IL_007D  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0082  ldarg.0 
+  IL_0083  call LteBeyondViewportNavUI::Refresh
+  IL_0088  ret 
+
+// LteBeyondViewportNavUI::OnLayoutChange  0x60040f2  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call LteBeyondViewportNavUI::Refresh
+  IL_0006  ret 
+
+// LteBeyondViewportNavUI::Unload  0x60040f3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=49
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteBeyondViewportNavUI::isLoaded
+  IL_0006  brfalse.s IL_0030
+  IL_0008  ldarg.0 
+  IL_0009  ldc.i4.0 
+  IL_000A  stfld LteBeyondViewportNavUI::isLoaded
+  IL_000F  ldarg.0 
+  IL_0010  ldfld LteBeyondViewportNavUI::rect
+  IL_0015  ldc.r4 96.0
+  IL_001A  ldc.r4 0.15000000596046448
+  IL_001F  call LeanTween::moveX
+  IL_0024  callvirt LTDescr::setEaseOutExpo
+  IL_0029  ldc.i4.1 
+  IL_002A  callvirt LTDescr::setIgnoreTimeScale
+  IL_002F  pop 
+  IL_0030  ret 
+
+// LteBeyondViewportNavUI::.ctor  0x60040f4  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldc.r4 250.0
+  IL_0006  stfld LteBeyondViewportNavUI::camDistance
+  IL_000B  ldarg.0 
+  IL_000C  call UnityEngine.MonoBehaviour::.ctor
+  IL_0011  ret 
+
+// DashboardLTEBeyond::get_ObjectivesStore  0x600453b  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<ObjectivesStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_ObjectivesStore  0x600453c  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<ObjectivesStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_CelestialStore  0x600453d  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<CelestialStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_CelestialStore  0x600453e  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<CelestialStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_KuiperStore  0x600453f  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<KuiperStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_KuiperStore  0x6004540  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<KuiperStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_SentienceStore  0x6004541  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<SentienceStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_SentienceStore  0x6004542  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<SentienceStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_IntergalacticStore  0x6004543  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<IntergalacticStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_IntergalacticStore  0x6004544  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<IntergalacticStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_TrophyStore  0x6004545  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<TrophyStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_TrophyStore  0x6004546  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<TrophyStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_CardStore  0x6004547  class 0x00000215 (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<CardStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_CardStore  0x6004548  void (this, class 0x00000215)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<CardStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::get_ToolboxStore  0x6004549  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::<ToolboxStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardLTEBeyond::set_ToolboxStore  0x600454a  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardLTEBeyond::<ToolboxStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardLTEBeyond::Init  0x600454b  void (this)
+//   maxstack=3 locals=0x00000000 codesize=305
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Init
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardLTEBeyond::BeyondStore
+  IL_000C  callvirt Beyond_Store_Tabs::Init
+  IL_0011  ldarg.0 
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.1 
+  IL_0014  call UnityEngine.Component::GetComponentInChildren
+  IL_0019  call DashboardLTEBeyond::set_ObjectivesStore
+  IL_001E  ldarg.0 
+  IL_001F  call DashboardLTEBeyond::get_ObjectivesStore
+  IL_0024  callvirt LteStoreMissions::Init
+  IL_0029  ldarg.0 
+  IL_002A  ldarg.0 
+  IL_002B  ldc.i4.1 
+  IL_002C  call UnityEngine.Component::GetComponentInChildren
+  IL_0031  call DashboardLTEBeyond::set_CelestialStore
+  IL_0036  ldarg.0 
+  IL_0037  call DashboardLTEBeyond::get_CelestialStore
+  IL_003C  callvirt LteStoreCelestial::Init
+  IL_0041  ldarg.0 
+  IL_0042  ldarg.0 
+  IL_0043  ldc.i4.1 
+  IL_0044  call UnityEngine.Component::GetComponentInChildren
+  IL_0049  call DashboardLTEBeyond::set_KuiperStore
+  IL_004E  ldarg.0 
+  IL_004F  call DashboardLTEBeyond::get_KuiperStore
+  IL_0054  callvirt LteStoreCelestialKuiper::Init
+  IL_0059  ldarg.0 
+  IL_005A  ldarg.0 
+  IL_005B  ldc.i4.1 
+  IL_005C  call UnityEngine.Component::GetComponentInChildren
+  IL_0061  call AbstractDashboard::set_DispatchStore
+  IL_0066  ldarg.0 
+  IL_0067  ldarg.0 
+  IL_0068  ldc.i4.1 
+  IL_0069  call UnityEngine.Component::GetComponentInChildren
+  IL_006E  call DashboardLTEBeyond::set_SentienceStore
+  IL_0073  ldarg.0 
+  IL_0074  call DashboardLTEBeyond::get_SentienceStore
+  IL_0079  callvirt LteStoreSentience::Init
+  IL_007E  ldarg.0 
+  IL_007F  ldarg.0 
+  IL_0080  ldc.i4.1 
+  IL_0081  call UnityEngine.Component::GetComponentInChildren
+  IL_0086  call DashboardLTEBeyond::set_IntergalacticStore
+  IL_008B  ldarg.0 
+  IL_008C  call DashboardLTEBeyond::get_IntergalacticStore
+  IL_0091  callvirt LteStoreIntergalactic::Init
+  IL_0096  ldarg.0 
+  IL_0097  ldarg.0 
+  IL_0098  ldc.i4.1 
+  IL_0099  call UnityEngine.Component::GetComponentInChildren
+  IL_009E  call DashboardLTEBeyond::set_TrophyStore
+  IL_00A3  ldarg.0 
+  IL_00A4  call DashboardLTEBeyond::get_TrophyStore
+  IL_00A9  callvirt LteStoreTrophy::Init
+  IL_00AE  ldarg.0 
+  IL_00AF  ldarg.0 
+  IL_00B0  ldc.i4.1 
+  IL_00B1  call UnityEngine.Component::GetComponentInChildren
+  IL_00B6  call DashboardLTEBeyond::set_CardStore
+  IL_00BB  ldarg.0 
+  IL_00BC  ldfld AbstractDashboard::initTracker
+  IL_00C1  ldarg.0 
+  IL_00C2  call DashboardLTEBeyond::get_CardStore
+  IL_00C7  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_00CC  ldarg.0 
+  IL_00CD  ldarg.0 
+  IL_00CE  ldc.i4.1 
+  IL_00CF  call UnityEngine.Component::GetComponentInChildren
+  IL_00D4  stfld DashboardLTEBeyond::CardTabs
+  IL_00D9  ldarg.0 
+  IL_00DA  ldarg.0 
+  IL_00DB  ldc.i4.1 
+  IL_00DC  call UnityEngine.Component::GetComponentInChildren
+  IL_00E1  call AbstractDashboard::set_BoostStore
+  IL_00E6  ldarg.0 
+  IL_00E7  call AbstractDashboard::get_BoostStore
+  IL_00EC  callvirt BoostStore::Init
+  IL_00F1  ldarg.0 
+  IL_00F2  ldarg.0 
+  IL_00F3  ldc.i4.1 
+  IL_00F4  call UnityEngine.Component::GetComponentInChildren
+  IL_00F9  stfld AbstractDashboard::AchievementStore
+  IL_00FE  ldarg.0 
+  IL_00FF  ldfld AbstractDashboard::initTracker
+  IL_0104  ldarg.0 
+  IL_0105  ldfld AbstractDashboard::AchievementStore
+  IL_010A  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_010F  ldarg.0 
+  IL_0110  ldarg.0 
+  IL_0111  ldc.i4.1 
+  IL_0112  call UnityEngine.Component::GetComponentInChildren
+  IL_0117  call DashboardLTEBeyond::set_ToolboxStore
+  IL_011C  ldarg.0 
+  IL_011D  call DashboardLTEBeyond::get_ToolboxStore
+  IL_0122  callvirt ToolboxStore::Init
+  IL_0127  ldarg.0 
+  IL_0128  ldc.i4.s 0x0d (13)
+  IL_012A  ldc.i4.0 
+  IL_012B  callvirt AbstractDashboard::SetPanelState
+  IL_0130  ret 
+
+// DashboardLTEBeyond::Cleanup  0x600454c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Cleanup
+  IL_0006  ret 
+
+// DashboardLTEBeyond::GetStoreButtons  0x600454d  ()
+//   maxstack=3 locals=0x00000000 codesize=126
+  IL_0000  newobj TypeSpec<15126d0112acf0>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_000C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0011  dup 
+  IL_0012  ldarg.0 
+  IL_0013  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_0018  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_001D  dup 
+  IL_001E  ldarg.0 
+  IL_001F  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_0024  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_0030  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0035  dup 
+  IL_0036  ldarg.0 
+  IL_0037  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_003C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0041  dup 
+  IL_0042  ldarg.0 
+  IL_0043  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_0048  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_004D  dup 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_0054  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0059  dup 
+  IL_005A  ldarg.0 
+  IL_005B  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_0060  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0065  dup 
+  IL_0066  ldarg.0 
+  IL_0067  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_006C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0071  dup 
+  IL_0072  ldarg.0 
+  IL_0073  ldfld DashboardLTEBeyond::btnMenuDataLog
+  IL_0078  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_007D  ret 
+
+// DashboardLTEBeyond::GetStoreMap  0x600454e  ()
+//   maxstack=4 locals=0x00000000 codesize=168
+  IL_0000  newobj TypeSpec<151281890212acf01235>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_000C  ldarg.0 
+  IL_000D  call DashboardLTEBeyond::get_ObjectivesStore
+  IL_0012  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0017  dup 
+  IL_0018  ldarg.0 
+  IL_0019  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_001E  ldarg.0 
+  IL_001F  ldfld DashboardLTEBeyond::BeyondStore
+  IL_0024  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_0030  ldarg.0 
+  IL_0031  call DashboardLTEBeyond::get_KuiperStore
+  IL_0036  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_003B  dup 
+  IL_003C  ldarg.0 
+  IL_003D  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_0042  ldarg.0 
+  IL_0043  call AbstractDashboard::get_DispatchStore
+  IL_0048  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_004D  dup 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_0054  ldarg.0 
+  IL_0055  call DashboardLTEBeyond::get_SentienceStore
+  IL_005A  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_005F  dup 
+  IL_0060  ldarg.0 
+  IL_0061  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_0066  ldarg.0 
+  IL_0067  call DashboardLTEBeyond::get_CardStore
+  IL_006C  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0071  dup 
+  IL_0072  ldarg.0 
+  IL_0073  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_0078  ldarg.0 
+  IL_0079  call AbstractDashboard::get_BoostStore
+  IL_007E  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0083  dup 
+  IL_0084  ldarg.0 
+  IL_0085  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_008A  ldarg.0 
+  IL_008B  call DashboardLTEBeyond::get_ToolboxStore
+  IL_0090  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0095  dup 
+  IL_0096  ldarg.0 
+  IL_0097  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_009C  ldarg.0 
+  IL_009D  ldfld AbstractDashboard::AchievementStore
+  IL_00A2  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_00A7  ret 
+
+// DashboardLTEBeyond::Load  0x600454f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.1 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardLTEBeyond::Unload  0x6004550  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardLTEBeyond::RestoreActiveTab  0x6004551  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldsfld DashboardLTEBeyond::lastPanelState
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt AbstractDashboard::SetPanelState
+  IL_000C  ret 
+
+// DashboardLTEBeyond::SetPanelState  0x6004552  void (this, struct 0x0000302d, bool)
+//   maxstack=7 locals=0x00000000 codesize=765
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_004F
+  IL_0012  ldsfld GameController::UI
+  IL_0017  ldfld UIManager::hud
+  IL_001C  ldc.i4.2 
+  IL_001D  ldc.r4 -1.0
+  IL_0022  ldc.i4.1 
+  IL_0023  callvirt HudBase::SetState
+  IL_0028  ldsfld LteBeyond::instance
+  IL_002D  call UnityEngine.Object::op_Implicit
+  IL_0032  brfalse.s IL_004F
+  IL_0034  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0039  ldfld Beyond_Dispatch_Tutorial::tutorialCompleted
+  IL_003E  brtrue.s IL_004F
+  IL_0040  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0045  ldfld Beyond_Dispatch_Tutorial::slidePanelClicked
+  IL_004A  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_004F  ldarg.0 
+  IL_0050  call DashboardLTEBeyond::get_ObjectivesStore
+  IL_0055  callvirt UnityEngine.Component::get_gameObject
+  IL_005A  ldc.i4.0 
+  IL_005B  callvirt UnityEngine.GameObject::SetActive
+  IL_0060  ldarg.0 
+  IL_0061  call AbstractDashboard::get_DispatchStore
+  IL_0066  callvirt UnityEngine.Component::get_gameObject
+  IL_006B  ldc.i4.0 
+  IL_006C  callvirt UnityEngine.GameObject::SetActive
+  IL_0071  ldarg.0 
+  IL_0072  call DashboardLTEBeyond::get_CardStore
+  IL_0077  callvirt UnityEngine.Component::get_gameObject
+  IL_007C  ldc.i4.0 
+  IL_007D  callvirt UnityEngine.GameObject::SetActive
+  IL_0082  ldarg.0 
+  IL_0083  call AbstractDashboard::get_BoostStore
+  IL_0088  callvirt UnityEngine.Component::get_gameObject
+  IL_008D  ldc.i4.0 
+  IL_008E  callvirt UnityEngine.GameObject::SetActive
+  IL_0093  ldarg.0 
+  IL_0094  ldfld AbstractDashboard::AchievementStore
+  IL_0099  callvirt UnityEngine.Component::get_gameObject
+  IL_009E  ldc.i4.0 
+  IL_009F  callvirt UnityEngine.GameObject::SetActive
+  IL_00A4  ldarg.0 
+  IL_00A5  call DashboardLTEBeyond::get_ToolboxStore
+  IL_00AA  callvirt UnityEngine.Component::get_gameObject
+  IL_00AF  ldc.i4.0 
+  IL_00B0  callvirt UnityEngine.GameObject::SetActive
+  IL_00B5  ldarg.0 
+  IL_00B6  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_00BB  ldc.i4.0 
+  IL_00BC  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00C1  ldarg.0 
+  IL_00C2  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_00C7  ldc.i4.0 
+  IL_00C8  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00CD  ldarg.0 
+  IL_00CE  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_00D3  ldc.i4.0 
+  IL_00D4  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00D9  ldarg.0 
+  IL_00DA  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_00DF  ldc.i4.0 
+  IL_00E0  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00E5  ldarg.0 
+  IL_00E6  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_00EB  ldc.i4.0 
+  IL_00EC  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00F1  ldarg.0 
+  IL_00F2  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_00F7  ldc.i4.0 
+  IL_00F8  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00FD  ldarg.0 
+  IL_00FE  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_0103  ldc.i4.0 
+  IL_0104  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0109  ldarg.0 
+  IL_010A  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_010F  ldc.i4.0 
+  IL_0110  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0115  ldarg.0 
+  IL_0116  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_011B  ldc.i4.0 
+  IL_011C  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0121  ldarg.0 
+  IL_0122  ldfld DashboardLTEBeyond::btnMenuDataLog
+  IL_0127  ldc.i4.0 
+  IL_0128  callvirt UIToggleButton::SetActiveMenuItem
+  IL_012D  ldarg.1 
+  IL_012E  ldc.i4.2 
+  IL_012F  sub 
+  IL_0130  switch [IL_024F, IL_02BB, IL_026E, IL_018C, IL_021F, IL_029E, IL_02BB, IL_02BB, IL_01FD, IL_019D, IL_01AE, IL_016A]
+  IL_0165  br IL_02BB
+  IL_016A  ldarg.0 
+  IL_016B  call DashboardLTEBeyond::get_ObjectivesStore
+  IL_0170  callvirt UnityEngine.Component::get_gameObject
+  IL_0175  ldc.i4.1 
+  IL_0176  callvirt UnityEngine.GameObject::SetActive
+  IL_017B  ldarg.0 
+  IL_017C  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_0181  ldc.i4.1 
+  IL_0182  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0187  br IL_02BB
+  IL_018C  ldarg.0 
+  IL_018D  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_0192  ldc.i4.1 
+  IL_0193  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0198  br IL_02BB
+  IL_019D  ldarg.0 
+  IL_019E  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_01A3  ldc.i4.1 
+  IL_01A4  callvirt UIToggleButton::SetActiveMenuItem
+  IL_01A9  br IL_02BB
+  IL_01AE  ldarg.0 
+  IL_01AF  call AbstractDashboard::get_DispatchStore
+  IL_01B4  callvirt UnityEngine.Component::get_gameObject
+  IL_01B9  ldc.i4.1 
+  IL_01BA  callvirt UnityEngine.GameObject::SetActive
+  IL_01BF  ldarg.0 
+  IL_01C0  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_01C5  ldc.i4.1 
+  IL_01C6  callvirt UIToggleButton::SetActiveMenuItem
+  IL_01CB  ldsfld LteBeyond::instance
+  IL_01D0  call UnityEngine.Object::op_Implicit
+  IL_01D5  brfalse IL_02BB
+  IL_01DA  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_01DF  ldfld Beyond_Dispatch_Tutorial::tutorialCompleted
+  IL_01E4  brtrue IL_02BB
+  IL_01E9  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_01EE  ldfld Beyond_Dispatch_Tutorial::tabClicked
+  IL_01F3  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_01F8  br IL_02BB
+  IL_01FD  ldarg.0 
+  IL_01FE  call DashboardLTEBeyond::get_SentienceStore
+  IL_0203  callvirt UnityEngine.Component::get_gameObject
+  IL_0208  ldc.i4.1 
+  IL_0209  callvirt UnityEngine.GameObject::SetActive
+  IL_020E  ldarg.0 
+  IL_020F  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_0214  ldc.i4.1 
+  IL_0215  callvirt UIToggleButton::SetActiveMenuItem
+  IL_021A  br IL_02BB
+  IL_021F  ldarg.0 
+  IL_0220  call DashboardLTEBeyond::get_CardStore
+  IL_0225  callvirt UnityEngine.Component::get_gameObject
+  IL_022A  ldc.i4.1 
+  IL_022B  callvirt UnityEngine.GameObject::SetActive
+  IL_0230  ldarg.0 
+  IL_0231  call DashboardLTEBeyond::get_CardStore
+  IL_0236  ldarg.0 
+  IL_0237  ldflda DashboardLTEBeyond::CardTabs
+  IL_023C  callvirt CardStore::SetInitialTabState
+  IL_0241  ldarg.0 
+  IL_0242  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_0247  ldc.i4.1 
+  IL_0248  callvirt UIToggleButton::SetActiveMenuItem
+  IL_024D  br.s IL_02BB
+  IL_024F  ldarg.0 
+  IL_0250  call AbstractDashboard::get_BoostStore
+  IL_0255  callvirt UnityEngine.Component::get_gameObject
+  IL_025A  ldc.i4.1 
+  IL_025B  callvirt UnityEngine.GameObject::SetActive
+  IL_0260  ldarg.0 
+  IL_0261  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_0266  ldc.i4.1 
+  IL_0267  callvirt UIToggleButton::SetActiveMenuItem
+  IL_026C  br.s IL_02BB
+  IL_026E  ldarg.0 
+  IL_026F  ldfld AbstractDashboard::AchievementStore
+  IL_0274  callvirt GridToolTip::Load
+  IL_0279  ldarg.0 
+  IL_027A  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_027F  ldc.i4.1 
+  IL_0280  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0285  ldsfld DashboardLTEBeyond::lastPanelState
+  IL_028A  ldc.i4.4 
+  IL_028B  ceq 
+  IL_028D  ldarg.2 
+  IL_028E  and 
+  IL_028F  brfalse.s IL_02BB
+  IL_0291  ldarg.0 
+  IL_0292  ldfld AbstractDashboard::AchievementStore
+  IL_0297  callvirt GridToolTip::TryToScrollToUnclaimedAchievement
+  IL_029C  br.s IL_02BB
+  IL_029E  ldarg.0 
+  IL_029F  call DashboardLTEBeyond::get_ToolboxStore
+  IL_02A4  callvirt UnityEngine.Component::get_gameObject
+  IL_02A9  ldc.i4.1 
+  IL_02AA  callvirt UnityEngine.GameObject::SetActive
+  IL_02AF  ldarg.0 
+  IL_02B0  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_02B5  ldc.i4.1 
+  IL_02B6  callvirt UIToggleButton::SetActiveMenuItem
+  IL_02BB  ldarg.2 
+  IL_02BC  brfalse.s IL_02DF
+  IL_02BE  call AudioController::getSingleton
+  IL_02C3  ldstr "changeTab"
+  IL_02C8  ldc.r4 1.0
+  IL_02CD  ldc.r4 1.0
+  IL_02D2  ldc.r4 0.0
+  IL_02D7  ldc.i4.0 
+  IL_02D8  ldnull 
+  IL_02D9  callvirt AudioController::PlaySfx
+  IL_02DE  pop 
+  IL_02DF  call Calculator::CallOnUpdate
+  IL_02E4  ldarg.1 
+  IL_02E5  stsfld DashboardLTEBeyond::lastPanelState
+  IL_02EA  ldsfld DashboardLTEBeyond::OnPanelStateChanged
+  IL_02EF  brfalse.s IL_02FC
+  IL_02F1  ldsfld DashboardLTEBeyond::OnPanelStateChanged
+  IL_02F6  ldarg.1 
+  IL_02F7  callvirt TypeSpec<151281190111ad60>::Invoke
+  IL_02FC  ret 
+
+// DashboardLTEBeyond::OnDinosPressedDown  0x6004553  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.5 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnKuiperPressedDown  0x6004554  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0b (11)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnDispatchPressedDown  0x6004555  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0c (12)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnSentiencePressedDoen  0x6004556  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0a (10)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnObjectivesPressedDown  0x6004557  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0d (13)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnCardsPressedDown  0x6004558  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.6 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnBoostPressedDown  0x6004559  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.2 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnResearchPressedDown  0x600455a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.3 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnAchievementPressedDown  0x600455b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.4 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnToolboxPressedDown  0x600455c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.7 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnDinosPressedUp  0x600455d  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.5 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnKuiperPressedUp  0x600455e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0b (11)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnDispatchPressedUp  0x600455f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0c (12)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnSentiencePressedUp  0x6004560  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0a (10)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnObjectivesPressedUp  0x6004561  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0d (13)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardLTEBeyond::OnCardsPressedUp  0x6004562  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.6 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnBoostPressedUp  0x6004563  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.2 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnResearchPressedUp  0x6004564  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.3 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnAchievementPressedUp  0x6004565  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.4 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::OnToolboxPressedUp  0x6004566  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.7 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardLTEBeyond::RefreshStore  0x6004567  ()
+//   maxstack=1 locals=0x00000000 codesize=99
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_000A  ldarg.0 
+  IL_000B  call DashboardLTEBeyond::get_CelestialStore
+  IL_0010  callvirt BaseStore::Refresh
+  IL_0015  ldarg.0 
+  IL_0016  call DashboardLTEBeyond::get_KuiperStore
+  IL_001B  callvirt BaseStore::Refresh
+  IL_0020  ldarg.0 
+  IL_0021  call DashboardLTEBeyond::get_SentienceStore
+  IL_0026  callvirt BaseStore::Refresh
+  IL_002B  ldarg.0 
+  IL_002C  call DashboardLTEBeyond::get_IntergalacticStore
+  IL_0031  callvirt BaseStore::Refresh
+  IL_0036  ldarg.0 
+  IL_0037  call DashboardLTEBeyond::get_TrophyStore
+  IL_003C  callvirt BaseStore::Refresh
+  IL_0041  ldarg.0 
+  IL_0042  call DashboardLTEBeyond::get_CardStore
+  IL_0047  callvirt BaseStore::Refresh
+  IL_004C  ldarg.0 
+  IL_004D  call AbstractDashboard::get_BoostStore
+  IL_0052  callvirt BoostStore::Refresh
+  IL_0057  ldarg.0 
+  IL_0058  call DashboardLTEBeyond::get_ToolboxStore
+  IL_005D  callvirt BaseStore::Refresh
+  IL_0062  ret 
+
+// DashboardLTEBeyond::OnEnable  0x6004568  void (this)
+//   maxstack=4 locals=0x00000000 codesize=703
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardLTEBeyond::OnObjectivesPressedDown
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardLTEBeyond::OnCardsPressedDown
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardLTEBeyond::OnSentiencePressedDoen
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardLTEBeyond::OnDinosPressedDown
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardLTEBeyond::OnKuiperPressedDown
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Combine
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardLTEBeyond::OnDispatchPressedDown
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Combine
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardLTEBeyond::OnBoostPressedDown
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Combine
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonDown
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardLTEBeyond::OnAchievementPressedDown
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Combine
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonDown
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonDown
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardLTEBeyond::OnToolboxPressedDown
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Combine
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonDown
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardLTEBeyond::OnObjectivesPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Combine
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_018C  dup 
+  IL_018D  ldfld UIToggleButton::onButtonUp
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DashboardLTEBeyond::OnCardsPressedUp
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Combine
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIToggleButton::onButtonUp
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_01B3  dup 
+  IL_01B4  ldfld UIToggleButton::onButtonUp
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DashboardLTEBeyond::OnSentiencePressedUp
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Combine
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIToggleButton::onButtonUp
+  IL_01D4  ldarg.0 
+  IL_01D5  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_01DA  dup 
+  IL_01DB  ldfld UIToggleButton::onButtonUp
+  IL_01E0  ldarg.0 
+  IL_01E1  ldftn DashboardLTEBeyond::OnDinosPressedUp
+  IL_01E7  newobj System.Action::.ctor
+  IL_01EC  call System.Delegate::Combine
+  IL_01F1  castclass System.Action
+  IL_01F6  stfld UIToggleButton::onButtonUp
+  IL_01FB  ldarg.0 
+  IL_01FC  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_0201  dup 
+  IL_0202  ldfld UIToggleButton::onButtonUp
+  IL_0207  ldarg.0 
+  IL_0208  ldftn DashboardLTEBeyond::OnKuiperPressedUp
+  IL_020E  newobj System.Action::.ctor
+  IL_0213  call System.Delegate::Combine
+  IL_0218  castclass System.Action
+  IL_021D  stfld UIToggleButton::onButtonUp
+  IL_0222  ldarg.0 
+  IL_0223  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_0228  dup 
+  IL_0229  ldfld UIToggleButton::onButtonUp
+  IL_022E  ldarg.0 
+  IL_022F  ldftn DashboardLTEBeyond::OnDispatchPressedUp
+  IL_0235  newobj System.Action::.ctor
+  IL_023A  call System.Delegate::Combine
+  IL_023F  castclass System.Action
+  IL_0244  stfld UIToggleButton::onButtonUp
+  IL_0249  ldarg.0 
+  IL_024A  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_024F  dup 
+  IL_0250  ldfld UIToggleButton::onButtonUp
+  IL_0255  ldarg.0 
+  IL_0256  ldftn DashboardLTEBeyond::OnBoostPressedUp
+  IL_025C  newobj System.Action::.ctor
+  IL_0261  call System.Delegate::Combine
+  IL_0266  castclass System.Action
+  IL_026B  stfld UIToggleButton::onButtonUp
+  IL_0270  ldarg.0 
+  IL_0271  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_0276  dup 
+  IL_0277  ldfld UIToggleButton::onButtonUp
+  IL_027C  ldarg.0 
+  IL_027D  ldftn DashboardLTEBeyond::OnAchievementPressedUp
+  IL_0283  newobj System.Action::.ctor
+  IL_0288  call System.Delegate::Combine
+  IL_028D  castclass System.Action
+  IL_0292  stfld UIToggleButton::onButtonUp
+  IL_0297  ldarg.0 
+  IL_0298  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_029D  dup 
+  IL_029E  ldfld UIToggleButton::onButtonDown
+  IL_02A3  ldarg.0 
+  IL_02A4  ldftn DashboardLTEBeyond::OnToolboxPressedUp
+  IL_02AA  newobj System.Action::.ctor
+  IL_02AF  call System.Delegate::Combine
+  IL_02B4  castclass System.Action
+  IL_02B9  stfld UIToggleButton::onButtonDown
+  IL_02BE  ret 
+
+// DashboardLTEBeyond::OnDisable  0x6004569  void (this)
+//   maxstack=4 locals=0x00000000 codesize=703
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardLTEBeyond::OnObjectivesPressedDown
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardLTEBeyond::OnCardsPressedDown
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardLTEBeyond::OnSentiencePressedDoen
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardLTEBeyond::OnDinosPressedDown
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardLTEBeyond::OnKuiperPressedDown
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardLTEBeyond::OnDispatchPressedDown
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Remove
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardLTEBeyond::OnBoostPressedDown
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Remove
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonDown
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardLTEBeyond::OnAchievementPressedDown
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Remove
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonDown
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonDown
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardLTEBeyond::OnToolboxPressedDown
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Remove
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonDown
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardLTEBeyond::btnMenuObjectives
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardLTEBeyond::OnObjectivesPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Remove
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DashboardLTEBeyond::btnMenuCards
+  IL_018C  dup 
+  IL_018D  ldfld UIToggleButton::onButtonUp
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DashboardLTEBeyond::OnCardsPressedUp
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Remove
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIToggleButton::onButtonUp
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DashboardLTEBeyond::btnMenuInterstellar
+  IL_01B3  dup 
+  IL_01B4  ldfld UIToggleButton::onButtonUp
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DashboardLTEBeyond::OnSentiencePressedUp
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Remove
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIToggleButton::onButtonUp
+  IL_01D4  ldarg.0 
+  IL_01D5  ldfld DashboardLTEBeyond::btnMenuDinos
+  IL_01DA  dup 
+  IL_01DB  ldfld UIToggleButton::onButtonUp
+  IL_01E0  ldarg.0 
+  IL_01E1  ldftn DashboardLTEBeyond::OnDinosPressedUp
+  IL_01E7  newobj System.Action::.ctor
+  IL_01EC  call System.Delegate::Remove
+  IL_01F1  castclass System.Action
+  IL_01F6  stfld UIToggleButton::onButtonUp
+  IL_01FB  ldarg.0 
+  IL_01FC  ldfld DashboardLTEBeyond::btnMenuKuiper
+  IL_0201  dup 
+  IL_0202  ldfld UIToggleButton::onButtonUp
+  IL_0207  ldarg.0 
+  IL_0208  ldftn DashboardLTEBeyond::OnKuiperPressedUp
+  IL_020E  newobj System.Action::.ctor
+  IL_0213  call System.Delegate::Remove
+  IL_0218  castclass System.Action
+  IL_021D  stfld UIToggleButton::onButtonUp
+  IL_0222  ldarg.0 
+  IL_0223  ldfld DashboardLTEBeyond::btnMenuDispatch
+  IL_0228  dup 
+  IL_0229  ldfld UIToggleButton::onButtonUp
+  IL_022E  ldarg.0 
+  IL_022F  ldftn DashboardLTEBeyond::OnDispatchPressedUp
+  IL_0235  newobj System.Action::.ctor
+  IL_023A  call System.Delegate::Remove
+  IL_023F  castclass System.Action
+  IL_0244  stfld UIToggleButton::onButtonUp
+  IL_0249  ldarg.0 
+  IL_024A  ldfld DashboardLTEBeyond::btnMenuBoost
+  IL_024F  dup 
+  IL_0250  ldfld UIToggleButton::onButtonUp
+  IL_0255  ldarg.0 
+  IL_0256  ldftn DashboardLTEBeyond::OnBoostPressedUp
+  IL_025C  newobj System.Action::.ctor
+  IL_0261  call System.Delegate::Remove
+  IL_0266  castclass System.Action
+  IL_026B  stfld UIToggleButton::onButtonUp
+  IL_0270  ldarg.0 
+  IL_0271  ldfld DashboardLTEBeyond::btnMenuAchievement
+  IL_0276  dup 
+  IL_0277  ldfld UIToggleButton::onButtonUp
+  IL_027C  ldarg.0 
+  IL_027D  ldftn DashboardLTEBeyond::OnAchievementPressedUp
+  IL_0283  newobj System.Action::.ctor
+  IL_0288  call System.Delegate::Remove
+  IL_028D  castclass System.Action
+  IL_0292  stfld UIToggleButton::onButtonUp
+  IL_0297  ldarg.0 
+  IL_0298  ldfld DashboardLTEBeyond::btnMenuToolbox
+  IL_029D  dup 
+  IL_029E  ldfld UIToggleButton::onButtonDown
+  IL_02A3  ldarg.0 
+  IL_02A4  ldftn DashboardLTEBeyond::OnToolboxPressedUp
+  IL_02AA  newobj System.Action::.ctor
+  IL_02AF  call System.Delegate::Remove
+  IL_02B4  castclass System.Action
+  IL_02B9  stfld UIToggleButton::onButtonDown
+  IL_02BE  ret 
+
+// DashboardLTEBeyond::FixedUpdate  0x600456a  void (this)
+//   maxstack=2 locals=0x00000000 codesize=125
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  brfalse.s IL_0023
+  IL_0011  ldsfld GameController::UI
+  IL_0016  ldfld UIManager::hud
+  IL_001B  ldfld HudBase::state
+  IL_0020  ldc.i4.1 
+  IL_0021  bne.un.s IL_0024
+  IL_0023  ret 
+  IL_0024  ldarg.0 
+  IL_0025  call DashboardLTEBeyond::get_CelestialStore
+  IL_002A  callvirt BaseStore::UpdateCanAfford
+  IL_002F  ldarg.0 
+  IL_0030  call DashboardLTEBeyond::get_KuiperStore
+  IL_0035  callvirt BaseStore::UpdateCanAfford
+  IL_003A  ldarg.0 
+  IL_003B  call DashboardLTEBeyond::get_SentienceStore
+  IL_0040  callvirt BaseStore::UpdateCanAfford
+  IL_0045  ldarg.0 
+  IL_0046  call DashboardLTEBeyond::get_IntergalacticStore
+  IL_004B  callvirt BaseStore::UpdateCanAfford
+  IL_0050  ldarg.0 
+  IL_0051  call DashboardLTEBeyond::get_TrophyStore
+  IL_0056  callvirt BaseStore::UpdateCanAfford
+  IL_005B  ldarg.0 
+  IL_005C  call DashboardLTEBeyond::get_CardStore
+  IL_0061  callvirt BaseStore::UpdateCanAfford
+  IL_0066  ldarg.0 
+  IL_0067  call AbstractDashboard::get_BoostStore
+  IL_006C  callvirt BoostStore::UpdateTabCount
+  IL_0071  ldarg.0 
+  IL_0072  call DashboardLTEBeyond::get_ToolboxStore
+  IL_0077  callvirt BaseStore::UpdateCanAfford
+  IL_007C  ret 
+
+// DashboardLTEBeyond::ShowContents  0x600456b  void (this)
+//   maxstack=2 locals=0x1100006b codesize=212
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_001B
+  IL_000C  ldsfld LteBeyond::instance
+  IL_0011  ldfld LteBeyond::OpenSideMenu
+  IL_0016  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_001B  ldarg.0 
+  IL_001C  call UnityEngine.Component::get_gameObject
+  IL_0021  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0026  brtrue.s IL_0034
+  IL_0028  ldarg.0 
+  IL_0029  call UnityEngine.Component::get_gameObject
+  IL_002E  ldc.i4.1 
+  IL_002F  callvirt UnityEngine.GameObject::SetActive
+  IL_0034  ldarg.0 
+  IL_0035  ldfld DashboardLTEBeyond::BeyondStore
+  IL_003A  callvirt UnityEngine.Component::get_gameObject
+  IL_003F  ldc.i4.1 
+  IL_0040  callvirt UnityEngine.GameObject::SetActive
+  IL_0045  ldsfld DashboardLTEBeyond::lastPanelState
+  IL_004A  stloc.0 
+  IL_004B  ldloc.0 
+  IL_004C  ldc.i4.2 
+  IL_004D  sub 
+  IL_004E  switch [IL_00A4, IL_00D3, IL_00B6, IL_00D3, IL_0092, IL_00C2, IL_00D3, IL_00D3, IL_00D3, IL_00D3, IL_0080]
+  IL_007F  ret 
+  IL_0080  ldarg.0 
+  IL_0081  call AbstractDashboard::get_DispatchStore
+  IL_0086  callvirt UnityEngine.Component::get_gameObject
+  IL_008B  ldc.i4.1 
+  IL_008C  callvirt UnityEngine.GameObject::SetActive
+  IL_0091  ret 
+  IL_0092  ldarg.0 
+  IL_0093  call DashboardLTEBeyond::get_CardStore
+  IL_0098  callvirt UnityEngine.Component::get_gameObject
+  IL_009D  ldc.i4.1 
+  IL_009E  callvirt UnityEngine.GameObject::SetActive
+  IL_00A3  ret 
+  IL_00A4  ldarg.0 
+  IL_00A5  call AbstractDashboard::get_BoostStore
+  IL_00AA  callvirt UnityEngine.Component::get_gameObject
+  IL_00AF  ldc.i4.1 
+  IL_00B0  callvirt UnityEngine.GameObject::SetActive
+  IL_00B5  ret 
+  IL_00B6  ldarg.0 
+  IL_00B7  ldfld AbstractDashboard::AchievementStore
+  IL_00BC  callvirt GridToolTip::Load
+  IL_00C1  ret 
+  IL_00C2  ldarg.0 
+  IL_00C3  call DashboardLTEBeyond::get_ToolboxStore
+  IL_00C8  callvirt UnityEngine.Component::get_gameObject
+  IL_00CD  ldc.i4.1 
+  IL_00CE  callvirt UnityEngine.GameObject::SetActive
+  IL_00D3  ret 
+
+// DashboardLTEBeyond::HideContents  0x600456c  void (this)
+//   maxstack=2 locals=0x00000000 codesize=153
+  IL_0000  call UIManager::get_Orientation
+  IL_0005  ldc.i4.1 
+  IL_0006  bne.un.s IL_0015
+  IL_0008  ldarg.0 
+  IL_0009  call UnityEngine.Component::get_gameObject
+  IL_000E  ldc.i4.0 
+  IL_000F  callvirt UnityEngine.GameObject::SetActive
+  IL_0014  ret 
+  IL_0015  ldarg.0 
+  IL_0016  call UnityEngine.Component::get_gameObject
+  IL_001B  ldc.i4.1 
+  IL_001C  callvirt UnityEngine.GameObject::SetActive
+  IL_0021  ldarg.0 
+  IL_0022  call DashboardLTEBeyond::get_ObjectivesStore
+  IL_0027  callvirt UnityEngine.Component::get_gameObject
+  IL_002C  ldc.i4.0 
+  IL_002D  callvirt UnityEngine.GameObject::SetActive
+  IL_0032  ldarg.0 
+  IL_0033  ldfld DashboardLTEBeyond::BeyondStore
+  IL_0038  callvirt UnityEngine.Component::get_gameObject
+  IL_003D  ldc.i4.0 
+  IL_003E  callvirt UnityEngine.GameObject::SetActive
+  IL_0043  ldarg.0 
+  IL_0044  call AbstractDashboard::get_DispatchStore
+  IL_0049  callvirt UnityEngine.Component::get_gameObject
+  IL_004E  ldc.i4.0 
+  IL_004F  callvirt UnityEngine.GameObject::SetActive
+  IL_0054  ldarg.0 
+  IL_0055  call DashboardLTEBeyond::get_CardStore
+  IL_005A  callvirt UnityEngine.Component::get_gameObject
+  IL_005F  ldc.i4.0 
+  IL_0060  callvirt UnityEngine.GameObject::SetActive
+  IL_0065  ldarg.0 
+  IL_0066  call AbstractDashboard::get_BoostStore
+  IL_006B  callvirt UnityEngine.Component::get_gameObject
+  IL_0070  ldc.i4.0 
+  IL_0071  callvirt UnityEngine.GameObject::SetActive
+  IL_0076  ldarg.0 
+  IL_0077  ldfld AbstractDashboard::AchievementStore
+  IL_007C  callvirt UnityEngine.Component::get_gameObject
+  IL_0081  ldc.i4.0 
+  IL_0082  callvirt UnityEngine.GameObject::SetActive
+  IL_0087  ldarg.0 
+  IL_0088  call DashboardLTEBeyond::get_ToolboxStore
+  IL_008D  callvirt UnityEngine.Component::get_gameObject
+  IL_0092  ldc.i4.0 
+  IL_0093  callvirt UnityEngine.GameObject::SetActive
+  IL_0098  ret 
+
+// DashboardLTEBeyond::.ctor  0x600456d  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::.ctor
+  IL_0006  ret 
+
+// DashboardLTEBeyond::.cctor  0x600456e  void ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldc.i4.s 0x0d (13)
+  IL_0002  stsfld DashboardLTEBeyond::lastPanelState
+  IL_0007  ret 

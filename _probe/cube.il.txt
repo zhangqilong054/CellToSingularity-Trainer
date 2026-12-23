@@ -1,0 +1,168 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// CubeSynthesizerDebugMenuController::Start  0x6000225  void (this)
+//   maxstack=3 locals=0x00000000 codesize=139
+  IL_0000  ldarg.0 
+  IL_0001  ldfld CubeSynthesizerDebugMenuController::toggleDebugModeButton
+  IL_0006  callvirt UIButtonBase::get_Button
+  IL_000B  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0010  ldarg.0 
+  IL_0011  ldftn CubeSynthesizerDebugMenuController::<Start>b__7_0
+  IL_0017  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_001C  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0021  ldarg.0 
+  IL_0022  ldfld CubeSynthesizerDebugMenuController::depleteCubeTimerButton
+  IL_0027  callvirt UIButtonBase::get_Button
+  IL_002C  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0031  ldarg.0 
+  IL_0032  ldftn CubeSynthesizerDebugMenuController::<Start>b__7_1
+  IL_0038  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_003D  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0042  ldarg.0 
+  IL_0043  ldfld CubeSynthesizerDebugMenuController::fillCubeTimerButton
+  IL_0048  callvirt UIButtonBase::get_Button
+  IL_004D  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0052  ldarg.0 
+  IL_0053  ldftn CubeSynthesizerDebugMenuController::FillCubeTimer
+  IL_0059  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_005E  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0063  ldarg.0 
+  IL_0064  ldfld CubeSynthesizerDebugMenuController::skip2HrButton
+  IL_0069  callvirt UIButtonBase::get_Button
+  IL_006E  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0073  ldarg.0 
+  IL_0074  ldftn CubeSynthesizerDebugMenuController::<Start>b__7_2
+  IL_007A  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_007F  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0084  ldarg.0 
+  IL_0085  call CubeSynthesizerDebugMenuController::UpdateDebugTimeText
+  IL_008A  ret 
+
+// CubeSynthesizerDebugMenuController::OnDestroy  0x6000226  void (this)
+//   maxstack=1 locals=0x00000000 codesize=85
+  IL_0000  ldarg.0 
+  IL_0001  ldfld CubeSynthesizerDebugMenuController::toggleDebugModeButton
+  IL_0006  callvirt UIButtonBase::get_Button
+  IL_000B  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0010  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_0015  ldarg.0 
+  IL_0016  ldfld CubeSynthesizerDebugMenuController::depleteCubeTimerButton
+  IL_001B  callvirt UIButtonBase::get_Button
+  IL_0020  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0025  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_002A  ldarg.0 
+  IL_002B  ldfld CubeSynthesizerDebugMenuController::fillCubeTimerButton
+  IL_0030  callvirt UIButtonBase::get_Button
+  IL_0035  callvirt UnityEngine.UI.Button::get_onClick
+  IL_003A  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_003F  ldarg.0 
+  IL_0040  ldfld CubeSynthesizerDebugMenuController::skip2HrButton
+  IL_0045  callvirt UIButtonBase::get_Button
+  IL_004A  callvirt UnityEngine.UI.Button::get_onClick
+  IL_004F  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_0054  ret 
+
+// CubeSynthesizerDebugMenuController::ToggleDebugTime  0x6000227  void (this)
+//   maxstack=8 locals=0x00000000 codesize=30
+  IL_0000  ldsfld FreeDarwinInit::instance
+  IL_0005  ldsfld FreeDarwinInit::instance
+  IL_000A  ldfld FreeDarwinInit::debugMode
+  IL_000F  ldc.i4.0 
+  IL_0010  ceq 
+  IL_0012  stfld FreeDarwinInit::debugMode
+  IL_0017  ldarg.0 
+  IL_0018  call CubeSynthesizerDebugMenuController::UpdateDebugTimeText
+  IL_001D  ret 
+
+// CubeSynthesizerDebugMenuController::UpdateDebugTimeText  0x6000228  void (this)
+//   maxstack=3 locals=0x00000000 codesize=68
+  IL_0000  ldsfld FreeDarwinInit::instance
+  IL_0005  ldfld FreeDarwinInit::debugMode
+  IL_000A  brfalse.s IL_0028
+  IL_000C  ldarg.0 
+  IL_000D  ldfld CubeSynthesizerDebugMenuController::toggleDebugModeText
+  IL_0012  ldarg.0 
+  IL_0013  ldfld CubeSynthesizerDebugMenuController::debugTimeTitle
+  IL_0018  ldstr ": ON"
+  IL_001D  call System.String::Concat
+  IL_0022  callvirt TMPro.TMP_Text::set_text
+  IL_0027  ret 
+  IL_0028  ldarg.0 
+  IL_0029  ldfld CubeSynthesizerDebugMenuController::toggleDebugModeText
+  IL_002E  ldarg.0 
+  IL_002F  ldfld CubeSynthesizerDebugMenuController::debugTimeTitle
+  IL_0034  ldstr ": OFF"
+  IL_0039  call System.String::Concat
+  IL_003E  callvirt TMPro.TMP_Text::set_text
+  IL_0043  ret 
+
+// CubeSynthesizerDebugMenuController::DepleteCubeTimer  0x6000229  void (this)
+//   maxstack=8 locals=0x00000000 codesize=63
+  IL_0000  ldsfld FreeDarwinInit::instance
+  IL_0005  ldfld FreeDarwinInit::idleDarwainInfo
+  IL_000A  ldc.r8 0.0
+  IL_0013  callvirt ItemInfo::set_owned
+  IL_0018  ldsfld FreeDarwinInit::instance
+  IL_001D  callvirt FreeDarwinInit::ResetTimer
+  IL_0022  ldarg.0 
+  IL_0023  ldfld CubeSynthesizerDebugMenuController::debugController
+  IL_0028  ldfld DebugController::view
+  IL_002D  ldc.i4.0 
+  IL_002E  callvirt UnityEngine.GameObject::SetActive
+  IL_0033  call UIPauseMenu::ClosePauseMenu
+  IL_0038  call SaveSystem::SaveGame
+  IL_003D  pop 
+  IL_003E  ret 
+
+// CubeSynthesizerDebugMenuController::Skip2Hours  0x600022a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=19
+  IL_0000  ldsfld FreeDarwinInit::instance
+  IL_0005  ldc.i4.2 
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt FreeDarwinInit::DebugSkipTime
+  IL_000C  call SaveSystem::SaveGame
+  IL_0011  pop 
+  IL_0012  ret 
+
+// CubeSynthesizerDebugMenuController::FillCubeTimer  0x600022b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=41
+  IL_0000  ldsfld FreeDarwinInit::instance
+  IL_0005  ldc.i4.0 
+  IL_0006  ldc.i4.1 
+  IL_0007  callvirt FreeDarwinInit::DebugSkipTime
+  IL_000C  ldarg.0 
+  IL_000D  ldfld CubeSynthesizerDebugMenuController::debugController
+  IL_0012  ldfld DebugController::view
+  IL_0017  ldc.i4.0 
+  IL_0018  callvirt UnityEngine.GameObject::SetActive
+  IL_001D  call UIPauseMenu::ClosePauseMenu
+  IL_0022  call SaveSystem::SaveGame
+  IL_0027  pop 
+  IL_0028  ret 
+
+// CubeSynthesizerDebugMenuController::.ctor  0x600022c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldstr "Speed Up"
+  IL_0006  stfld CubeSynthesizerDebugMenuController::debugTimeTitle
+  IL_000B  ldarg.0 
+  IL_000C  call UnityEngine.MonoBehaviour::.ctor
+  IL_0011  ret 
+
+// CubeSynthesizerDebugMenuController::<Start>b__7_0  0x600022d  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call CubeSynthesizerDebugMenuController::ToggleDebugTime
+  IL_0006  ret 
+
+// CubeSynthesizerDebugMenuController::<Start>b__7_1  0x600022e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call CubeSynthesizerDebugMenuController::DepleteCubeTimer
+  IL_0006  ret 
+
+// CubeSynthesizerDebugMenuController::<Start>b__7_2  0x600022f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call CubeSynthesizerDebugMenuController::Skip2Hours
+  IL_0006  ret 

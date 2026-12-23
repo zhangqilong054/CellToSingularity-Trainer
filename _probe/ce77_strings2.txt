@@ -1,0 +1,42 @@
+calling InitializeLuaScripts
+miShowLuaScriptClick
+miShowLuaScript
+mainunit.rsluascriptcheattable
+miShowLuaScript
+miShowLuaScriptClick
+LuaScriptAction
+cbAskIfTableHasLuascriptChange
+LuaScriptAction
+mLuaScriptChange
+opensave.rserrorexecutingthistablesluascript
+opensave.rserrorexecutingthistablesluascriptentry
+LuaScriptAction
+frmautoinjectunit.rsluascript
+luacall(openLuaServer('CELUASERVER'))
+db 'CELUASERVER',0
+cttLuaScript
+openLuaServer
+loadLuaScriptsFromPath
+TLuaServerHandler
+TLuaServer
+A luaserver with the name 
+lua_server.rsaluaserverwiththename
+luaserverhandler. Calling functionref:
+luaserverhandler. pcall success
+luaserverhandler. pcall fail
+function _luaservercall
+return _luaservercall
+luaserverhandler: Received command 
+TLuaServerHandler
+TLuaServerHandler`
+TLuaServer
+TLuaServerh
+ : luascript-
+ : luascript
+TfrmLuaScriptQuestion
+TfrmLuaScriptQuestion
+askToRunLuaScript
+CELUASERVER
+db 'CELUASERVER
+TfrmLuaScriptQuestion
+frmLuaScriptQuestion

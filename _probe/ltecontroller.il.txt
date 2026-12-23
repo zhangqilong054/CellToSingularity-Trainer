@@ -1,0 +1,1324 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// LteController::Awake  0x600204f  void (this)
+//   maxstack=7 locals=0x11000419 codesize=818
+  IL_0000  ldarg.0 
+  IL_0001  stsfld LteController::instance
+  IL_0006  ldc.i4.2 
+  IL_0007  call GameScene::SetSimulation
+  IL_000C  ldarg.0 
+  IL_000D  call GameControllerBase::Awake
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.0 
+  IL_0014  ldc.i4.1 
+  IL_0015  call UnityEngine.Component::GetComponentInChildren
+  IL_001A  stfld LteController::missionController
+  IL_001F  ldarg.0 
+  IL_0020  ldc.i4.1 
+  IL_0021  call UnityEngine.Component::GetComponentInChildren
+  IL_0026  stsfld GameController::camHandler
+  IL_002B  ldarg.0 
+  IL_002C  ldc.i4.1 
+  IL_002D  call UnityEngine.Component::GetComponentInChildren
+  IL_0032  stsfld GameController::UI
+  IL_0037  ldarg.0 
+  IL_0038  ldc.i4.1 
+  IL_0039  call UnityEngine.Component::GetComponentInChildren
+  IL_003E  stsfld GameController::cinema
+  IL_0043  call TypeSpec<15129e180112b160>::get_instance
+  IL_0048  stsfld LteController::time
+  IL_004D  ldsfld LteController::time
+  IL_0052  callvirt TimeManager::InitWorld
+  IL_0057  ldarg.0 
+  IL_0058  call LteController::InitData
+  IL_005D  call Analytics::getSingleton
+  IL_0062  pop 
+  IL_0063  ldarg.0 
+  IL_0064  call UnityEngine.Component::GetComponent
+  IL_0069  stsfld LteController::saveSystem
+  IL_006E  ldsfld LteController::saveSystem
+  IL_0073  callvirt SaveSystem::InitSave
+  IL_0078  ldstr "stat_dino_rank"
+  IL_007D  call ItemInfo::FindItem
+  IL_0082  pop 
+  IL_0083  ldarg.0 
+  IL_0084  call LteController::CheckBundlePurchase
+  IL_0089  ldstr "stat_dino_prestige"
+  IL_008E  call ItemInfo::FindItem
+  IL_0093  stloc.0 
+  IL_0094  ldloc.0 
+  IL_0095  brfalse.s IL_00B7
+  IL_0097  ldc.r8 10.0
+  IL_00A0  ldloc.0 
+  IL_00A1  callvirt ItemInfo::get_owned
+  IL_00A6  bge.un.s IL_00B7
+  IL_00A8  ldloc.0 
+  IL_00A9  ldc.r8 10.0
+  IL_00B2  callvirt ItemInfo::set_owned
+  IL_00B7  ldstr "d_mesozoic"
+  IL_00BC  call ItemInfo::FindItem
+  IL_00C1  stloc.1 
+  IL_00C2  ldloc.1 
+  IL_00C3  brfalse.s IL_00E7
+  IL_00C5  ldsfld ItemInfo::PrestigeDinoMuliplier
+  IL_00CA  ldlen 
+  IL_00CB  conv.i4 
+  IL_00CC  ldc.i4.1 
+  IL_00CD  sub 
+  IL_00CE  conv.r8 
+  IL_00CF  ldloc.1 
+  IL_00D0  callvirt ItemInfo::get_owned
+  IL_00D5  bge.un.s IL_00E7
+  IL_00D7  ldloc.1 
+  IL_00D8  ldsfld ItemInfo::PrestigeDinoMuliplier
+  IL_00DD  ldlen 
+  IL_00DE  conv.i4 
+  IL_00DF  ldc.i4.1 
+  IL_00E0  sub 
+  IL_00E1  conv.r8 
+  IL_00E2  callvirt ItemInfo::set_owned
+  IL_00E7  ldarg.0 
+  IL_00E8  ldfld GameControllerBase::initTracker
+  IL_00ED  ldsfld GameController::UI
+  IL_00F2  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_00F7  ldarg.0 
+  IL_00F8  call LteController::TryFixMutagenPre
+  IL_00FD  ldarg.0 
+  IL_00FE  ldfld LteController::missionController
+  IL_0103  callvirt MissionController::ResetRank
+  IL_0108  leave.s IL_0111
+  IL_010A  ldarg.0 
+  IL_010B  call LteController::TryFixMutagenPost
+  IL_0110  endfinally 
+  IL_0111  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0116  callvirt Calculator::Setup
+  IL_011B  call AchievementSystem::get_Instance
+  IL_0120  callvirt AchievementSystem::setup
+  IL_0125  call SpecialOfferManager::GetInstance
+  IL_012A  callvirt SpecialOfferManager::SwitchSim
+  IL_012F  ldstr "stat_dino_rank"
+  IL_0134  call ItemInfo::FindItem
+  IL_0139  stloc.2 
+  IL_013A  ldsfld Ach_dino_reset::complete
+  IL_013F  brtrue.s IL_0158
+  IL_0141  ldloc.2 
+  IL_0142  callvirt ItemInfo::get_owned
+  IL_0147  ldc.r8 1.0
+  IL_0150  ble.un.s IL_0158
+  IL_0152  ldc.i4.1 
+  IL_0153  stsfld Ach_dino_reset::complete
+  IL_0158  ldloc.2 
+  IL_0159  callvirt ItemInfo::get_owned
+  IL_015E  ldc.r8 0.0
+  IL_0167  bne.un.s IL_018B
+  IL_0169  ldloc.2 
+  IL_016A  dup 
+  IL_016B  callvirt ItemInfo::get_owned
+  IL_0170  stloc.3 
+  IL_0171  ldloc.3 
+  IL_0172  ldc.r8 1.0
+  IL_017B  add 
+  IL_017C  callvirt ItemInfo::set_owned
+  IL_0181  ldc.r4 1.0
+  IL_0186  call PlayFabLogin::SubmitProfileStats
+  IL_018B  ldarg.0 
+  IL_018C  ldfld GameControllerBase::initTracker
+  IL_0191  ldarg.0 
+  IL_0192  ldfld LteController::treeGameView
+  IL_0197  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_019C  ldarg.0 
+  IL_019D  ldfld LteController::gardenGameView
+  IL_01A2  call UnityEngine.Object::op_Implicit
+  IL_01A7  brfalse.s IL_01BA
+  IL_01A9  ldarg.0 
+  IL_01AA  ldfld GameControllerBase::initTracker
+  IL_01AF  ldarg.0 
+  IL_01B0  ldfld LteController::gardenGameView
+  IL_01B5  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_01BA  call DebugController::Clean
+  IL_01BF  ldarg.0 
+  IL_01C0  ldstr "d_feathers"
+  IL_01C5  call ItemInfo::FindItem
+  IL_01CA  stfld LteController::feathersCard
+  IL_01CF  ldarg.0 
+  IL_01D0  ldstr "d_triassic"
+  IL_01D5  call ItemInfo::FindItem
+  IL_01DA  stfld LteController::triassicCard
+  IL_01DF  ldarg.0 
+  IL_01E0  ldstr "d_jurassic"
+  IL_01E5  call ItemInfo::FindItem
+  IL_01EA  stfld LteController::jurassicCard
+  IL_01EF  ldarg.0 
+  IL_01F0  ldstr "d_cretaceous"
+  IL_01F5  call ItemInfo::FindItem
+  IL_01FA  stfld LteController::cretaceousCard
+  IL_01FF  ldarg.0 
+  IL_0200  ldstr "d_herd_behavior"
+  IL_0205  call ItemInfo::FindItem
+  IL_020A  stfld LteController::herdCard
+  IL_020F  ldarg.0 
+  IL_0210  ldstr "d_hollow_bones"
+  IL_0215  call ItemInfo::FindItem
+  IL_021A  stfld LteController::bonesCard
+  IL_021F  ldarg.0 
+  IL_0220  ldstr "d_herbivore"
+  IL_0225  call ItemInfo::FindItem
+  IL_022A  stfld LteController::herbCard
+  IL_022F  ldarg.0 
+  IL_0230  ldstr "d_carnivore"
+  IL_0235  call ItemInfo::FindItem
+  IL_023A  stfld LteController::CarnCard
+  IL_023F  ldarg.0 
+  IL_0240  ldstr "d_bipedal"
+  IL_0245  call ItemInfo::FindItem
+  IL_024A  stfld LteController::biCard
+  IL_024F  ldarg.0 
+  IL_0250  ldstr "d_quadrupedal"
+  IL_0255  call ItemInfo::FindItem
+  IL_025A  stfld LteController::quadCard
+  IL_025F  ldarg.0 
+  IL_0260  ldstr "d_flight"
+  IL_0265  call ItemInfo::FindItem
+  IL_026A  stfld LteController::paraCard
+  IL_026F  ldarg.0 
+  IL_0270  ldstr "d_aquatic"
+  IL_0275  call ItemInfo::FindItem
+  IL_027A  stfld LteController::aquaCard
+  IL_027F  ldarg.0 
+  IL_0280  ldfld LteController::missionController
+  IL_0285  ldfld MissionController::rankLevel
+  IL_028A  ldc.r8 1.0
+  IL_0293  bne.un.s IL_030F
+  IL_0295  ldstr "d_opisthopubic_pelvis"
+  IL_029A  call ItemInfo::FindItem
+  IL_029F  ldc.i4.3 
+  IL_02A0  newarr Req
+  IL_02A5  dup 
+  IL_02A6  ldc.i4.0 
+  IL_02A7  ldstr "d_archosaur"
+  IL_02AC  ldc.r8 14.0
+  IL_02B5  ldc.i4.1 
+  IL_02B6  newobj Req::.ctor
+  IL_02BB  stelem.ref 
+  IL_02BC  dup 
+  IL_02BD  ldc.i4.1 
+  IL_02BE  ldstr "d_ornithischia"
+  IL_02C3  ldc.r8 3.0
+  IL_02CC  ldc.i4.0 
+  IL_02CD  newobj Req::.ctor
+  IL_02D2  stelem.ref 
+  IL_02D3  dup 
+  IL_02D4  ldc.i4.2 
+  IL_02D5  ldstr "stat_dino_rank"
+  IL_02DA  ldc.r8 0.0
+  IL_02E3  ldc.i4.0 
+  IL_02E4  newobj Req::.ctor
+  IL_02E9  stelem.ref 
+  IL_02EA  stfld ItemInfo::required
+  IL_02EF  ldsfld MissionController::OnRankReset
+  IL_02F4  ldarg.0 
+  IL_02F5  ldftn LteController::UndoTutorialRequerments
+  IL_02FB  newobj System.Action::.ctor
+  IL_0300  call System.Delegate::Combine
+  IL_0305  castclass System.Action
+  IL_030A  stsfld MissionController::OnRankReset
+  IL_030F  ldc.i4.1 
+  IL_0310  stsfld UIManager::bBackButtonActive
+  IL_0315  ldc.i4.0 
+  IL_0316  stsfld ShootingStarController::isClickBoosted
+  IL_031B  ldc.i4.2 
+  IL_031C  stsfld GameInfo::CURRENT_SIM
+  IL_0321  call Analytics::getSingleton
+  IL_0326  callvirt Analytics::LogScreenView
+  IL_032B  ldarg.0 
+  IL_032C  call LteController::GetAchivementCount
+  IL_0331  ret 
+
+// LteController::get_EnableFeature_FixMutagenMeso02  0x6002050  bool ()
+//   maxstack=8 locals=0x00000000 codesize=2
+  IL_0000  ldc.i4.1 
+  IL_0001  ret 
+
+// LteController::TryFixMutagenPre  0x6002051  void (this)
+//   maxstack=4 locals=0x1100041a codesize=209
+  IL_0000  call LteController::get_EnableFeature_FixMutagenMeso02
+  IL_0005  brtrue.s IL_0008
+  IL_0007  ret 
+  IL_0008  call TypeSpec<15129e18011294a8>::get_instance
+  IL_000D  callvirt Calculator::get_bank
+  IL_0012  stloc.0 
+  IL_0013  ldstr "stat_science"
+  IL_0018  call ItemInfo::FindItemOrNull
+  IL_001D  stloc.1 
+  IL_001E  ldloc.1 
+  IL_001F  brtrue.s IL_002C
+  IL_0021  ldstr "ERROR: Mutagen Corruption: stat_science not found!"
+  IL_0026  call UnityEngine.Debug::LogError
+  IL_002B  ret 
+  IL_002C  ldloc.0 
+  IL_002D  ldfld Cry::e
+  IL_0032  stloc.2 
+  IL_0033  ldloc.1 
+  IL_0034  callvirt ItemInfo::get_ownedDouble
+  IL_0039  stloc.3 
+  IL_003A  ldloc.2 
+  IL_003B  ldc.r8 10000000.0
+  IL_0044  bgt.s IL_0054
+  IL_0046  ldloc.3 
+  IL_0047  ldc.r8 100000000.0
+  IL_0050  cgt 
+  IL_0052  br.s IL_0055
+  IL_0054  ldc.i4.1 
+  IL_0055  brtrue.s IL_0058
+  IL_0057  ret 
+  IL_0058  ldstr "ERROR: Mutagen Corruption: (Detection) Your mutagen is corrupted. mutagen: "
+  IL_005D  ldloca.s 2
+  IL_005F  call System.Double::ToString
+  IL_0064  ldstr ", totalMutagen: "
+  IL_0069  ldloca.s 3
+  IL_006B  call System.Double::ToString
+  IL_0070  call System.String::Concat
+  IL_0075  call UnityEngine.Debug::LogError
+  IL_007A  ldarg.0 
+  IL_007B  ldflda LteController::mutagenFixState
+  IL_0080  ldc.i4.1 
+  IL_0081  stfld TypeSpec<1511820d02020d>::Item1
+  IL_0086  ldarg.0 
+  IL_0087  ldflda LteController::mutagenFixState
+  IL_008C  ldloc.2 
+  IL_008D  ldc.r8 10000000.0
+  IL_0096  call System.Math::Min
+  IL_009B  stfld TypeSpec<1511820d02020d>::Item2
+  IL_00A0  ldloc.1 
+  IL_00A1  ldloc.3 
+  IL_00A2  ldc.r8 100000000.0
+  IL_00AB  call System.Math::Min
+  IL_00B0  callvirt ItemInfo::set_ownedDouble
+  IL_00B5  ldloca.s 0
+  IL_00B7  ldc.r8 0.0
+  IL_00C0  stfld Cry::e
+  IL_00C5  call TypeSpec<15129e18011294a8>::get_instance
+  IL_00CA  ldloc.0 
+  IL_00CB  callvirt Calculator::set_bank
+  IL_00D0  ret 
+
+// LteController::TryFixMutagenPost  0x6002052  void (this)
+//   maxstack=3 locals=0x11000219 codesize=91
+  IL_0000  call LteController::get_EnableFeature_FixMutagenMeso02
+  IL_0005  brtrue.s IL_0008
+  IL_0007  ret 
+  IL_0008  ldarg.0 
+  IL_0009  ldflda LteController::mutagenFixState
+  IL_000E  ldfld TypeSpec<1511820d02020d>::Item1
+  IL_0013  brtrue.s IL_0016
+  IL_0015  ret 
+  IL_0016  ldstr "ERROR: Mutagen Corruption: fixing mutagen..."
+  IL_001B  call UnityEngine.Debug::LogError
+  IL_0020  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0025  dup 
+  IL_0026  callvirt Calculator::get_bank
+  IL_002B  stloc.0 
+  IL_002C  ldloca.s 0
+  IL_002E  ldarg.0 
+  IL_002F  ldflda LteController::mutagenFixState
+  IL_0034  ldfld TypeSpec<1511820d02020d>::Item2
+  IL_0039  call Cry::MakeE
+  IL_003E  stloc.1 
+  IL_003F  ldloca.s 1
+  IL_0041  call Cry::op_Addition
+  IL_0046  callvirt Calculator::set_bank
+  IL_004B  ldstr "ERROR: Mutagen Corruption: Fix completed, queuing save."
+  IL_0050  call UnityEngine.Debug::LogError
+  IL_0055  call SaveSystem::QueueSaveAtEndOfFrame
+  IL_005A  ret 
+
+// LteController::UndoTutorialRequerments  0x6002053  void (this)
+//   maxstack=7 locals=0x00000000 codesize=122
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteController::missionController
+  IL_0006  ldfld MissionController::rankLevel
+  IL_000B  ldc.r8 1.0
+  IL_0014  ble.un.s IL_0059
+  IL_0016  ldstr "d_opisthopubic_pelvis"
+  IL_001B  call ItemInfo::FindItem
+  IL_0020  ldc.i4.2 
+  IL_0021  newarr Req
+  IL_0026  dup 
+  IL_0027  ldc.i4.0 
+  IL_0028  ldstr "d_archosaur"
+  IL_002D  ldc.r8 0.0
+  IL_0036  ldc.i4.1 
+  IL_0037  newobj Req::.ctor
+  IL_003C  stelem.ref 
+  IL_003D  dup 
+  IL_003E  ldc.i4.1 
+  IL_003F  ldstr "stat_dino_rank"
+  IL_0044  ldc.r8 0.0
+  IL_004D  ldc.i4.0 
+  IL_004E  newobj Req::.ctor
+  IL_0053  stelem.ref 
+  IL_0054  stfld ItemInfo::required
+  IL_0059  ldsfld MissionController::OnRankReset
+  IL_005E  ldarg.0 
+  IL_005F  ldftn LteController::UndoTutorialRequerments
+  IL_0065  newobj System.Action::.ctor
+  IL_006A  call System.Delegate::Remove
+  IL_006F  castclass System.Action
+  IL_0074  stsfld MissionController::OnRankReset
+  IL_0079  ret 
+
+// LteController::FixedUpdate  0x6002054  void (this)
+//   maxstack=3 locals=0x00000000 codesize=265
+  IL_0000  ldsfld LteController::hasPrestiged
+  IL_0005  brfalse.s IL_0019
+  IL_0007  ldsfld LootBoxController::instance
+  IL_000C  call UnityEngine.Object::op_Implicit
+  IL_0011  brfalse.s IL_0019
+  IL_0013  ldarg.0 
+  IL_0014  call LteController::ShowPrestigeCardProgress
+  IL_0019  ldarg.0 
+  IL_001A  ldarg.0 
+  IL_001B  ldfld LteController::timeDelta
+  IL_0020  call UnityEngine.Time::get_fixedDeltaTime
+  IL_0025  add 
+  IL_0026  stfld LteController::timeDelta
+  IL_002B  ldarg.0 
+  IL_002C  ldfld LteController::timeDelta
+  IL_0031  ldc.r4 1.0
+  IL_0036  ble.un IL_00E0
+  IL_003B  call AchievementSystem::get_Instance
+  IL_0040  brfalse.s IL_004C
+  IL_0042  call AchievementSystem::get_Instance
+  IL_0047  callvirt AchievementSystem::Status
+  IL_004C  ldarg.0 
+  IL_004D  ldc.r4 0.0
+  IL_0052  stfld LteController::timeDelta
+  IL_0057  ldsfld GameController::clickValuePerSec
+  IL_005C  stsfld GameController::curTapValuePerSec
+  IL_0061  ldsflda GameController::clickValuePerSec
+  IL_0066  ldc.i4.0 
+  IL_0067  call BreakInfinity.BigDouble::op_Implicit
+  IL_006C  call Cry::set_a
+  IL_0071  ldsflda GameController::clickValuePerSec
+  IL_0076  ldc.i4.0 
+  IL_0077  call BreakInfinity.BigDouble::op_Implicit
+  IL_007C  call Cry::set_b
+  IL_0081  ldsflda GameController::clickValuePerSec
+  IL_0086  ldc.r8 0.0
+  IL_008F  stfld Cry::c
+  IL_0094  ldsflda GameController::clickValuePerSec
+  IL_0099  ldc.r8 0.0
+  IL_00A2  stfld Cry::d
+  IL_00A7  ldsflda GameController::clickValuePerSec
+  IL_00AC  ldc.r8 0.0
+  IL_00B5  stfld Cry::f
+  IL_00BA  ldsflda GameController::clickValuePerSec
+  IL_00BF  ldc.r8 0.0
+  IL_00C8  stfld Cry::g
+  IL_00CD  ldsflda GameController::clickValuePerSec
+  IL_00D2  ldc.r8 0.0
+  IL_00DB  stfld Cry::h
+  IL_00E0  call I2.Loc.LocalizationManager::get_CurrentLanguage
+  IL_00E5  ldarg.0 
+  IL_00E6  ldfld LteController::currentLanguage
+  IL_00EB  call System.String::op_Inequality
+  IL_00F0  brfalse.s IL_0108
+  IL_00F2  ldarg.0 
+  IL_00F3  call I2.Loc.LocalizationManager::get_CurrentLanguage
+  IL_00F8  stfld LteController::currentLanguage
+  IL_00FD  ldarg.0 
+  IL_00FE  ldfld LteController::OnLanguageChange
+  IL_0103  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0108  ret 
+
+// LteController::Update  0x6002055  void (this)
+//   maxstack=4 locals=0x00000000 codesize=213
+  IL_0000  ldarg.0 
+  IL_0001  call GameControllerBase::OnHandleDebugKeys
+  IL_0006  call PointerInput::get_backDown
+  IL_000B  brfalse.s IL_0051
+  IL_000D  ldsfld UIManager::bBackButtonActive
+  IL_0012  brfalse.s IL_0051
+  IL_0014  ldsfld GameController::UI
+  IL_0019  ldfld UIManager::photos
+  IL_001E  callvirt PhotoManager::get_IsLoaded
+  IL_0023  brfalse.s IL_0036
+  IL_0025  ldsfld GameController::UI
+  IL_002A  ldfld UIManager::photos
+  IL_002F  callvirt PhotoManager::Unload
+  IL_0034  br.s IL_0051
+  IL_0036  ldsfld GameController::UI
+  IL_003B  callvirt UnityEngine.Component::get_transform
+  IL_0040  callvirt UnityEngine.Component::GetComponentInChildren
+  IL_0045  call UnityEngine.Object::op_Implicit
+  IL_004A  brtrue.s IL_0051
+  IL_004C  call UIManager::ShowOptions
+  IL_0051  call Lunch.GameControllerUtil::CheckAnyKeyboardButtonDown
+  IL_0056  brfalse.s IL_0068
+  IL_0058  call PointerInput::get_mousePosition
+  IL_005D  call UnityEngine.Vector2::op_Implicit
+  IL_0062  ldnull 
+  IL_0063  call LteController::DinoBGTap
+  IL_0068  ldc.i4.s 0x09 (9)
+  IL_006A  call UnityEngine.Input::GetKeyDown
+  IL_006F  brfalse.s IL_00D4
+  IL_0071  ldsfld GameController::UI
+  IL_0076  ldfld UIManager::hud
+  IL_007B  ldfld HudBase::state
+  IL_0080  ldc.i4.3 
+  IL_0081  beq.s IL_0095
+  IL_0083  ldsfld GameController::UI
+  IL_0088  ldfld UIManager::hud
+  IL_008D  ldfld HudBase::state
+  IL_0092  ldc.i4.2 
+  IL_0093  bne.un.s IL_00AC
+  IL_0095  ldsfld GameController::UI
+  IL_009A  ldfld UIManager::hud
+  IL_009F  ldc.i4.1 
+  IL_00A0  ldc.r4 -1.0
+  IL_00A5  ldc.i4.1 
+  IL_00A6  callvirt HudBase::SetState
+  IL_00AB  ret 
+  IL_00AC  ldsfld GameController::UI
+  IL_00B1  ldfld UIManager::hud
+  IL_00B6  ldfld HudBase::state
+  IL_00BB  ldc.i4.1 
+  IL_00BC  bne.un.s IL_00D4
+  IL_00BE  ldsfld GameController::UI
+  IL_00C3  ldfld UIManager::hud
+  IL_00C8  ldc.i4.2 
+  IL_00C9  ldc.r4 -1.0
+  IL_00CE  ldc.i4.1 
+  IL_00CF  callvirt HudBase::SetState
+  IL_00D4  ret 
+
+// LteController::DinoBGTap  0x6002056  ()
+//   maxstack=5 locals=0x1100041b codesize=78
+  IL_0000  ldloca.s 0
+  IL_0002  initobj Cry
+  IL_0008  ldarg.1 
+  IL_0009  brtrue.s IL_0026
+  IL_000B  ldc.r8 1.0
+  IL_0014  stloc.2 
+  IL_0015  ldloca.s 0
+  IL_0017  ldloc.2 
+  IL_0018  call GameController::CalTapDinoValue
+  IL_001D  stfld Cry::f
+  IL_0022  ldc.i4.3 
+  IL_0023  stloc.1 
+  IL_0024  br.s IL_0045
+  IL_0026  ldarg.1 
+  IL_0027  ldfld ForceTapParams::currency
+  IL_002C  stloc.1 
+  IL_002D  ldloc.1 
+  IL_002E  ldarg.1 
+  IL_002F  ldfld ForceTapParams::scale
+  IL_0034  ldloca.s 0
+  IL_0036  ldloca.s 3
+  IL_0038  initobj UnityEngine.Vector3
+  IL_003E  ldloc.3 
+  IL_003F  ldc.i4.1 
+  IL_0040  call TapEmptySpace::DoCurrencyHelper
+  IL_0045  ldarg.0 
+  IL_0046  ldloc.1 
+  IL_0047  ldloc.0 
+  IL_0048  call Lunch.GameControllerUtil::DoBackgroundTap
+  IL_004D  ret 
+
+// LteController::Start  0x6002057  ()
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldc.i4.0 
+  IL_0001  newobj <Start>d__50::.ctor
+  IL_0006  dup 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <Start>d__50::<>4__this
+  IL_000D  ret 
+
+// LteController::CapCubesAndMutagen  0x6002058  void (this)
+//   maxstack=3 locals=0x110000e1 codesize=86
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::get_bank
+  IL_000A  ldfld Cry::c
+  IL_000F  call System.Double::IsNaN
+  IL_0014  brtrue.s IL_0030
+  IL_0016  call TypeSpec<15129e18011294a8>::get_instance
+  IL_001B  callvirt Calculator::get_bank
+  IL_0020  ldfld Cry::c
+  IL_0025  ldc.r8 1000000.0
+  IL_002E  ble.un.s IL_0055
+  IL_0030  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0035  call TypeSpec<15129e18011294a8>::get_instance
+  IL_003A  callvirt Calculator::get_bank
+  IL_003F  stloc.0 
+  IL_0040  ldloca.s 0
+  IL_0042  ldc.r8 1000000.0
+  IL_004B  call Cry::ReplaceC
+  IL_0050  callvirt Calculator::set_bank
+  IL_0055  ret 
+
+// LteController::OnDestroy  0x6002059  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  call LootBoxController::Save
+  IL_0005  call ActualCardStore::Save
+  IL_000A  ldarg.0 
+  IL_000B  call GameControllerBase::OnDestroy
+  IL_0010  ldnull 
+  IL_0011  stsfld LteController::instance
+  IL_0016  call GameScene::InvalidateSimulation
+  IL_001B  ret 
+
+// LteController::get_CurrentView  0x600205a  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteController::<CurrentView>k__BackingField
+  IL_0006  ret 
+
+// LteController::set_CurrentView  0x600205b  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld LteController::<CurrentView>k__BackingField
+  IL_0007  ret 
+
+// LteController::LoadView  0x600205c  ()
+//   maxstack=2 locals=0x00000000 codesize=163
+  IL_0000  ldarg.0 
+  IL_0001  call LteController::get_CurrentView
+  IL_0006  call UnityEngine.Object::op_Implicit
+  IL_000B  brfalse.s IL_0026
+  IL_000D  ldarg.0 
+  IL_000E  call LteController::get_CurrentView
+  IL_0013  ldfld GameView::viewID
+  IL_0018  ldarg.1 
+  IL_0019  beq.s IL_0026
+  IL_001B  ldarg.0 
+  IL_001C  call LteController::get_CurrentView
+  IL_0021  callvirt GameView::Unload
+  IL_0026  ldarg.1 
+  IL_0027  ldc.i4.1 
+  IL_0028  beq.s IL_0031
+  IL_002A  ldarg.1 
+  IL_002B  ldc.i4.s 0x10 (16)
+  IL_002D  beq.s IL_0052
+  IL_002F  br.s IL_0074
+  IL_0031  ldarg.0 
+  IL_0032  ldfld LteController::treeGameView
+  IL_0037  ldarg.2 
+  IL_0038  callvirt GameView::Load
+  IL_003D  ldarg.0 
+  IL_003E  ldarg.0 
+  IL_003F  ldfld LteController::treeGameView
+  IL_0044  call LteController::set_CurrentView
+  IL_0049  ldarg.0 
+  IL_004A  ldc.i4.1 
+  IL_004B  stfld LteController::lastView
+  IL_0050  br.s IL_0090
+  IL_0052  ldarg.0 
+  IL_0053  ldfld LteController::gardenGameView
+  IL_0058  ldnull 
+  IL_0059  callvirt GameView::Load
+  IL_005E  ldarg.0 
+  IL_005F  ldarg.0 
+  IL_0060  ldfld LteController::gardenGameView
+  IL_0065  call LteController::set_CurrentView
+  IL_006A  ldarg.0 
+  IL_006B  ldc.i4.s 0x10 (16)
+  IL_006D  stfld LteController::lastView
+  IL_0072  br.s IL_0090
+  IL_0074  ldarga.s 1
+  IL_0076  constrained. GameViewID
+  IL_007C  callvirt System.Object::ToString
+  IL_0081  ldstr " not supported"
+  IL_0086  call System.String::Concat
+  IL_008B  call UnityEngine.Debug::LogError
+  IL_0090  ldsfld LteController::OnViewChange
+  IL_0095  brfalse.s IL_00A2
+  IL_0097  ldsfld LteController::OnViewChange
+  IL_009C  ldarg.1 
+  IL_009D  callvirt TypeSpec<1512811901119860>::Invoke
+  IL_00A2  ret 
+
+// LteController::ToggleView  0x600205d  void (this)
+//   maxstack=8 locals=0x00000000 codesize=37
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LteController::gardenGameView
+  IL_0006  callvirt UnityEngine.Component::get_gameObject
+  IL_000B  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0010  brfalse.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.1 
+  IL_0014  ldnull 
+  IL_0015  call LteController::LoadView
+  IL_001A  ret 
+  IL_001B  ldarg.0 
+  IL_001C  ldc.i4.s 0x10 (16)
+  IL_001E  ldnull 
+  IL_001F  call LteController::LoadView
+  IL_0024  ret 
+
+// LteController::InitData  0x600205e  void (this)
+//   maxstack=5 locals=0x1100041c codesize=705
+  IL_0000  ldc.i4.0 
+  IL_0001  call ItemInfo::Clean
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.0 
+  IL_0008  call UnityEngine.Component::GetComponent
+  IL_000D  stfld LteController::treebuilder
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.0 
+  IL_0014  ldfld LteController::loadRom
+  IL_0019  call UnityEngine.Object::Instantiate
+  IL_001E  stfld LteController::rom
+  IL_0023  ldarg.0 
+  IL_0024  ldfld LteController::rom
+  IL_0029  ldarg.0 
+  IL_002A  ldfld LteController::rom
+  IL_002F  ldfld LTE_Tree::nodes
+  IL_0034  call ItemDefs::GetMetaDefs
+  IL_0039  call System.Linq.Enumerable::Concat
+  IL_003E  call System.Linq.Enumerable::ToArray
+  IL_0043  stfld LTE_Tree::nodes
+  IL_0048  call ItemDefs::GetDinoAchievementDefs
+  IL_004D  stloc.0 
+  IL_004E  ldc.i4.0 
+  IL_004F  stloc.3 
+  IL_0050  br.s IL_005F
+  IL_0052  ldloc.0 
+  IL_0053  ldloc.3 
+  IL_0054  ldelem.ref 
+  IL_0055  ldc.i4.2 
+  IL_0056  stfld ItemInfo::origin
+  IL_005B  ldloc.3 
+  IL_005C  ldc.i4.1 
+  IL_005D  add 
+  IL_005E  stloc.3 
+  IL_005F  ldloc.3 
+  IL_0060  ldloc.0 
+  IL_0061  ldlen 
+  IL_0062  conv.i4 
+  IL_0063  blt.s IL_0052
+  IL_0065  ldarg.0 
+  IL_0066  ldfld LteController::rom
+  IL_006B  ldarg.0 
+  IL_006C  ldfld LteController::rom
+  IL_0071  ldfld LTE_Tree::nodes
+  IL_0076  ldloc.0 
+  IL_0077  call System.Linq.Enumerable::Concat
+  IL_007C  call System.Linq.Enumerable::ToArray
+  IL_0081  stfld LTE_Tree::nodes
+  IL_0086  ldarg.0 
+  IL_0087  ldfld LteController::rom
+  IL_008C  ldarg.0 
+  IL_008D  ldfld LteController::rom
+  IL_0092  ldfld LTE_Tree::nodes
+  IL_0097  call ItemDefs::GetEventDefs
+  IL_009C  call System.Linq.Enumerable::Concat
+  IL_00A1  call System.Linq.Enumerable::ToArray
+  IL_00A6  stfld LTE_Tree::nodes
+  IL_00AB  ldarg.0 
+  IL_00AC  ldfld LteController::ascensionTree
+  IL_00B1  call UnityEngine.Object::Instantiate
+  IL_00B6  stloc.1 
+  IL_00B7  ldc.i4.0 
+  IL_00B8  stloc.s 4
+  IL_00BA  br IL_01D4
+  IL_00BF  ldloc.1 
+  IL_00C0  ldfld LTE_Tree::nodes
+  IL_00C5  ldloc.s 4
+  IL_00C7  ldelem.ref 
+  IL_00C8  ldfld ItemInfo::tags
+  IL_00CD  brfalse IL_01CE
+  IL_00D2  ldloc.1 
+  IL_00D3  ldfld LTE_Tree::nodes
+  IL_00D8  ldloc.s 4
+  IL_00DA  ldelem.ref 
+  IL_00DB  ldfld ItemInfo::effects
+  IL_00E0  brfalse IL_01CE
+  IL_00E5  ldc.i4.0 
+  IL_00E6  stloc.s 5
+  IL_00E8  ldc.i4.0 
+  IL_00E9  stloc.s 7
+  IL_00EB  br IL_017D
+  IL_00F0  ldloc.1 
+  IL_00F1  ldfld LTE_Tree::nodes
+  IL_00F6  ldloc.s 4
+  IL_00F8  ldelem.ref 
+  IL_00F9  ldfld ItemInfo::effects
+  IL_00FE  ldloc.s 7
+  IL_0100  ldelem.ref 
+  IL_0101  ldfld Effect::type
+  IL_0106  ldc.i4.s 0x29 (41)
+  IL_0108  beq.s IL_0172
+  IL_010A  ldloc.1 
+  IL_010B  ldfld LTE_Tree::nodes
+  IL_0110  ldloc.s 4
+  IL_0112  ldelem.ref 
+  IL_0113  ldfld ItemInfo::effects
+  IL_0118  ldloc.s 7
+  IL_011A  ldelem.ref 
+  IL_011B  ldfld Effect::type
+  IL_0120  ldc.i4.s 0x2e (46)
+  IL_0122  beq.s IL_0172
+  IL_0124  ldloc.1 
+  IL_0125  ldfld LTE_Tree::nodes
+  IL_012A  ldloc.s 4
+  IL_012C  ldelem.ref 
+  IL_012D  ldfld ItemInfo::effects
+  IL_0132  ldloc.s 7
+  IL_0134  ldelem.ref 
+  IL_0135  ldfld Effect::type
+  IL_013A  ldc.i4.s 0x4a (74)
+  IL_013C  beq.s IL_0172
+  IL_013E  ldloc.1 
+  IL_013F  ldfld LTE_Tree::nodes
+  IL_0144  ldloc.s 4
+  IL_0146  ldelem.ref 
+  IL_0147  ldfld ItemInfo::effects
+  IL_014C  ldloc.s 7
+  IL_014E  ldelem.ref 
+  IL_014F  ldfld Effect::type
+  IL_0154  ldc.i4.s 0x48 (72)
+  IL_0156  beq.s IL_0172
+  IL_0158  ldloc.1 
+  IL_0159  ldfld LTE_Tree::nodes
+  IL_015E  ldloc.s 4
+  IL_0160  ldelem.ref 
+  IL_0161  ldfld ItemInfo::effects
+  IL_0166  ldloc.s 7
+  IL_0168  ldelem.ref 
+  IL_0169  ldfld Effect::type
+  IL_016E  ldc.i4.s 0x49 (73)
+  IL_0170  bne.un.s IL_0177
+  IL_0172  ldc.i4.1 
+  IL_0173  stloc.s 5
+  IL_0175  br.s IL_0194
+  IL_0177  ldloc.s 7
+  IL_0179  ldc.i4.1 
+  IL_017A  add 
+  IL_017B  stloc.s 7
+  IL_017D  ldloc.s 7
+  IL_017F  ldloc.1 
+  IL_0180  ldfld LTE_Tree::nodes
+  IL_0185  ldloc.s 4
+  IL_0187  ldelem.ref 
+  IL_0188  ldfld ItemInfo::effects
+  IL_018D  ldlen 
+  IL_018E  conv.i4 
+  IL_018F  blt IL_00F0
+  IL_0194  ldloc.s 5
+  IL_0196  brfalse.s IL_01CE
+  IL_0198  ldc.i4.1 
+  IL_0199  newarr ItemInfo
+  IL_019E  dup 
+  IL_019F  ldc.i4.0 
+  IL_01A0  ldloc.1 
+  IL_01A1  ldfld LTE_Tree::nodes
+  IL_01A6  ldloc.s 4
+  IL_01A8  ldelem.ref 
+  IL_01A9  stelem.ref 
+  IL_01AA  stloc.s 6
+  IL_01AC  ldarg.0 
+  IL_01AD  ldfld LteController::rom
+  IL_01B2  ldarg.0 
+  IL_01B3  ldfld LteController::rom
+  IL_01B8  ldfld LTE_Tree::nodes
+  IL_01BD  ldloc.s 6
+  IL_01BF  call System.Linq.Enumerable::Concat
+  IL_01C4  call System.Linq.Enumerable::ToArray
+  IL_01C9  stfld LTE_Tree::nodes
+  IL_01CE  ldloc.s 4
+  IL_01D0  ldc.i4.1 
+  IL_01D1  add 
+  IL_01D2  stloc.s 4
+  IL_01D4  ldloc.s 4
+  IL_01D6  ldloc.1 
+  IL_01D7  ldfld LTE_Tree::nodes
+  IL_01DC  ldlen 
+  IL_01DD  conv.i4 
+  IL_01DE  blt IL_00BF
+  IL_01E3  ldc.i4.0 
+  IL_01E4  stloc.s 8
+  IL_01E6  br.s IL_0254
+  IL_01E8  ldloc.1 
+  IL_01E9  ldfld LTE_Tree::nodes
+  IL_01EE  ldloc.s 8
+  IL_01F0  ldelem.ref 
+  IL_01F1  ldfld ItemInfo::category
+  IL_01F6  ldc.i4.s 0x0f (15)
+  IL_01F8  bne.un.s IL_024E
+  IL_01FA  ldloc.1 
+  IL_01FB  ldfld LTE_Tree::nodes
+  IL_0200  ldloc.s 8
+  IL_0202  ldelem.ref 
+  IL_0203  ldflda ItemInfo::baseCost
+  IL_0208  ldfld Cry::c
+  IL_020D  ldc.r8 0.0
+  IL_0216  ble.un.s IL_024E
+  IL_0218  ldc.i4.1 
+  IL_0219  newarr ItemInfo
+  IL_021E  dup 
+  IL_021F  ldc.i4.0 
+  IL_0220  ldloc.1 
+  IL_0221  ldfld LTE_Tree::nodes
+  IL_0226  ldloc.s 8
+  IL_0228  ldelem.ref 
+  IL_0229  stelem.ref 
+  IL_022A  stloc.s 9
+  IL_022C  ldarg.0 
+  IL_022D  ldfld LteController::rom
+  IL_0232  ldarg.0 
+  IL_0233  ldfld LteController::rom
+  IL_0238  ldfld LTE_Tree::nodes
+  IL_023D  ldloc.s 9
+  IL_023F  call System.Linq.Enumerable::Concat
+  IL_0244  call System.Linq.Enumerable::ToArray
+  IL_0249  stfld LTE_Tree::nodes
+  IL_024E  ldloc.s 8
+  IL_0250  ldc.i4.1 
+  IL_0251  add 
+  IL_0252  stloc.s 8
+  IL_0254  ldloc.s 8
+  IL_0256  ldloc.1 
+  IL_0257  ldfld LTE_Tree::nodes
+  IL_025C  ldlen 
+  IL_025D  conv.i4 
+  IL_025E  blt.s IL_01E8
+  IL_0260  ldarg.0 
+  IL_0261  ldfld LteController::LoadRankRule
+  IL_0266  call UnityEngine.Object::Instantiate
+  IL_026B  stloc.2 
+  IL_026C  ldarg.0 
+  IL_026D  ldfld LteController::rom
+  IL_0272  ldloc.2 
+  IL_0273  ldfld RankRule::ranks
+  IL_0278  stfld LTE_Tree::rankRule
+  IL_027D  ldarg.0 
+  IL_027E  ldfld LteController::rom
+  IL_0283  ldfld LTE_Tree::nodes
+  IL_0288  stsfld ItemDefs::defs
+  IL_028D  ldarg.0 
+  IL_028E  ldfld LteController::treebuilder
+  IL_0293  call UnityEngine.Object::op_Implicit
+  IL_0298  brfalse.s IL_02A5
+  IL_029A  ldarg.0 
+  IL_029B  ldfld LteController::treebuilder
+  IL_02A0  callvirt ConvertItemToScriptObject::AddItemsActiveDictionary
+  IL_02A5  call ItemInfo::OverwriteSpriteIndexes
+  IL_02AA  ldarg.0 
+  IL_02AB  ldfld LteController::missionController
+  IL_02B0  ldarg.0 
+  IL_02B1  ldfld LteController::rom
+  IL_02B6  ldfld LTE_Tree::rankRule
+  IL_02BB  stfld MissionController::rankRule
+  IL_02C0  ret 
+
+// LteController::PrestigeData  0x600205f  void (this)
+//   maxstack=3 locals=0x1100041d codesize=169
+  IL_0000  ldc.i4.0 
+  IL_0001  call ItemInfo::Clean
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.0 
+  IL_0008  call UnityEngine.Component::GetComponent
+  IL_000D  stfld LteController::treebuilder
+  IL_0012  ldarg.0 
+  IL_0013  ldarg.0 
+  IL_0014  ldfld LteController::loadRom
+  IL_0019  call UnityEngine.Object::Instantiate
+  IL_001E  stfld LteController::rom
+  IL_0023  ldarg.0 
+  IL_0024  ldfld LteController::rom
+  IL_0029  ldarg.0 
+  IL_002A  ldfld LteController::rom
+  IL_002F  ldfld LTE_Tree::nodes
+  IL_0034  call ItemDefs::GetMetaDefs
+  IL_0039  call System.Linq.Enumerable::Concat
+  IL_003E  call System.Linq.Enumerable::ToArray
+  IL_0043  stfld LTE_Tree::nodes
+  IL_0048  ldarg.0 
+  IL_0049  ldfld LteController::LoadRankRule
+  IL_004E  call UnityEngine.Object::Instantiate
+  IL_0053  stloc.0 
+  IL_0054  ldarg.0 
+  IL_0055  ldfld LteController::rom
+  IL_005A  ldloc.0 
+  IL_005B  ldfld RankRule::ranks
+  IL_0060  stfld LTE_Tree::rankRule
+  IL_0065  ldarg.0 
+  IL_0066  ldfld LteController::rom
+  IL_006B  ldfld LTE_Tree::nodes
+  IL_0070  stsfld ItemDefs::defs
+  IL_0075  ldarg.0 
+  IL_0076  ldfld LteController::treebuilder
+  IL_007B  call UnityEngine.Object::op_Implicit
+  IL_0080  brfalse.s IL_008D
+  IL_0082  ldarg.0 
+  IL_0083  ldfld LteController::treebuilder
+  IL_0088  callvirt ConvertItemToScriptObject::AddItemsActiveDictionary
+  IL_008D  call ItemInfo::OverwriteSpriteIndexes
+  IL_0092  ldarg.0 
+  IL_0093  ldfld LteController::missionController
+  IL_0098  ldarg.0 
+  IL_0099  ldfld LteController::rom
+  IL_009E  ldfld LTE_Tree::rankRule
+  IL_00A3  stfld MissionController::rankRule
+  IL_00A8  ret 
+
+// LteController::IntroDialogPart1  0x6002060  void (this)
+//   maxstack=14 locals=0x11000026 codesize=166
+  IL_0000  newobj UIDecisionPanelParams::.ctor
+  IL_0005  dup 
+  IL_0006  ldstr "d_enter_1"
+  IL_000B  ldc.i4.1 
+  IL_000C  ldc.i4.0 
+  IL_000D  ldc.i4.1 
+  IL_000E  ldc.i4.0 
+  IL_000F  ldnull 
+  IL_0010  ldnull 
+  IL_0011  ldc.i4.1 
+  IL_0012  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0017  stfld UIDecisionPanelParams::bodyText
+  IL_001C  dup 
+  IL_001D  ldstr "sprites/ach/dino/skull_dotted"
+  IL_0022  stfld UIDecisionPanelParams::spriteURL
+  IL_0027  dup 
+  IL_0028  ldc.i4 160
+  IL_002D  stfld UIDecisionPanelParams::spriteHeight
+  IL_0032  dup 
+  IL_0033  ldc.i4.0 
+  IL_0034  stfld UIDecisionPanelParams::pause
+  IL_0039  dup 
+  IL_003A  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_003F  dup 
+  IL_0040  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0045  dup 
+  IL_0046  ldstr "w_ok"
+  IL_004B  ldc.i4.1 
+  IL_004C  ldc.i4.0 
+  IL_004D  ldc.i4.1 
+  IL_004E  ldc.i4.0 
+  IL_004F  ldnull 
+  IL_0050  ldnull 
+  IL_0051  ldc.i4.1 
+  IL_0052  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0057  stfld UIDecisionPanelButtonParams::text
+  IL_005C  dup 
+  IL_005D  ldsfld Constants::COLOR_BTN_DISMISS
+  IL_0062  stfld UIDecisionPanelButtonParams::color
+  IL_0067  dup 
+  IL_0068  ldc.i4.0 
+  IL_0069  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_006E  dup 
+  IL_006F  ldc.i4.1 
+  IL_0070  stfld UIDecisionPanelButtonParams::controllerContinue
+  IL_0075  dup 
+  IL_0076  ldarg.0 
+  IL_0077  ldftn LteController::IntroDialogPart2
+  IL_007D  newobj System.Action::.ctor
+  IL_0082  stfld UIDecisionPanelButtonParams::onButtonDown
+  IL_0087  dup 
+  IL_0088  ldc.i4.1 
+  IL_0089  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_008E  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_0093  stfld UIDecisionPanelParams::buttonParams
+  IL_0098  stloc.0 
+  IL_0099  ldsfld GameController::UI
+  IL_009E  ldloc.0 
+  IL_009F  callvirt UIManager::ShowDecisionPanel
+  IL_00A4  pop 
+  IL_00A5  ret 
+
+// LteController::IntroDialogPart2  0x6002061  void (this)
+//   maxstack=14 locals=0x11000026 codesize=141
+  IL_0000  newobj UIDecisionPanelParams::.ctor
+  IL_0005  dup 
+  IL_0006  ldstr "d_enter_2"
+  IL_000B  ldc.i4.1 
+  IL_000C  ldc.i4.0 
+  IL_000D  ldc.i4.1 
+  IL_000E  ldc.i4.0 
+  IL_000F  ldnull 
+  IL_0010  ldnull 
+  IL_0011  ldc.i4.1 
+  IL_0012  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0017  stfld UIDecisionPanelParams::bodyText
+  IL_001C  dup 
+  IL_001D  ldstr "sprites/ach/dino/ach_newbranch_square"
+  IL_0022  stfld UIDecisionPanelParams::spriteURL
+  IL_0027  dup 
+  IL_0028  ldc.i4 160
+  IL_002D  stfld UIDecisionPanelParams::spriteHeight
+  IL_0032  dup 
+  IL_0033  ldc.i4.0 
+  IL_0034  stfld UIDecisionPanelParams::pause
+  IL_0039  dup 
+  IL_003A  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_003F  dup 
+  IL_0040  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0045  dup 
+  IL_0046  ldstr "w_ok"
+  IL_004B  ldc.i4.1 
+  IL_004C  ldc.i4.0 
+  IL_004D  ldc.i4.1 
+  IL_004E  ldc.i4.0 
+  IL_004F  ldnull 
+  IL_0050  ldnull 
+  IL_0051  ldc.i4.1 
+  IL_0052  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0057  stfld UIDecisionPanelButtonParams::text
+  IL_005C  dup 
+  IL_005D  ldsfld Constants::COLOR_BTN_DISMISS
+  IL_0062  stfld UIDecisionPanelButtonParams::color
+  IL_0067  dup 
+  IL_0068  ldc.i4.0 
+  IL_0069  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_006E  dup 
+  IL_006F  ldc.i4.1 
+  IL_0070  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0075  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_007A  stfld UIDecisionPanelParams::buttonParams
+  IL_007F  stloc.0 
+  IL_0080  ldsfld GameController::UI
+  IL_0085  ldloc.0 
+  IL_0086  callvirt UIManager::ShowDecisionPanel
+  IL_008B  pop 
+  IL_008C  ret 
+
+// LteController::ShowPrestigeCardProgress  0x6002062  void (this)
+//   maxstack=3 locals=0x11000047 codesize=36
+  IL_0000  ldc.i4.0 
+  IL_0001  stsfld LteController::hasPrestiged
+  IL_0006  ldstr "d_mesozoic"
+  IL_000B  call ItemInfo::FindItem
+  IL_0010  stloc.0 
+  IL_0011  ldsfld LootBoxController::instance
+  IL_0016  ldloc.0 
+  IL_0017  callvirt ItemInfo::get_owned
+  IL_001C  conv.i4 
+  IL_001D  ldnull 
+  IL_001E  callvirt LootBoxController::GivePrestigeCard
+  IL_0023  ret 
+
+// LteController::ResetProgressDinoPrestage  0x6002063  void (this)
+//   maxstack=4 locals=0x1100041e codesize=189
+  IL_0000  ldarg.0 
+  IL_0001  call LteController::InitData
+  IL_0006  ldarg.0 
+  IL_0007  call UnityEngine.Component::GetComponent
+  IL_000C  stsfld LteController::saveSystem
+  IL_0011  ldsfld LteController::saveSystem
+  IL_0016  callvirt SaveSystem::InitSave
+  IL_001B  ldarg.0 
+  IL_001C  ldfld LteController::missionController
+  IL_0021  ldc.i4.1 
+  IL_0022  callvirt MissionController::ResetDinoData
+  IL_0027  ldstr "stat_dino_rank"
+  IL_002C  call ItemInfo::FindItem
+  IL_0031  ldc.r8 1.0
+  IL_003A  callvirt ItemInfo::set_owned
+  IL_003F  ldstr "stat_dino_prestige"
+  IL_0044  call ItemInfo::FindItem
+  IL_0049  stloc.0 
+  IL_004A  ldstr "d_mesozoic"
+  IL_004F  call ItemInfo::FindItem
+  IL_0054  ldloc.0 
+  IL_0055  dup 
+  IL_0056  callvirt ItemInfo::get_owned
+  IL_005B  stloc.1 
+  IL_005C  ldloc.1 
+  IL_005D  ldc.r8 1.0
+  IL_0066  add 
+  IL_0067  callvirt ItemInfo::set_owned
+  IL_006C  ldloc.0 
+  IL_006D  callvirt ItemInfo::get_owned
+  IL_0072  conv.i4 
+  IL_0073  conv.r8 
+  IL_0074  callvirt ItemInfo::set_owned
+  IL_0079  ldarg.0 
+  IL_007A  ldfld LteController::missionController
+  IL_007F  ldc.i4.0 
+  IL_0080  newarr Rank
+  IL_0085  stfld MissionController::rankRule
+  IL_008A  ldsfld SaveSystem::save
+  IL_008F  ldfld SaveFile::dinoRanks
+  IL_0094  callvirt TypeSpec<15126d0112b10c>::Clear
+  IL_0099  call ActualCardStore::ForgetOffers
+  IL_009E  call SaveSystem::SaveGame
+  IL_00A3  pop 
+  IL_00A4  ldc.i4.1 
+  IL_00A5  stsfld LteController::hasPrestiged
+  IL_00AA  call UnityEngine.SceneManagement.SceneManager::GetActiveScene
+  IL_00AF  stloc.2 
+  IL_00B0  ldloca.s 2
+  IL_00B2  call UnityEngine.SceneManagement.Scene::get_name
+  IL_00B7  call UnityEngine.SceneManagement.SceneManager::LoadScene
+  IL_00BC  ret 
+
+// LteController::ResetProgress  0x6002064  void (this)
+//   maxstack=2 locals=0x110000f5 codesize=150
+  IL_0000  ldarg.0 
+  IL_0001  call LteController::InitData
+  IL_0006  ldarg.0 
+  IL_0007  call UnityEngine.Component::GetComponent
+  IL_000C  stsfld LteController::saveSystem
+  IL_0011  ldsfld LteController::saveSystem
+  IL_0016  callvirt SaveSystem::InitSave
+  IL_001B  ldarg.0 
+  IL_001C  ldfld LteController::missionController
+  IL_0021  ldc.i4.0 
+  IL_0022  callvirt MissionController::ResetDinoData
+  IL_0027  ldstr "stat_dino_rank"
+  IL_002C  call ItemInfo::FindItem
+  IL_0031  ldc.r8 1.0
+  IL_003A  callvirt ItemInfo::set_owned
+  IL_003F  ldstr "stat_dino_prestige"
+  IL_0044  call ItemInfo::FindItem
+  IL_0049  ldc.r8 0.0
+  IL_0052  callvirt ItemInfo::set_owned
+  IL_0057  ldarg.0 
+  IL_0058  ldfld LteController::missionController
+  IL_005D  ldc.i4.0 
+  IL_005E  newarr Rank
+  IL_0063  stfld MissionController::rankRule
+  IL_0068  ldsfld SaveSystem::save
+  IL_006D  ldfld SaveFile::dinoRanks
+  IL_0072  callvirt TypeSpec<15126d0112b10c>::Clear
+  IL_0077  call ActualCardStore::ForgetOffers
+  IL_007C  call SaveSystem::SaveGame
+  IL_0081  pop 
+  IL_0082  call UnityEngine.SceneManagement.SceneManager::GetActiveScene
+  IL_0087  stloc.0 
+  IL_0088  ldloca.s 0
+  IL_008A  call UnityEngine.SceneManagement.Scene::get_name
+  IL_008F  call UnityEngine.SceneManagement.SceneManager::LoadSceneAsync
+  IL_0094  pop 
+  IL_0095  ret 
+
+// LteController::GetAchivementCount  0x6002065  void (this)
+//   maxstack=2 locals=0x1100041f codesize=199
+  IL_0000  ldstr "stat_dino_ach"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldstr "stat_dino_ach_total"
+  IL_0010  call ItemInfo::FindItem
+  IL_0015  stloc.1 
+  IL_0016  ldc.i4.0 
+  IL_0017  stloc.2 
+  IL_0018  ldc.i4.0 
+  IL_0019  stloc.3 
+  IL_001A  ldsfld ItemDefs::defs
+  IL_001F  stloc.s 4
+  IL_0021  ldc.i4.0 
+  IL_0022  stloc.s 5
+  IL_0024  br.s IL_00A5
+  IL_0026  ldloc.s 4
+  IL_0028  ldloc.s 5
+  IL_002A  ldelem.ref 
+  IL_002B  stloc.s 6
+  IL_002D  ldloc.s 6
+  IL_002F  ldfld ItemInfo::category
+  IL_0034  ldc.i4.3 
+  IL_0035  bne.un.s IL_009F
+  IL_0037  ldloc.s 6
+  IL_0039  ldfld ItemInfo::tags
+  IL_003E  ldc.i4.0 
+  IL_003F  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0044  brtrue.s IL_009F
+  IL_0046  ldloc.s 6
+  IL_0048  ldfld ItemInfo::tags
+  IL_004D  ldc.i4.4 
+  IL_004E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0053  brtrue.s IL_009F
+  IL_0055  ldloc.s 6
+  IL_0057  ldfld ItemInfo::tags
+  IL_005C  ldc.i4.s 0x23 (35)
+  IL_005E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0063  brtrue.s IL_009F
+  IL_0065  ldloc.s 6
+  IL_0067  ldfld ItemInfo::tags
+  IL_006C  ldc.i4.s 0x24 (36)
+  IL_006E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0073  brtrue.s IL_009F
+  IL_0075  ldloc.s 6
+  IL_0077  ldfld ItemInfo::tags
+  IL_007C  ldc.i4.s 0x49 (73)
+  IL_007E  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_0083  brtrue.s IL_009F
+  IL_0085  ldloc.3 
+  IL_0086  ldc.i4.1 
+  IL_0087  add 
+  IL_0088  stloc.3 
+  IL_0089  ldloc.s 6
+  IL_008B  callvirt ItemInfo::get_owned
+  IL_0090  ldc.r8 2.0
+  IL_0099  bne.un.s IL_009F
+  IL_009B  ldloc.2 
+  IL_009C  ldc.i4.1 
+  IL_009D  add 
+  IL_009E  stloc.2 
+  IL_009F  ldloc.s 5
+  IL_00A1  ldc.i4.1 
+  IL_00A2  add 
+  IL_00A3  stloc.s 5
+  IL_00A5  ldloc.s 5
+  IL_00A7  ldloc.s 4
+  IL_00A9  ldlen 
+  IL_00AA  conv.i4 
+  IL_00AB  blt IL_0026
+  IL_00B0  ldloc.0 
+  IL_00B1  ldloc.2 
+  IL_00B2  conv.r8 
+  IL_00B3  callvirt ItemInfo::set_owned
+  IL_00B8  ldloc.1 
+  IL_00B9  ldloc.3 
+  IL_00BA  conv.r8 
+  IL_00BB  callvirt ItemInfo::set_owned
+  IL_00C0  call SaveSystem::SaveGame
+  IL_00C5  pop 
+  IL_00C6  ret 
+
+// LteController::CheckBundlePurchase  0x6002066  void (this)
+//   maxstack=2 locals=0x11000047 codesize=70
+  IL_0000  ldstr "bundle_permanent_3"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldstr "d_dino_bundle_1"
+  IL_000F  call ItemInfo::FindItem
+  IL_0014  stloc.0 
+  IL_0015  callvirt ItemInfo::get_owned
+  IL_001A  ldc.r8 0.0
+  IL_0023  ble.un.s IL_0045
+  IL_0025  ldloc.0 
+  IL_0026  callvirt ItemInfo::get_owned
+  IL_002B  ldc.r8 2.0
+  IL_0034  bge.un.s IL_0045
+  IL_0036  ldloc.0 
+  IL_0037  ldc.r8 2.0
+  IL_0040  callvirt ItemInfo::set_owned
+  IL_0045  ret 
+
+// LteController::.ctor  0x6002067  void (this)
+//   maxstack=8 locals=0x00000000 codesize=39
+  IL_0000  ldarg.0 
+  IL_0001  newobj TypeSpec<15126d01129f9c>::.ctor
+  IL_0006  stfld LteController::dinoNodes
+  IL_000B  ldarg.0 
+  IL_000C  ldc.i4.0 
+  IL_000D  ldc.r8 0.0
+  IL_0016  newobj TypeSpec<1511820d02020d>::.ctor
+  IL_001B  stfld LteController::mutagenFixState
+  IL_0020  ldarg.0 
+  IL_0021  call GameControllerBase::.ctor
+  IL_0026  ret 
+
+// LteController::.cctor  0x6002068  void ()
+//   maxstack=8 locals=0x00000000 codesize=39
+  IL_0000  ldc.i4.0 
+  IL_0001  stsfld LteController::valueUnlocked
+  IL_0006  ldc.i4.0 
+  IL_0007  stsfld LteController::hasPrestiged
+  IL_000C  ldsfld VectorUtility::NaNVector
+  IL_0011  stsfld LteController::sessionTreeStartPos
+  IL_0016  ldc.r4 0.0
+  IL_001B  stsfld LteController::sessionTreeStartZoom
+  IL_0020  ldc.i4.0 
+  IL_0021  stsfld LteController::goStraightToGarden
+  IL_0026  ret 

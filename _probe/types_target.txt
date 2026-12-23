@@ -1,0 +1,1965 @@
+TYPE CubeSynthesizerDebugMenuController (ns='' name='CubeSynthesizerDebugMenuController')
+ fields:
+   toggleDebugModeButton               0x6
+   toggleDebugModeText                 0x6
+   depleteCubeTimerButton              0x6
+   fillCubeTimerButton                 0x6
+   skip2HrButton                       0x6
+   debugController                     0x6
+   debugTimeTitle                      0x1
+ methods:
+   ()  (rid=0x6000225 flags=0x81)
+   ()  (rid=0x6000226 flags=0x81)
+   ()  (rid=0x6000227 flags=0x86)
+   ()  (rid=0x6000228 flags=0x86)
+   ()  (rid=0x6000229 flags=0x86)
+   ()  (rid=0x600022a flags=0x86)
+   ()  (rid=0x600022b flags=0x86)
+   ()  (rid=0x600022c flags=0x1886)
+   ()  (rid=0x600022d flags=0x81)
+   ()  (rid=0x600022e flags=0x81)
+   ()  (rid=0x600022f flags=0x81)
+TYPE DooberStore (ns='' name='DooberStore')
+ fields:
+   kDooberSprite                       0x36
+   DooberCount_NotOwned                0x8056
+   DooberCount_Enabled                 0x8056
+   DooberCount_Disabled                0x8056
+   OnCosmeticChange                    0x16
+   logitPopupInstance                  0x16
+   cubePopupInstance                   0x16
+   logitDashboardInstance              0x16
+   cubeDashboardInstance               0x16
+   doobers                             0x1
+   curDoober                           0x1
+   txtDooberBank                       0x6
+   toolTip                             0x6
+   buyBtn                              0x6
+   viewButton                          0x6
+   buyEvoBtn                           0x6
+   txtTitle                            0x6
+   txtDescription                      0x6
+   txtCost                             0x6
+   icon                                0x6
+   defaultIcon                         0x6
+   enableButton                        0x6
+   current                             0x6
+   colorActiveText                     0x6
+   colorDisabledText                   0x6
+   greyScaleMat                        0x6
+   buttonEnabledText                   0x6
+   checkMarkOn                         0x6
+   checkMarkOff                        0x6
+   dooberInfoPanel                     0x6
+   sliderRect                          0x6
+   init                                0x1
+   parentScroll                        0x6
+   tab                                 0x6
+   permStore                           0x6
+   scroll                              0x6
+   cosScroll                           0x6
+   mainCanvasGroup                     0x6
+   isInvis                             0x6
+   dooberPrereqUIPrefab                0x6
+   augmentItems                        0x1
+   bLoadingNext                        0x1
+   augmentContainer                    0x6
+   primaryContainer                    0x6
+   mesozoicValleyContainer             0x6
+   beyondContainer                     0x6
+   primaryCombinedEffect               0x1
+   primarySimSpeedIcon                 0x1
+   cosmeticSimulationSpeed             0x1
+   cosmeticSimSpeedIcon                0x1
+   profileContainer                    0x6
+   cosmeticContainer                   0x6
+   nanobotSkinContainer                0x6
+   soundContainer                      0x6
+   nanobotLock                         0x6
+   mesozoicValleyHeader                0x6
+   beyondHeader                        0x6
+   isCubeStore                         0x6
+   selectedLogitPrize                  0x16
+   NanobotGridLockedHeight             0x8051
+   NanobotGridUnlockedHeight           0x8051
+   grids                               0x6
+   shrinkInLandscape                   0x6
+   landscapeGridSize                   0x6
+   portraitGridSize                    0x6
+   logitOrigins                        0x6
+   lastTab                             0x1
+ methods:
+   ()  (rid=0x60002eb flags=0x96)
+   ()  (rid=0x60002ec flags=0x81)
+   ()  (rid=0x60002ed flags=0x86)
+   ()  (rid=0x60002ee flags=0x81)
+   ()  (rid=0x60002ef flags=0x81)
+   ()  (rid=0x60002f0 flags=0x81)
+   ()  (rid=0x60002f1 flags=0x86)
+   ()  (rid=0x60002f2 flags=0x81)
+   ()  (rid=0x60002f3 flags=0x81)
+   ()  (rid=0x60002f4 flags=0x81)
+   ()  (rid=0x60002f5 flags=0x81)
+   ()  (rid=0x60002f6 flags=0x86)
+   ()  (rid=0x60002f7 flags=0x86)
+   ()  (rid=0x60002f8 flags=0x86)
+   ()  (rid=0x60002f9 flags=0x81)
+   ()  (rid=0x60002fa flags=0x86)
+   ()  (rid=0x60002fb flags=0x86)
+   ()  (rid=0x60002fc flags=0x86)
+   ()  (rid=0x60002fd flags=0x86)
+   ()  (rid=0x60002fe flags=0x81)
+   ()  (rid=0x60002ff flags=0x81)
+   ()  (rid=0x6000300 flags=0x81)
+   ()  (rid=0x6000301 flags=0x81)
+   ()  (rid=0x6000302 flags=0x86)
+   ()  (rid=0x6000303 flags=0x81)
+   ()  (rid=0x6000304 flags=0x81)
+   ()  (rid=0x6000305 flags=0x81)
+   ()  (rid=0x6000306 flags=0x81)
+   ()  (rid=0x6000307 flags=0x81)
+   ()  (rid=0x6000308 flags=0x81)
+   ()  (rid=0x6000309 flags=0x86)
+   ()  (rid=0x600030a flags=0x86)
+   ()  (rid=0x600030b flags=0x81)
+   ()  (rid=0x600030c flags=0x81)
+   ()  (rid=0x600030d flags=0x81)
+   ()  (rid=0x600030e flags=0x81)
+   ()  (rid=0x600030f flags=0x81)
+   ()  (rid=0x6000310 flags=0x81)
+   ()  (rid=0x6000311 flags=0x91)
+   ()  (rid=0x6000312 flags=0x81)
+   ()  (rid=0x6000313 flags=0x91)
+   ()  (rid=0x6000314 flags=0x81)
+   ()  (rid=0x6000315 flags=0x81)
+   ()  (rid=0x6000316 flags=0x86)
+   ()  (rid=0x6000317 flags=0x86)
+   ()  (rid=0x6000318 flags=0x86)
+   ()  (rid=0x6000319 flags=0x86)
+   ()  (rid=0x600031a flags=0x86)
+   ()  (rid=0x600031b flags=0x81)
+   ()  (rid=0x600031c flags=0x86)
+   ()  (rid=0x600031d flags=0x86)
+   ()  (rid=0x600031e flags=0x86)
+   ()  (rid=0x600031f flags=0x96)
+   ()  (rid=0x6000320 flags=0x86)
+   ()  (rid=0x6000321 flags=0x81)
+   ()  (rid=0x6000322 flags=0x81)
+   ()  (rid=0x6000323 flags=0x1886)
+   ()  (rid=0x6000324 flags=0x1891)
+   ()  (rid=0x6000325 flags=0x81)
+   ()  (rid=0x6000326 flags=0x81)
+   ()  (rid=0x6000327 flags=0x81)
+   ()  (rid=0x6000328 flags=0x81)
+   ()  (rid=0x6000329 flags=0x81)
+   ()  (rid=0x600032a flags=0x81)
+   ()  (rid=0x600032b flags=0x81)
+   ()  (rid=0x600032c flags=0x81)
+   ()  (rid=0x600032d flags=0x81)
+   ()  (rid=0x600032e flags=0x81)
+   ()  (rid=0x600032f flags=0x81)
+   ()  (rid=0x6000330 flags=0x81)
+   ()  (rid=0x6000331 flags=0x81)
+   ()  (rid=0x6000332 flags=0x81)
+   ()  (rid=0x6000333 flags=0x81)
+TYPE BeyondDebugController (ns='' name='BeyondDebugController')
+ fields:
+   inputWhichRank                      0x6
+   inputConstellation                  0x6
+   cmdUnlockRank                       0x6
+   cmdToggleAlwaysShowNewLifeCR        0x6
+   cmdTriggerNewLife                   0x1
+   cmdToggleUnlockMaxZoom              0x1
+   cmdTriggerUniverseRankUp            0x1
+   cmdUnlockConstellation              0x1
+   cmdUnlockAllConstellations          0x1
+   toggleUnlockTextField               0x1
+ methods:
+   ()  (rid=0x6000552 flags=0x81)
+   ()  (rid=0x6000553 flags=0x81)
+   ()  (rid=0x6000554 flags=0x81)
+   ()  (rid=0x6000555 flags=0x81)
+   ()  (rid=0x6000556 flags=0x81)
+   ()  (rid=0x6000557 flags=0x86)
+   ()  (rid=0x6000558 flags=0x86)
+   ()  (rid=0x6000559 flags=0x86)
+   ()  (rid=0x600055a flags=0x86)
+   ()  (rid=0x600055b flags=0x86)
+   ()  (rid=0x600055c flags=0x86)
+   ()  (rid=0x600055d flags=0x86)
+   ()  (rid=0x600055e flags=0x86)
+   ()  (rid=0x600055f flags=0x86)
+   ()  (rid=0x6000560 flags=0x86)
+   ()  (rid=0x6000561 flags=0x81)
+   ()  (rid=0x6000562 flags=0x1886)
+TYPE DarwiniumDebugMenuController (ns='' name='DarwiniumDebugMenuController')
+ fields:
+   lblCurrentAmount                    0x6
+   inputModifyAmount                   0x6
+   cmdAdd                              0x6
+   cmdSet                              0x6
+ methods:
+   ()  (rid=0x6000563 flags=0x96)
+   ()  (rid=0x6000564 flags=0x96)
+   ()  (rid=0x6000565 flags=0x96)
+   ()  (rid=0x6000566 flags=0x91)
+   ()  (rid=0x6000567 flags=0x81)
+   ()  (rid=0x6000568 flags=0x81)
+   ()  (rid=0x6000569 flags=0x81)
+   ()  (rid=0x600056a flags=0x81)
+   ()  (rid=0x600056b flags=0x81)
+   ()  (rid=0x600056c flags=0x81)
+   ()  (rid=0x600056d flags=0x1886)
+TYPE DooberAndLogitsDebugMenuController (ns='' name='DooberAndLogitsDebugMenuController')
+ fields:
+   lblCurrentLogits                    0x6
+   inputModifyLogitsAmount             0x6
+   cmdAddLogits                        0x6
+   cmdSetLogits                        0x6
+   cmdResetDoobers                     0x6
+   cmdShowDooberStore                  0x6
+   cmdPrintDoobersOwned                0x6
+   myDooberStore                       0x1
+ methods:
+   ()  (rid=0x6000584 flags=0x96)
+   ()  (rid=0x6000585 flags=0x96)
+   ()  (rid=0x6000586 flags=0x96)
+   ()  (rid=0x6000587 flags=0x96)
+   ()  (rid=0x6000588 flags=0x91)
+   ()  (rid=0x6000589 flags=0x91)
+   ()  (rid=0x600058a flags=0x81)
+   ()  (rid=0x600058b flags=0x81)
+   ()  (rid=0x600058c flags=0x81)
+   ()  (rid=0x600058d flags=0x81)
+   ()  (rid=0x600058e flags=0x81)
+   ()  (rid=0x600058f flags=0x81)
+   ()  (rid=0x6000590 flags=0x81)
+   ()  (rid=0x6000591 flags=0x81)
+   ()  (rid=0x6000592 flags=0x81)
+   ()  (rid=0x6000593 flags=0x81)
+   ()  (rid=0x6000594 flags=0x1886)
+TYPE Calculator (ns='' name='Calculator')
+ fields:
+   OnItemBought                        0x16
+   OnCantAfford                        0x16
+   OnChangeNumericalUI                 0x16
+   OnUpdate                            0x16
+   useScientificNotation               0x16
+   curEarnValuePerSec                  0x16
+   primordialIncomePerSec              0x16
+   oceanIncomePerSec                   0x16
+   landIncomePerSec                    0x16
+   ancientIncomePerSec                 0x16
+   modernIncomePerSec                  0x16
+   futureIncomePerSec                  0x16
+   ascensionBoostValue                 0x6
+   _purchaseOrder                      0x11
+   _prestige                           0x11
+   _prestigeCurGame                    0x11
+   _statTotal                          0x11
+   _statTotalIdeas                     0x11
+   discountepic                        0x16
+   discountrare                        0x16
+   cachedDinoMult                      0x1
+   bNeedNewDinoCache                   0x11
+   cachedPresitageBonus                0x1
+   bNeedNewPresitageBonus              0x11
+   cachedBeyondMult                    0x11
+   bNeedNewBeyondCache                 0x11
+   cachedBadgeMult                     0x11
+   bNeedNewBadgeCache                  0x11
+   timeDelta                           0x1
+   timeKillBank                        0x6
+   EarnValuePerSec                     0x11
+   _incomePreSecond                    0x1
+   sb                                  0x11
+   hasSystemChanged                    0x11
+   cardsNeeded                         0x36
+   cardsNeeded_Summed                  0x11
+   science                             0x36
+   darkMatter                          0x36
+   nanoPrices                          0x36
+   dispatchDiscountTimes               0x36
+   badgeBonus                          0x16
+   TAP_LIMIT_PER_SECOND                0x8051
+   tapLimitCounter                     0x1
+   tapLimitTimer                       0x1
+   haveRegisteredResetListenerOnce     0x11
+   _bank                               0x1
+   InvalidateGameplayEvent             0x11
+   genCalcStartColor                   0x16
+   OnGenCalcCycleComplete              0x16
+   timePerCycle                        0x11
+   timeSinceCycle                      0x11
+   genCalcProg                         0x16
+   deltaSendPlayerPosition             0x1
+   cache_dinoCur                       0x1
+   cache_dinoSci                       0x1
+   cache_mainEntropy                   0x1
+   cache_beyondStardust                0x1
+   cache_beyondDarkMatter              0x1
+   cache_beyondEnergy                  0x1
+   cache_eventCurrency1                0x1
+   cache_eventCurrency2                0x1
+   cache_rankUp                        0x1
+   matchManagers                       0x11
+   allProgressBars                     0x11
+   perSimOriginProgMatcher             0x11
+   matchEpicDiscounts                  0x1
+   matchProgBars_incomeOverTime        0x1
+   matchOther_incomeOverTime           0x1
+   factoryStatIDs                      0x16
+   K                                   0x8051
+   B                                   0x8051
+   v                                   0x8051
+   Q                                   0x8051
+   offSet                              0x8051
+   matchEffectDinoSpeed                0x1
+   matchEffectBeyondSpeed              0x1
+   emptyString                         0x31
+   entropy                             0x11
+   ideas                               0x11
+   darwin                              0x11
+   mutagen                             0x11
+   fossil                              0x11
+   entropyText                         0x36
+   ideaText                            0x36
+   darwinText                          0x36
+   metaText                            0x36
+   mutaText                            0x36
+   fossilText                          0x36
+   ideaBitSpriteIndex                  0x8056
+   ideaBitText                         0x36
+   simCircuitText                      0x36
+   latentIdeaBitText                   0x36
+   latentSimCircuitText                0x36
+   levelPointText                      0x36
+   singularityShardText                0x36
+   newLine                             0x36
+   dustText                            0x36
+   matterText                          0x36
+   sentText                            0x36
+   energyText                          0x36
+   eventCurrencyText                   0x36
+   logitCurrencyText                   0x36
+   goldGeodeText                       0x36
+   yellowDwarfText                     0x36
+   neuronStarText                      0x36
+   n3                                  0x8051
+   n2                                  0x8051
+   n1                                  0x8051
+   n0                                  0x8051
+   scienceFormat                       0x8051
+   scientificNotation                  0x8051
+   scientificE                         0x8051
+   scienceNumberFormat                 0x11
+   scienceNumberCulture                0x11
+   decFormat                           0x8056
+   decFormatLessThenAHunderther        0x8056
+   Septuagintillion                    0x8051
+   SeptuagintillionAbv                 0x8051
+   novemsexagintillion                 0x8051
+   novemsexagintillionAbv              0x8051
+   octosexagintillion                  0x8051
+   octosexagintillionAbv               0x8051
+   septensexagintillion                0x8051
+   septensexagintillionAbv             0x8051
+   sexsexagintillion                   0x8051
+   sexsexagintillionAbv                0x8051
+   quinsexagintillion                  0x8051
+   quinsexagintillionAbv               0x8051
+   quattuorsexagintillion              0x8051
+   quattuorsexagintillionAbv           0x8051
+   tresexagintillion                   0x8051
+   tresexagintillionAbv                0x8051
+   duosexagintillion                   0x8051
+   duosexagintillionAbv                0x8051
+   unsexagintillion                    0x8051
+   unsexagintillionAbv                 0x8051
+   sexagintillion                      0x8051
+   sexagintillionAbv                   0x8051
+   novemquinquagintillion              0x8051
+   novemquinquagintillionAbv           0x8051
+   octoquinquagintillion               0x8051
+   octoquinquagintillionAbv            0x8051
+   septenquinquagintillion             0x8051
+   septenquinquagintillionAbv          0x8051
+   sexquinquagintillion                0x8051
+   sexquinquagintillionAbv             0x8051
+   quinquinquagintillion               0x8051
+   quinquinquagintillionAbv            0x8051
+   quattuorquinquagintillion           0x8051
+   quattuorquinquagintillionAbv        0x8051
+   trequinquagintillion                0x8051
+   trequinquagintillionAbv             0x8051
+   duoquinquagintillion                0x8051
+   duoquinquagintillionAbv             0x8051
+   unquinquagintillion                 0x8051
+   unquinquagintillionAbv              0x8051
+   quinquagintillion                   0x8051
+   quinquagintillionAbv                0x8051
+   novemquadragintillion               0x8051
+   novemquadragintillionAbv            0x8051
+   octoquadragintillion                0x8051
+   octoquadragintillionAbv             0x8051
+   septenquadragintillion              0x8051
+   septenquadragintillionAbv           0x8051
+   sexquadragintillion                 0x8051
+   sexquadragintillionAbv              0x8051
+   quinquaquadragintillion             0x8051
+   quinquaquadragintillionAbv          0x8051
+   quattuorquadragintillion            0x8051
+   quattuorquadragintillionAbv         0x8051
+   tresquadragintillion                0x8051
+   tresquadragintillionAbv             0x8051
+   duoquadragintillion                 0x8051
+   duoquadragintillionAbv              0x8051
+   unquadragintillion                  0x8051
+   unquadragintillionAbv               0x8051
+   quadragintillion                    0x8051
+   quadragintillionAbv                 0x8051
+   noventrigintillion                  0x8051
+   noventrigintillionAbv               0x8051
+   octotrigintillion                   0x8051
+   octotrigintillionAbv                0x8051
+   septentrigintillion                 0x8051
+   septentrigintillionAbv              0x8051
+   sextrigintillion                    0x8051
+   sextrigintillionAbv                 0x8051
+   quinquatrigintillion                0x8051
+   quinquatrigintillionAbv             0x8051
+   quattuortrigintillion               0x8051
+   quattuortrigintillionAbv            0x8051
+   trestrigintillion                   0x8051
+   trestrigintillionAbv                0x8051
+   Googol                              0x8051
+   GoogolAbv                           0x8051
+   duotrigintillion                    0x8051
+   duotrigintillionAbv                 0x8051
+   untrigintillion                     0x8051
+   untrigintillionAbv                  0x8051
+   trigintillion                       0x8051
+   trigintillionAbv                    0x8051
+   novemvigintillion                   0x8051
+   novemvigintillionAbv                0x8051
+   octovigintillion                    0x8051
+   octovigintillionAbv                 0x8051
+   septenvigintillion                  0x8051
+   septenvigintillionAbv               0x8051
+   hexvigintillion                     0x8051
+   hexvigintillionAbv                  0x8051
+   quinvigintillion                    0x8051
+   quinvigintillionAbv                 0x8051
+   quattourvigintillion                0x8051
+   quattourvigintillionAbv             0x8051
+   trevigintillion                     0x8051
+   trevigintillionAbv                  0x8051
+   duovigintillion                     0x8051
+   duovigintillionAbv                  0x8051
+   unvigintillion                      0x8051
+   unvigintillionAbv                   0x8051
+   vigintillion                        0x8051
+   vigintillionAbv                     0x8051
+   novemdecillion                      0x8051
+   novemdecillionAbv                   0x8051
+   octodecillion                       0x8051
+   octodecillionAbv                    0x8051
+   septendecillion                     0x8051
+   septendecillionAbv                  0x8051
+   hexdecillion                        0x8051
+   hexdecillionAbv                     0x8051
+   quindecillion                       0x8051
+   quindecillionAbv                    0x8051
+   quattuordecillion                   0x8051
+   quattuordecillionAbv                0x8051
+   tredecillion                        0x8051
+   tredecillionAbv                     0x8051
+   duodecillion                        0x8051
+   duodecillionAbv                     0x8051
+   undecillion                         0x8051
+   undecillionAbv                      0x8051
+   decillion                           0x8051
+   decillionAbv                        0x8051
+   nonillion                           0x8051
+   nonillionAbv                        0x8051
+   octillion                           0x8051
+   octillionAbv                        0x8051
+   septillion                          0x8051
+   septillionAbv                       0x8051
+   sextillion                          0x8051
+   sextillionAbv                       0x8051
+   quintillion                         0x8051
+   quintillionAbv                      0x8051
+   quadrillion                         0x8051
+   quadrillionAbv                      0x8051
+   trillion                            0x8051
+   trillionAbv                         0x8051
+   billion                             0x8051
+   billionAbv                          0x8051
+   million                             0x8051
+   millionAbv                          0x8051
+   customQuadrillionAbv                0x8051
+   customQuintillionAbv                0x8051
+   customSextillionAbv                 0x8051
+   customSeptillionAbv                 0x8051
+   customOctillionAbv                  0x8051
+   customNonillionAbv                  0x8051
+   customDecillionAbv                  0x8051
+   customUndecillionAbv                0x8051
+   customDuodecillionAbv               0x8051
+   customTredecillionAbv               0x8051
+   customQuattuordecillionAbv          0x8051
+   customQuinquadecillionAbv           0x8051
+   customSedecillionAbv                0x8051
+   customSeptendecillionAbv            0x8051
+   customOctodecillionAbv              0x8051
+   customNovendecillionAbv             0x8051
+   customVigintillionAbv               0x8051
+   customUnvigintillionAbv             0x8051
+   customDuovigintillionAbv            0x8051
+   customTresvigintillionAbv           0x8051
+   customQuattuorvigintillionAbv       0x8051
+   customQuinquavigintillionAbv        0x8051
+   customSesvigintillionAbv            0x8051
+   customSeptemvigintillionAbv         0x8051
+   customOctovigintillionAbv           0x8051
+   customNovemvigintillionAbc          0x8051
+   customTrigintillionAbv              0x8051
+   customUntrigintillionAbv            0x8051
+   customDuotrigintillionAbv           0x8051
+   customGoogolAbv                     0x8051
+   customTrestrigintillionAbv          0x8051
+   customQuattuortrigintillionAbv      0x8051
+   customQuinquatrigintillionAbv       0x8051
+   customSextrigintillionAbv           0x8051
+   customSeptentrigintillionAbv        0x8051
+   customOctotrigintillionAbv          0x8051
+   customNoventrigintillionAbv         0x8051
+   customQuadragintillionAbv           0x8051
+   customUnquadragintillionAbv         0x8051
+   customDuoquadragintillionAbv        0x8051
+   customTresquadragintillionAbv       0x8051
+   customQuattuorquadragintillionAbv   0x8051
+   customQuinquaquadragintillionAbv    0x8051
+   customSexquadragintillionAbv        0x8051
+   customSeptenquadragintillionAbv     0x8051
+   customOctoquadragintillionAbv       0x8051
+   customNovemquadragintillionAbv      0x8051
+   customQuinquagintillionAbv          0x8051
+   customUnquinquagintillionAbv        0x8051
+   customDuoquinquagintillionAbv       0x8051
+   customTrequinquagintillionAbv       0x8051
+   customQuattuorquinquagintillionAbv  0x8051
+   customQuinquinquagintillionAbv      0x8051
+   customSexquinquagintillionAbv       0x8051
+   customSeptenquinquagintillionAbv    0x8051
+   customOctoquinquagintillionAbv      0x8051
+   customNovemquinquagintillionAbv     0x8051
+   customSexagintillionAbv             0x8051
+   customUnsexagintillionAbv           0x8051
+   customDuosexagintillionAbv          0x8051
+   customTresexagintillionAbv          0x8051
+   customQuattuorsexagintillionAbv     0x8051
+   customQuinsexagintillionAbv         0x8051
+   customSexsexagintillionAbv          0x8051
+   customSeptensexagintillionAbv       0x8051
+   customOctosexagintillionAbv         0x8051
+   customNovemsexagintillionAbv        0x8051
+   chineseTenThousand                  0x8051
+   chineseHundredMillion               0x8051
+   chineseTrillion                     0x8051
+   chineseTenQuadrillion               0x8051
+   chineseHundredQuintiliion           0x8051
+   chineseSeptillion                   0x8051
+   chineseTenOctillion                 0x8051
+   chineseHundredNonillion             0x8051
+   chineseUnDecillion                  0x8051
+   chineseTenDuoDecillion              0x8051
+   chineseHundedTreDecillion           0x8051
+   chineseQuindecillion                0x8051
+   chineseHugeNum0                     0x8051
+   chineseGoogol                       0x8051
+   traditionalChineseUnits             0x31
+   cachedisplayMode                    0x11
+   badgeInfos                          0x16
+   UniqueBadgeCount                    0x16
+   TotalBadgeCount                     0x16
+   matchEffectBadgeSpeed               0x1
+   cache_statAscend                    0x11
+   cache_achieveSing                   0x11
+   cache_achieveSecondSing             0x11
+   cache_ItemMonkey                    0x11
+   entropyGeneratorLevel               0x6
+   entropyGainedThisSim                0x6
+   primordialSoupLevels                0x6
+   oceanLevels                         0x6
+   landLevels                          0x6
+   ancientLevels                       0x6
+   modernLevels                        0x6
+   futureLevels                        0x6
+   ideaGeneratorLevel                  0x6
+   ideasGainedThisSim                  0x6
+   researchBought                      0x6
+   uniqueDinosAquired                  0x6
+   totalExtinctions                    0x6
+   uniqueTraitsAquired                 0x6
+   timeStatCache                       0x1
+   timeSpentthisSim                    0x6
+   forceNumCap                         0x8056
+   totalCanistersFilled                0x6
+   bAddIncrementListenerOnce           0x1
+   DefaultScaleDownFactor              0x36
+   megabyteCapacitorAmt                0x6
+   gigabyteCapacitorAmt                0x6
+   terabyteCapacitorAmt                0x6
+   petabyteCapacitorAmt                0x6
+   exabyteCapacitorAmt                 0x6
+   zettabyteCapacitorAmt               0x6
+   canisterCompressionAmt              0x6
+ methods:
+   ()  (rid=0x60018aa flags=0x896)
+   ()  (rid=0x60018ab flags=0x896)
+   ()  (rid=0x60018ac flags=0x96)
+   ()  (rid=0x60018ad flags=0x91)
+   ()  (rid=0x60018ae flags=0x81)
+   ()  (rid=0x60018af flags=0x96)
+   ()  (rid=0x60018b0 flags=0x96)
+   ()  (rid=0x60018b1 flags=0x96)
+   ()  (rid=0x60018b2 flags=0x96)
+   ()  (rid=0x60018b3 flags=0x86)
+   ()  (rid=0x60018b4 flags=0x886)
+   ()  (rid=0x60018b5 flags=0x886)
+   ()  (rid=0x60018b6 flags=0x896)
+   ()  (rid=0x60018b7 flags=0x896)
+   ()  (rid=0x60018b8 flags=0x896)
+   ()  (rid=0x60018b9 flags=0x896)
+   ()  (rid=0x60018ba flags=0x896)
+   ()  (rid=0x60018bb flags=0x896)
+   ()  (rid=0x60018bc flags=0x896)
+   ()  (rid=0x60018bd flags=0x896)
+   ()  (rid=0x60018be flags=0x896)
+   ()  (rid=0x60018bf flags=0x896)
+   ()  (rid=0x60018c0 flags=0x91)
+   ()  (rid=0x60018c1 flags=0x81)
+   ()  (rid=0x60018c2 flags=0xc6)
+   ()  (rid=0x60018c3 flags=0x86)
+   ()  (rid=0x60018c4 flags=0x86)
+   ()  (rid=0x60018c5 flags=0x86)
+   ()  (rid=0x60018c6 flags=0x86)
+   ()  (rid=0x60018c7 flags=0x81)
+   ()  (rid=0x60018c8 flags=0x86)
+   ()  (rid=0x60018c9 flags=0x81)
+   ()  (rid=0x60018ca flags=0x86)
+   ()  (rid=0x60018cb flags=0x86)
+   ()  (rid=0x60018cc flags=0x86)
+   ()  (rid=0x60018cd flags=0x86)
+   ()  (rid=0x60018ce flags=0x86)
+   ()  (rid=0x60018cf flags=0x86)
+   ()  (rid=0x60018d0 flags=0x86)
+   ()  (rid=0x60018d1 flags=0x96)
+   ()  (rid=0x60018d2 flags=0x96)
+   ()  (rid=0x60018d3 flags=0x96)
+   ()  (rid=0x60018d4 flags=0x96)
+   ()  (rid=0x60018d5 flags=0x86)
+   ()  (rid=0x60018d6 flags=0x86)
+   ()  (rid=0x60018d7 flags=0x91)
+   ()  (rid=0x60018d8 flags=0x91)
+   ()  (rid=0x60018d9 flags=0x81)
+   ()  (rid=0x60018da flags=0x86)
+   ()  (rid=0x60018db flags=0x86)
+   ()  (rid=0x60018dc flags=0x86)
+   ()  (rid=0x60018dd flags=0x86)
+   ()  (rid=0x60018de flags=0x86)
+   ()  (rid=0x60018df flags=0x86)
+   ()  (rid=0x60018e0 flags=0x86)
+   ()  (rid=0x60018e1 flags=0x86)
+   ()  (rid=0x60018e2 flags=0x86)
+   ()  (rid=0x60018e3 flags=0x86)
+   ()  (rid=0x60018e4 flags=0x96)
+   ()  (rid=0x60018e5 flags=0x96)
+   ()  (rid=0x60018e6 flags=0x96)
+   ()  (rid=0x60018e7 flags=0x86)
+   ()  (rid=0x60018e8 flags=0x86)
+   ()  (rid=0x60018e9 flags=0x86)
+   ()  (rid=0x60018ea flags=0x86)
+   ()  (rid=0x60018eb flags=0x86)
+   ()  (rid=0x60018ec flags=0x86)
+   ()  (rid=0x60018ed flags=0x86)
+   ()  (rid=0x60018ee flags=0x86)
+   ()  (rid=0x60018ef flags=0x86)
+   ()  (rid=0x60018f0 flags=0x86)
+   ()  (rid=0x60018f1 flags=0x86)
+   ()  (rid=0x60018f2 flags=0x86)
+   ()  (rid=0x60018f3 flags=0x86)
+   ()  (rid=0x60018f4 flags=0x86)
+   ()  (rid=0x60018f5 flags=0x86)
+   ()  (rid=0x60018f6 flags=0x86)
+   ()  (rid=0x60018f7 flags=0x86)
+   ()  (rid=0x60018f8 flags=0x86)
+   ()  (rid=0x60018f9 flags=0x86)
+   ()  (rid=0x60018fa flags=0x86)
+   ()  (rid=0x60018fb flags=0x96)
+   ()  (rid=0x60018fc flags=0x96)
+   ()  (rid=0x60018fd flags=0x96)
+   ()  (rid=0x60018fe flags=0x96)
+   ()  (rid=0x60018ff flags=0x96)
+   ()  (rid=0x6001900 flags=0x96)
+   ()  (rid=0x6001901 flags=0x96)
+   ()  (rid=0x6001902 flags=0x96)
+   ()  (rid=0x6001903 flags=0x896)
+   ()  (rid=0x6001904 flags=0x91)
+   ()  (rid=0x6001905 flags=0x96)
+   ()  (rid=0x6001906 flags=0x96)
+   ()  (rid=0x6001907 flags=0x91)
+   ()  (rid=0x6001908 flags=0x96)
+   ()  (rid=0x6001909 flags=0x96)
+   ()  (rid=0x600190a flags=0x96)
+   ()  (rid=0x600190b flags=0x96)
+   ()  (rid=0x600190c flags=0x86)
+   ()  (rid=0x600190d flags=0x96)
+   ()  (rid=0x600190e flags=0x86)
+   ()  (rid=0x600190f flags=0x86)
+   ()  (rid=0x6001910 flags=0x86)
+   ()  (rid=0x6001911 flags=0x86)
+   ()  (rid=0x6001912 flags=0x86)
+   ()  (rid=0x6001913 flags=0x86)
+   ()  (rid=0x6001914 flags=0x86)
+   ()  (rid=0x6001915 flags=0x96)
+   ()  (rid=0x6001916 flags=0x96)
+   ()  (rid=0x6001917 flags=0x96)
+   ()  (rid=0x6001918 flags=0x96)
+   ()  (rid=0x6001919 flags=0x96)
+   ()  (rid=0x600191a flags=0x96)
+   ()  (rid=0x600191b flags=0x96)
+   ()  (rid=0x600191c flags=0x86)
+   ()  (rid=0x600191d flags=0x81)
+   ()  (rid=0x600191e flags=0x81)
+   ()  (rid=0x600191f flags=0x86)
+   ()  (rid=0x6001920 flags=0x86)
+   ()  (rid=0x6001921 flags=0x86)
+   ()  (rid=0x6001922 flags=0x86)
+   ()  (rid=0x6001923 flags=0x86)
+   ()  (rid=0x6001924 flags=0x86)
+   ()  (rid=0x6001925 flags=0x86)
+   ()  (rid=0x6001926 flags=0x81)
+   ()  (rid=0x6001927 flags=0x86)
+   ()  (rid=0x6001928 flags=0x86)
+   ()  (rid=0x6001929 flags=0x86)
+   ()  (rid=0x600192a flags=0x86)
+   ()  (rid=0x600192b flags=0x86)
+   ()  (rid=0x600192c flags=0x86)
+   ()  (rid=0x600192d flags=0x86)
+   ()  (rid=0x600192e flags=0x86)
+   ()  (rid=0x600192f flags=0x86)
+   ()  (rid=0x6001930 flags=0x86)
+   ()  (rid=0x6001931 flags=0x86)
+   ()  (rid=0x6001932 flags=0x86)
+   ()  (rid=0x6001933 flags=0x86)
+   ()  (rid=0x6001934 flags=0x86)
+   ()  (rid=0x6001935 flags=0x86)
+   ()  (rid=0x6001936 flags=0x86)
+   ()  (rid=0x6001937 flags=0x86)
+   ()  (rid=0x6001938 flags=0x86)
+   ()  (rid=0x6001939 flags=0x86)
+   ()  (rid=0x600193a flags=0x86)
+   ()  (rid=0x600193b flags=0x86)
+   ()  (rid=0x600193c flags=0x1886)
+   ()  (rid=0x600193d flags=0x1891)
+   ()  (rid=0x600193e flags=0x81)
+TYPE DebugController (ns='' name='DebugController')
+ fields:
+   view                                0x6
+   btnShowHide                         0x6
+   mainGameOnlyStuff                   0x6
+   dinoOnlyStuff                       0x6
+   beyondOnlyStuff                     0x6
+   txtSpeed                            0x6
+   debugCosole                         0x6
+   btn1                                0x6
+   btn10Speed                          0x6
+   btn30Speed                          0x6
+   btn2                                0x6
+   btn3                                0x6
+   btn4                                0x6
+   btn5                                0x6
+   btnJauntSpeed                       0x6
+   btnAutoMenu                         0x6
+   btnEditName                         0x6
+   playtestName                        0x6
+   btn1ad                              0x6
+   btn2ad                              0x6
+   btn3ad                              0x6
+   btn5ad                              0x6
+   btnGiveMeta                         0x6
+   btnGiveCubes                        0x6
+   btnGiveDoober                       0x6
+   btnGiveDarkmatter                   0x6
+   btnGiveScience                      0x6
+   btnGive1e30All                      0x1
+   btnReward                           0x6
+   rewardCanvas                        0x6
+   btn5Mars                            0x6
+   btnGiveMoney                        0x6
+   btnAfterFirstReboot                 0x6
+   btnUnlockAll                        0x6
+   btnUnlockAllRanks                   0x6
+   btnUnlockAllDinos                   0x6
+   btnLogMissionTimes                  0x6
+   btnLogTutorialState                 0x6
+   btnIOSSave                          0x6
+   btnChinaSDK                         0x6
+   btnSteamStats                       0x6
+   btnSteamAchievements                0x6
+   danceLineAmt                        0x6
+   btnDanceLine                        0x6
+   btnClearDarwinium                   0x6
+   btnClearPlayerPrefs                 0x6
+   btnPrestige                         0x6
+   btnTest                             0x6
+   btnTest2                            0x6
+   btnResetTimers                      0x6
+   btnAITesters                        0x6
+   txtAutoPilot                        0x6
+   btnResetCheater                     0x6
+   txtCheatLevel                       0x6
+   showTimersButton                    0x6
+   resetDispatchBoost                  0x6
+   btnToggleSkipCutscenes              0x6
+   txtSkipCutscenes                    0x6
+   btnAlwaysShowEPS                    0x6
+   txtAlwaysShowEPS                    0x6
+   btnSkipBeyondMissions               0x6
+   txtSkipBeyondMissions               0x6
+   btnBeyondNextMission                0x6
+   btnBeyondNextRank                   0x6
+   btnBeyondUnlockAll                  0x6
+   tuningUIButton                      0x6
+   altSimUIButton                      0x6
+   debugUIButton                       0x6
+   turnOffDebugButton                  0x6
+   toggleDebugObjectsButton            0x6
+   btnShowTrailerBuddy                 0x6
+   txtShowTrailerBuddy                 0x6
+   btnCompleteDispatchMissions         0x6
+   halloween                           0x6
+   easterEggHunt                       0x6
+   resetEasterEggHunt                  0x6
+   playfabidle                         0x6
+   playfabinvalidsession               0x6
+   playfabresetGUID                    0x6
+   playfabPrintCalls                   0x6
+   playfabForceFail                    0x6
+   cloudSaveForceTokenExpiry           0x6
+   cloudSaveForceSessionExpired        0x6
+   eventPrizeTargetPosition            0x6
+   forceEventPrize                     0x6
+   firebaseExperimentStatusText        0x6
+   setExperimentA                      0x6
+   setExperimentB                      0x6
+   setExperimentOff                    0x6
+   debugObjects                        0x16
+   popupPlaytestName                   0x6
+   autosimPrefab                       0x6
+   cmdResetNanobotTimer                0x1
+   debugActive                         0x16
+   DebugIDs                            0x31
+ methods:
+   ()  (rid=0x6001bdb flags=0x91)
+   ()  (rid=0x6001bdc flags=0x91)
+   ()  (rid=0x6001bdd flags=0x96)
+   ()  (rid=0x6001bde flags=0x81)
+   ()  (rid=0x6001bdf flags=0x81)
+   ()  (rid=0x6001be0 flags=0x81)
+   ()  (rid=0x6001be1 flags=0x86)
+   ()  (rid=0x6001be2 flags=0x81)
+   ()  (rid=0x6001be3 flags=0x86)
+   ()  (rid=0x6001be4 flags=0x81)
+   ()  (rid=0x6001be5 flags=0x81)
+   ()  (rid=0x6001be6 flags=0x81)
+   ()  (rid=0x6001be7 flags=0x81)
+   ()  (rid=0x6001be8 flags=0x81)
+   ()  (rid=0x6001be9 flags=0x81)
+   ()  (rid=0x6001bea flags=0x81)
+   ()  (rid=0x6001beb flags=0x81)
+   ()  (rid=0x6001bec flags=0x81)
+   ()  (rid=0x6001bed flags=0x81)
+   ()  (rid=0x6001bee flags=0x81)
+   ()  (rid=0x6001bef flags=0x81)
+   ()  (rid=0x6001bf0 flags=0x81)
+   ()  (rid=0x6001bf1 flags=0x81)
+   ()  (rid=0x6001bf2 flags=0x96)
+   ()  (rid=0x6001bf3 flags=0x96)
+   ()  (rid=0x6001bf4 flags=0x81)
+   ()  (rid=0x6001bf5 flags=0x81)
+   ()  (rid=0x6001bf6 flags=0x81)
+   ()  (rid=0x6001bf7 flags=0x81)
+   ()  (rid=0x6001bf8 flags=0x81)
+   ()  (rid=0x6001bf9 flags=0x81)
+   ()  (rid=0x6001bfa flags=0x81)
+   ()  (rid=0x6001bfb flags=0x81)
+   ()  (rid=0x6001bfc flags=0x81)
+   ()  (rid=0x6001bfd flags=0x81)
+   ()  (rid=0x6001bfe flags=0x81)
+   ()  (rid=0x6001bff flags=0x81)
+   ()  (rid=0x6001c00 flags=0x81)
+   ()  (rid=0x6001c01 flags=0x81)
+   ()  (rid=0x6001c02 flags=0x81)
+   ()  (rid=0x6001c03 flags=0x96)
+   ()  (rid=0x6001c04 flags=0x96)
+   ()  (rid=0x6001c05 flags=0x81)
+   ()  (rid=0x6001c06 flags=0x81)
+   ()  (rid=0x6001c07 flags=0x81)
+   ()  (rid=0x6001c08 flags=0x81)
+   ()  (rid=0x6001c09 flags=0x81)
+   ()  (rid=0x6001c0a flags=0x96)
+   ()  (rid=0x6001c0b flags=0x81)
+   ()  (rid=0x6001c0c flags=0x81)
+   ()  (rid=0x6001c0d flags=0x91)
+   ()  (rid=0x6001c0e flags=0x81)
+   ()  (rid=0x6001c0f flags=0x86)
+   ()  (rid=0x6001c10 flags=0x86)
+   ()  (rid=0x6001c11 flags=0x81)
+   ()  (rid=0x6001c12 flags=0x81)
+   ()  (rid=0x6001c13 flags=0x81)
+   ()  (rid=0x6001c14 flags=0x81)
+   ()  (rid=0x6001c15 flags=0x81)
+   ()  (rid=0x6001c16 flags=0x81)
+   ()  (rid=0x6001c17 flags=0x81)
+   ()  (rid=0x6001c18 flags=0x81)
+   ()  (rid=0x6001c19 flags=0x86)
+   ()  (rid=0x6001c1a flags=0x86)
+   ()  (rid=0x6001c1b flags=0x86)
+   ()  (rid=0x6001c1c flags=0x86)
+   ()  (rid=0x6001c1d flags=0x81)
+   ()  (rid=0x6001c1e flags=0x81)
+   ()  (rid=0x6001c1f flags=0x81)
+   ()  (rid=0x6001c20 flags=0x81)
+   ()  (rid=0x6001c21 flags=0x81)
+   ()  (rid=0x6001c22 flags=0x81)
+   ()  (rid=0x6001c23 flags=0x81)
+   ()  (rid=0x6001c24 flags=0x81)
+   ()  (rid=0x6001c25 flags=0x81)
+   ()  (rid=0x6001c26 flags=0x81)
+   ()  (rid=0x6001c27 flags=0x81)
+   ()  (rid=0x6001c28 flags=0x81)
+   ()  (rid=0x6001c29 flags=0x81)
+   ()  (rid=0x6001c2a flags=0x86)
+   ()  (rid=0x6001c2b flags=0x86)
+   ()  (rid=0x6001c2c flags=0x86)
+   ()  (rid=0x6001c2d flags=0x86)
+   ()  (rid=0x6001c2e flags=0x86)
+   ()  (rid=0x6001c2f flags=0x86)
+   ()  (rid=0x6001c30 flags=0x86)
+   ()  (rid=0x6001c31 flags=0x81)
+   ()  (rid=0x6001c32 flags=0x86)
+   ()  (rid=0x6001c33 flags=0x86)
+   ()  (rid=0x6001c34 flags=0x86)
+   ()  (rid=0x6001c35 flags=0x81)
+   ()  (rid=0x6001c36 flags=0x81)
+   ()  (rid=0x6001c37 flags=0x81)
+   ()  (rid=0x6001c38 flags=0x86)
+   ()  (rid=0x6001c39 flags=0x86)
+   ()  (rid=0x6001c3a flags=0x96)
+   ()  (rid=0x6001c3b flags=0x96)
+   ()  (rid=0x6001c3c flags=0x91)
+   ()  (rid=0x6001c3d flags=0x96)
+   ()  (rid=0x6001c3e flags=0x1886)
+   ()  (rid=0x6001c3f flags=0x1891)
+   ()  (rid=0x6001c40 flags=0x81)
+   ()  (rid=0x6001c41 flags=0x81)
+   ()  (rid=0x6001c42 flags=0x81)
+   ()  (rid=0x6001c43 flags=0x81)
+   ()  (rid=0x6001c44 flags=0x81)
+   ()  (rid=0x6001c45 flags=0x81)
+   ()  (rid=0x6001c46 flags=0x81)
+   ()  (rid=0x6001c47 flags=0x81)
+   ()  (rid=0x6001c48 flags=0x81)
+TYPE LteController (ns='' name='LteController')
+ fields:
+   OnViewChange                        0x16
+   instance                            0x16
+   saveSystem                          0x16
+   missionController                   0x6
+   time                                0x16
+   treeGameView                        0x6
+   gardenGameView                      0x6
+   loadRom                             0x6
+   LoadRankRule                        0x6
+   ascensionTree                       0x6
+   rom                                 0x6
+   treebuilder                         0x6
+   LTESaveName                         0x8056
+   valueUnlocked                       0x16
+   hasPrestiged                        0x16
+   achievementSystem                   0x1
+   OnLanguageChange                    0x6
+   currentLanguage                     0x1
+   UpdateInfo                          0x6
+   UpdateProgBarText                   0x6
+   UpdateNodeText                      0x6
+   feathersCard                        0x6
+   triassicCard                        0x6
+   jurassicCard                        0x6
+   cretaceousCard                      0x6
+   herdCard                            0x6
+   bonesCard                           0x6
+   herbCard                            0x6
+   CarnCard                            0x6
+   biCard                              0x6
+   quadCard                            0x6
+   paraCard                            0x6
+   aquaCard                            0x6
+   bIsLounge                           0x6
+   sessionTreeStartPos                 0x16
+   sessionTreeStartZoom                0x16
+   goStraightToGarden                  0x16
+   lastView                            0x6
+   dinoNodes                           0x6
+   mutagenFixState                     0x1
+   timeDelta                           0x1
+   <CurrentView>k__BackingField        0x1
+ methods:
+   ()  (rid=0x600204f flags=0xc4)
+   ()  (rid=0x6002050 flags=0x891)
+   ()  (rid=0x6002051 flags=0x81)
+   ()  (rid=0x6002052 flags=0x81)
+   ()  (rid=0x6002053 flags=0x81)
+   ()  (rid=0x6002054 flags=0x81)
+   ()  (rid=0x6002055 flags=0x81)
+   ()  (rid=0x6002056 flags=0x96)
+   ()  (rid=0x6002057 flags=0x81)
+   ()  (rid=0x6002058 flags=0x81)
+   ()  (rid=0x6002059 flags=0xc4)
+   ()  (rid=0x600205a flags=0x886)
+   ()  (rid=0x600205b flags=0x881)
+   ()  (rid=0x600205c flags=0x86)
+   ()  (rid=0x600205d flags=0x86)
+   ()  (rid=0x600205e flags=0x81)
+   ()  (rid=0x600205f flags=0x81)
+   ()  (rid=0x6002060 flags=0x81)
+   ()  (rid=0x6002061 flags=0x81)
+   ()  (rid=0x6002062 flags=0x86)
+   ()  (rid=0x6002063 flags=0x86)
+   ()  (rid=0x6002064 flags=0x86)
+   ()  (rid=0x6002065 flags=0x86)
+   ()  (rid=0x6002066 flags=0x86)
+   ()  (rid=0x6002067 flags=0x1886)
+   ()  (rid=0x6002068 flags=0x1891)
+TYPE Cry (ns='' name='Cry')
+ fields:
+   _a                                  0x1
+   backingA                            0x1
+   _b                                  0x1
+   backingB                            0x1
+   c                                   0x6
+   d                                   0x6
+   e                                   0x6
+   f                                   0x6
+   g                                   0x6
+   h                                   0x6
+   zero                                0x36
+   BadDoubleVal                        0x8051
+ methods:
+   ()  (rid=0x60026a2 flags=0x86)
+   ()  (rid=0x60026a3 flags=0x86)
+   ()  (rid=0x60026a4 flags=0x81)
+   ()  (rid=0x60026a5 flags=0x81)
+   ()  (rid=0x60026a6 flags=0x886)
+   ()  (rid=0x60026a7 flags=0x886)
+   ()  (rid=0x60026a8 flags=0x886)
+   ()  (rid=0x60026a9 flags=0x886)
+   ()  (rid=0x60026aa flags=0x886)
+   ()  (rid=0x60026ab flags=0x886)
+   ()  (rid=0x60026ac flags=0x886)
+   ()  (rid=0x60026ad flags=0x886)
+   ()  (rid=0x60026ae flags=0xc6)
+   ()  (rid=0x60026af flags=0x96)
+   ()  (rid=0x60026b0 flags=0x96)
+   ()  (rid=0x60026b1 flags=0x96)
+   ()  (rid=0x60026b2 flags=0x96)
+   ()  (rid=0x60026b3 flags=0x96)
+   ()  (rid=0x60026b4 flags=0x96)
+   ()  (rid=0x60026b5 flags=0x96)
+   ()  (rid=0x60026b6 flags=0x96)
+   ()  (rid=0x60026b7 flags=0x96)
+   ()  (rid=0x60026b8 flags=0x96)
+   ()  (rid=0x60026b9 flags=0x96)
+   ()  (rid=0x60026ba flags=0x96)
+   ()  (rid=0x60026bb flags=0x96)
+   ()  (rid=0x60026bc flags=0x96)
+   ()  (rid=0x60026bd flags=0x1886)
+   ()  (rid=0x60026be flags=0x1886)
+   ()  (rid=0x60026bf flags=0x1886)
+   ()  (rid=0x60026c0 flags=0x96)
+   ()  (rid=0x60026c1 flags=0x96)
+   ()  (rid=0x60026c2 flags=0x96)
+   ()  (rid=0x60026c3 flags=0x96)
+   ()  (rid=0x60026c4 flags=0x86)
+   ()  (rid=0x60026c5 flags=0x896)
+   ()  (rid=0x60026c6 flags=0x896)
+   ()  (rid=0x60026c7 flags=0x896)
+   ()  (rid=0x60026c8 flags=0x896)
+   ()  (rid=0x60026c9 flags=0x896)
+   ()  (rid=0x60026ca flags=0x896)
+   ()  (rid=0x60026cb flags=0x896)
+   ()  (rid=0x60026cc flags=0x896)
+   ()  (rid=0x60026cd flags=0x896)
+   ()  (rid=0x60026ce flags=0x896)
+   ()  (rid=0x60026cf flags=0x896)
+   ()  (rid=0x60026d0 flags=0x896)
+   ()  (rid=0x60026d1 flags=0x896)
+   ()  (rid=0x60026d2 flags=0x896)
+   ()  (rid=0x60026d3 flags=0x86)
+   ()  (rid=0x60026d4 flags=0x86)
+   ()  (rid=0x60026d5 flags=0x96)
+   ()  (rid=0x60026d6 flags=0x96)
+   ()  (rid=0x60026d7 flags=0x96)
+   ()  (rid=0x60026d8 flags=0x96)
+   ()  (rid=0x60026d9 flags=0x96)
+   ()  (rid=0x60026da flags=0x96)
+   ()  (rid=0x60026db flags=0x96)
+   ()  (rid=0x60026dc flags=0x96)
+   ()  (rid=0x60026dd flags=0x96)
+   ()  (rid=0x60026de flags=0x96)
+   ()  (rid=0x60026df flags=0x96)
+   ()  (rid=0x60026e0 flags=0x96)
+   ()  (rid=0x60026e1 flags=0x96)
+   ()  (rid=0x60026e2 flags=0x96)
+   ()  (rid=0x60026e3 flags=0x96)
+   ()  (rid=0x60026e4 flags=0x96)
+   ()  (rid=0x60026e5 flags=0x96)
+   ()  (rid=0x60026e6 flags=0x1e6)
+   ()  (rid=0x60026e7 flags=0x1e6)
+   ()  (rid=0x60026e8 flags=0x96)
+   ()  (rid=0x60026e9 flags=0x96)
+   ()  (rid=0x60026ea flags=0x96)
+   ()  (rid=0x60026eb flags=0x81)
+   ()  (rid=0x60026ec flags=0x86)
+   ()  (rid=0x60026ed flags=0x1891)
+TYPE ItemInfo (ns='' name='ItemInfo')
+ fields:
+   LOCKED                              0x8056
+   CLEAN_PRESERVE_SYNTHETICS           0x8056
+   CLEAN_DISCARD_SYNTHETICS            0x8056
+   s_itemInfoIdCounter                 0x11
+   cleaningCount                       0x11
+   itemInfoInstanceId                  0x81
+   fromClean                           0x81
+   filler                              0x1
+   multiplier                          0x6
+   costMode                            0x6
+   origin                              0x6
+   isCurated                           0x6
+   customSortOrder                     0x6
+   bHaveInit                           0x1
+   initCount                           0x1
+   cleanupCount                        0x1
+   _items                              0x11
+   _itemsIncludingSynthetics           0x11
+   _syntheticItemList                  0x11
+   CleanListeners                      0x11
+   cleanItemInfoInvalidateOld          0x11
+   type                                0x6
+   title                               0x6
+   description                         0x6
+   didShowCutscene                     0x6
+   position                            0x6
+   required                            0x6
+   _progress                           0x1
+   _running                            0x1
+   _dVar3                              0x1
+   _dVar4                              0x1
+   _automationLevel                    0x1
+   scienceStartSlot                    0x6
+   baseCost                            0x6
+   _baseIncomeRate                     0x1
+   _spriteIndex                        0x1
+   _spriteReference                    0x1
+   suppressSpriteResolution            0x81
+   category                            0x6
+   nodeType                            0x6
+   tags                                0x6
+   tagsSet                             0x1
+   effects                             0x6
+   lifeTile                            0x6
+   uiView                              0x6
+   triggerable_tree                    0x6
+   triggerable_ui                      0x6
+   bSynthetic                          0x1
+   displayType                         0x1
+   ManagerPayoutMultiplier             0x16
+   ManagerPayoutMultiplierEpic         0x16
+   ManagerSpeedMultiplier              0x16
+   ManagerSpeedMultiplierEpic          0x16
+   DiscountMultiplierEpic              0x16
+   ClickMultiplierRare                 0x16
+   PayoutMultiplierRare                0x16
+   SpeedMultiplierRare                 0x16
+   DiscountMultiplierRare              0x16
+   PrestigeDinoMuliplier               0x16
+   ConstellationMultiplier             0x16
+   ManagerSpeedMultiplierBeyond        0x16
+   ManagerPayoutMultiplierBeyond       0x16
+   ManagerSpeedMultiplierEpicBeyond    0x16
+   ManagerPayoutMultiplierEpicBeyond   0x16
+   PrestigeBeyondSpeed                 0x16
+   DiscountMultiplierEpicBeyond        0x16
+   ClickMultiplierRareBeyond           0x16
+   PayoutMultiplierRareBeyond          0x16
+   PayoutMultiplierRareBeyondStar      0x16
+   EmptyReq                            0x31
+   isResearchMission                   0x86
+   checkedIfIsResearchMission          0x1
+   managerInfos                        0x86
+   commonSpeed                         0x86
+   commonPayout                        0x86
+   commonSpeedInit                     0x6
+   commonPayoutInit                    0x6
+   epicSpeedCard                       0x86
+   epicPayoutCard                      0x86
+   epicDiscountCardCelestial           0x86
+   epicDiscountCardInterstellar        0x86
+   prestigeCard                        0x86
+   premiumBeyondBundleCard1            0x86
+   epicSpeedInit                       0x6
+   epicPayoutInit                      0x6
+   epicDiscountCelestialInit           0x6
+   epicDiscountInterstellarInit        0x6
+   prestigeCardInit                    0x6
+   premiumBeyondBundleInit             0x6
+   rareCard                            0x86
+   subRareCard                         0x86
+   logitRare                           0x86
+   rareCardInit                        0x6
+   subRareCardInit                     0x6
+   logitRareInit                       0x6
+   historicInfo                        0x86
+   historicCardInit                    0x6
+   constellationInfos                  0x86
+   epicTrophyInfos                     0x86
+   epicConstellationInfos              0x86
+   reqInfos                            0x86
+   reqBeyondRank                       0x86
+   reqDinoRank                         0x86
+   reqPrimaryRank                      0x86
+   reqBeyondInit                       0x86
+   reqDinoInit                         0x86
+   reqPrimaryInit                      0x86
+   allManagers                         0x86
+   allManagersInit                     0x86
+   levels                              0x6
+   collectionAward                     0x6
+   hasCollected                        0x6
+   DefaultLevels                       0x36
+   DefaultCollectionAward              0x36
+   DefaultHasCollected                 0x36
+   currentLevelReached                 0x6
+   maxLevelReached                     0x6
+   RankPayoutBasePower                 0x8056
+   output                              0x6
+   bTutMutgenShown                     0x11
+   _lastCostOrderOwned                 0x1
+   _readRareDiscount                   0x1
+   _readEpicDiscount                   0x1
+   _readHistoricDiscount               0x1
+   _readCostOrderCost                  0x1
+   lastBuyAmount                       0x1
+   incomeRate_frame                    0x1
+   incomeRate_cached                   0x1
+   _readEpicSpeedMultiplier            0x1
+   _readRareSpeedMultipler             0x1
+   _readIncomeMultiplier               0x1
+   _readIncomeRate                     0x1
+   payout_cached                       0x1
+   cachedTrophyPayout                  0x1
+   epicTrophyPayoutMult                0x1
+   cachedPayoutMult                    0x1
+   rankMultiplier                      0x1
+   cachedRankMult                      0x1
+   incomeEffectMatcher                 0x81
+   old_owned                           0x1
+   _bigOwned                           0x1
+   haveOwnedDouble                     0x1
+   _ownedDouble                        0x1
+   beyondRankInfo                      0x86
+   dinoRankInfo                        0x86
+   dinoRankPrestigeInfo                0x86
+   hasInitializedRankInfo              0x1
+   OnSimScoreUnlock                    0x11
+   OnSimScoreUnlockFail                0x11
+   OnDinoRankUnlock                    0x11
+   OnDinoRankUnlockFail                0x11
+   OnBeyondRankUnlock                  0x11
+   OnBeyondRankUnlockFail              0x11
+   hasCachedRankInfos                  0x1
+   effect_cached                       0x1
+   cachedSpecialEffectTargets          0x1
+   unlocked_cached                     0x1
+   haveAnyReqUnlocked_cached           0x1
+   displayNameNotifier                 0x1
+   cached_displayName                  0x1
+   useAuthoredLocalizationFallback     0x81
+   descTLNotify                        0x1
+   cached_rawDesc                      0x1
+   didGet_rawDesc                      0x1
+   cached_rawDescNew                   0x1
+   didGet_rawDescNew                   0x1
+   loadedIndividual                    0x11
+   LOAD_FOLDER_START                   0x8051
+   loadFolderIndexByName               0x11
+   sb                                  0x11
+   beyondRankInfo2                     0x11
+   dinoRankInfo2                       0x11
+   dinoPrestigeInfo2                   0x11
+   cacheItemOrder                      0x16
+   logitStoreTags                      0x11
+   view                                0x1
+   cached_hasSimLevelResult            0x1
+   didCache_hasSimLevelResult          0x1
+   cached_requiredSimLevel             0x1
+   myManagers                          0x1
+   EmptyReqs                           0x31
+ methods:
+   ()  (rid=0x60026f1 flags=0x896)
+   ()  (rid=0x60026f2 flags=0x896)
+   ()  (rid=0x60026f3 flags=0x891)
+   ()  (rid=0x60026f4 flags=0x896)
+   ()  (rid=0x60026f5 flags=0x896)
+   ()  (rid=0x60026f6 flags=0x91)
+   ()  (rid=0x60026f7 flags=0x96)
+   ()  (rid=0x60026f8 flags=0x81)
+   ()  (rid=0x60026f9 flags=0x96)
+   ()  (rid=0x60026fa flags=0x96)
+   ()  (rid=0x60026fb flags=0x96)
+   ()  (rid=0x60026fc flags=0x96)
+   ()  (rid=0x60026fd flags=0x96)
+   ()  (rid=0x60026fe flags=0x86)
+   ()  (rid=0x60026ff flags=0x886)
+   ()  (rid=0x6002700 flags=0x886)
+   ()  (rid=0x6002701 flags=0x86)
+   ()  (rid=0x6002702 flags=0x886)
+   ()  (rid=0x6002703 flags=0x86)
+   ()  (rid=0x6002704 flags=0x86)
+   ()  (rid=0x6002705 flags=0x1886)
+   ()  (rid=0x6002706 flags=0x1886)
+   ()  (rid=0x6002707 flags=0x1886)
+   ()  (rid=0x6002708 flags=0x1886)
+   ()  (rid=0x6002709 flags=0x1886)
+   ()  (rid=0x600270a flags=0x1886)
+   ()  (rid=0x600270b flags=0x1886)
+   ()  (rid=0x600270c flags=0x1886)
+   ()  (rid=0x600270d flags=0x1886)
+   ()  (rid=0x600270e flags=0x1886)
+   ()  (rid=0x600270f flags=0x1886)
+   ()  (rid=0x6002710 flags=0x1886)
+   ()  (rid=0x6002711 flags=0x81)
+   ()  (rid=0x6002712 flags=0x81)
+   ()  (rid=0x6002713 flags=0x86)
+   ()  (rid=0x6002714 flags=0x86)
+   ()  (rid=0x6002715 flags=0x1e6)
+   ()  (rid=0x6002716 flags=0x1e6)
+   ()  (rid=0x6002717 flags=0x86)
+   ()  (rid=0x6002718 flags=0x96)
+   ()  (rid=0x6002719 flags=0x96)
+   ()  (rid=0x600271a flags=0x96)
+   ()  (rid=0x600271b flags=0x96)
+   ()  (rid=0x600271c flags=0x96)
+   ()  (rid=0x600271d flags=0x86)
+   ()  (rid=0x600271e flags=0x86)
+   ()  (rid=0x600271f flags=0x886)
+   ()  (rid=0x6002720 flags=0x86)
+   ()  (rid=0x6002721 flags=0x86)
+   ()  (rid=0x6002722 flags=0x86)
+   ()  (rid=0x6002723 flags=0x886)
+   ()  (rid=0x6002724 flags=0x86)
+   ()  (rid=0x6002725 flags=0x86)
+   ()  (rid=0x6002726 flags=0x886)
+   ()  (rid=0x6002727 flags=0x86)
+   ()  (rid=0x6002728 flags=0x86)
+   ()  (rid=0x6002729 flags=0x86)
+   ()  (rid=0x600272a flags=0x86)
+   ()  (rid=0x600272b flags=0x81)
+   ()  (rid=0x600272c flags=0x886)
+   ()  (rid=0x600272d flags=0x886)
+   ()  (rid=0x600272e flags=0x81)
+   ()  (rid=0x600272f flags=0x86)
+   ()  (rid=0x6002730 flags=0x96)
+   ()  (rid=0x6002731 flags=0x86)
+   ()  (rid=0x6002732 flags=0x86)
+   ()  (rid=0x6002733 flags=0x86)
+   ()  (rid=0x6002734 flags=0x86)
+   ()  (rid=0x6002735 flags=0x86)
+   ()  (rid=0x6002736 flags=0x86)
+   ()  (rid=0x6002737 flags=0x86)
+   ()  (rid=0x6002738 flags=0x86)
+   ()  (rid=0x6002739 flags=0x86)
+   ()  (rid=0x600273a flags=0x886)
+   ()  (rid=0x600273b flags=0x886)
+   ()  (rid=0x600273c flags=0x886)
+   ()  (rid=0x600273d flags=0x886)
+   ()  (rid=0x600273e flags=0x86)
+   ()  (rid=0x600273f flags=0x86)
+   ()  (rid=0x6002740 flags=0x86)
+   ()  (rid=0x6002741 flags=0x96)
+   ()  (rid=0x6002742 flags=0x96)
+   ()  (rid=0x6002743 flags=0x86)
+   ()  (rid=0x6002744 flags=0x86)
+   ()  (rid=0x6002745 flags=0x86)
+   ()  (rid=0x6002746 flags=0x86)
+   ()  (rid=0x6002747 flags=0x86)
+   ()  (rid=0x6002748 flags=0x86)
+   ()  (rid=0x6002749 flags=0x86)
+   ()  (rid=0x600274a flags=0x86)
+   ()  (rid=0x600274b flags=0x86)
+   ()  (rid=0x600274c flags=0x86)
+   ()  (rid=0x600274d flags=0x86)
+   ()  (rid=0x600274e flags=0x86)
+   ()  (rid=0x600274f flags=0x86)
+   ()  (rid=0x6002750 flags=0x81)
+   ()  (rid=0x6002751 flags=0x81)
+   ()  (rid=0x6002752 flags=0x81)
+   ()  (rid=0x6002753 flags=0x86)
+   ()  (rid=0x6002754 flags=0x81)
+   ()  (rid=0x6002755 flags=0x81)
+   ()  (rid=0x6002756 flags=0x81)
+   ()  (rid=0x6002757 flags=0x86)
+   ()  (rid=0x6002758 flags=0x1e1)
+   ()  (rid=0x6002759 flags=0x1e1)
+   ()  (rid=0x600275a flags=0x881)
+   ()  (rid=0x600275b flags=0x881)
+   ()  (rid=0x600275c flags=0x886)
+   ()  (rid=0x600275d flags=0x886)
+   ()  (rid=0x600275e flags=0x886)
+   ()  (rid=0x600275f flags=0x886)
+   ()  (rid=0x6002760 flags=0x886)
+   ()  (rid=0x6002761 flags=0x886)
+   ()  (rid=0x6002762 flags=0x886)
+   ()  (rid=0x6002763 flags=0x886)
+   ()  (rid=0x6002764 flags=0x886)
+   ()  (rid=0x6002765 flags=0x886)
+   ()  (rid=0x6002766 flags=0x886)
+   ()  (rid=0x6002767 flags=0x886)
+   ()  (rid=0x6002768 flags=0x886)
+   ()  (rid=0x6002769 flags=0x886)
+   ()  (rid=0x600276a flags=0x886)
+   ()  (rid=0x600276b flags=0x886)
+   ()  (rid=0x600276c flags=0x886)
+   ()  (rid=0x600276d flags=0x886)
+   ()  (rid=0x600276e flags=0x886)
+   ()  (rid=0x600276f flags=0x886)
+   ()  (rid=0x6002770 flags=0x886)
+   ()  (rid=0x6002771 flags=0x86)
+   ()  (rid=0x6002772 flags=0x86)
+   ()  (rid=0x6002773 flags=0x86)
+   ()  (rid=0x6002774 flags=0x86)
+   ()  (rid=0x6002775 flags=0x86)
+   ()  (rid=0x6002776 flags=0x81)
+   ()  (rid=0x6002777 flags=0x86)
+   ()  (rid=0x6002778 flags=0x886)
+   ()  (rid=0x6002779 flags=0x86)
+   ()  (rid=0x600277a flags=0x86)
+   ()  (rid=0x600277b flags=0x86)
+   ()  (rid=0x600277c flags=0x86)
+   ()  (rid=0x600277d flags=0x896)
+   ()  (rid=0x600277e flags=0x896)
+   ()  (rid=0x600277f flags=0x896)
+   ()  (rid=0x6002780 flags=0x896)
+   ()  (rid=0x6002781 flags=0x896)
+   ()  (rid=0x6002782 flags=0x896)
+   ()  (rid=0x6002783 flags=0x896)
+   ()  (rid=0x6002784 flags=0x896)
+   ()  (rid=0x6002785 flags=0x896)
+   ()  (rid=0x6002786 flags=0x896)
+   ()  (rid=0x6002787 flags=0x896)
+   ()  (rid=0x6002788 flags=0x896)
+   ()  (rid=0x6002789 flags=0x86)
+   ()  (rid=0x600278a flags=0x86)
+   ()  (rid=0x600278b flags=0x86)
+   ()  (rid=0x600278c flags=0x86)
+   ()  (rid=0x600278d flags=0x86)
+   ()  (rid=0x600278e flags=0x86)
+   ()  (rid=0x600278f flags=0x86)
+   ()  (rid=0x6002790 flags=0x86)
+   ()  (rid=0x6002791 flags=0x86)
+   ()  (rid=0x6002792 flags=0x86)
+   ()  (rid=0x6002793 flags=0x86)
+   ()  (rid=0x6002794 flags=0x86)
+   ()  (rid=0x6002795 flags=0x86)
+   ()  (rid=0x6002796 flags=0x86)
+   ()  (rid=0x6002797 flags=0x886)
+   ()  (rid=0x6002798 flags=0x886)
+   ()  (rid=0x6002799 flags=0x86)
+   ()  (rid=0x600279a flags=0x86)
+   ()  (rid=0x600279b flags=0x86)
+   ()  (rid=0x600279c flags=0x86)
+   ()  (rid=0x600279d flags=0x886)
+   ()  (rid=0x600279e flags=0x886)
+   ()  (rid=0x600279f flags=0x86)
+   ()  (rid=0x60027a0 flags=0x91)
+   ()  (rid=0x60027a1 flags=0x886)
+   ()  (rid=0x60027a2 flags=0x86)
+   ()  (rid=0x60027a3 flags=0x81)
+   ()  (rid=0x60027a4 flags=0x886)
+   ()  (rid=0x60027a5 flags=0x886)
+   ()  (rid=0x60027a6 flags=0x886)
+   ()  (rid=0x60027a7 flags=0x886)
+   ()  (rid=0x60027a8 flags=0x96)
+   ()  (rid=0x60027a9 flags=0x96)
+   ()  (rid=0x60027aa flags=0x96)
+   ()  (rid=0x60027ab flags=0x96)
+   ()  (rid=0x60027ac flags=0x81)
+   ()  (rid=0x60027ad flags=0x96)
+   ()  (rid=0x60027ae flags=0x86)
+   ()  (rid=0x60027af flags=0x81)
+   ()  (rid=0x60027b0 flags=0x86)
+   ()  (rid=0x60027b1 flags=0x86)
+   ()  (rid=0x60027b2 flags=0x96)
+   ()  (rid=0x60027b3 flags=0x91)
+   ()  (rid=0x60027b4 flags=0x96)
+   ()  (rid=0x60027b5 flags=0x96)
+   ()  (rid=0x60027b6 flags=0x891)
+   ()  (rid=0x60027b7 flags=0x91)
+   ()  (rid=0x60027b8 flags=0x96)
+   ()  (rid=0x60027b9 flags=0x96)
+   ()  (rid=0x60027ba flags=0x96)
+   ()  (rid=0x60027bb flags=0x86)
+   ()  (rid=0x60027bc flags=0x86)
+   ()  (rid=0x60027bd flags=0x86)
+   ()  (rid=0x60027be flags=0x86)
+   ()  (rid=0x60027bf flags=0x81)
+   ()  (rid=0x60027c0 flags=0x86)
+   ()  (rid=0x60027c1 flags=0x96)
+   ()  (rid=0x60027c2 flags=0x96)
+   ()  (rid=0x60027c3 flags=0x96)
+   ()  (rid=0x60027c4 flags=0x96)
+   ()  (rid=0x60027c5 flags=0x96)
+   ()  (rid=0x60027c6 flags=0x86)
+   ()  (rid=0x60027c7 flags=0x86)
+   ()  (rid=0x60027c8 flags=0x96)
+   ()  (rid=0x60027c9 flags=0x96)
+   ()  (rid=0x60027ca flags=0x86)
+   ()  (rid=0x60027cb flags=0x96)
+   ()  (rid=0x60027cc flags=0x96)
+   ()  (rid=0x60027cd flags=0x86)
+   ()  (rid=0x60027ce flags=0x86)
+   ()  (rid=0x60027cf flags=0x86)
+   ()  (rid=0x60027d0 flags=0x86)
+   ()  (rid=0x60027d1 flags=0x86)
+   ()  (rid=0x60027d2 flags=0x86)
+   ()  (rid=0x60027d3 flags=0x86)
+   ()  (rid=0x60027d4 flags=0x86)
+   ()  (rid=0x60027d5 flags=0x86)
+   ()  (rid=0x60027d6 flags=0x86)
+   ()  (rid=0x60027d7 flags=0x86)
+   ()  (rid=0x60027d8 flags=0x86)
+   ()  (rid=0x60027d9 flags=0x86)
+   ()  (rid=0x60027da flags=0x86)
+   ()  (rid=0x60027db flags=0x86)
+   ()  (rid=0x60027dc flags=0x96)
+   ()  (rid=0x60027dd flags=0x96)
+   ()  (rid=0x60027de flags=0x96)
+   ()  (rid=0x60027df flags=0x96)
+   ()  (rid=0x60027e0 flags=0x86)
+   ()  (rid=0x60027e1 flags=0x86)
+   ()  (rid=0x60027e2 flags=0x86)
+   ()  (rid=0x60027e3 flags=0x86)
+   ()  (rid=0x60027e4 flags=0x86)
+   ()  (rid=0x60027e5 flags=0x86)
+   ()  (rid=0x60027e6 flags=0x86)
+   ()  (rid=0x60027e7 flags=0x86)
+   ()  (rid=0x60027e8 flags=0x86)
+   ()  (rid=0x60027e9 flags=0x86)
+   ()  (rid=0x60027ea flags=0x86)
+   ()  (rid=0x60027eb flags=0x86)
+   ()  (rid=0x60027ec flags=0x86)
+   ()  (rid=0x60027ed flags=0x81)
+   ()  (rid=0x60027ee flags=0x86)
+   ()  (rid=0x60027ef flags=0x86)
+   ()  (rid=0x60027f0 flags=0x86)
+   ()  (rid=0x60027f1 flags=0x86)
+   ()  (rid=0x60027f2 flags=0x96)
+   ()  (rid=0x60027f3 flags=0x96)
+   ()  (rid=0x60027f4 flags=0x81)
+   ()  (rid=0x60027f5 flags=0x86)
+   ()  (rid=0x60027f6 flags=0x86)
+   ()  (rid=0x60027f7 flags=0x86)
+   ()  (rid=0x60027f8 flags=0x86)
+   ()  (rid=0x60027f9 flags=0x86)
+   ()  (rid=0x60027fa flags=0x86)
+   ()  (rid=0x60027fb flags=0x86)
+   ()  (rid=0x60027fc flags=0x96)
+   ()  (rid=0x60027fd flags=0x1891)
+TYPE LteBeyond (ns='' name='LteBeyond')
+ fields:
+   OnViewChange                        0x16
+   instance                            0x16
+   useNewBeyondCalc                    0x16
+   missionController                   0x6
+   time                                0x16
+   treeGameView                        0x6
+   gardenGameView                      0x6
+   constellationTree                   0x6
+   constellationGameView               0x6
+   curTapValuePerSec                   0x16
+   loadRom                             0x1
+   ascensionTree                       0x1
+   LoadRankRule                        0x6
+   loadStarData                        0x6
+   loadStarData2                       0x6
+   treebuilder                         0x6
+   LTESaveName                         0x8056
+   hasPrestiged                        0x16
+   achievementSystem                   0x1
+   OnLanguageChange                    0x6
+   currentLanguage                     0x1
+   UpdateInfo                          0x6
+   UpdateProgBarText                   0x6
+   UpdateNodeText                      0x6
+   UpdateToolTip                       0x6
+   OnPlayerReturnFromIdle              0x6
+   OpenSideMenu                        0x6
+   OnBeyondReset                       0x6
+   OnBeyondResetFinished               0x6
+   OnBeyondUnlockExceptionFound        0x6
+   NodeChargeStarted                   0x6
+   OnTimerStarted                      0x6
+   bIsLounge                           0x6
+   sessionTreeStartPos                 0x16
+   sessionTreeStartZoom                0x16
+   lastView                            0x6
+   beyondNodes                         0x6
+   dispatchNodes                       0x6
+   curStar                             0x6
+   lootBoxStarData                     0x6
+   lootBoxStarData2                    0x6
+   constellationObjs                   0x6
+   constellationZoom                   0x6
+   constellationUnzoom                 0x6
+   lastConstellationSelected           0x6
+   currentConstellationBonus           0x6
+   btnConstellation                    0x6
+   notice                              0x6
+   noticeText                          0x6
+   currencyInfo                        0x6
+   lastPlanet                          0x6
+   lastBeyond1                         0x6
+   finalBeyondCSWatched                0x6
+   beyondEP30Chk1                      0x6
+   beyondEP30Chk2                      0x6
+   beyondRank                          0x6
+   keyboardZoomPower                   0x1
+   key_ZoomIn                          0x8051
+   key_ZoomOut                         0x8051
+   celestialDiscountEpic               0x8056
+   interstellarDiscountEpic            0x8056
+   jumpSaveController                  0x6
+   maxBeyondRank                       0x1
+   maxEditorBeyondRank                 0x1
+   forceResetOnVersionUpdate           0x1
+   DebugEditorResetRank                0x1
+   timeDelta                           0x1
+   Partial_KeysExcludedAlways          0x31
+   Partial_KeysExcludeIfZoomAllowed    0x31
+   Partial_KeysExcludeIfStandalone     0x31
+   KeysAlwaysExcluded                  0x31
+   KeysAlwaysExcludedWithZoom          0x31
+   KeyModifiersDisallowed              0x31
+   doneInit                            0x6
+   <CurrentView>k__BackingField        0x1
+   viewID                              0x6
+   constellationAries                  0x16
+   constellationCancer                 0x16
+   constellationLibra                  0x16
+   constellationCapricorn              0x16
+   constellationTaurus                 0x16
+   constellationLeo                    0x16
+   constellationVirgo                  0x16
+   constellationSagittarius            0x16
+   constellationAquarius               0x16
+   constellationGemini                 0x16
+   constellationScorpio                0x16
+   constellationPisces                 0x16
+   constellationUrsaMajor              0x16
+   constellationPerseus                0x16
+   constellationOrion                  0x16
+   constellationLynx                   0x16
+   constellationUrsaMinor              0x16
+   constellationHercules               0x16
+   constellationPegasus                0x16
+   constellationCygnus                 0x16
+   constellationAuriga                 0x16
+   constellationCassiopeia             0x16
+   constellationLyra                   0x16
+   constellationEridanus               0x16
+   constellationCanisMajor             0x16
+   constellationHydra                  0x16
+   constellationAra                    0x16
+   constellationSerpens                0x16
+   constellationCarina                 0x16
+   constellationVela                   0x16
+   constellationOphiuchus              0x16
+   constellationAndromeda              0x16
+   constellationAquila                 0x16
+   constellationPavo                   0x16
+   constellationDraco                  0x16
+   constellationBootes                 0x16
+   constellationCetus                  0x16
+   constellationCentaurus              0x16
+   constellationDorado                 0x16
+   constellationPhoenix                0x16
+   constellationPuppis                 0x16
+   epicSpeedLight                      0x16
+   epicCosmicGrav                      0x16
+   epicHabitable                       0x16
+   epicSpeed2                          0x16
+   epicPayout2                         0x16
+   epicDiscount2                       0x16
+   prestigeCard                        0x16
+   rareSolarWind                       0x16
+   rareEcliptic                        0x16
+   rareSolidSurface                    0x16
+   rareAsteroids                       0x16
+   rareFailedStar                      0x16
+   rareNaturalSat                      0x16
+   rareComet                           0x16
+   rareHydrostatic                     0x16
+   rareSphericalShell                  0x16
+   rareHeavyEle                        0x16
+   webb                                0x16
+   rareSuperEarth                      0x16
+   rareNeptuneLike                     0x16
+   rareDarkNebula                      0x16
+   rareSupernovaNebula                 0x16
+   rarePlanetaryNebula                 0x16
+   rareEmissionNebula                  0x16
+   rareReflectionNebula                0x16
+   rareMainSequence                    0x16
+   rareLateStage                       0x16
+   rareExoplanet                       0x16
+   rareNebula                          0x16
+   tea                                 0x16
+   pioneer                             0x16
+   rareGalaxy                          0x16
+   rareMilkyway                        0x16
+   voyager1                            0x16
+   voyager2                            0x16
+   rareSuperstructure                  0x16
+   rareQuantum                         0x16
+   iss                                 0x16
+   seriesOneTags                       0x6
+   seriesTwoTags                       0x6
+   beyondUnlockExceptions              0x6
+ methods:
+   ()  (rid=0x6002a26 flags=0x86)
+   ()  (rid=0x6002a27 flags=0x86)
+   ()  (rid=0x6002a28 flags=0xc4)
+   ()  (rid=0x6002a29 flags=0x81)
+   ()  (rid=0x6002a2a flags=0x81)
+   ()  (rid=0x6002a2b flags=0x81)
+   ()  (rid=0x6002a2c flags=0x96)
+   ()  (rid=0x6002a2d flags=0x86)
+   ()  (rid=0x6002a2e flags=0x86)
+   ()  (rid=0x6002a2f flags=0x81)
+   ()  (rid=0x6002a30 flags=0x81)
+   ()  (rid=0x6002a31 flags=0xc4)
+   ()  (rid=0x6002a32 flags=0x886)
+   ()  (rid=0x6002a33 flags=0x881)
+   ()  (rid=0x6002a34 flags=0x86)
+   ()  (rid=0x6002a35 flags=0x86)
+   ()  (rid=0x6002a36 flags=0x91)
+   ()  (rid=0x6002a37 flags=0x81)
+   ()  (rid=0x6002a38 flags=0x91)
+   ()  (rid=0x6002a39 flags=0x91)
+   ()  (rid=0x6002a3a flags=0x91)
+   ()  (rid=0x6002a3b flags=0x81)
+   ()  (rid=0x6002a3c flags=0x81)
+   ()  (rid=0x6002a3d flags=0x86)
+   ()  (rid=0x6002a3e flags=0x86)
+   ()  (rid=0x6002a3f flags=0x86)
+   ()  (rid=0x6002a40 flags=0x86)
+   ()  (rid=0x6002a41 flags=0x86)
+   ()  (rid=0x6002a42 flags=0x86)
+   ()  (rid=0x6002a43 flags=0x86)
+   ()  (rid=0x6002a44 flags=0x86)
+   ()  (rid=0x6002a45 flags=0x86)
+   ()  (rid=0x6002a46 flags=0x81)
+   ()  (rid=0x6002a47 flags=0x86)
+   ()  (rid=0x6002a48 flags=0x86)
+   ()  (rid=0x6002a49 flags=0x86)
+   ()  (rid=0x6002a4a flags=0x86)
+   ()  (rid=0x6002a4b flags=0x86)
+   ()  (rid=0x6002a4c flags=0x86)
+   ()  (rid=0x6002a4d flags=0x86)
+   ()  (rid=0x6002a4e flags=0x86)
+   ()  (rid=0x6002a4f flags=0x86)
+   ()  (rid=0x6002a50 flags=0x86)
+   ()  (rid=0x6002a51 flags=0x86)
+   ()  (rid=0x6002a52 flags=0x86)
+   ()  (rid=0x6002a53 flags=0x86)
+   ()  (rid=0x6002a54 flags=0x1886)
+   ()  (rid=0x6002a55 flags=0x1891)
+   ()  (rid=0x6002a56 flags=0x81)
+   ()  (rid=0x6002a57 flags=0x81)
+   ()  (rid=0x6002a58 flags=0x81)
+TYPE SaveSystem (ns='' name='SaveSystem')
+ fields:
+   AllowAutosave                       0x8056
+   saveGameMarker                      0x11
+   save                                0x16
+   <IsDeletingSave>k__BackingField     0x11
+   statesDictionary                    0x16
+   bAutoSaveActive                     0x11
+   debugLoadGameProgress               0x11
+   shouldLogCorruptions                0x8051
+   saveMigrateIndex                    0x16
+   rebootConverted                     0x16
+   futureConverted                     0x16
+   missionsV2Converted                 0x16
+   PatchGlitchesIdx                    0x16
+   GblPatchGlitchesIdx                 0x8056
+   PatchGlitchesKey                    0x8056
+   PatchMissionsIdx                    0x16
+   GblPatchMissionsIdx                 0x8056
+   PatchMissionsKey                    0x8056
+   saveInProgress                      0x16
+   saveQueuedAtEndOfFrame              0x11
+   SecondsBetweenSharedSaves           0x8056
+   sharedSaveQueued                    0x11
+   lastSaveSeconds                     0x11
+   saveClock                           0x31
+   saveReason                          0x11
+   timeBetweenAutosaves                0x16
+   timeBetweenDeepSaves                0x16
+   timeUntilDeepSave                   0x16
+   timeUntilAutoSave                   0x16
+   NeededFrames                        0x8051
+   queuedFrames                        0x11
+   bQueuedSave                         0x11
+   lastFrame                           0x1
+   corruptionCheckInitialized          0x16
+   corruptionFound                     0x16
+   dinoRankCorruptionFound             0x11
+   beyondRankCorrutionFound            0x11
+   logitCorruptionFound                0x11
+   darwinCorruptionFound               0x11
+ methods:
+   ()  (rid=0x6004d7e flags=0x896)
+   ()  (rid=0x6004d7f flags=0x891)
+   ()  (rid=0x6004d80 flags=0x96)
+   ()  (rid=0x6004d81 flags=0x91)
+   ()  (rid=0x6004d82 flags=0x86)
+   ()  (rid=0x6004d83 flags=0x81)
+   ()  (rid=0x6004d84 flags=0x81)
+   ()  (rid=0x6004d85 flags=0x96)
+   ()  (rid=0x6004d86 flags=0x96)
+   ()  (rid=0x6004d87 flags=0x96)
+   ()  (rid=0x6004d88 flags=0x91)
+   ()  (rid=0x6004d89 flags=0x86)
+   ()  (rid=0x6004d8a flags=0x86)
+   ()  (rid=0x6004d8b flags=0x96)
+   ()  (rid=0x6004d8c flags=0x86)
+   ()  (rid=0x6004d8d flags=0x96)
+   ()  (rid=0x6004d8e flags=0x91)
+   ()  (rid=0x6004d8f flags=0x86)
+   ()  (rid=0x6004d90 flags=0x81)
+   ()  (rid=0x6004d91 flags=0x81)
+   ()  (rid=0x6004d92 flags=0x86)
+   ()  (rid=0x6004d93 flags=0x96)
+   ()  (rid=0x6004d94 flags=0x91)
+   ()  (rid=0x6004d95 flags=0x91)
+   ()  (rid=0x6004d96 flags=0x91)
+   ()  (rid=0x6004d97 flags=0x91)
+   ()  (rid=0x6004d98 flags=0x96)
+   ()  (rid=0x6004d99 flags=0x96)
+   ()  (rid=0x6004d9a flags=0x96)
+   ()  (rid=0x6004d9b flags=0x96)
+   ()  (rid=0x6004d9c flags=0x91)
+   ()  (rid=0x6004d9d flags=0x81)
+   ()  (rid=0x6004d9e flags=0x81)
+   ()  (rid=0x6004d9f flags=0x91)
+   ()  (rid=0x6004da0 flags=0x96)
+   ()  (rid=0x6004da1 flags=0x91)
+   ()  (rid=0x6004da2 flags=0x91)
+   ()  (rid=0x6004da3 flags=0x81)
+   ()  (rid=0x6004da4 flags=0x86)
+   ()  (rid=0x6004da5 flags=0x96)
+   ()  (rid=0x6004da6 flags=0x96)
+   ()  (rid=0x6004da7 flags=0x96)
+   ()  (rid=0x6004da8 flags=0x96)
+   ()  (rid=0x6004da9 flags=0x96)
+   ()  (rid=0x6004daa flags=0x96)
+   ()  (rid=0x6004dab flags=0x96)
+   ()  (rid=0x6004dac flags=0x96)
+   ()  (rid=0x6004dad flags=0x86)
+   ()  (rid=0x6004dae flags=0x86)
+   ()  (rid=0x6004daf flags=0x96)
+   ()  (rid=0x6004db0 flags=0x96)
+   ()  (rid=0x6004db1 flags=0x81)
+   ()  (rid=0x6004db2 flags=0x81)
+   ()  (rid=0x6004db3 flags=0x96)
+   ()  (rid=0x6004db4 flags=0x96)
+   ()  (rid=0x6004db5 flags=0x96)
+   ()  (rid=0x6004db6 flags=0x91)
+   ()  (rid=0x6004db7 flags=0x96)
+   ()  (rid=0x6004db8 flags=0x81)
+   ()  (rid=0x6004db9 flags=0x91)
+   ()  (rid=0x6004dba flags=0x91)
+   ()  (rid=0x6004dbb flags=0x91)
+   ()  (rid=0x6004dbc flags=0x1886)
+   ()  (rid=0x6004dbd flags=0x1891)
+TYPE LTEDebugController (ns='' name='LTEDebugController')
+ fields:
+   cmdTestEvent                        0x6
+   dropdown_pickLTE                    0x6
+   disableBadgeBoost                   0x6
+   eventDropdownValues                 0x1
+ methods:
+   ()  (rid=0x6004fe5 flags=0x86)
+   ()  (rid=0x6004fe6 flags=0x86)
+   ()  (rid=0x6004fe7 flags=0x86)
+   ()  (rid=0x6004fe8 flags=0x86)
+   ()  (rid=0x6004fe9 flags=0x1886)
+TYPE InfinityPassDebugMenuController (ns='' name='InfinityPassDebugMenuController')
+ fields:
+   add15MinsInfPass                    0x6
+   add60MinsInfPass                    0x6
+   setTMinus15Sec                      0x6
+   setBonusTMinus15Sec                 0x6
+   resetInfPass                        0x6
+   debugController                     0x6
+ methods:
+   ()  (rid=0x60052f8 flags=0x81)
+   ()  (rid=0x60052f9 flags=0x81)
+   ()  (rid=0x60052fa flags=0x86)
+   ()  (rid=0x60052fb flags=0x86)
+   ()  (rid=0x60052fc flags=0x86)
+   ()  (rid=0x60052fd flags=0x86)
+   ()  (rid=0x60052fe flags=0x1886)
+   ()  (rid=0x60052ff flags=0x81)
+   ()  (rid=0x6005300 flags=0x81)
+   ()  (rid=0x6005301 flags=0x81)
+   ()  (rid=0x6005302 flags=0x81)
+TYPE SpecialOfferDebugMenuController (ns='' name='SpecialOfferDebugMenuController')
+ fields:
+   skip24H                             0x6
+   showFlash                           0x6
+   showEventEnd                        0x6
+   resetAll                            0x6
+   toggleStoreDebugUIButton            0x6
+   toggleStarterOverrideButton         0x6
+   toggleDebugUIText                   0x6
+   toggleStarterModeText               0x6
+   debugController                     0x6
+   debugModeTitle                      0x1
+   starterBundleOverride               0x11
+ methods:
+   ()  (rid=0x6005a95 flags=0x81)
+   ()  (rid=0x6005a96 flags=0x81)
+   ()  (rid=0x6005a97 flags=0x86)
+   ()  (rid=0x6005a98 flags=0x86)
+   ()  (rid=0x6005a99 flags=0x86)
+   ()  (rid=0x6005a9a flags=0x86)
+   ()  (rid=0x6005a9b flags=0x86)
+   ()  (rid=0x6005a9c flags=0x86)
+   ()  (rid=0x6005a9d flags=0x1886)
+   ()  (rid=0x6005a9e flags=0x1891)

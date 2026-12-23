@@ -1,0 +1,10 @@
+AssendReset.::BigResetWithoutTransition  =>  beyond_bank_stardust | beyond_bank_energy | beyond_bank_dark | beyond_bank_sent | bank_lte_a | bank_lte_b | bank_lte_e | bank_lte_f
+ItemDefs.::GetMetaDefs  =>  lte_bank_a | lte_bank_b
+ItemDefs.::.cctor  =>  lte_bank_a | lte_bank_b
+BeyondJumpSaveController.::LoadBeyondJumpFile  =>  beyond_bank_stardust | beyond_bank_dark
+BeyondJumpSaveFile.::.ctor  =>  beyond_bank_stardust | beyond_bank_dark | bank_c
+LegacyMutagenSaveRepair.::ApplyMigration  =>  bank_g
+SaveSystem.::DeleteSave  =>  bank_c
+SaveSystem.::LoadGame  =>  bank_c | beyond_bank_stardust | beyond_bank_energy | beyond_bank_dark | beyond_bank_sent | bank_lte_a | bank_lte_b | bank_lte_e | bank_lte_f | bank_d | bank_g
+SaveSystem.::SaveGameImpl  =>  beyond_bank_stardust | beyond_bank_energy | beyond_bank_dark | beyond_bank_sent | bank_lte_a | bank_lte_b | bank_lte_e | bank_lte_f | bank_c | bank_d | bank_g
+LegacyProtocolConversion.Cells.LegacyProtocol::.cctor  =>  bank_d | bank_g

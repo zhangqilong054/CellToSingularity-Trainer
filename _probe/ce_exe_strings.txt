@@ -1,0 +1,2 @@
+GetCommandLineA
+GetCommandLineW

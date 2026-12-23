@@ -1,0 +1,5356 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// BeyondDebugController::Start  0x6000552  void (this)
+//   maxstack=4 locals=0x00000000 codesize=358
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::cmdUnlockRank
+  IL_0006  dup 
+  IL_0007  ldfld UIButtonBase::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn BeyondDebugController::OnClickSetBeyondEpisode
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIButtonBase::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld BeyondDebugController::cmdToggleAlwaysShowNewLifeCR
+  IL_002D  dup 
+  IL_002E  ldfld UIButtonBase::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn BeyondDebugController::ToggleAlwaysShowNewLifeCutscenes
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIButtonBase::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld BeyondDebugController::cmdTriggerNewLife
+  IL_0054  dup 
+  IL_0055  ldfld UIButtonBase::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn BeyondDebugController::TriggerNewLifeOnCurrentSelection
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIButtonBase::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_007B  dup 
+  IL_007C  ldfld UIButtonBase::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn BeyondDebugController::ToggleUnlockMaxZoom
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIButtonBase::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld BeyondDebugController::cmdTriggerUniverseRankUp
+  IL_00A2  dup 
+  IL_00A3  ldfld UIButtonBase::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn BeyondDebugController::TriggerUniverseRankUpCutscene
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Combine
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIButtonBase::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld BeyondDebugController::cmdUnlockConstellation
+  IL_00C9  dup 
+  IL_00CA  ldfld UIButtonBase::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn BeyondDebugController::UnlockConstellation
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Combine
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIButtonBase::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld BeyondDebugController::cmdUnlockAllConstellations
+  IL_00F0  dup 
+  IL_00F1  ldfld UIButtonBase::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn BeyondDebugController::UnlockAllConstellations
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Combine
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIButtonBase::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  call BeyondDebugController::RefreshToggleMaxZoom
+  IL_0117  ldarg.0 
+  IL_0118  call BeyondDebugController::SetupConstellationDropdown
+  IL_011D  ldsfld LteBeyond::instance
+  IL_0122  call UnityEngine.Object::op_Implicit
+  IL_0127  brtrue.s IL_0165
+  IL_0129  ldarg.0 
+  IL_012A  ldfld BeyondDebugController::inputWhichRank
+  IL_012F  ldc.i4.0 
+  IL_0130  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0135  ldarg.0 
+  IL_0136  ldfld BeyondDebugController::cmdUnlockRank
+  IL_013B  ldc.i4.0 
+  IL_013C  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0141  ldarg.0 
+  IL_0142  ldfld BeyondDebugController::cmdTriggerUniverseRankUp
+  IL_0147  ldc.i4.0 
+  IL_0148  callvirt UnityEngine.Behaviour::set_enabled
+  IL_014D  ldarg.0 
+  IL_014E  ldfld BeyondDebugController::inputConstellation
+  IL_0153  ldc.i4.0 
+  IL_0154  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0159  ldarg.0 
+  IL_015A  ldfld BeyondDebugController::cmdUnlockConstellation
+  IL_015F  ldc.i4.0 
+  IL_0160  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0165  ret 
+
+// BeyondDebugController::OnDestroy  0x6000553  void (this)
+//   maxstack=4 locals=0x00000000 codesize=196
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::cmdUnlockRank
+  IL_0006  dup 
+  IL_0007  ldfld UIButtonBase::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn BeyondDebugController::OnClickSetBeyondEpisode
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIButtonBase::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld BeyondDebugController::cmdToggleAlwaysShowNewLifeCR
+  IL_002D  dup 
+  IL_002E  ldfld UIButtonBase::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn BeyondDebugController::ToggleAlwaysShowNewLifeCutscenes
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIButtonBase::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld BeyondDebugController::cmdTriggerNewLife
+  IL_0054  dup 
+  IL_0055  ldfld UIButtonBase::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn BeyondDebugController::TriggerNewLifeOnCurrentSelection
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIButtonBase::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_007B  dup 
+  IL_007C  ldfld UIButtonBase::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn BeyondDebugController::ToggleUnlockMaxZoom
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIButtonBase::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld BeyondDebugController::cmdTriggerUniverseRankUp
+  IL_00A2  dup 
+  IL_00A3  ldfld UIButtonBase::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn BeyondDebugController::TriggerUniverseRankUpCutscene
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIButtonBase::onButtonDown
+  IL_00C3  ret 
+
+// BeyondDebugController::ToggleUnlockMaxZoom  0x6000554  void (this)
+//   maxstack=3 locals=0x110000e9 codesize=37
+  IL_0000  call GameViewBeyondGarden::GetInstance
+  IL_0005  stloc.0 
+  IL_0006  ldloc.0 
+  IL_0007  ldnull 
+  IL_0008  call UnityEngine.Object::op_Inequality
+  IL_000D  brfalse.s IL_001E
+  IL_000F  ldloc.0 
+  IL_0010  ldloc.0 
+  IL_0011  callvirt GameViewBeyondGarden::GetDisableZoomLimit
+  IL_0016  ldc.i4.0 
+  IL_0017  ceq 
+  IL_0019  callvirt GameViewBeyondGarden::SetDisableZoomLimit
+  IL_001E  ldarg.0 
+  IL_001F  call BeyondDebugController::RefreshToggleMaxZoom
+  IL_0024  ret 
+
+// BeyondDebugController::SetToggleUnlockText  0x6000555  void (this, string)
+//   maxstack=2 locals=0x00000000 codesize=75
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_001F
+  IL_000E  ldarg.0 
+  IL_000F  ldarg.0 
+  IL_0010  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_0015  callvirt UnityEngine.Component::GetComponentInChildren
+  IL_001A  stfld BeyondDebugController::toggleUnlockTextField
+  IL_001F  ldarg.0 
+  IL_0020  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_0025  ldnull 
+  IL_0026  call UnityEngine.Object::op_Inequality
+  IL_002B  brfalse.s IL_004A
+  IL_002D  ldarg.0 
+  IL_002E  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_0033  ldarg.1 
+  IL_0034  callvirt UnityEngine.UI.Text::set_text
+  IL_0039  ldarg.0 
+  IL_003A  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_003F  callvirt UnityEngine.Component::get_gameObject
+  IL_0044  ldc.i4.1 
+  IL_0045  callvirt UnityEngine.GameObject::SetActive
+  IL_004A  ret 
+
+// BeyondDebugController::RefreshToggleMaxZoom  0x6000556  void (this)
+//   maxstack=2 locals=0x110000ea codesize=67
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  call GameViewBeyondGarden::GetInstance
+  IL_0014  stloc.0 
+  IL_0015  ldloc.0 
+  IL_0016  ldnull 
+  IL_0017  call UnityEngine.Object::op_Inequality
+  IL_001C  brfalse.s IL_0035
+  IL_001E  ldloc.0 
+  IL_001F  callvirt GameViewBeyondGarden::GetDisableZoomLimit
+  IL_0024  brtrue.s IL_002D
+  IL_0026  ldstr "Unlock Zoom Limit"
+  IL_002B  br.s IL_0032
+  IL_002D  ldstr "Relock Zoom Limit"
+  IL_0032  stloc.1 
+  IL_0033  br.s IL_003B
+  IL_0035  ldstr "[Toggle Unlock Max Zoom - not in Beyond]"
+  IL_003A  stloc.1 
+  IL_003B  ldarg.0 
+  IL_003C  ldloc.1 
+  IL_003D  call BeyondDebugController::SetToggleUnlockText
+  IL_0042  ret 
+
+// BeyondDebugController::ToggleAlwaysShowNewLifeCutscenes  0x6000557  void (this)
+//   maxstack=8 locals=0x00000000 codesize=39
+  IL_0000  ldsfld Constants::AlwaysShowAllCutscenes
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld Constants::AlwaysShowAllCutscenes
+  IL_000D  ldstr "Always force show NewLife cutscenes = "
+  IL_0012  ldsflda Constants::AlwaysShowAllCutscenes
+  IL_0017  call System.Boolean::ToString
+  IL_001C  call System.String::Concat
+  IL_0021  call UnityEngine.Debug::LogError
+  IL_0026  ret 
+
+// BeyondDebugController::TriggerUniverseRankUpCutscene  0x6000558  void (this)
+//   maxstack=2 locals=0x1100000f codesize=30
+  IL_0000  ldarg.0 
+  IL_0001  call BeyondDebugController::ReadInputWhichRank
+  IL_0006  stloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  call BeyondDebugController::HideDebugPanel
+  IL_000D  ldsfld LteBeyond::instance
+  IL_0012  ldfld LteBeyond::missionController
+  IL_0017  ldloc.0 
+  IL_0018  callvirt MissionController::TriggerBeyondUniverseRankUp
+  IL_001D  ret 
+
+// BeyondDebugController::TriggerNewLifeOnCurrentSelection  0x6000559  void (this)
+//   maxstack=2 locals=0x110000eb codesize=122
+  IL_0000  ldsfld GardenObject::selected
+  IL_0005  ldnull 
+  IL_0006  call UnityEngine.Object::op_Equality
+  IL_000B  brfalse.s IL_0018
+  IL_000D  ldstr "no gardenObject selection!"
+  IL_0012  call UnityEngine.Debug::LogError
+  IL_0017  ret 
+  IL_0018  ldsfld GardenObject::selected
+  IL_001D  callvirt UnityEngine.Component::get_gameObject
+  IL_0022  call Cells.TheBeyond.ApplyFloatingOrigin::TryResolvePrefabRoot
+  IL_0027  stloc.0 
+  IL_0028  ldloc.0 
+  IL_0029  ldnull 
+  IL_002A  call UnityEngine.Object::op_Equality
+  IL_002F  brfalse.s IL_0046
+  IL_0031  ldstr "Failed to find gardenobject root!"
+  IL_0036  ldsfld GardenObject::selected
+  IL_003B  callvirt UnityEngine.Component::get_gameObject
+  IL_0040  call UnityEngine.Debug::LogError
+  IL_0045  ret 
+  IL_0046  ldloc.0 
+  IL_0047  callvirt UnityEngine.GameObject::GetComponent
+  IL_004C  stloc.1 
+  IL_004D  ldloc.1 
+  IL_004E  ldnull 
+  IL_004F  call UnityEngine.Object::op_Equality
+  IL_0054  brfalse.s IL_006D
+  IL_0056  ldstr "gardenobject prefabroot missing gamestatemanager!: "
+  IL_005B  ldloc.0 
+  IL_005C  callvirt UnityEngine.Object::get_name
+  IL_0061  call System.String::Concat
+  IL_0066  ldloc.0 
+  IL_0067  call UnityEngine.Debug::LogError
+  IL_006C  ret 
+  IL_006D  ldloc.1 
+  IL_006E  call GameStateManager::DebugTriggerNewLife
+  IL_0073  ldarg.0 
+  IL_0074  call BeyondDebugController::HideDebugPanel
+  IL_0079  ret 
+
+// BeyondDebugController::ReadInputWhichRank  0x600055a  int (this)
+//   maxstack=3 locals=0x110000ec codesize=54
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::inputWhichRank
+  IL_0006  callvirt TMPro.TMP_InputField::get_text
+  IL_000B  stloc.0 
+  IL_000C  ldloc.0 
+  IL_000D  callvirt System.String::Trim
+  IL_0012  stloc.0 
+  IL_0013  ldloc.0 
+  IL_0014  ldloca.s 1
+  IL_0016  call Lunch.Util.StringUtil::TryParseIntInvariant
+  IL_001B  brfalse.s IL_001F
+  IL_001D  ldloc.1 
+  IL_001E  ret 
+  IL_001F  ldstr "invalid int in input field: '"
+  IL_0024  ldloc.0 
+  IL_0025  ldstr "'"
+  IL_002A  call System.String::Concat
+  IL_002F  call UnityEngine.Debug::LogError
+  IL_0034  ldc.i4.m1 
+  IL_0035  ret 
+
+// BeyondDebugController::HideDebugPanel  0x600055b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call UIPauseMenu::ClosePauseMenu
+  IL_0005  ret 
+
+// BeyondDebugController::OnClickSetBeyondEpisode  0x600055c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brtrue.s IL_0017
+  IL_000C  ldstr "Will modify other rank outside of the beyond. disabled outside the beyond!"
+  IL_0011  call UnityEngine.Debug::LogError
+  IL_0016  ret 
+  IL_0017  ldarg.0 
+  IL_0018  ldc.i4.1 
+  IL_0019  call BeyondDebugController::OnUnlock_Common
+  IL_001E  ret 
+
+// BeyondDebugController::SetupConstellationDropdown  0x600055d  void (this)
+//   maxstack=3 locals=0x110000ed codesize=108
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br.s IL_0059
+  IL_0004  ldsfld LteBeyond::instance
+  IL_0009  ldfld LteBeyond::constellationObjs
+  IL_000E  ldloc.0 
+  IL_000F  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0014  callvirt UnityEngine.GameObject::GetComponent
+  IL_0019  stloc.1 
+  IL_001A  ldloc.1 
+  IL_001B  ldfld Node::itemInfo
+  IL_0020  callvirt ItemInfo::get_owned
+  IL_0025  ldloc.1 
+  IL_0026  ldfld Node::itemInfo
+  IL_002B  ldfld ItemInfo::levels
+  IL_0030  ldc.i4.1 
+  IL_0031  ldelem.i4 
+  IL_0032  conv.r8 
+  IL_0033  bge.un.s IL_0055
+  IL_0035  ldarg.0 
+  IL_0036  ldfld BeyondDebugController::inputConstellation
+  IL_003B  callvirt TMPro.TMP_Dropdown::get_options
+  IL_0040  ldloc.1 
+  IL_0041  ldfld Constellation_Node::constellation
+  IL_0046  ldfld Constellation_Controller::constellationKey
+  IL_004B  newobj OptionData::.ctor
+  IL_0050  callvirt TypeSpec<15126d011283c5>::Add
+  IL_0055  ldloc.0 
+  IL_0056  ldc.i4.1 
+  IL_0057  add 
+  IL_0058  stloc.0 
+  IL_0059  ldloc.0 
+  IL_005A  ldsfld LteBeyond::instance
+  IL_005F  ldfld LteBeyond::constellationObjs
+  IL_0064  callvirt TypeSpec<15126d011245>::get_Count
+  IL_0069  blt.s IL_0004
+  IL_006B  ret 
+
+// BeyondDebugController::UnlockConstellation  0x600055e  void (this)
+//   maxstack=3 locals=0x110000ed codesize=231
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br IL_00D1
+  IL_0007  ldsfld LteBeyond::instance
+  IL_000C  ldfld LteBeyond::constellationObjs
+  IL_0011  ldloc.0 
+  IL_0012  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0017  callvirt UnityEngine.GameObject::GetComponent
+  IL_001C  stloc.1 
+  IL_001D  ldloc.1 
+  IL_001E  ldfld Constellation_Node::constellation
+  IL_0023  ldfld Constellation_Controller::constellationKey
+  IL_0028  ldarg.0 
+  IL_0029  ldfld BeyondDebugController::inputConstellation
+  IL_002E  callvirt TMPro.TMP_Dropdown::get_options
+  IL_0033  ldarg.0 
+  IL_0034  ldfld BeyondDebugController::inputConstellation
+  IL_0039  callvirt TMPro.TMP_Dropdown::get_value
+  IL_003E  callvirt TypeSpec<15126d011283c5>::get_Item
+  IL_0043  callvirt OptionData::get_text
+  IL_0048  call System.String::op_Equality
+  IL_004D  brfalse.s IL_00CD
+  IL_004F  ldloc.1 
+  IL_0050  ldfld Node::itemInfo
+  IL_0055  ldloc.1 
+  IL_0056  ldfld Node::itemInfo
+  IL_005B  ldfld ItemInfo::levels
+  IL_0060  ldc.i4.1 
+  IL_0061  ldelem.i4 
+  IL_0062  conv.r8 
+  IL_0063  callvirt ItemInfo::set_owned
+  IL_0068  ldloc.1 
+  IL_0069  ldfld Constellation_Node::constellation
+  IL_006E  ldfld Constellation_Controller::constellationInfo
+  IL_0073  ldloc.1 
+  IL_0074  ldfld Node::itemInfo
+  IL_0079  ldfld ItemInfo::levels
+  IL_007E  ldc.i4.1 
+  IL_007F  ldelem.i4 
+  IL_0080  conv.r8 
+  IL_0081  callvirt ItemInfo::set_owned
+  IL_0086  ldloc.1 
+  IL_0087  ldfld Constellation_Node::constellation
+  IL_008C  ldfld Constellation_Controller::constellationInfo
+  IL_0091  ldfld ItemInfo::levels
+  IL_0096  ldc.i4.2 
+  IL_0097  ldc.i4.1 
+  IL_0098  stelem.i4 
+  IL_0099  ldloc.1 
+  IL_009A  callvirt UnityEngine.Behaviour::get_enabled
+  IL_009F  brfalse.s IL_00E6
+  IL_00A1  ldloc.1 
+  IL_00A2  callvirt UnityEngine.Component::get_gameObject
+  IL_00A7  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_00AC  brfalse.s IL_00E6
+  IL_00AE  ldloc.1 
+  IL_00AF  ldloc.1 
+  IL_00B0  ldfld Constellation_Node::constellation
+  IL_00B5  ldfld Constellation_Controller::constellationInfo
+  IL_00BA  callvirt Constellation_Node::ShowConstellationIcon
+  IL_00BF  ldloc.1 
+  IL_00C0  ldloc.1 
+  IL_00C1  callvirt Constellation_Node::StarUnlockCR
+  IL_00C6  callvirt UnityEngine.MonoBehaviour::StartCoroutine
+  IL_00CB  pop 
+  IL_00CC  ret 
+  IL_00CD  ldloc.0 
+  IL_00CE  ldc.i4.1 
+  IL_00CF  add 
+  IL_00D0  stloc.0 
+  IL_00D1  ldloc.0 
+  IL_00D2  ldsfld LteBeyond::instance
+  IL_00D7  ldfld LteBeyond::constellationObjs
+  IL_00DC  callvirt TypeSpec<15126d011245>::get_Count
+  IL_00E1  blt IL_0007
+  IL_00E6  ret 
+
+// BeyondDebugController::UnlockAllConstellations  0x600055f  void (this)
+//   maxstack=3 locals=0x110000ed codesize=193
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br IL_00AB
+  IL_0007  ldsfld LteBeyond::instance
+  IL_000C  ldfld LteBeyond::constellationObjs
+  IL_0011  ldloc.0 
+  IL_0012  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0017  callvirt UnityEngine.GameObject::GetComponent
+  IL_001C  stloc.1 
+  IL_001D  ldloc.1 
+  IL_001E  ldfld Node::itemInfo
+  IL_0023  callvirt ItemInfo::HasBeyondRankRequirement
+  IL_0028  brfalse.s IL_00A7
+  IL_002A  ldloc.1 
+  IL_002B  ldfld Node::itemInfo
+  IL_0030  ldloc.1 
+  IL_0031  ldfld Node::itemInfo
+  IL_0036  ldfld ItemInfo::levels
+  IL_003B  ldc.i4.1 
+  IL_003C  ldelem.i4 
+  IL_003D  conv.r8 
+  IL_003E  callvirt ItemInfo::set_owned
+  IL_0043  ldloc.1 
+  IL_0044  ldfld Constellation_Node::constellation
+  IL_0049  ldfld Constellation_Controller::constellationInfo
+  IL_004E  ldloc.1 
+  IL_004F  ldfld Node::itemInfo
+  IL_0054  ldfld ItemInfo::levels
+  IL_0059  ldc.i4.1 
+  IL_005A  ldelem.i4 
+  IL_005B  conv.r8 
+  IL_005C  callvirt ItemInfo::set_owned
+  IL_0061  ldloc.1 
+  IL_0062  ldfld Constellation_Node::constellation
+  IL_0067  ldfld Constellation_Controller::constellationInfo
+  IL_006C  ldfld ItemInfo::levels
+  IL_0071  ldc.i4.2 
+  IL_0072  ldc.i4.1 
+  IL_0073  stelem.i4 
+  IL_0074  ldloc.1 
+  IL_0075  callvirt UnityEngine.Behaviour::get_enabled
+  IL_007A  brfalse.s IL_00A7
+  IL_007C  ldloc.1 
+  IL_007D  callvirt UnityEngine.Component::get_gameObject
+  IL_0082  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0087  brfalse.s IL_00A7
+  IL_0089  ldloc.1 
+  IL_008A  ldloc.1 
+  IL_008B  ldfld Constellation_Node::constellation
+  IL_0090  ldfld Constellation_Controller::constellationInfo
+  IL_0095  callvirt Constellation_Node::ShowConstellationIcon
+  IL_009A  ldloc.1 
+  IL_009B  ldloc.1 
+  IL_009C  callvirt Constellation_Node::StarUnlockCR
+  IL_00A1  callvirt UnityEngine.MonoBehaviour::StartCoroutine
+  IL_00A6  pop 
+  IL_00A7  ldloc.0 
+  IL_00A8  ldc.i4.1 
+  IL_00A9  add 
+  IL_00AA  stloc.0 
+  IL_00AB  ldloc.0 
+  IL_00AC  ldsfld LteBeyond::instance
+  IL_00B1  ldfld LteBeyond::constellationObjs
+  IL_00B6  callvirt TypeSpec<15126d011245>::get_Count
+  IL_00BB  blt IL_0007
+  IL_00C0  ret 
+
+// BeyondDebugController::OnUnlock_Common  0x6000560  void (this, bool)
+//   maxstack=3 locals=0x110000ee codesize=104
+  IL_0000  ldarg.0 
+  IL_0001  call BeyondDebugController::ReadInputWhichRank
+  IL_0006  stloc.0 
+  IL_0007  ldloc.0 
+  IL_0008  ldc.i4.m1 
+  IL_0009  bne.un.s IL_0016
+  IL_000B  ldstr "invalid input rank!"
+  IL_0010  call UnityEngine.Debug::LogError
+  IL_0015  ret 
+  IL_0016  ldloc.0 
+  IL_0017  ldc.i4.1 
+  IL_0018  bge.s IL_0031
+  IL_001A  ldstr "rank must be > 0: "
+  IL_001F  ldloca.s 0
+  IL_0021  call System.Int32::ToString
+  IL_0026  call System.String::Concat
+  IL_002B  call UnityEngine.Debug::LogError
+  IL_0030  ret 
+  IL_0031  ldc.i4.0 
+  IL_0032  stloc.1 
+  IL_0033  ldloc.0 
+  IL_0034  call ItemInfo::GetCurrentRank
+  IL_0039  bge.s IL_0055
+  IL_003B  ldarg.1 
+  IL_003C  brtrue.s IL_0049
+  IL_003E  ldstr "can't downgrade!"
+  IL_0043  call UnityEngine.Debug::LogError
+  IL_0048  ret 
+  IL_0049  ldstr "downgrading rank!"
+  IL_004E  call UnityEngine.Debug::LogError
+  IL_0053  ldc.i4.1 
+  IL_0054  stloc.1 
+  IL_0055  ldarg.0 
+  IL_0056  ldloc.0 
+  IL_0057  ldloc.1 
+  IL_0058  call BeyondDebugController::Untested_UnlockAllRank
+  IL_005D  ldstr "you might need to reenter the scene to update some ui"
+  IL_0062  call UnityEngine.Debug::LogError
+  IL_0067  ret 
+
+// BeyondDebugController::Untested_UnlockAllRank  0x6000561  void (this, int, bool)
+//   maxstack=4 locals=0x110000ef codesize=595
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldc.i4 5000
+  IL_0007  stloc.1 
+  IL_0008  ldloc.1 
+  IL_0009  dup 
+  IL_000A  ldc.i4.1 
+  IL_000B  sub 
+  IL_000C  stloc.1 
+  IL_000D  ldc.i4.0 
+  IL_000E  bge.s IL_001B
+  IL_0010  ldstr "paranoia exceeded!"
+  IL_0015  call UnityEngine.Debug::LogError
+  IL_001A  ret 
+  IL_001B  ldc.i4.0 
+  IL_001C  stloc.2 
+  IL_001D  ldstr "stat_beyond_rank"
+  IL_0022  call ItemInfo::FindItemOrNull
+  IL_0027  stloc.3 
+  IL_0028  ldloc.3 
+  IL_0029  brfalse.s IL_0037
+  IL_002B  ldloc.3 
+  IL_002C  ldarg.1 
+  IL_002D  conv.r8 
+  IL_002E  callvirt ItemInfo::set_owned
+  IL_0033  ldc.i4.1 
+  IL_0034  stloc.2 
+  IL_0035  br.s IL_0041
+  IL_0037  ldstr "Failed to get beyondRank info!"
+  IL_003C  call UnityEngine.Debug::LogError
+  IL_0041  ldloc.2 
+  IL_0042  brtrue.s IL_005A
+  IL_0044  ldstr "failed to set rank to: "
+  IL_0049  ldarga.s 1
+  IL_004B  call System.Int32::ToString
+  IL_0050  call System.String::Concat
+  IL_0055  call UnityEngine.Debug::LogError
+  IL_005A  call ItemInfo::get_items
+  IL_005F  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_0064  stloc.s 4
+  IL_0066  br IL_0230
+  IL_006B  ldloca.s 4
+  IL_006D  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0072  stloc.s 5
+  IL_0074  ldloca.s 5
+  IL_0076  call TypeSpec<15118199020e129c84>::get_Key
+  IL_007B  ldstr "item_error"
+  IL_0080  call System.String::op_Inequality
+  IL_0085  brfalse IL_0230
+  IL_008A  ldloca.s 5
+  IL_008C  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0091  call ItemInfo::FindItem
+  IL_0096  stloc.s 6
+  IL_0098  ldloc.s 6
+  IL_009A  callvirt ItemInfo::GetRequiredRank
+  IL_009F  stloc.s 7
+  IL_00A1  ldc.i4.0 
+  IL_00A2  stloc.s 8
+  IL_00A4  ldarg.2 
+  IL_00A5  brtrue.s IL_00F1
+  IL_00A7  ldloc.s 7
+  IL_00A9  ldarg.1 
+  IL_00AA  cgt 
+  IL_00AC  ldc.i4.0 
+  IL_00AD  ceq 
+  IL_00AF  stloc.s 8
+  IL_00B1  ldloc.s 8
+  IL_00B3  brtrue.s IL_00F1
+  IL_00B5  ldloc.s 6
+  IL_00B7  ldfld ItemInfo::required
+  IL_00BC  ldlen 
+  IL_00BD  conv.i4 
+  IL_00BE  ldc.i4.1 
+  IL_00BF  bge.s IL_00C6
+  IL_00C1  ldc.i4.1 
+  IL_00C2  stloc.s 8
+  IL_00C4  br.s IL_00F1
+  IL_00C6  ldloc.s 6
+  IL_00C8  ldfld ItemInfo::required
+  IL_00CD  stloc.s 10
+  IL_00CF  ldc.i4.0 
+  IL_00D0  stloc.s 11
+  IL_00D2  br.s IL_00E9
+  IL_00D4  ldloc.s 10
+  IL_00D6  ldloc.s 11
+  IL_00D8  ldelem.ref 
+  IL_00D9  callvirt Req::IsMet
+  IL_00DE  brfalse.s IL_00E3
+  IL_00E0  ldc.i4.1 
+  IL_00E1  stloc.s 8
+  IL_00E3  ldloc.s 11
+  IL_00E5  ldc.i4.1 
+  IL_00E6  add 
+  IL_00E7  stloc.s 11
+  IL_00E9  ldloc.s 11
+  IL_00EB  ldloc.s 10
+  IL_00ED  ldlen 
+  IL_00EE  conv.i4 
+  IL_00EF  blt.s IL_00D4
+  IL_00F1  ldc.i4.0 
+  IL_00F2  stloc.s 9
+  IL_00F4  ldarg.2 
+  IL_00F5  brfalse.s IL_013A
+  IL_00F7  ldloc.s 8
+  IL_00F9  ldc.i4.0 
+  IL_00FA  ceq 
+  IL_00FC  ldarg.2 
+  IL_00FD  and 
+  IL_00FE  brfalse.s IL_013A
+  IL_0100  ldloc.s 7
+  IL_0102  ldc.i4.m1 
+  IL_0103  beq.s IL_010F
+  IL_0105  ldloc.s 7
+  IL_0107  ldarg.1 
+  IL_0108  ble.s IL_010F
+  IL_010A  ldc.i4.1 
+  IL_010B  stloc.s 9
+  IL_010D  br.s IL_013A
+  IL_010F  ldloc.s 6
+  IL_0111  ldfld ItemInfo::required
+  IL_0116  stloc.s 10
+  IL_0118  ldc.i4.0 
+  IL_0119  stloc.s 11
+  IL_011B  br.s IL_0132
+  IL_011D  ldloc.s 10
+  IL_011F  ldloc.s 11
+  IL_0121  ldelem.ref 
+  IL_0122  callvirt Req::IsMet
+  IL_0127  brtrue.s IL_012C
+  IL_0129  ldc.i4.1 
+  IL_012A  stloc.s 9
+  IL_012C  ldloc.s 11
+  IL_012E  ldc.i4.1 
+  IL_012F  add 
+  IL_0130  stloc.s 11
+  IL_0132  ldloc.s 11
+  IL_0134  ldloc.s 10
+  IL_0136  ldlen 
+  IL_0137  conv.i4 
+  IL_0138  blt.s IL_011D
+  IL_013A  ldloc.s 9
+  IL_013C  ldarg.2 
+  IL_013D  and 
+  IL_013E  stloc.s 9
+  IL_0140  ldloc.s 8
+  IL_0142  ldloc.s 9
+  IL_0144  or 
+  IL_0145  brfalse IL_0230
+  IL_014A  ldloc.s 8
+  IL_014C  ldloc.s 9
+  IL_014E  and 
+  IL_014F  brfalse.s IL_016A
+  IL_0151  ldstr "should unlock AND should lock! item="
+  IL_0156  ldloc.s 6
+  IL_0158  callvirt ItemInfo::GetId
+  IL_015D  call System.String::Concat
+  IL_0162  call UnityEngine.Debug::LogError
+  IL_0167  ldc.i4.0 
+  IL_0168  stloc.s 9
+  IL_016A  ldloc.s 6
+  IL_016C  ldfld ItemInfo::nodeType
+  IL_0171  ldc.i4.2 
+  IL_0172  bne.un IL_0203
+  IL_0177  ldloc.s 9
+  IL_0179  brfalse.s IL_01C7
+  IL_017B  ldloc.s 6
+  IL_017D  callvirt ItemInfo::get_owned
+  IL_0182  ldc.r8 0.0
+  IL_018B  bgt.s IL_01A3
+  IL_018D  ldloc.s 6
+  IL_018F  ldfld ItemInfo::maxLevelReached
+  IL_0194  ldc.i4.0 
+  IL_0195  bgt.s IL_01A3
+  IL_0197  ldloc.s 6
+  IL_0199  ldfld ItemInfo::didShowCutscene
+  IL_019E  brfalse IL_0230
+  IL_01A3  ldloc.s 6
+  IL_01A5  ldc.r8 0.0
+  IL_01AE  callvirt ItemInfo::set_owned
+  IL_01B3  ldloc.s 6
+  IL_01B5  ldc.i4.0 
+  IL_01B6  stfld ItemInfo::maxLevelReached
+  IL_01BB  ldloc.s 6
+  IL_01BD  ldc.i4.0 
+  IL_01BE  stfld ItemInfo::didShowCutscene
+  IL_01C3  ldc.i4.1 
+  IL_01C4  stloc.0 
+  IL_01C5  br.s IL_0230
+  IL_01C7  ldloc.s 6
+  IL_01C9  callvirt ItemInfo::get_owned
+  IL_01CE  ldc.r8 1.0
+  IL_01D7  bge.un.s IL_0230
+  IL_01D9  ldstr "unlocking: "
+  IL_01DE  ldloc.s 6
+  IL_01E0  callvirt ItemInfo::GetId
+  IL_01E5  call System.String::Concat
+  IL_01EA  call UnityEngine.Debug::Log
+  IL_01EF  ldloc.s 6
+  IL_01F1  ldc.r8 1.0
+  IL_01FA  callvirt ItemInfo::set_owned
+  IL_01FF  ldc.i4.1 
+  IL_0200  stloc.0 
+  IL_0201  br.s IL_0230
+  IL_0203  ldstr "unhandled nodetype: "
+  IL_0208  ldloc.s 6
+  IL_020A  ldflda ItemInfo::nodeType
+  IL_020F  constrained. NodeType
+  IL_0215  callvirt System.Object::ToString
+  IL_021A  ldstr ", id="
+  IL_021F  ldloc.s 6
+  IL_0221  callvirt ItemInfo::GetId
+  IL_0226  call System.String::Concat
+  IL_022B  call UnityEngine.Debug::LogError
+  IL_0230  ldloca.s 4
+  IL_0232  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_0237  brtrue IL_006B
+  IL_023C  leave.s IL_024C
+  IL_023E  ldloca.s 4
+  IL_0240  constrained. TypeSpec<15118195020e129c84>
+  IL_0246  callvirt System.IDisposable::Dispose
+  IL_024B  endfinally 
+  IL_024C  ldloc.0 
+  IL_024D  brtrue IL_0008
+  IL_0252  ret 
+
+// BeyondDebugController::.ctor  0x6000562  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 
+
+// DebugController::TryDisableGO  0x6001bdb  void (class 0x00000055)
+//   maxstack=8 locals=0x00000000 codesize=32
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  call UnityEngine.Object::op_Inequality
+  IL_0007  brfalse.s IL_0015
+  IL_0009  ldarg.0 
+  IL_000A  callvirt UnityEngine.Component::get_gameObject
+  IL_000F  call DebugController::TryDisableGO
+  IL_0014  ret 
+  IL_0015  ldstr "failed to disable go(component)!"
+  IL_001A  call UnityEngine.Debug::LogError
+  IL_001F  ret 
+
+// DebugController::TryDisableGO  0x6001bdc  void (class 0x00000045)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldarg.0 
+  IL_0001  ldnull 
+  IL_0002  call UnityEngine.Object::op_Inequality
+  IL_0007  brfalse.s IL_0011
+  IL_0009  ldarg.0 
+  IL_000A  ldc.i4.0 
+  IL_000B  callvirt UnityEngine.GameObject::SetActive
+  IL_0010  ret 
+  IL_0011  ldstr "failed to disable go!"
+  IL_0016  call UnityEngine.Debug::LogError
+  IL_001B  ret 
+
+// DebugController::Clean  0x6001bdd  void ()
+//   maxstack=8 locals=0x00000000 codesize=17
+  IL_0000  ldnull 
+  IL_0001  stsfld DebugController::debugObjects
+  IL_0006  newobj TypeSpec<15126d011245>::.ctor
+  IL_000B  stsfld DebugController::debugObjects
+  IL_0010  ret 
+
+// DebugController::TryDisableAll  0x6001bde  void (this)
+//   maxstack=8 locals=0x00000000 codesize=23
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::view
+  IL_0006  call DebugController::TryDisableGO
+  IL_000B  ldarg.0 
+  IL_000C  ldfld DebugController::btnShowHide
+  IL_0011  call DebugController::TryDisableGO
+  IL_0016  ret 
+
+// DebugController::Awake  0x6001bdf  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::TryDisableAll
+  IL_0006  ret 
+
+// DebugController::Start  0x6001be0  void (this)
+//   maxstack=3 locals=0x1100004b codesize=243
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::TryDisableAll
+  IL_0006  call DebugController::CheckDebugMode
+  IL_000B  brfalse.s IL_0036
+  IL_000D  ldstr "Debug Menu is Allowed."
+  IL_0012  call UnityEngine.Debug::LogError
+  IL_0017  ldarg.0 
+  IL_0018  ldfld DebugController::btnShowHide
+  IL_001D  ldnull 
+  IL_001E  call UnityEngine.Object::op_Inequality
+  IL_0023  brfalse.s IL_0036
+  IL_0025  ldarg.0 
+  IL_0026  ldfld DebugController::btnShowHide
+  IL_002B  callvirt UnityEngine.Component::get_gameObject
+  IL_0030  ldc.i4.1 
+  IL_0031  callvirt UnityEngine.GameObject::SetActive
+  IL_0036  ldarg.0 
+  IL_0037  call DebugController::UpdateView
+  IL_003C  ldstr "stat_cheater_lvl"
+  IL_0041  call ItemInfo::FindItem
+  IL_0046  stloc.0 
+  IL_0047  ldloc.0 
+  IL_0048  brfalse.s IL_007A
+  IL_004A  ldarg.0 
+  IL_004B  ldfld DebugController::txtCheatLevel
+  IL_0050  call UnityEngine.Object::op_Implicit
+  IL_0055  brfalse.s IL_007A
+  IL_0057  ldarg.0 
+  IL_0058  ldfld DebugController::txtCheatLevel
+  IL_005D  ldstr "Reset CHEAT LVL "
+  IL_0062  ldloc.0 
+  IL_0063  callvirt ItemInfo::get_owned
+  IL_0068  stloc.1 
+  IL_0069  ldloca.s 1
+  IL_006B  call System.Double::ToString
+  IL_0070  call System.String::Concat
+  IL_0075  callvirt UnityEngine.UI.Text::set_text
+  IL_007A  ldarg.0 
+  IL_007B  call DebugController::UpdateSkipCutscenesText
+  IL_0080  ldarg.0 
+  IL_0081  call DebugController::UpdateAlwaysShowEPSText
+  IL_0086  ldarg.0 
+  IL_0087  call DebugController::UpdateSkipBeyondMissionsText
+  IL_008C  ldarg.0 
+  IL_008D  call DebugController::UpdateFirebaseTestingText
+  IL_0092  ldarg.0 
+  IL_0093  call DebugController::UpdateTrailerBuddyText
+  IL_0098  ldsfld TuningUI::useLegacyNanobots
+  IL_009D  brfalse.s IL_00C9
+  IL_009F  ldsfld Legacy_AssistantController::aiMode
+  IL_00A4  ldc.i4.1 
+  IL_00A5  bne.un.s IL_00B8
+  IL_00A7  ldarg.0 
+  IL_00A8  ldfld DebugController::txtAutoPilot
+  IL_00AD  ldstr "Virtual Player ON"
+  IL_00B2  callvirt UnityEngine.UI.Text::set_text
+  IL_00B7  ret 
+  IL_00B8  ldarg.0 
+  IL_00B9  ldfld DebugController::txtAutoPilot
+  IL_00BE  ldstr "Virtual Player OFF"
+  IL_00C3  callvirt UnityEngine.UI.Text::set_text
+  IL_00C8  ret 
+  IL_00C9  ldsfld AssistantController::aiMode
+  IL_00CE  ldc.i4.1 
+  IL_00CF  bne.un.s IL_00E2
+  IL_00D1  ldarg.0 
+  IL_00D2  ldfld DebugController::txtAutoPilot
+  IL_00D7  ldstr "Virtual Player ON"
+  IL_00DC  callvirt UnityEngine.UI.Text::set_text
+  IL_00E1  ret 
+  IL_00E2  ldarg.0 
+  IL_00E3  ldfld DebugController::txtAutoPilot
+  IL_00E8  ldstr "Virtual Player OFF"
+  IL_00ED  callvirt UnityEngine.UI.Text::set_text
+  IL_00F2  ret 
+
+// DebugController::ToggleSkipCutscenes  0x6001be1  void (this)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldsfld Constants::SkipCutscenes
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld Constants::SkipCutscenes
+  IL_000D  ldarg.0 
+  IL_000E  call DebugController::UpdateSkipCutscenesText
+  IL_0013  ret 
+
+// DebugController::UpdateSkipCutscenesText  0x6001be2  void (this)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::txtSkipCutscenes
+  IL_0006  ldsfld Constants::SkipCutscenes
+  IL_000B  brtrue.s IL_0014
+  IL_000D  ldstr "Skip Cutscenes OFF"
+  IL_0012  br.s IL_0019
+  IL_0014  ldstr "Skip Cutscenes ON"
+  IL_0019  callvirt UnityEngine.UI.Text::set_text
+  IL_001E  ret 
+
+// DebugController::ToggleAlwaysShowEPS  0x6001be3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldsfld Constants::AlwaysShowEarningsPerSec
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld Constants::AlwaysShowEarningsPerSec
+  IL_000D  ldarg.0 
+  IL_000E  call DebugController::UpdateAlwaysShowEPSText
+  IL_0013  ret 
+
+// DebugController::UpdateAlwaysShowEPSText  0x6001be4  void (this)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::txtAlwaysShowEPS
+  IL_0006  ldsfld Constants::AlwaysShowEarningsPerSec
+  IL_000B  brtrue.s IL_0014
+  IL_000D  ldstr "Always Show Earnings/Sec OFF"
+  IL_0012  br.s IL_0019
+  IL_0014  ldstr "Always Show Earnings/Sec ON"
+  IL_0019  callvirt UnityEngine.UI.Text::set_text
+  IL_001E  ret 
+
+// DebugController::ToggleSkipBeyondMissions  0x6001be5  void (this)
+//   maxstack=8 locals=0x00000000 codesize=20
+  IL_0000  ldsfld Constants::SkipMissions
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld Constants::SkipMissions
+  IL_000D  ldarg.0 
+  IL_000E  call DebugController::UpdateSkipBeyondMissionsText
+  IL_0013  ret 
+
+// DebugController::BeyondNextMission  0x6001be6  void (this)
+//   maxstack=2 locals=0x1100035a codesize=114
+  IL_0000  ldnull 
+  IL_0001  stloc.0 
+  IL_0002  ldsfld LteBeyond::instance
+  IL_0007  ldfld LteBeyond::missionController
+  IL_000C  ldfld MissionController::missionGroups
+  IL_0011  callvirt TypeSpec<15126d01129f3c>::GetEnumerator
+  IL_0016  stloc.1 
+  IL_0017  br.s IL_002D
+  IL_0019  ldloca.s 1
+  IL_001B  call TypeSpec<1511810101129f3c>::get_Current
+  IL_0020  stloc.2 
+  IL_0021  ldloc.2 
+  IL_0022  callvirt MissionGroup::IsComplete
+  IL_0027  brtrue.s IL_002D
+  IL_0029  ldloc.2 
+  IL_002A  stloc.0 
+  IL_002B  leave.s IL_0046
+  IL_002D  ldloca.s 1
+  IL_002F  call TypeSpec<1511810101129f3c>::MoveNext
+  IL_0034  brtrue.s IL_0019
+  IL_0036  leave.s IL_0046
+  IL_0038  ldloca.s 1
+  IL_003A  constrained. TypeSpec<1511810101129f3c>
+  IL_0040  callvirt System.IDisposable::Dispose
+  IL_0045  endfinally 
+  IL_0046  ldloc.0 
+  IL_0047  brfalse.s IL_0071
+  IL_0049  ldc.i4.0 
+  IL_004A  stloc.3 
+  IL_004B  br.s IL_0063
+  IL_004D  ldloc.0 
+  IL_004E  ldfld MissionGroup::missions
+  IL_0053  ldloc.3 
+  IL_0054  callvirt TypeSpec<15126d01129f30>::get_Item
+  IL_0059  ldc.i4.1 
+  IL_005A  stfld Mission::complete
+  IL_005F  ldloc.3 
+  IL_0060  ldc.i4.1 
+  IL_0061  add 
+  IL_0062  stloc.3 
+  IL_0063  ldloc.3 
+  IL_0064  ldloc.0 
+  IL_0065  ldfld MissionGroup::missions
+  IL_006A  callvirt TypeSpec<15126d01129f30>::get_Count
+  IL_006F  blt.s IL_004D
+  IL_0071  ret 
+
+// DebugController::BeyondNextRank  0x6001be7  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::BeyondUnlockAll  0x6001be8  void (this)
+//   maxstack=3 locals=0x1100035b codesize=248
+  IL_0000  call ItemInfo::get_items
+  IL_0005  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_000A  stloc.0 
+  IL_000B  br IL_00DB
+  IL_0010  ldloca.s 0
+  IL_0012  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0017  stloc.1 
+  IL_0018  ldloca.s 1
+  IL_001A  call TypeSpec<15118199020e129c84>::get_Key
+  IL_001F  ldstr "item_error"
+  IL_0024  call System.String::op_Inequality
+  IL_0029  brfalse IL_00DB
+  IL_002E  ldloca.s 1
+  IL_0030  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0035  call ItemInfo::FindItem
+  IL_003A  stloc.2 
+  IL_003B  ldloc.2 
+  IL_003C  ldfld ItemInfo::nodeType
+  IL_0041  stloc.3 
+  IL_0042  ldloc.3 
+  IL_0043  ldc.i4.1 
+  IL_0044  sub 
+  IL_0045  switch [IL_008F, IL_005C, IL_006D, IL_007E]
+  IL_005A  br.s IL_00DB
+  IL_005C  ldloc.2 
+  IL_005D  ldc.r8 1.0
+  IL_0066  callvirt ItemInfo::set_owned
+  IL_006B  br.s IL_00DB
+  IL_006D  ldloc.2 
+  IL_006E  ldc.r8 250.0
+  IL_0077  callvirt ItemInfo::set_owned
+  IL_007C  br.s IL_00DB
+  IL_007E  ldloc.2 
+  IL_007F  ldc.r8 10.0
+  IL_0088  callvirt ItemInfo::set_owned
+  IL_008D  br.s IL_00DB
+  IL_008F  ldloc.2 
+  IL_0090  ldfld ItemInfo::tags
+  IL_0095  callvirt TypeSpec<15126d01119c2c>::get_Count
+  IL_009A  ldc.i4.0 
+  IL_009B  ble.s IL_00DB
+  IL_009D  ldloc.2 
+  IL_009E  ldfld ItemInfo::tags
+  IL_00A3  ldc.i4.s 0x13 (19)
+  IL_00A5  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00AA  brfalse.s IL_00BD
+  IL_00AC  ldloc.2 
+  IL_00AD  ldc.r8 9.0
+  IL_00B6  callvirt ItemInfo::set_owned
+  IL_00BB  br.s IL_00DB
+  IL_00BD  ldloc.2 
+  IL_00BE  ldfld ItemInfo::tags
+  IL_00C3  ldc.i4.s 0x1d (29)
+  IL_00C5  callvirt TypeSpec<15126d01119c2c>::Contains
+  IL_00CA  brfalse.s IL_00DB
+  IL_00CC  ldloc.2 
+  IL_00CD  ldloc.2 
+  IL_00CE  ldfld ItemInfo::levels
+  IL_00D3  ldc.i4.1 
+  IL_00D4  ldelem.i4 
+  IL_00D5  conv.r8 
+  IL_00D6  callvirt ItemInfo::set_owned
+  IL_00DB  ldloca.s 0
+  IL_00DD  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_00E2  brtrue IL_0010
+  IL_00E7  leave.s IL_00F7
+  IL_00E9  ldloca.s 0
+  IL_00EB  constrained. TypeSpec<15118195020e129c84>
+  IL_00F1  callvirt System.IDisposable::Dispose
+  IL_00F6  endfinally 
+  IL_00F7  ret 
+
+// DebugController::UpdateSkipBeyondMissionsText  0x6001be9  void (this)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::txtSkipBeyondMissions
+  IL_0006  ldsfld Constants::SkipMissions
+  IL_000B  brtrue.s IL_0014
+  IL_000D  ldstr "Skip Missions OFF"
+  IL_0012  br.s IL_0019
+  IL_0014  ldstr "Skip Missions ON"
+  IL_0019  callvirt UnityEngine.UI.Text::set_text
+  IL_001E  ret 
+
+// DebugController::ShowTuningUI  0x6001bea  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldc.i4.1 
+  IL_0001  call TuningUI::Spawn
+  IL_0006  ret 
+
+// DebugController::ToggleAltSim  0x6001beb  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call TuningUI::ToggleAltSim
+  IL_0005  ret 
+
+// DebugController::ShowDebugUI  0x6001bec  void (this)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldc.i4.1 
+  IL_0001  ldc.i4.1 
+  IL_0002  call DebuggerCode::ModifyCodeState
+  IL_0007  ret 
+
+// DebugController::TurnOffDebug  0x6001bed  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld Constants::OVERRIDE_DAB_DEBUG_OVERRIDE
+  IL_0006  ldstr "Loader"
+  IL_000B  ldc.i4.0 
+  IL_000C  call UnityEngine.SceneManagement.SceneManager::LoadScene
+  IL_0011  ret 
+
+// DebugController::ToggleDebugObjects  0x6001bee  void (this)
+//   maxstack=8 locals=0x00000000 codesize=19
+  IL_0000  ldsfld DebugController::debugActive
+  IL_0005  brfalse.s IL_000D
+  IL_0007  call DebugController::FindAndHideDebugObjects
+  IL_000C  ret 
+  IL_000D  call DebugController::FindAndShowDebugObjects
+  IL_0012  ret 
+
+// DebugController::UpdateTrailerBuddyText  0x6001bef  void (this)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::txtShowTrailerBuddy
+  IL_0006  ldsfld TrailerBuddy::ShowTrailerBuddy
+  IL_000B  brtrue.s IL_0014
+  IL_000D  ldstr "TrailerBuddy -_-"
+  IL_0012  br.s IL_0019
+  IL_0014  ldstr "TrailerBuddy O_O"
+  IL_0019  callvirt UnityEngine.UI.Text::set_text
+  IL_001E  ret 
+
+// DebugController::ToggleTrailerBuddy  0x6001bf0  void (this)
+//   maxstack=8 locals=0x00000000 codesize=38
+  IL_0000  ldsfld TrailerBuddy::ShowTrailerBuddy
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld TrailerBuddy::ShowTrailerBuddy
+  IL_000D  ldarg.0 
+  IL_000E  call DebugController::UpdateTrailerBuddyText
+  IL_0013  ldsfld TrailerBuddy::ShowTrailerBuddy
+  IL_0018  brfalse.s IL_0020
+  IL_001A  call TrailerBuddy::Spawn
+  IL_001F  ret 
+  IL_0020  call TrailerBuddy::Cleanup
+  IL_0025  ret 
+
+// DebugController::ShowHideView  0x6001bf1  void (this)
+//   maxstack=2 locals=0x11000019 codesize=42
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldarg.0 
+  IL_0003  ldfld DebugController::view
+  IL_0008  callvirt UnityEngine.GameObject::get_activeInHierarchy
+  IL_000D  ldc.i4.0 
+  IL_000E  ceq 
+  IL_0010  stloc.1 
+  IL_0011  ldloc.1 
+  IL_0012  brfalse.s IL_001D
+  IL_0014  call DebugController::CheckDebugMode
+  IL_0019  brfalse.s IL_001D
+  IL_001B  ldloc.1 
+  IL_001C  stloc.0 
+  IL_001D  ldarg.0 
+  IL_001E  ldfld DebugController::view
+  IL_0023  ldloc.0 
+  IL_0024  callvirt UnityEngine.GameObject::SetActive
+  IL_0029  ret 
+
+// DebugController::FindAndShowDebugObjects  0x6001bf2  void ()
+//   maxstack=2 locals=0x1100035c codesize=68
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld DebugController::debugActive
+  IL_0006  ldsfld DebugController::debugObjects
+  IL_000B  callvirt TypeSpec<15126d011245>::GetEnumerator
+  IL_0010  stloc.0 
+  IL_0011  br.s IL_002A
+  IL_0013  ldloca.s 0
+  IL_0015  call TypeSpec<15118101011245>::get_Current
+  IL_001A  stloc.1 
+  IL_001B  ldloc.1 
+  IL_001C  call UnityEngine.Object::op_Implicit
+  IL_0021  brfalse.s IL_002A
+  IL_0023  ldloc.1 
+  IL_0024  ldc.i4.1 
+  IL_0025  callvirt UnityEngine.GameObject::SetActive
+  IL_002A  ldloca.s 0
+  IL_002C  call TypeSpec<15118101011245>::MoveNext
+  IL_0031  brtrue.s IL_0013
+  IL_0033  leave.s IL_0043
+  IL_0035  ldloca.s 0
+  IL_0037  constrained. TypeSpec<15118101011245>
+  IL_003D  callvirt System.IDisposable::Dispose
+  IL_0042  endfinally 
+  IL_0043  ret 
+
+// DebugController::FindAndHideDebugObjects  0x6001bf3  void ()
+//   maxstack=2 locals=0x1100035c codesize=68
+  IL_0000  ldc.i4.0 
+  IL_0001  stsfld DebugController::debugActive
+  IL_0006  ldsfld DebugController::debugObjects
+  IL_000B  callvirt TypeSpec<15126d011245>::GetEnumerator
+  IL_0010  stloc.0 
+  IL_0011  br.s IL_002A
+  IL_0013  ldloca.s 0
+  IL_0015  call TypeSpec<15118101011245>::get_Current
+  IL_001A  stloc.1 
+  IL_001B  ldloc.1 
+  IL_001C  call UnityEngine.Object::op_Implicit
+  IL_0021  brfalse.s IL_002A
+  IL_0023  ldloc.1 
+  IL_0024  ldc.i4.0 
+  IL_0025  callvirt UnityEngine.GameObject::SetActive
+  IL_002A  ldloca.s 0
+  IL_002C  call TypeSpec<15118101011245>::MoveNext
+  IL_0031  brtrue.s IL_0013
+  IL_0033  leave.s IL_0043
+  IL_0035  ldloca.s 0
+  IL_0037  constrained. TypeSpec<15118101011245>
+  IL_003D  callvirt System.IDisposable::Dispose
+  IL_0042  endfinally 
+  IL_0043  ret 
+
+// DebugController::UpdateView  0x6001bf4  void (this)
+//   maxstack=5 locals=0x1100035d codesize=250
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::txtSpeed
+  IL_0006  ldstr "SPEED: "
+  IL_000B  ldsflda Constants::DEBUG_TIME_SCALE
+  IL_0010  constrained. BreakInfinity.BigDouble
+  IL_0016  callvirt System.Object::ToString
+  IL_001B  call System.String::Concat
+  IL_0020  callvirt UnityEngine.UI.Text::set_text
+  IL_0025  ldarg.0 
+  IL_0026  ldfld DebugController::debugCosole
+  IL_002B  ldstr "OS Raw: "
+  IL_0030  call Constants::CheckOperatingSystemRaw
+  IL_0035  ldstr "
+"
+  IL_003A  call System.String::Concat
+  IL_003F  callvirt UnityEngine.UI.Text::set_text
+  IL_0044  ldarg.0 
+  IL_0045  ldfld DebugController::debugCosole
+  IL_004A  dup 
+  IL_004B  callvirt UnityEngine.UI.Text::get_text
+  IL_0050  ldstr "OS:"
+  IL_0055  call Constants::CheckOperatingSystem
+  IL_005A  stloc.1 
+  IL_005B  ldloca.s 1
+  IL_005D  constrained. OPERATING_SYSTEM
+  IL_0063  callvirt System.Object::ToString
+  IL_0068  ldstr "
+"
+  IL_006D  call System.String::Concat
+  IL_0072  callvirt UnityEngine.UI.Text::set_text
+  IL_0077  call DebugController::GetUniqueIdentifier
+  IL_007C  stloc.0 
+  IL_007D  ldarg.0 
+  IL_007E  ldfld DebugController::debugCosole
+  IL_0083  dup 
+  IL_0084  callvirt UnityEngine.UI.Text::get_text
+  IL_0089  ldstr "DeviceID: "
+  IL_008E  ldloc.0 
+  IL_008F  ldfld TypeSpec<1511820d020e0e>::Item1
+  IL_0094  call System.String::Concat
+  IL_0099  callvirt UnityEngine.UI.Text::set_text
+  IL_009E  ldloc.0 
+  IL_009F  ldfld TypeSpec<1511820d020e0e>::Item2
+  IL_00A4  call System.String::IsNullOrEmpty
+  IL_00A9  brtrue.s IL_00CC
+  IL_00AB  ldarg.0 
+  IL_00AC  ldfld DebugController::debugCosole
+  IL_00B1  dup 
+  IL_00B2  callvirt UnityEngine.UI.Text::get_text
+  IL_00B7  ldstr "
+SteamID: "
+  IL_00BC  ldloc.0 
+  IL_00BD  ldfld TypeSpec<1511820d020e0e>::Item2
+  IL_00C2  call System.String::Concat
+  IL_00C7  callvirt UnityEngine.UI.Text::set_text
+  IL_00CC  ldarg.0 
+  IL_00CD  ldfld DebugController::playtestName
+  IL_00D2  ldstr "Playtest Name: <b>"
+  IL_00D7  ldstr "playtest-name"
+  IL_00DC  call UnityEngine.PlayerPrefs::GetString
+  IL_00E1  dup 
+  IL_00E2  brtrue.s IL_00EA
+  IL_00E4  pop 
+  IL_00E5  ldstr "NOT SET"
+  IL_00EA  ldstr "</b>"
+  IL_00EF  call System.String::Concat
+  IL_00F4  callvirt TMPro.TMP_Text::set_text
+  IL_00F9  ret 
+
+// DebugController::OpenReward  0x6001bf5  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::rewardCanvas
+  IL_0006  callvirt UnityEngine.Component::get_gameObject
+  IL_000B  ldc.i4.1 
+  IL_000C  callvirt UnityEngine.GameObject::SetActive
+  IL_0011  ret 
+
+// DebugController::Time1  0x6001bf6  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldc.i4.1 
+  IL_0001  call BreakInfinity.BigDouble::op_Implicit
+  IL_0006  stsfld Constants::DEBUG_TIME_SCALE
+  IL_000B  ldarg.0 
+  IL_000C  call DebugController::UpdateView
+  IL_0011  ret 
+
+// DebugController::Time10  0x6001bf7  void (this)
+//   maxstack=8 locals=0x00000000 codesize=22
+  IL_0000  ldc.i4 3600
+  IL_0005  call BreakInfinity.BigDouble::op_Implicit
+  IL_000A  stsfld Constants::DEBUG_TIME_SCALE
+  IL_000F  ldarg.0 
+  IL_0010  call DebugController::UpdateView
+  IL_0015  ret 
+
+// DebugController::Time1000  0x6001bf8  void (this)
+//   maxstack=8 locals=0x00000000 codesize=19
+  IL_0000  ldc.i4.s 0x3c (60)
+  IL_0002  call BreakInfinity.BigDouble::op_Implicit
+  IL_0007  stsfld Constants::DEBUG_TIME_SCALE
+  IL_000C  ldarg.0 
+  IL_000D  call DebugController::UpdateView
+  IL_0012  ret 
+
+// DebugController::Time1000000  0x6001bf9  void (this)
+//   maxstack=8 locals=0x00000000 codesize=22
+  IL_0000  ldc.i4 600
+  IL_0005  call BreakInfinity.BigDouble::op_Implicit
+  IL_000A  stsfld Constants::DEBUG_TIME_SCALE
+  IL_000F  ldarg.0 
+  IL_0010  call DebugController::UpdateView
+  IL_0015  ret 
+
+// DebugController::Time30  0x6001bfa  void (this)
+//   maxstack=8 locals=0x00000000 codesize=22
+  IL_0000  ldc.i4 86400
+  IL_0005  call BreakInfinity.BigDouble::op_Implicit
+  IL_000A  stsfld Constants::DEBUG_TIME_SCALE
+  IL_000F  ldarg.0 
+  IL_0010  call DebugController::UpdateView
+  IL_0015  ret 
+
+// DebugController::ItsLongerThanYouThink_DadLongerThanYouThink  0x6001bfb  void (this)
+//   maxstack=8 locals=0x00000000 codesize=36
+  IL_0000  ldc.i8 60000000000
+  IL_0009  call BreakInfinity.BigDouble::op_Implicit
+  IL_000E  stsfld Constants::DEBUG_TIME_SCALE
+  IL_0013  ldstr "Ricky confirms the terrible nature of his conscious Jaunt, shrieking: It's longer than you think, Dad! Longer than you think!  Ricky then claws his own eyes out as he is wheeled away from his horrified family by several attendants."
+  IL_0018  call UnityEngine.Debug::Log
+  IL_001D  ldarg.0 
+  IL_001E  call DebugController::UpdateView
+  IL_0023  ret 
+
+// DebugController::GiveAShitTonOfCash  0x6001bfc  void (this)
+//   maxstack=10 locals=0x11000219 codesize=153
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  dup 
+  IL_0006  callvirt Calculator::get_bank
+  IL_000B  stloc.0 
+  IL_000C  ldloca.s 0
+  IL_000E  ldc.r8 1.0
+  IL_0017  ldc.r8 10.0
+  IL_0020  ldc.r8 100.0
+  IL_0029  call System.Math::Pow
+  IL_002E  mul 
+  IL_002F  ldc.r8 1.0
+  IL_0038  ldc.r8 10.0
+  IL_0041  ldc.r8 100.0
+  IL_004A  call System.Math::Pow
+  IL_004F  mul 
+  IL_0050  ldc.r8 100.0
+  IL_0059  ldc.r8 1000000000000.0
+  IL_0062  ldc.r8 1.0
+  IL_006B  ldc.r8 1e+28
+  IL_0074  ldc.r8 0.0
+  IL_007D  ldc.r8 0.0
+  IL_0086  newobj Cry::.ctor
+  IL_008B  stloc.1 
+  IL_008C  ldloca.s 1
+  IL_008E  call Cry::op_Addition
+  IL_0093  callvirt Calculator::set_bank
+  IL_0098  ret 
+
+// DebugController::giveMetaBits  0x6001bfd  void (this)
+//   maxstack=10 locals=0x11000219 codesize=115
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  dup 
+  IL_0006  callvirt Calculator::get_bank
+  IL_000B  stloc.0 
+  IL_000C  ldloca.s 0
+  IL_000E  ldc.r8 0.0
+  IL_0017  ldc.r8 0.0
+  IL_0020  ldc.r8 0.0
+  IL_0029  ldc.r8 1e+100
+  IL_0032  ldc.r8 0.0
+  IL_003B  ldc.r8 0.0
+  IL_0044  ldc.r8 1e+100
+  IL_004D  ldc.r8 0.0
+  IL_0056  newobj Cry::.ctor
+  IL_005B  stloc.1 
+  IL_005C  ldloca.s 1
+  IL_005E  call Cry::op_Addition
+  IL_0063  callvirt Calculator::set_bank
+  IL_0068  ldstr "Money printer goes brrrrr"
+  IL_006D  call UnityEngine.Debug::Log
+  IL_0072  ret 
+
+// DebugController::giveCubes  0x6001bfe  void (this)
+//   maxstack=10 locals=0x11000219 codesize=115
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  dup 
+  IL_0006  callvirt Calculator::get_bank
+  IL_000B  stloc.0 
+  IL_000C  ldloca.s 0
+  IL_000E  ldc.r8 0.0
+  IL_0017  ldc.r8 0.0
+  IL_0020  ldc.r8 1000.0
+  IL_0029  ldc.r8 0.0
+  IL_0032  ldc.r8 0.0
+  IL_003B  ldc.r8 0.0
+  IL_0044  ldc.r8 0.0
+  IL_004D  ldc.r8 0.0
+  IL_0056  newobj Cry::.ctor
+  IL_005B  stloc.1 
+  IL_005C  ldloca.s 1
+  IL_005E  call Cry::op_Addition
+  IL_0063  callvirt Calculator::set_bank
+  IL_0068  ldstr "You are rich in CUBES!"
+  IL_006D  call UnityEngine.Debug::Log
+  IL_0072  ret 
+
+// DebugController::giveDoober  0x6001bff  void (this)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldstr "stat_doober"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldc.r8 500.0
+  IL_0013  callvirt ItemInfo::set_owned
+  IL_0018  ret 
+
+// DebugController::GiveDarkmatterBtn  0x6001c00  void (this)
+//   maxstack=8 locals=0x00000000 codesize=15
+  IL_0000  ldc.r8 1000.0
+  IL_0009  call DebugController::GiveDarkmatter
+  IL_000E  ret 
+
+// DebugController::GiveScienceBtn  0x6001c01  void (this)
+//   maxstack=8 locals=0x00000000 codesize=15
+  IL_0000  ldc.r8 1000.0
+  IL_0009  call DebugController::GiveScience
+  IL_000E  ret 
+
+// DebugController::Give1e30All  0x6001c02  void (this)
+//   maxstack=10 locals=0x11000219 codesize=129
+  IL_0000  ldstr "Giving 1e30 ALL currencies. this will probably break some sims/missions. esp meso."
+  IL_0005  call UnityEngine.Debug::LogError
+  IL_000A  call TypeSpec<15129e18011294a8>::get_instance
+  IL_000F  dup 
+  IL_0010  callvirt Calculator::get_bank
+  IL_0015  stloc.0 
+  IL_0016  ldloca.s 0
+  IL_0018  ldc.r8 1.0
+  IL_0021  ldc.r8 1.0
+  IL_002A  ldc.r8 1.0
+  IL_0033  ldc.r8 1.0
+  IL_003C  ldc.r8 1.0
+  IL_0045  ldc.r8 1.0
+  IL_004E  ldc.r8 1.0
+  IL_0057  ldc.r8 1.0
+  IL_0060  newobj Cry::.ctor
+  IL_0065  ldc.r8 1e+30
+  IL_006E  call Cry::op_Multiply
+  IL_0073  stloc.1 
+  IL_0074  ldloca.s 1
+  IL_0076  call Cry::op_Addition
+  IL_007B  callvirt Calculator::set_bank
+  IL_0080  ret 
+
+// DebugController::GiveDarkmatter  0x6001c03  void (double)
+//   maxstack=10 locals=0x11000219 codesize=133
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_006D
+  IL_000C  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0011  dup 
+  IL_0012  callvirt Calculator::get_bank
+  IL_0017  stloc.0 
+  IL_0018  ldloca.s 0
+  IL_001A  ldc.r8 0.0
+  IL_0023  ldc.r8 0.0
+  IL_002C  ldc.r8 0.0
+  IL_0035  ldc.r8 0.0
+  IL_003E  ldarg.0 
+  IL_003F  ldc.r8 0.0
+  IL_0048  ldc.r8 0.0
+  IL_0051  ldc.r8 0.0
+  IL_005A  newobj Cry::.ctor
+  IL_005F  stloc.1 
+  IL_0060  ldloca.s 1
+  IL_0062  call Cry::op_Addition
+  IL_0067  callvirt Calculator::set_bank
+  IL_006C  ret 
+  IL_006D  ldstr "stat_stored_dark"
+  IL_0072  call ItemInfo::FindItem
+  IL_0077  dup 
+  IL_0078  callvirt ItemInfo::get_owned
+  IL_007D  ldarg.0 
+  IL_007E  add 
+  IL_007F  callvirt ItemInfo::set_owned
+  IL_0084  ret 
+
+// DebugController::GiveScience  0x6001c04  void (double)
+//   maxstack=10 locals=0x11000219 codesize=133
+  IL_0000  ldsfld LteController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_006D
+  IL_000C  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0011  dup 
+  IL_0012  callvirt Calculator::get_bank
+  IL_0017  stloc.0 
+  IL_0018  ldloca.s 0
+  IL_001A  ldc.r8 0.0
+  IL_0023  ldc.r8 0.0
+  IL_002C  ldc.r8 0.0
+  IL_0035  ldc.r8 0.0
+  IL_003E  ldarg.0 
+  IL_003F  ldc.r8 0.0
+  IL_0048  ldc.r8 0.0
+  IL_0051  ldc.r8 0.0
+  IL_005A  newobj Cry::.ctor
+  IL_005F  stloc.1 
+  IL_0060  ldloca.s 1
+  IL_0062  call Cry::op_Addition
+  IL_0067  callvirt Calculator::set_bank
+  IL_006C  ret 
+  IL_006D  ldstr "stat_stored_muta"
+  IL_0072  call ItemInfo::FindItem
+  IL_0077  dup 
+  IL_0078  callvirt ItemInfo::get_owned
+  IL_007D  ldarg.0 
+  IL_007E  add 
+  IL_007F  callvirt ItemInfo::set_owned
+  IL_0084  ret 
+
+// DebugController::SpawnFPSCounter  0x6001c05  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::UnlockAllOLD  0x6001c06  void (this)
+//   maxstack=2 locals=0x11000227 codesize=111
+  IL_0000  call ItemInfo::get_items
+  IL_0005  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_000A  stloc.0 
+  IL_000B  br.s IL_0055
+  IL_000D  ldloca.s 0
+  IL_000F  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0014  stloc.1 
+  IL_0015  ldloca.s 1
+  IL_0017  call TypeSpec<15118199020e129c84>::get_Key
+  IL_001C  ldstr "item_error"
+  IL_0021  call System.String::op_Inequality
+  IL_0026  brfalse.s IL_0055
+  IL_0028  ldloca.s 1
+  IL_002A  call TypeSpec<15118199020e129c84>::get_Key
+  IL_002F  call ItemInfo::FindItem
+  IL_0034  stloc.2 
+  IL_0035  ldloc.2 
+  IL_0036  callvirt ItemInfo::get_owned
+  IL_003B  ldc.r8 0.0
+  IL_0044  bne.un.s IL_0055
+  IL_0046  ldloc.2 
+  IL_0047  ldc.r8 1.0
+  IL_0050  callvirt ItemInfo::set_owned
+  IL_0055  ldloca.s 0
+  IL_0057  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_005C  brtrue.s IL_000D
+  IL_005E  leave.s IL_006E
+  IL_0060  ldloca.s 0
+  IL_0062  constrained. TypeSpec<15118195020e129c84>
+  IL_0068  callvirt System.IDisposable::Dispose
+  IL_006D  endfinally 
+  IL_006E  ret 
+
+// DebugController::UnlockAll  0x6001c07  void (this)
+//   maxstack=2 locals=0x1100035e codesize=92
+  IL_0000  call ItemInfo::get_items
+  IL_0005  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_000A  stloc.0 
+  IL_000B  br.s IL_0042
+  IL_000D  ldloca.s 0
+  IL_000F  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0014  stloc.1 
+  IL_0015  ldloca.s 1
+  IL_0017  call TypeSpec<15118199020e129c84>::get_Key
+  IL_001C  ldstr "item_error"
+  IL_0021  call System.String::op_Inequality
+  IL_0026  brfalse.s IL_0042
+  IL_0028  ldloca.s 1
+  IL_002A  call TypeSpec<15118199020e129c84>::get_Key
+  IL_002F  call ItemInfo::FindItem
+  IL_0034  ldc.r8 1.0
+  IL_003D  callvirt ItemInfo::set_owned
+  IL_0042  ldloca.s 0
+  IL_0044  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_0049  brtrue.s IL_000D
+  IL_004B  leave.s IL_005B
+  IL_004D  ldloca.s 0
+  IL_004F  constrained. TypeSpec<15118195020e129c84>
+  IL_0055  callvirt System.IDisposable::Dispose
+  IL_005A  endfinally 
+  IL_005B  ret 
+
+// DebugController::UnlockAllDinos  0x6001c08  void (this)
+//   maxstack=2 locals=0x1100035b codesize=157
+  IL_0000  call ItemInfo::get_items
+  IL_0005  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_000A  stloc.0 
+  IL_000B  br.s IL_0083
+  IL_000D  ldloca.s 0
+  IL_000F  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0014  stloc.1 
+  IL_0015  ldloca.s 1
+  IL_0017  call TypeSpec<15118199020e129c84>::get_Key
+  IL_001C  ldstr "item_error"
+  IL_0021  call System.String::op_Inequality
+  IL_0026  brfalse.s IL_0083
+  IL_0028  ldloca.s 1
+  IL_002A  call TypeSpec<15118199020e129c84>::get_Key
+  IL_002F  call ItemInfo::FindItem
+  IL_0034  stloc.2 
+  IL_0035  ldloc.2 
+  IL_0036  ldfld ItemInfo::nodeType
+  IL_003B  stloc.3 
+  IL_003C  ldloc.3 
+  IL_003D  ldc.i4.2 
+  IL_003E  sub 
+  IL_003F  switch [IL_0052, IL_0063, IL_0074]
+  IL_0050  br.s IL_0083
+  IL_0052  ldloc.2 
+  IL_0053  ldc.r8 1.0
+  IL_005C  callvirt ItemInfo::set_owned
+  IL_0061  br.s IL_0083
+  IL_0063  ldloc.2 
+  IL_0064  ldc.r8 250.0
+  IL_006D  callvirt ItemInfo::set_owned
+  IL_0072  br.s IL_0083
+  IL_0074  ldloc.2 
+  IL_0075  ldc.r8 10.0
+  IL_007E  callvirt ItemInfo::set_owned
+  IL_0083  ldloca.s 0
+  IL_0085  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_008A  brtrue.s IL_000D
+  IL_008C  leave.s IL_009C
+  IL_008E  ldloca.s 0
+  IL_0090  constrained. TypeSpec<15118195020e129c84>
+  IL_0096  callvirt System.IDisposable::Dispose
+  IL_009B  endfinally 
+  IL_009C  ret 
+
+// DebugController::OnVirtualPlayerPressed  0x6001c09  void (this)
+//   maxstack=2 locals=0x00000000 codesize=94
+  IL_0000  ldsfld TuningUI::useLegacyNanobots
+  IL_0005  brfalse.s IL_0030
+  IL_0007  ldsfld Legacy_AssistantController::aiMode
+  IL_000C  brtrue.s IL_001F
+  IL_000E  ldarg.0 
+  IL_000F  ldfld DebugController::txtAutoPilot
+  IL_0014  ldstr "Virtual Player OFF"
+  IL_0019  callvirt UnityEngine.UI.Text::set_text
+  IL_001E  ret 
+  IL_001F  ldarg.0 
+  IL_0020  ldfld DebugController::txtAutoPilot
+  IL_0025  ldstr "Virtual Player ON"
+  IL_002A  callvirt UnityEngine.UI.Text::set_text
+  IL_002F  ret 
+  IL_0030  call AssistantController::Toggle
+  IL_0035  ldsfld AssistantController::aiMode
+  IL_003A  brtrue.s IL_004D
+  IL_003C  ldarg.0 
+  IL_003D  ldfld DebugController::txtAutoPilot
+  IL_0042  ldstr "Virtual Player OFF"
+  IL_0047  callvirt UnityEngine.UI.Text::set_text
+  IL_004C  ret 
+  IL_004D  ldarg.0 
+  IL_004E  ldfld DebugController::txtAutoPilot
+  IL_0053  ldstr "Virtual Player ON"
+  IL_0058  callvirt UnityEngine.UI.Text::set_text
+  IL_005D  ret 
+
+// DebugController::RestartAITesters  0x6001c0a  void ()
+//   maxstack=3 locals=0x00000000 codesize=96
+  IL_0000  ldstr "a_nano"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldc.r8 1.0
+  IL_0013  callvirt ItemInfo::set_owned
+  IL_0018  ldstr "a_nano_buy"
+  IL_001D  call ItemInfo::FindItem
+  IL_0022  dup 
+  IL_0023  ldc.r8 1.0
+  IL_002C  callvirt ItemInfo::set_owned
+  IL_0031  ldstr "achievement_first_money"
+  IL_0036  call ItemInfo::FindItem
+  IL_003B  pop 
+  IL_003C  ldc.r8 1.0
+  IL_0045  callvirt ItemInfo::set_owned
+  IL_004A  ldc.r4 0.0
+  IL_004F  stsfld BoostTimerManager::timer
+  IL_0054  call TypeSpec<1512859401129470>::get_instance
+  IL_0059  ldc.i4.2 
+  IL_005A  stfld BoostTimerManager::state
+  IL_005F  ret 
+
+// DebugController::LogMissionTimes  0x6001c0b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::LogTutorialState  0x6001c0c  void (this)
+//   maxstack=7 locals=0x1100035f codesize=929
+  IL_0000  ldsfld Tutorial_Manager::instance
+  IL_0005  stloc.0 
+  IL_0006  ldc.i4.7 
+  IL_0007  newarr System.String
+  IL_000C  dup 
+  IL_000D  ldc.i4.0 
+  IL_000E  ldstr "[TutorialState] scene="
+  IL_0013  stelem.ref 
+  IL_0014  dup 
+  IL_0015  ldc.i4.1 
+  IL_0016  call UnityEngine.SceneManagement.SceneManager::GetActiveScene
+  IL_001B  stloc.2 
+  IL_001C  ldloca.s 2
+  IL_001E  call UnityEngine.SceneManagement.Scene::get_name
+  IL_0023  stelem.ref 
+  IL_0024  dup 
+  IL_0025  ldc.i4.2 
+  IL_0026  ldstr " view="
+  IL_002B  stelem.ref 
+  IL_002C  dup 
+  IL_002D  ldc.i4.3 
+  IL_002E  ldsflda GameController::currentViewID
+  IL_0033  constrained. GameViewID
+  IL_0039  callvirt System.Object::ToString
+  IL_003E  stelem.ref 
+  IL_003F  dup 
+  IL_0040  ldc.i4.4 
+  IL_0041  ldstr " prestiged="
+  IL_0046  stelem.ref 
+  IL_0047  dup 
+  IL_0048  ldc.i4.5 
+  IL_0049  call Calculator::HasPrestigedMainSim
+  IL_004E  stloc.3 
+  IL_004F  ldloca.s 3
+  IL_0051  call System.Boolean::ToString
+  IL_0056  stelem.ref 
+  IL_0057  dup 
+  IL_0058  ldc.i4.6 
+  IL_0059  ldloc.0 
+  IL_005A  ldnull 
+  IL_005B  call UnityEngine.Object::op_Inequality
+  IL_0060  brtrue.s IL_0069
+  IL_0062  ldstr " manager=none"
+  IL_0067  br.s IL_00D5
+  IL_0069  ldc.i4.8 
+  IL_006A  newarr System.String
+  IL_006F  dup 
+  IL_0070  ldc.i4.0 
+  IL_0071  ldstr " inTutorial="
+  IL_0076  stelem.ref 
+  IL_0077  dup 
+  IL_0078  ldc.i4.1 
+  IL_0079  ldloc.0 
+  IL_007A  ldflda Tutorial_Manager::inTutorial
+  IL_007F  call System.Boolean::ToString
+  IL_0084  stelem.ref 
+  IL_0085  dup 
+  IL_0086  ldc.i4.2 
+  IL_0087  ldstr " blockNodeInput="
+  IL_008C  stelem.ref 
+  IL_008D  dup 
+  IL_008E  ldc.i4.3 
+  IL_008F  ldloc.0 
+  IL_0090  ldflda Tutorial_Manager::blockNodeInput
+  IL_0095  call System.Boolean::ToString
+  IL_009A  stelem.ref 
+  IL_009B  dup 
+  IL_009C  ldc.i4.4 
+  IL_009D  ldstr " blockWorldTouchInput="
+  IL_00A2  stelem.ref 
+  IL_00A3  dup 
+  IL_00A4  ldc.i4.5 
+  IL_00A5  ldloc.0 
+  IL_00A6  ldflda Tutorial_Manager::blockWorldTouchInput
+  IL_00AB  call System.Boolean::ToString
+  IL_00B0  stelem.ref 
+  IL_00B1  dup 
+  IL_00B2  ldc.i4.6 
+  IL_00B3  ldstr " listCount="
+  IL_00B8  stelem.ref 
+  IL_00B9  dup 
+  IL_00BA  ldc.i4.7 
+  IL_00BB  ldloc.0 
+  IL_00BC  ldfld Tutorial_Manager::tutorialList
+  IL_00C1  callvirt TypeSpec<15126d0112bb80>::get_Count
+  IL_00C6  stloc.s 4
+  IL_00C8  ldloca.s 4
+  IL_00CA  call System.Int32::ToString
+  IL_00CF  stelem.ref 
+  IL_00D0  call System.String::Concat
+  IL_00D5  stelem.ref 
+  IL_00D6  call System.String::Concat
+  IL_00DB  call UnityEngine.Debug::Log
+  IL_00E0  ldc.i4.1 
+  IL_00E1  ldc.i4.0 
+  IL_00E2  call UnityEngine.Object::FindObjectsByType
+  IL_00E7  stloc.s 5
+  IL_00E9  ldc.i4.0 
+  IL_00EA  stloc.s 4
+  IL_00EC  br IL_0254
+  IL_00F1  ldloc.s 5
+  IL_00F3  ldloc.s 4
+  IL_00F5  ldelem.ref 
+  IL_00F6  stloc.s 6
+  IL_00F8  ldloc.s 6
+  IL_00FA  callvirt Tutorial::get_Steps
+  IL_00FF  stloc.s 7
+  IL_0101  ldloc.s 6
+  IL_0103  ldfld Tutorial::currentStep
+  IL_0108  brtrue.s IL_0111
+  IL_010A  ldstr "-"
+  IL_010F  br.s IL_011D
+  IL_0111  ldloc.s 6
+  IL_0113  ldfld Tutorial::currentStep
+  IL_0118  ldfld TutorialStep::stepName
+  IL_011D  stloc.s 8
+  IL_011F  ldc.i4.s 0x16 (22)
+  IL_0121  newarr System.String
+  IL_0126  dup 
+  IL_0127  ldc.i4.0 
+  IL_0128  ldstr "[TutorialState] "
+  IL_012D  stelem.ref 
+  IL_012E  dup 
+  IL_012F  ldc.i4.1 
+  IL_0130  ldloc.s 6
+  IL_0132  callvirt System.Object::GetType
+  IL_0137  callvirt System.Reflection.MemberInfo::get_Name
+  IL_013C  stelem.ref 
+  IL_013D  dup 
+  IL_013E  ldc.i4.2 
+  IL_013F  ldstr " ("
+  IL_0144  stelem.ref 
+  IL_0145  dup 
+  IL_0146  ldc.i4.3 
+  IL_0147  ldloc.s 6
+  IL_0149  callvirt UnityEngine.Component::get_gameObject
+  IL_014E  callvirt UnityEngine.Object::get_name
+  IL_0153  stelem.ref 
+  IL_0154  dup 
+  IL_0155  ldc.i4.4 
+  IL_0156  ldstr ") analytics='"
+  IL_015B  stelem.ref 
+  IL_015C  dup 
+  IL_015D  ldc.i4.5 
+  IL_015E  ldloc.s 6
+  IL_0160  ldfld Tutorial::analytics_name
+  IL_0165  stelem.ref 
+  IL_0166  dup 
+  IL_0167  ldc.i4.6 
+  IL_0168  ldstr "' inList="
+  IL_016D  stelem.ref 
+  IL_016E  dup 
+  IL_016F  ldc.i4.7 
+  IL_0170  ldloc.0 
+  IL_0171  ldnull 
+  IL_0172  call UnityEngine.Object::op_Inequality
+  IL_0177  brfalse.s IL_0188
+  IL_0179  ldloc.0 
+  IL_017A  ldfld Tutorial_Manager::tutorialList
+  IL_017F  ldloc.s 6
+  IL_0181  callvirt TypeSpec<15126d0112bb80>::Contains
+  IL_0186  br.s IL_0189
+  IL_0188  ldc.i4.0 
+  IL_0189  stloc.3 
+  IL_018A  ldloca.s 3
+  IL_018C  call System.Boolean::ToString
+  IL_0191  stelem.ref 
+  IL_0192  dup 
+  IL_0193  ldc.i4.8 
+  IL_0194  ldstr " goActive="
+  IL_0199  stelem.ref 
+  IL_019A  dup 
+  IL_019B  ldc.i4.s 0x09 (9)
+  IL_019D  ldloc.s 6
+  IL_019F  callvirt UnityEngine.Component::get_gameObject
+  IL_01A4  callvirt UnityEngine.GameObject::get_activeInHierarchy
+  IL_01A9  stloc.3 
+  IL_01AA  ldloca.s 3
+  IL_01AC  call System.Boolean::ToString
+  IL_01B1  stelem.ref 
+  IL_01B2  dup 
+  IL_01B3  ldc.i4.s 0x0a (10)
+  IL_01B5  ldstr " init="
+  IL_01BA  stelem.ref 
+  IL_01BB  dup 
+  IL_01BC  ldc.i4.s 0x0b (11)
+  IL_01BE  ldloc.s 6
+  IL_01C0  ldflda Tutorial::isInitialized
+  IL_01C5  call System.Boolean::ToString
+  IL_01CA  stelem.ref 
+  IL_01CB  dup 
+  IL_01CC  ldc.i4.s 0x0c (12)
+  IL_01CE  ldstr " active="
+  IL_01D3  stelem.ref 
+  IL_01D4  dup 
+  IL_01D5  ldc.i4.s 0x0d (13)
+  IL_01D7  ldloc.s 6
+  IL_01D9  ldflda Tutorial::thisTutorialActive
+  IL_01DE  call System.Boolean::ToString
+  IL_01E3  stelem.ref 
+  IL_01E4  dup 
+  IL_01E5  ldc.i4.s 0x0e (14)
+  IL_01E7  ldstr " step="
+  IL_01EC  stelem.ref 
+  IL_01ED  dup 
+  IL_01EE  ldc.i4.s 0x0f (15)
+  IL_01F0  ldloc.s 6
+  IL_01F2  ldflda Tutorial::stepIndex
+  IL_01F7  call System.Int32::ToString
+  IL_01FC  stelem.ref 
+  IL_01FD  dup 
+  IL_01FE  ldc.i4.s 0x10 (16)
+  IL_0200  ldstr "/"
+  IL_0205  stelem.ref 
+  IL_0206  dup 
+  IL_0207  ldc.i4.s 0x11 (17)
+  IL_0209  ldloc.s 7
+  IL_020B  brtrue.s IL_0210
+  IL_020D  ldc.i4.0 
+  IL_020E  br.s IL_0217
+  IL_0210  ldloc.s 7
+  IL_0212  callvirt TypeSpec<15126d0112bb98>::get_Count
+  IL_0217  stloc.s 9
+  IL_0219  ldloca.s 9
+  IL_021B  call System.Int32::ToString
+  IL_0220  stelem.ref 
+  IL_0221  dup 
+  IL_0222  ldc.i4.s 0x12 (18)
+  IL_0224  ldstr " '"
+  IL_0229  stelem.ref 
+  IL_022A  dup 
+  IL_022B  ldc.i4.s 0x13 (19)
+  IL_022D  ldloc.s 8
+  IL_022F  stelem.ref 
+  IL_0230  dup 
+  IL_0231  ldc.i4.s 0x14 (20)
+  IL_0233  ldstr "' "
+  IL_0238  stelem.ref 
+  IL_0239  dup 
+  IL_023A  ldc.i4.s 0x15 (21)
+  IL_023C  ldloc.s 6
+  IL_023E  call DebugController::TutorialStartedFlags
+  IL_0243  stelem.ref 
+  IL_0244  call System.String::Concat
+  IL_0249  call UnityEngine.Debug::Log
+  IL_024E  ldloc.s 4
+  IL_0250  ldc.i4.1 
+  IL_0251  add 
+  IL_0252  stloc.s 4
+  IL_0254  ldloc.s 4
+  IL_0256  ldloc.s 5
+  IL_0258  ldlen 
+  IL_0259  conv.i4 
+  IL_025A  blt IL_00F1
+  IL_025F  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0264  ldnull 
+  IL_0265  call UnityEngine.Object::op_Inequality
+  IL_026A  brfalse IL_02F8
+  IL_026F  ldsfld Beyond_Dispatch_Tutorial::instance
+  IL_0274  stloc.s 10
+  IL_0276  ldc.i4.8 
+  IL_0277  newarr System.String
+  IL_027C  dup 
+  IL_027D  ldc.i4.0 
+  IL_027E  ldstr "[TutorialState] Beyond_Dispatch_Tutorial state="
+  IL_0283  stelem.ref 
+  IL_0284  dup 
+  IL_0285  ldc.i4.1 
+  IL_0286  ldloc.s 10
+  IL_0288  ldflda Beyond_Dispatch_Tutorial::currentState
+  IL_028D  constrained. TutorialState
+  IL_0293  callvirt System.Object::ToString
+  IL_0298  stelem.ref 
+  IL_0299  dup 
+  IL_029A  ldc.i4.2 
+  IL_029B  ldstr " inTutorial="
+  IL_02A0  stelem.ref 
+  IL_02A1  dup 
+  IL_02A2  ldc.i4.3 
+  IL_02A3  ldloc.s 10
+  IL_02A5  ldflda Beyond_Dispatch_Tutorial::inTutorial
+  IL_02AA  call System.Boolean::ToString
+  IL_02AF  stelem.ref 
+  IL_02B0  dup 
+  IL_02B1  ldc.i4.4 
+  IL_02B2  ldstr " pref="
+  IL_02B7  stelem.ref 
+  IL_02B8  dup 
+  IL_02B9  ldc.i4.5 
+  IL_02BA  ldstr "Beyond_Dispatch_Tutorial"
+  IL_02BF  ldc.i4.m1 
+  IL_02C0  call UnityEngine.PlayerPrefs::GetInt
+  IL_02C5  stloc.s 4
+  IL_02C7  ldloca.s 4
+  IL_02C9  call System.Int32::ToString
+  IL_02CE  stelem.ref 
+  IL_02CF  dup 
+  IL_02D0  ldc.i4.6 
+  IL_02D1  ldstr " stat_dispatch_complete.maxLevelReached="
+  IL_02D6  stelem.ref 
+  IL_02D7  dup 
+  IL_02D8  ldc.i4.7 
+  IL_02D9  ldstr "stat_dispatch_complete"
+  IL_02DE  call ItemInfo::FindItem
+  IL_02E3  ldflda ItemInfo::maxLevelReached
+  IL_02E8  call System.Int32::ToString
+  IL_02ED  stelem.ref 
+  IL_02EE  call System.String::Concat
+  IL_02F3  call UnityEngine.Debug::Log
+  IL_02F8  ldstr ""
+  IL_02FD  stloc.1 
+  IL_02FE  ldc.i4.5 
+  IL_02FF  newarr System.String
+  IL_0304  dup 
+  IL_0305  ldc.i4.0 
+  IL_0306  ldstr "ValueTut"
+  IL_030B  stelem.ref 
+  IL_030C  dup 
+  IL_030D  ldc.i4.1 
+  IL_030E  ldstr "LogitTutorialShown"
+  IL_0313  stelem.ref 
+  IL_0314  dup 
+  IL_0315  ldc.i4.2 
+  IL_0316  ldstr "SimScoreTutorial"
+  IL_031B  stelem.ref 
+  IL_031C  dup 
+  IL_031D  ldc.i4.3 
+  IL_031E  ldstr "news_tutorkey"
+  IL_0323  stelem.ref 
+  IL_0324  dup 
+  IL_0325  ldc.i4.4 
+  IL_0326  ldstr "UI_Display"
+  IL_032B  stelem.ref 
+  IL_032C  stloc.s 11
+  IL_032E  ldc.i4.0 
+  IL_032F  stloc.s 4
+  IL_0331  br.s IL_0388
+  IL_0333  ldloc.s 11
+  IL_0335  ldloc.s 4
+  IL_0337  ldelem.ref 
+  IL_0338  stloc.s 12
+  IL_033A  ldc.i4.5 
+  IL_033B  newarr System.String
+  IL_0340  dup 
+  IL_0341  ldc.i4.0 
+  IL_0342  ldloc.1 
+  IL_0343  stelem.ref 
+  IL_0344  dup 
+  IL_0345  ldc.i4.1 
+  IL_0346  ldstr " "
+  IL_034B  stelem.ref 
+  IL_034C  dup 
+  IL_034D  ldc.i4.2 
+  IL_034E  ldloc.s 12
+  IL_0350  stelem.ref 
+  IL_0351  dup 
+  IL_0352  ldc.i4.3 
+  IL_0353  ldstr "="
+  IL_0358  stelem.ref 
+  IL_0359  dup 
+  IL_035A  ldc.i4.4 
+  IL_035B  ldloc.s 12
+  IL_035D  call UnityEngine.PlayerPrefs::HasKey
+  IL_0362  brtrue.s IL_036B
+  IL_0364  ldstr "unset"
+  IL_0369  br.s IL_037B
+  IL_036B  ldloc.s 12
+  IL_036D  call UnityEngine.PlayerPrefs::GetInt
+  IL_0372  stloc.s 9
+  IL_0374  ldloca.s 9
+  IL_0376  call System.Int32::ToString
+  IL_037B  stelem.ref 
+  IL_037C  call System.String::Concat
+  IL_0381  stloc.1 
+  IL_0382  ldloc.s 4
+  IL_0384  ldc.i4.1 
+  IL_0385  add 
+  IL_0386  stloc.s 4
+  IL_0388  ldloc.s 4
+  IL_038A  ldloc.s 11
+  IL_038C  ldlen 
+  IL_038D  conv.i4 
+  IL_038E  blt.s IL_0333
+  IL_0390  ldstr "[TutorialState] PlayerPrefs"
+  IL_0395  ldloc.1 
+  IL_0396  call System.String::Concat
+  IL_039B  call UnityEngine.Debug::Log
+  IL_03A0  ret 
+
+// DebugController::TutorialStartedFlags  0x6001c0d  ()
+//   maxstack=5 locals=0x11000360 codesize=602
+  IL_0000  ldarg.0 
+  IL_0001  isinst Main_Tutorial_Soup
+  IL_0006  brtrue IL_00AA
+  IL_000B  ldarg.0 
+  IL_000C  isinst Main_Tutorial_Amino
+  IL_0011  brtrue IL_00BE
+  IL_0016  ldarg.0 
+  IL_0017  isinst Main_Tutorial_Garden
+  IL_001C  brtrue IL_00D2
+  IL_0021  ldarg.0 
+  IL_0022  isinst Main_Tutorial_Dashboard
+  IL_0027  brtrue IL_00E6
+  IL_002C  ldarg.0 
+  IL_002D  isinst Main_Tutorial_Timeflux
+  IL_0032  brtrue IL_00FA
+  IL_0037  ldarg.0 
+  IL_0038  isinst Main_Tutorial_SimLevel
+  IL_003D  brtrue IL_010E
+  IL_0042  ldarg.0 
+  IL_0043  isinst Main_Tutorial_CurrencyNote
+  IL_0048  brtrue IL_0122
+  IL_004D  ldarg.0 
+  IL_004E  isinst Main_Tutorial_DarwiniumSyn
+  IL_0053  brtrue IL_0136
+  IL_0058  ldarg.0 
+  IL_0059  isinst Main_Tutorial_EventIntro
+  IL_005E  brtrue IL_014A
+  IL_0063  ldarg.0 
+  IL_0064  isinst Event_Tutorial_ReturnToMain
+  IL_0069  brtrue IL_015B
+  IL_006E  ldarg.0 
+  IL_006F  isinst RE_First_Reboot_Tutorial
+  IL_0074  brtrue IL_016C
+  IL_0079  ldarg.0 
+  IL_007A  isinst Second_Reboot_Tutorial
+  IL_007F  brtrue IL_017D
+  IL_0084  ldarg.0 
+  IL_0085  isinst First_Nanobot_Tutorial
+  IL_008A  brtrue IL_018E
+  IL_008F  ldarg.0 
+  IL_0090  isinst Beyond_Start_Tutorial
+  IL_0095  brtrue IL_01A7
+  IL_009A  ldarg.0 
+  IL_009B  isinst Main_Tutorial_Earth
+  IL_00A0  brtrue IL_01B8
+  IL_00A5  br IL_01C9
+  IL_00AA  ldc.i4.1 
+  IL_00AB  newarr System.String
+  IL_00B0  dup 
+  IL_00B1  ldc.i4.0 
+  IL_00B2  ldstr "ftue_first_tut_started"
+  IL_00B7  stelem.ref 
+  IL_00B8  stloc.1 
+  IL_00B9  br IL_01D0
+  IL_00BE  ldc.i4.1 
+  IL_00BF  newarr System.String
+  IL_00C4  dup 
+  IL_00C5  ldc.i4.0 
+  IL_00C6  ldstr "ftue_second_tut_started"
+  IL_00CB  stelem.ref 
+  IL_00CC  stloc.1 
+  IL_00CD  br IL_01D0
+  IL_00D2  ldc.i4.1 
+  IL_00D3  newarr System.String
+  IL_00D8  dup 
+  IL_00D9  ldc.i4.0 
+  IL_00DA  ldstr "ftue_garden_tut_started"
+  IL_00DF  stelem.ref 
+  IL_00E0  stloc.1 
+  IL_00E1  br IL_01D0
+  IL_00E6  ldc.i4.1 
+  IL_00E7  newarr System.String
+  IL_00EC  dup 
+  IL_00ED  ldc.i4.0 
+  IL_00EE  ldstr "ftue_dashboard_tut_started"
+  IL_00F3  stelem.ref 
+  IL_00F4  stloc.1 
+  IL_00F5  br IL_01D0
+  IL_00FA  ldc.i4.1 
+  IL_00FB  newarr System.String
+  IL_0100  dup 
+  IL_0101  ldc.i4.0 
+  IL_0102  ldstr "ftue_timeflux_tut_started"
+  IL_0107  stelem.ref 
+  IL_0108  stloc.1 
+  IL_0109  br IL_01D0
+  IL_010E  ldc.i4.1 
+  IL_010F  newarr System.String
+  IL_0114  dup 
+  IL_0115  ldc.i4.0 
+  IL_0116  ldstr "ftue_simlevel_tut_started"
+  IL_011B  stelem.ref 
+  IL_011C  stloc.1 
+  IL_011D  br IL_01D0
+  IL_0122  ldc.i4.1 
+  IL_0123  newarr System.String
+  IL_0128  dup 
+  IL_0129  ldc.i4.0 
+  IL_012A  ldstr "ftue_currency_note_tut_started"
+  IL_012F  stelem.ref 
+  IL_0130  stloc.1 
+  IL_0131  br IL_01D0
+  IL_0136  ldc.i4.1 
+  IL_0137  newarr System.String
+  IL_013C  dup 
+  IL_013D  ldc.i4.0 
+  IL_013E  ldstr "darwinium_syn_tut_started"
+  IL_0143  stelem.ref 
+  IL_0144  stloc.1 
+  IL_0145  br IL_01D0
+  IL_014A  ldc.i4.1 
+  IL_014B  newarr System.String
+  IL_0150  dup 
+  IL_0151  ldc.i4.0 
+  IL_0152  ldstr "ftue_eventintro_tut_started"
+  IL_0157  stelem.ref 
+  IL_0158  stloc.1 
+  IL_0159  br.s IL_01D0
+  IL_015B  ldc.i4.1 
+  IL_015C  newarr System.String
+  IL_0161  dup 
+  IL_0162  ldc.i4.0 
+  IL_0163  ldstr "ftue_eventreturn_tut_started"
+  IL_0168  stelem.ref 
+  IL_0169  stloc.1 
+  IL_016A  br.s IL_01D0
+  IL_016C  ldc.i4.1 
+  IL_016D  newarr System.String
+  IL_0172  dup 
+  IL_0173  ldc.i4.0 
+  IL_0174  ldstr "re_first_reboot_started"
+  IL_0179  stelem.ref 
+  IL_017A  stloc.1 
+  IL_017B  br.s IL_01D0
+  IL_017D  ldc.i4.1 
+  IL_017E  newarr System.String
+  IL_0183  dup 
+  IL_0184  ldc.i4.0 
+  IL_0185  ldstr "re_second_reboot_nudge"
+  IL_018A  stelem.ref 
+  IL_018B  stloc.1 
+  IL_018C  br.s IL_01D0
+  IL_018E  ldc.i4.2 
+  IL_018F  newarr System.String
+  IL_0194  dup 
+  IL_0195  ldc.i4.0 
+  IL_0196  ldstr "stat_show_nanobot_tutorial"
+  IL_019B  stelem.ref 
+  IL_019C  dup 
+  IL_019D  ldc.i4.1 
+  IL_019E  ldstr "stat_nanobot_tutorial_ready"
+  IL_01A3  stelem.ref 
+  IL_01A4  stloc.1 
+  IL_01A5  br.s IL_01D0
+  IL_01A7  ldc.i4.1 
+  IL_01A8  newarr System.String
+  IL_01AD  dup 
+  IL_01AE  ldc.i4.0 
+  IL_01AF  ldstr "stat_starter_tutorial"
+  IL_01B4  stelem.ref 
+  IL_01B5  stloc.1 
+  IL_01B6  br.s IL_01D0
+  IL_01B8  ldc.i4.1 
+  IL_01B9  newarr System.String
+  IL_01BE  dup 
+  IL_01BF  ldc.i4.0 
+  IL_01C0  ldstr "achievement_first_money"
+  IL_01C5  stelem.ref 
+  IL_01C6  stloc.1 
+  IL_01C7  br.s IL_01D0
+  IL_01C9  ldc.i4.0 
+  IL_01CA  newarr System.String
+  IL_01CF  stloc.1 
+  IL_01D0  ldloc.1 
+  IL_01D1  ldstr ""
+  IL_01D6  stloc.0 
+  IL_01D7  stloc.1 
+  IL_01D8  ldc.i4.0 
+  IL_01D9  stloc.2 
+  IL_01DA  br.s IL_0243
+  IL_01DC  ldloc.1 
+  IL_01DD  ldloc.2 
+  IL_01DE  ldelem.ref 
+  IL_01DF  stloc.3 
+  IL_01E0  ldc.i4.5 
+  IL_01E1  newarr System.String
+  IL_01E6  dup 
+  IL_01E7  ldc.i4.0 
+  IL_01E8  ldloc.0 
+  IL_01E9  stelem.ref 
+  IL_01EA  dup 
+  IL_01EB  ldc.i4.1 
+  IL_01EC  ldloc.0 
+  IL_01ED  callvirt System.String::get_Length
+  IL_01F2  ldc.i4.0 
+  IL_01F3  bgt.s IL_01FC
+  IL_01F5  ldstr ""
+  IL_01FA  br.s IL_0201
+  IL_01FC  ldstr " "
+  IL_0201  stelem.ref 
+  IL_0202  dup 
+  IL_0203  ldc.i4.2 
+  IL_0204  ldloc.3 
+  IL_0205  stelem.ref 
+  IL_0206  dup 
+  IL_0207  ldc.i4.3 
+  IL_0208  ldstr "="
+  IL_020D  stelem.ref 
+  IL_020E  dup 
+  IL_020F  ldc.i4.4 
+  IL_0210  call ItemInfo::get_items
+  IL_0215  ldloc.3 
+  IL_0216  callvirt TypeSpec<15128189020e129c84>::ContainsKey
+  IL_021B  brtrue.s IL_0224
+  IL_021D  ldstr "missing"
+  IL_0222  br.s IL_0238
+  IL_0224  ldloc.3 
+  IL_0225  call ItemInfo::FindItem
+  IL_022A  callvirt ItemInfo::get_owned
+  IL_022F  stloc.s 4
+  IL_0231  ldloca.s 4
+  IL_0233  call System.Double::ToString
+  IL_0238  stelem.ref 
+  IL_0239  call System.String::Concat
+  IL_023E  stloc.0 
+  IL_023F  ldloc.2 
+  IL_0240  ldc.i4.1 
+  IL_0241  add 
+  IL_0242  stloc.2 
+  IL_0243  ldloc.2 
+  IL_0244  ldloc.1 
+  IL_0245  ldlen 
+  IL_0246  conv.i4 
+  IL_0247  blt.s IL_01DC
+  IL_0249  ldloc.0 
+  IL_024A  callvirt System.String::get_Length
+  IL_024F  ldc.i4.0 
+  IL_0250  bgt.s IL_0258
+  IL_0252  ldstr "flag=unmapped"
+  IL_0257  ret 
+  IL_0258  ldloc.0 
+  IL_0259  ret 
+
+// DebugController::UnlockAllRanks  0x6001c0e  void (this)
+//   maxstack=2 locals=0x11000227 codesize=158
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_0025
+  IL_000C  ldstr "stat_beyond_rank"
+  IL_0011  call ItemInfo::FindItem
+  IL_0016  ldc.r8 20.0
+  IL_001F  callvirt ItemInfo::set_owned
+  IL_0024  ret 
+  IL_0025  call ItemInfo::get_items
+  IL_002A  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_002F  stloc.0 
+  IL_0030  br.s IL_0084
+  IL_0032  ldloca.s 0
+  IL_0034  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0039  stloc.1 
+  IL_003A  ldloca.s 1
+  IL_003C  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0041  ldstr "item_error"
+  IL_0046  call System.String::op_Inequality
+  IL_004B  brfalse.s IL_0084
+  IL_004D  ldloca.s 1
+  IL_004F  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0054  call ItemInfo::FindItem
+  IL_0059  stloc.2 
+  IL_005A  ldloc.2 
+  IL_005B  ldfld ItemInfo::category
+  IL_0060  ldc.i4.7 
+  IL_0061  bne.un.s IL_0084
+  IL_0063  ldloc.2 
+  IL_0064  ldfld ItemInfo::type
+  IL_0069  ldstr "stat_dino_prestige"
+  IL_006E  call System.String::op_Inequality
+  IL_0073  brfalse.s IL_0084
+  IL_0075  ldloc.2 
+  IL_0076  ldc.r8 50.0
+  IL_007F  callvirt ItemInfo::set_owned
+  IL_0084  ldloca.s 0
+  IL_0086  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_008B  brtrue.s IL_0032
+  IL_008D  leave.s IL_009D
+  IL_008F  ldloca.s 0
+  IL_0091  constrained. TypeSpec<15118195020e129c84>
+  IL_0097  callvirt System.IDisposable::Dispose
+  IL_009C  endfinally 
+  IL_009D  ret 
+
+// DebugController::ClearDarwinium  0x6001c0f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=11
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::ClearDarwinium
+  IL_000A  ret 
+
+// DebugController::ClearPlayerPrefs  0x6001c10  void (this)
+//   maxstack=14 locals=0x11000026 codesize=160
+  IL_0000  call PlayerPrefsUtil::DeleteAll
+  IL_0005  call UnityEngine.PlayerPrefs::Save
+  IL_000A  ldstr "Cleared all PlayerPrefs"
+  IL_000F  call UnityEngine.Debug::Log
+  IL_0014  newobj UIDecisionPanelParams::.ctor
+  IL_0019  dup 
+  IL_001A  ldstr "Player Prefs"
+  IL_001F  stfld UIDecisionPanelParams::headerText
+  IL_0024  dup 
+  IL_0025  ldstr "Player Prefs all cleared."
+  IL_002A  stfld UIDecisionPanelParams::bodyText
+  IL_002F  dup 
+  IL_0030  ldc.i4.1 
+  IL_0031  stfld UIDecisionPanelParams::pause
+  IL_0036  dup 
+  IL_0037  ldc.i4.0 
+  IL_0038  stfld UIDecisionPanelParams::dismissOnBackgroundTouch
+  IL_003D  dup 
+  IL_003E  ldc.i4.0 
+  IL_003F  stfld UIDecisionPanelParams::showCloseButton
+  IL_0044  dup 
+  IL_0045  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_004A  dup 
+  IL_004B  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0050  dup 
+  IL_0051  ldstr "w_ok"
+  IL_0056  ldc.i4.1 
+  IL_0057  ldc.i4.0 
+  IL_0058  ldc.i4.1 
+  IL_0059  ldc.i4.0 
+  IL_005A  ldnull 
+  IL_005B  ldnull 
+  IL_005C  ldc.i4.1 
+  IL_005D  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0062  stfld UIDecisionPanelButtonParams::text
+  IL_0067  dup 
+  IL_0068  ldsfld Constants::COLOR_BTN_BAD
+  IL_006D  stfld UIDecisionPanelButtonParams::color
+  IL_0072  dup 
+  IL_0073  ldc.i4.1 
+  IL_0074  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_0079  dup 
+  IL_007A  ldc.i4.1 
+  IL_007B  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_0080  dup 
+  IL_0081  ldc.i4.s 0x50 (80)
+  IL_0083  stfld UIDecisionPanelButtonParams::height
+  IL_0088  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_008D  stfld UIDecisionPanelParams::buttonParams
+  IL_0092  stloc.0 
+  IL_0093  ldsfld GameController::UI
+  IL_0098  ldloc.0 
+  IL_0099  callvirt UIManager::ShowDecisionPanel
+  IL_009E  pop 
+  IL_009F  ret 
+
+// DebugController::ShowDanceLine  0x6001c11  void (this)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::danceLineAmt
+  IL_0006  ldc.i4.m1 
+  IL_0007  ldnull 
+  IL_0008  call IAPButtonTiggers::RequestDanceLine
+  IL_000D  ret 
+
+// DebugController::UnlockMars  0x6001c12  void (this)
+//   maxstack=2 locals=0x00000000 codesize=295
+  IL_0000  ldstr "tech_information_technoligy"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldc.r8 1.0
+  IL_0013  callvirt ItemInfo::set_owned
+  IL_0018  ldstr "tech_atomic_bomb"
+  IL_001D  call ItemInfo::FindItem
+  IL_0022  ldc.r8 1.0
+  IL_002B  callvirt ItemInfo::set_owned
+  IL_0030  ldstr "tech_computer"
+  IL_0035  call ItemInfo::FindItem
+  IL_003A  ldc.r8 1.0
+  IL_0043  callvirt ItemInfo::set_owned
+  IL_0048  ldstr "tech_emergent_technoligy"
+  IL_004D  call ItemInfo::FindItem
+  IL_0052  ldc.r8 1.0
+  IL_005B  callvirt ItemInfo::set_owned
+  IL_0060  ldstr "tech_internet"
+  IL_0065  call ItemInfo::FindItem
+  IL_006A  ldc.r8 1.0
+  IL_0073  callvirt ItemInfo::set_owned
+  IL_0078  ldstr "t_mars_mission"
+  IL_007D  call ItemInfo::FindItem
+  IL_0082  ldc.r8 1.0
+  IL_008B  callvirt ItemInfo::set_owned
+  IL_0090  ldstr "t_space_station"
+  IL_0095  call ItemInfo::FindItem
+  IL_009A  ldc.r8 1.0
+  IL_00A3  callvirt ItemInfo::set_owned
+  IL_00A8  ldstr "tech_drones"
+  IL_00AD  call ItemInfo::FindItem
+  IL_00B2  ldc.r8 1.0
+  IL_00BB  callvirt ItemInfo::set_owned
+  IL_00C0  ldstr "t_man_space"
+  IL_00C5  call ItemInfo::FindItem
+  IL_00CA  ldc.r8 1.0
+  IL_00D3  callvirt ItemInfo::set_owned
+  IL_00D8  ldstr "achievement_empire"
+  IL_00DD  call ItemInfo::FindItem
+  IL_00E2  ldc.r8 1.0
+  IL_00EB  callvirt ItemInfo::set_owned
+  IL_00F0  ldstr "achievement_soup"
+  IL_00F5  call ItemInfo::FindItem
+  IL_00FA  ldc.r8 1.0
+  IL_0103  callvirt ItemInfo::set_owned
+  IL_0108  ldstr "achievement_thinking"
+  IL_010D  call ItemInfo::FindItem
+  IL_0112  ldc.r8 1.0
+  IL_011B  callvirt ItemInfo::set_owned
+  IL_0120  ldarg.0 
+  IL_0121  call DebugController::UnlockCulture
+  IL_0126  ret 
+
+// DebugController::UnlockCulture  0x6001c13  void (this)
+//   maxstack=10 locals=0x11000219 codesize=279
+  IL_0000  ldstr "item_brain_25"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldc.r8 1.0
+  IL_0013  callvirt ItemInfo::set_owned
+  IL_0018  ldstr "item_brain"
+  IL_001D  call ItemInfo::FindItem
+  IL_0022  ldc.r8 1.0
+  IL_002B  callvirt ItemInfo::set_owned
+  IL_0030  ldstr "item_primate"
+  IL_0035  call ItemInfo::FindItem
+  IL_003A  ldc.r8 1.0
+  IL_0043  callvirt ItemInfo::set_owned
+  IL_0048  ldstr "item_monkey"
+  IL_004D  call ItemInfo::FindItem
+  IL_0052  ldc.r8 0.0
+  IL_005B  callvirt ItemInfo::set_owned
+  IL_0060  ldstr "item_lizard"
+  IL_0065  call ItemInfo::FindItem
+  IL_006A  ldc.r8 0.0
+  IL_0073  callvirt ItemInfo::set_owned
+  IL_0078  ldstr "item_tetropods"
+  IL_007D  call ItemInfo::FindItem
+  IL_0082  ldc.r8 1.0
+  IL_008B  callvirt ItemInfo::set_owned
+  IL_0090  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0095  dup 
+  IL_0096  callvirt Calculator::get_bank
+  IL_009B  stloc.0 
+  IL_009C  ldloca.s 0
+  IL_009E  ldc.r8 10000000000000.0
+  IL_00A7  ldc.r8 0.0
+  IL_00B0  ldc.r8 0.0
+  IL_00B9  ldc.r8 0.0
+  IL_00C2  ldc.r8 0.0
+  IL_00CB  ldc.r8 0.0
+  IL_00D4  ldc.r8 0.0
+  IL_00DD  ldc.r8 0.0
+  IL_00E6  newobj Cry::.ctor
+  IL_00EB  stloc.1 
+  IL_00EC  ldloca.s 1
+  IL_00EE  call Cry::op_Addition
+  IL_00F3  callvirt Calculator::set_bank
+  IL_00F8  ldstr "item_earth"
+  IL_00FD  call ItemInfo::FindItem
+  IL_0102  ldc.r8 1.0
+  IL_010B  callvirt ItemInfo::set_owned
+  IL_0110  ldarg.0 
+  IL_0111  call DebugController::UpdateView
+  IL_0116  ret 
+
+// DebugController::UnlockEnding  0x6001c14  void (this)
+//   maxstack=10 locals=0x11000219 codesize=165
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::UnlockCulture
+  IL_0006  ldstr "tech_emergent_technoligy"
+  IL_000B  call ItemInfo::FindItem
+  IL_0010  ldc.r8 1.0
+  IL_0019  callvirt ItemInfo::set_owned
+  IL_001E  ldstr "t_genome"
+  IL_0023  call ItemInfo::FindItem
+  IL_0028  ldc.r8 1.0
+  IL_0031  callvirt ItemInfo::set_owned
+  IL_0036  call TypeSpec<15129e18011294a8>::get_instance
+  IL_003B  dup 
+  IL_003C  callvirt Calculator::get_bank
+  IL_0041  stloc.0 
+  IL_0042  ldloca.s 0
+  IL_0044  ldc.r8 10000000000000.0
+  IL_004D  ldc.r8 17000000000000.0
+  IL_0056  ldc.r8 0.0
+  IL_005F  ldc.r8 0.0
+  IL_0068  ldc.r8 0.0
+  IL_0071  ldc.r8 0.0
+  IL_007A  ldc.r8 0.0
+  IL_0083  ldc.r8 0.0
+  IL_008C  newobj Cry::.ctor
+  IL_0091  stloc.1 
+  IL_0092  ldloca.s 1
+  IL_0094  call Cry::op_Addition
+  IL_0099  callvirt Calculator::set_bank
+  IL_009E  ldarg.0 
+  IL_009F  call DebugController::UpdateView
+  IL_00A4  ret 
+
+// DebugController::ResetCheater  0x6001c15  void (this)
+//   maxstack=3 locals=0x1100004b codesize=75
+  IL_0000  ldstr "stat_cheater_lvl"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  stloc.0 
+  IL_000B  ldloc.0 
+  IL_000C  ldc.r8 0.0
+  IL_0015  callvirt ItemInfo::set_owned
+  IL_001A  ldarg.0 
+  IL_001B  ldfld DebugController::txtCheatLevel
+  IL_0020  call UnityEngine.Object::op_Implicit
+  IL_0025  brfalse.s IL_004A
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DebugController::txtCheatLevel
+  IL_002D  ldstr "Reset CHEAT LVL "
+  IL_0032  ldloc.0 
+  IL_0033  callvirt ItemInfo::get_owned
+  IL_0038  stloc.1 
+  IL_0039  ldloca.s 1
+  IL_003B  call System.Double::ToString
+  IL_0040  call System.String::Concat
+  IL_0045  callvirt UnityEngine.UI.Text::set_text
+  IL_004A  ret 
+
+// DebugController::ShowIOSSaveSence  0x6001c16  void (this)
+//   maxstack=8 locals=0x00000000 codesize=11
+  IL_0000  ldstr "crossplay"
+  IL_0005  call UnityEngine.SceneManagement.SceneManager::LoadScene
+  IL_000A  ret 
+
+// DebugController::ShowChinaSDK  0x6001c17  void (this)
+//   maxstack=8 locals=0x00000000 codesize=11
+  IL_0000  ldstr "ATSampleScene"
+  IL_0005  call UnityEngine.SceneManagement.SceneManager::LoadScene
+  IL_000A  ret 
+
+// DebugController::Reset2XTimers  0x6001c18  void (this)
+//   maxstack=8 locals=0x00000000 codesize=42
+  IL_0000  ldsfld UIWatchVideo::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_0029
+  IL_000C  ldsfld UIWatchVideo::instance
+  IL_0011  ldc.r8 0.0
+  IL_001A  callvirt UIWatchVideo::DEBUGResetAll2XBoostTimers
+  IL_001F  ldstr "RESET ALL 2X BOOST TIMERS"
+  IL_0024  call UnityEngine.Debug::LogWarning
+  IL_0029  ret 
+
+// DebugController::ShowInterstialAd  0x6001c19  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::ShowRewardVideoAd  0x6001c1a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::ReLoadAds  0x6001c1b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::ShowADDebug  0x6001c1c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::ForceClaimEventPrize  0x6001c1d  void (this)
+//   maxstack=3 locals=0x1100000f codesize=123
+  IL_0000  ldstr "gimme my przie: "
+  IL_0005  ldarg.0 
+  IL_0006  ldfld DebugController::eventPrizeTargetPosition
+  IL_000B  callvirt TMPro.TMP_InputField::get_text
+  IL_0010  call System.String::Concat
+  IL_0015  call UnityEngine.Debug::Log
+  IL_001A  ldarg.0 
+  IL_001B  ldfld DebugController::eventPrizeTargetPosition
+  IL_0020  callvirt TMPro.TMP_InputField::get_text
+  IL_0025  call System.Int32::Parse
+  IL_002A  stloc.0 
+  IL_002B  ldloc.0 
+  IL_002C  ldc.i4.0 
+  IL_002D  ble.s IL_0061
+  IL_002F  ldloc.0 
+  IL_0030  ldc.i4 1000
+  IL_0035  bge.s IL_0061
+  IL_0037  ldstr "time to go rank"
+  IL_003C  call UnityEngine.Debug::Log
+  IL_0041  ldsfld SegmentedLeaderboardPrizeCheck::instance
+  IL_0046  dup 
+  IL_0047  ldc.i4.1 
+  IL_0048  stfld SegmentedLeaderboardPrizeCheck::debugForcePrize
+  IL_004D  dup 
+  IL_004E  ldloc.0 
+  IL_004F  stfld SegmentedLeaderboardPrizeCheck::debugForceRank
+  IL_0054  callvirt SegmentedLeaderboardPrizeCheck::CheckEvent
+  IL_0059  ldarg.0 
+  IL_005A  call DebugController::ShowHideView
+  IL_005F  br.s IL_006B
+  IL_0061  ldstr "out of rage"
+  IL_0066  call UnityEngine.Debug::Log
+  IL_006B  leave.s IL_007A
+  IL_006D  pop 
+  IL_006E  ldstr "Bad string"
+  IL_0073  call UnityEngine.Debug::Log
+  IL_0078  leave.s IL_007A
+  IL_007A  ret 
+
+// DebugController::UpdateFirebaseTestingText  0x6001c1e  void (this)
+//   maxstack=3 locals=0x1100000c codesize=39
+  IL_0000  call RemoteConfigManager::GetInstance
+  IL_0005  ldstr "onboard_missions"
+  IL_000A  callvirt RemoteConfigManager::GetValue
+  IL_000F  stloc.0 
+  IL_0010  ldarg.0 
+  IL_0011  ldfld DebugController::firebaseExperimentStatusText
+  IL_0016  ldstr "AB Testing Experiment set to: "
+  IL_001B  ldloc.0 
+  IL_001C  call System.String::Concat
+  IL_0021  callvirt UnityEngine.UI.Text::set_text
+  IL_0026  ret 
+
+// DebugController::SetFirebaseTestingToA  0x6001c1f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=57
+  IL_0000  call RemoteConfigManager::GetInstance
+  IL_0005  ldstr "onboard_missions"
+  IL_000A  ldstr "A"
+  IL_000F  callvirt RemoteConfigManager::ApplyOverride
+  IL_0014  call RemoteConfigManager::GetInstance
+  IL_0019  ldstr "tutorial_group"
+  IL_001E  ldstr "A"
+  IL_0023  callvirt RemoteConfigManager::ApplyOverride
+  IL_0028  ldsfld Tutorial_Manager::instance
+  IL_002D  callvirt Tutorial_Manager::UpdateFromRemote
+  IL_0032  ldarg.0 
+  IL_0033  call DebugController::UpdateFirebaseTestingText
+  IL_0038  ret 
+
+// DebugController::SetFirebaseTestingToB  0x6001c20  void (this)
+//   maxstack=8 locals=0x00000000 codesize=57
+  IL_0000  call RemoteConfigManager::GetInstance
+  IL_0005  ldstr "onboard_missions"
+  IL_000A  ldstr "B"
+  IL_000F  callvirt RemoteConfigManager::ApplyOverride
+  IL_0014  call RemoteConfigManager::GetInstance
+  IL_0019  ldstr "tutorial_group"
+  IL_001E  ldstr "B"
+  IL_0023  callvirt RemoteConfigManager::ApplyOverride
+  IL_0028  ldsfld Tutorial_Manager::instance
+  IL_002D  callvirt Tutorial_Manager::UpdateFromRemote
+  IL_0032  ldarg.0 
+  IL_0033  call DebugController::UpdateFirebaseTestingText
+  IL_0038  ret 
+
+// DebugController::SetFirebaseTestingToOff  0x6001c21  void (this)
+//   maxstack=8 locals=0x00000000 codesize=57
+  IL_0000  call RemoteConfigManager::GetInstance
+  IL_0005  ldstr "onboard_missions"
+  IL_000A  ldstr "Off"
+  IL_000F  callvirt RemoteConfigManager::ApplyOverride
+  IL_0014  call RemoteConfigManager::GetInstance
+  IL_0019  ldstr "tutorial_group"
+  IL_001E  ldstr "Off"
+  IL_0023  callvirt RemoteConfigManager::ApplyOverride
+  IL_0028  ldsfld Tutorial_Manager::instance
+  IL_002D  callvirt Tutorial_Manager::UpdateFromRemote
+  IL_0032  ldarg.0 
+  IL_0033  call DebugController::UpdateFirebaseTestingText
+  IL_0038  ret 
+
+// DebugController::OnEnable  0x6001c22  void (this)
+//   maxstack=4 locals=0x00000000 codesize=2951
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::mainGameOnlyStuff
+  IL_0006  ldsfld GameController::instance
+  IL_000B  ldnull 
+  IL_000C  call UnityEngine.Object::op_Inequality
+  IL_0011  callvirt UnityEngine.GameObject::SetActive
+  IL_0016  ldarg.0 
+  IL_0017  ldfld DebugController::dinoOnlyStuff
+  IL_001C  ldsfld LteController::instance
+  IL_0021  ldnull 
+  IL_0022  call UnityEngine.Object::op_Inequality
+  IL_0027  callvirt UnityEngine.GameObject::SetActive
+  IL_002C  ldarg.0 
+  IL_002D  ldfld DebugController::beyondOnlyStuff
+  IL_0032  ldsfld LteBeyond::instance
+  IL_0037  ldnull 
+  IL_0038  call UnityEngine.Object::op_Inequality
+  IL_003D  callvirt UnityEngine.GameObject::SetActive
+  IL_0042  ldarg.0 
+  IL_0043  ldfld DebugController::btn1
+  IL_0048  dup 
+  IL_0049  ldfld UIButtonBase::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldftn DebugController::Time1
+  IL_0055  newobj System.Action::.ctor
+  IL_005A  call System.Delegate::Combine
+  IL_005F  castclass System.Action
+  IL_0064  stfld UIButtonBase::onButtonDown
+  IL_0069  ldarg.0 
+  IL_006A  ldfld DebugController::btn10Speed
+  IL_006F  dup 
+  IL_0070  ldfld UIButtonBase::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldftn DebugController::Time10
+  IL_007C  newobj System.Action::.ctor
+  IL_0081  call System.Delegate::Combine
+  IL_0086  castclass System.Action
+  IL_008B  stfld UIButtonBase::onButtonDown
+  IL_0090  ldarg.0 
+  IL_0091  ldfld DebugController::btn30Speed
+  IL_0096  dup 
+  IL_0097  ldfld UIButtonBase::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldftn DebugController::Time30
+  IL_00A3  newobj System.Action::.ctor
+  IL_00A8  call System.Delegate::Combine
+  IL_00AD  castclass System.Action
+  IL_00B2  stfld UIButtonBase::onButtonDown
+  IL_00B7  ldarg.0 
+  IL_00B8  ldfld DebugController::btn2
+  IL_00BD  dup 
+  IL_00BE  ldfld UIButtonBase::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldftn DebugController::Time1000
+  IL_00CA  newobj System.Action::.ctor
+  IL_00CF  call System.Delegate::Combine
+  IL_00D4  castclass System.Action
+  IL_00D9  stfld UIButtonBase::onButtonDown
+  IL_00DE  ldarg.0 
+  IL_00DF  ldfld DebugController::btn3
+  IL_00E4  dup 
+  IL_00E5  ldfld UIButtonBase::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldftn DebugController::Time1000000
+  IL_00F1  newobj System.Action::.ctor
+  IL_00F6  call System.Delegate::Combine
+  IL_00FB  castclass System.Action
+  IL_0100  stfld UIButtonBase::onButtonDown
+  IL_0105  ldarg.0 
+  IL_0106  ldfld DebugController::btn4
+  IL_010B  dup 
+  IL_010C  ldfld UIButtonBase::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  ldftn DebugController::UnlockCulture
+  IL_0118  newobj System.Action::.ctor
+  IL_011D  call System.Delegate::Combine
+  IL_0122  castclass System.Action
+  IL_0127  stfld UIButtonBase::onButtonDown
+  IL_012C  ldarg.0 
+  IL_012D  ldfld DebugController::btn5
+  IL_0132  dup 
+  IL_0133  ldfld UIButtonBase::onButtonDown
+  IL_0138  ldarg.0 
+  IL_0139  ldftn DebugController::UnlockEnding
+  IL_013F  newobj System.Action::.ctor
+  IL_0144  call System.Delegate::Combine
+  IL_0149  castclass System.Action
+  IL_014E  stfld UIButtonBase::onButtonDown
+  IL_0153  ldarg.0 
+  IL_0154  ldfld DebugController::btn5Mars
+  IL_0159  dup 
+  IL_015A  ldfld UIButtonBase::onButtonDown
+  IL_015F  ldarg.0 
+  IL_0160  ldftn DebugController::UnlockMars
+  IL_0166  newobj System.Action::.ctor
+  IL_016B  call System.Delegate::Combine
+  IL_0170  castclass System.Action
+  IL_0175  stfld UIButtonBase::onButtonDown
+  IL_017A  ldarg.0 
+  IL_017B  ldfld DebugController::btnReward
+  IL_0180  dup 
+  IL_0181  ldfld UIButtonBase::onButtonDown
+  IL_0186  ldarg.0 
+  IL_0187  ldftn DebugController::OpenReward
+  IL_018D  newobj System.Action::.ctor
+  IL_0192  call System.Delegate::Combine
+  IL_0197  castclass System.Action
+  IL_019C  stfld UIButtonBase::onButtonDown
+  IL_01A1  ldarg.0 
+  IL_01A2  ldfld DebugController::btnAfterFirstReboot
+  IL_01A7  dup 
+  IL_01A8  ldfld UIButtonBase::onButtonDown
+  IL_01AD  ldarg.0 
+  IL_01AE  ldftn DebugController::Reset2XTimers
+  IL_01B4  newobj System.Action::.ctor
+  IL_01B9  call System.Delegate::Combine
+  IL_01BE  castclass System.Action
+  IL_01C3  stfld UIButtonBase::onButtonDown
+  IL_01C8  ldarg.0 
+  IL_01C9  ldfld DebugController::btnGiveMeta
+  IL_01CE  dup 
+  IL_01CF  ldfld UIButtonBase::onButtonDown
+  IL_01D4  ldarg.0 
+  IL_01D5  ldftn DebugController::giveMetaBits
+  IL_01DB  newobj System.Action::.ctor
+  IL_01E0  call System.Delegate::Combine
+  IL_01E5  castclass System.Action
+  IL_01EA  stfld UIButtonBase::onButtonDown
+  IL_01EF  ldarg.0 
+  IL_01F0  ldfld DebugController::btnGiveCubes
+  IL_01F5  dup 
+  IL_01F6  ldfld UIButtonBase::onButtonDown
+  IL_01FB  ldarg.0 
+  IL_01FC  ldftn DebugController::giveCubes
+  IL_0202  newobj System.Action::.ctor
+  IL_0207  call System.Delegate::Combine
+  IL_020C  castclass System.Action
+  IL_0211  stfld UIButtonBase::onButtonDown
+  IL_0216  ldarg.0 
+  IL_0217  ldfld DebugController::btnGiveDoober
+  IL_021C  dup 
+  IL_021D  ldfld UIButtonBase::onButtonDown
+  IL_0222  ldarg.0 
+  IL_0223  ldftn DebugController::giveDoober
+  IL_0229  newobj System.Action::.ctor
+  IL_022E  call System.Delegate::Combine
+  IL_0233  castclass System.Action
+  IL_0238  stfld UIButtonBase::onButtonDown
+  IL_023D  ldarg.0 
+  IL_023E  ldfld DebugController::btnGiveDarkmatter
+  IL_0243  dup 
+  IL_0244  ldfld UIButtonBase::onButtonDown
+  IL_0249  ldarg.0 
+  IL_024A  ldftn DebugController::GiveDarkmatterBtn
+  IL_0250  newobj System.Action::.ctor
+  IL_0255  call System.Delegate::Combine
+  IL_025A  castclass System.Action
+  IL_025F  stfld UIButtonBase::onButtonDown
+  IL_0264  ldarg.0 
+  IL_0265  ldfld DebugController::btnGiveScience
+  IL_026A  dup 
+  IL_026B  ldfld UIButtonBase::onButtonDown
+  IL_0270  ldarg.0 
+  IL_0271  ldftn DebugController::GiveScienceBtn
+  IL_0277  newobj System.Action::.ctor
+  IL_027C  call System.Delegate::Combine
+  IL_0281  castclass System.Action
+  IL_0286  stfld UIButtonBase::onButtonDown
+  IL_028B  ldarg.0 
+  IL_028C  ldfld DebugController::btnGive1e30All
+  IL_0291  dup 
+  IL_0292  ldfld UIButtonBase::onButtonDown
+  IL_0297  ldarg.0 
+  IL_0298  ldftn DebugController::Give1e30All
+  IL_029E  newobj System.Action::.ctor
+  IL_02A3  call System.Delegate::Combine
+  IL_02A8  castclass System.Action
+  IL_02AD  stfld UIButtonBase::onButtonDown
+  IL_02B2  ldarg.0 
+  IL_02B3  ldfld DebugController::btnJauntSpeed
+  IL_02B8  dup 
+  IL_02B9  ldfld UIButtonBase::onButtonDown
+  IL_02BE  ldarg.0 
+  IL_02BF  ldftn DebugController::ItsLongerThanYouThink_DadLongerThanYouThink
+  IL_02C5  newobj System.Action::.ctor
+  IL_02CA  call System.Delegate::Combine
+  IL_02CF  castclass System.Action
+  IL_02D4  stfld UIButtonBase::onButtonDown
+  IL_02D9  ldarg.0 
+  IL_02DA  ldfld DebugController::btn1ad
+  IL_02DF  dup 
+  IL_02E0  ldfld UIButtonBase::onButtonDown
+  IL_02E5  ldarg.0 
+  IL_02E6  ldftn DebugController::ShowInterstialAd
+  IL_02EC  newobj System.Action::.ctor
+  IL_02F1  call System.Delegate::Combine
+  IL_02F6  castclass System.Action
+  IL_02FB  stfld UIButtonBase::onButtonDown
+  IL_0300  ldarg.0 
+  IL_0301  ldfld DebugController::btn2ad
+  IL_0306  dup 
+  IL_0307  ldfld UIButtonBase::onButtonDown
+  IL_030C  ldarg.0 
+  IL_030D  ldftn DebugController::ShowRewardVideoAd
+  IL_0313  newobj System.Action::.ctor
+  IL_0318  call System.Delegate::Combine
+  IL_031D  castclass System.Action
+  IL_0322  stfld UIButtonBase::onButtonDown
+  IL_0327  ldarg.0 
+  IL_0328  ldfld DebugController::btn3ad
+  IL_032D  dup 
+  IL_032E  ldfld UIButtonBase::onButtonDown
+  IL_0333  ldarg.0 
+  IL_0334  ldftn DebugController::ReLoadAds
+  IL_033A  newobj System.Action::.ctor
+  IL_033F  call System.Delegate::Combine
+  IL_0344  castclass System.Action
+  IL_0349  stfld UIButtonBase::onButtonDown
+  IL_034E  ldarg.0 
+  IL_034F  ldfld DebugController::btn5ad
+  IL_0354  dup 
+  IL_0355  ldfld UIButtonBase::onButtonDown
+  IL_035A  ldarg.0 
+  IL_035B  ldftn DebugController::ShowADDebug
+  IL_0361  newobj System.Action::.ctor
+  IL_0366  call System.Delegate::Combine
+  IL_036B  castclass System.Action
+  IL_0370  stfld UIButtonBase::onButtonDown
+  IL_0375  ldarg.0 
+  IL_0376  ldfld DebugController::btnGiveMoney
+  IL_037B  dup 
+  IL_037C  ldfld UIButtonBase::onButtonDown
+  IL_0381  ldarg.0 
+  IL_0382  ldftn DebugController::GiveAShitTonOfCash
+  IL_0388  newobj System.Action::.ctor
+  IL_038D  call System.Delegate::Combine
+  IL_0392  castclass System.Action
+  IL_0397  stfld UIButtonBase::onButtonDown
+  IL_039C  ldarg.0 
+  IL_039D  ldfld DebugController::btnShowHide
+  IL_03A2  dup 
+  IL_03A3  ldfld UIButtonBase::onButtonDown
+  IL_03A8  ldarg.0 
+  IL_03A9  ldftn DebugController::SpawnFPSCounter
+  IL_03AF  newobj System.Action::.ctor
+  IL_03B4  call System.Delegate::Combine
+  IL_03B9  castclass System.Action
+  IL_03BE  stfld UIButtonBase::onButtonDown
+  IL_03C3  ldarg.0 
+  IL_03C4  ldfld DebugController::btnShowHide
+  IL_03C9  dup 
+  IL_03CA  ldfld UIButtonBase::onButtonDown
+  IL_03CF  ldarg.0 
+  IL_03D0  ldftn DebugController::ShowHideView
+  IL_03D6  newobj System.Action::.ctor
+  IL_03DB  call System.Delegate::Combine
+  IL_03E0  castclass System.Action
+  IL_03E5  stfld UIButtonBase::onButtonDown
+  IL_03EA  ldarg.0 
+  IL_03EB  ldfld DebugController::btnUnlockAll
+  IL_03F0  dup 
+  IL_03F1  ldfld UIButtonBase::onButtonDown
+  IL_03F6  ldarg.0 
+  IL_03F7  ldftn DebugController::UnlockAll
+  IL_03FD  newobj System.Action::.ctor
+  IL_0402  call System.Delegate::Combine
+  IL_0407  castclass System.Action
+  IL_040C  stfld UIButtonBase::onButtonDown
+  IL_0411  ldarg.0 
+  IL_0412  ldfld DebugController::btnUnlockAllRanks
+  IL_0417  dup 
+  IL_0418  ldfld UIButtonBase::onButtonDown
+  IL_041D  ldarg.0 
+  IL_041E  ldftn DebugController::UnlockAllRanks
+  IL_0424  newobj System.Action::.ctor
+  IL_0429  call System.Delegate::Combine
+  IL_042E  castclass System.Action
+  IL_0433  stfld UIButtonBase::onButtonDown
+  IL_0438  ldarg.0 
+  IL_0439  ldfld DebugController::btnUnlockAllDinos
+  IL_043E  dup 
+  IL_043F  ldfld UIButtonBase::onButtonDown
+  IL_0444  ldarg.0 
+  IL_0445  ldftn DebugController::UnlockAllDinos
+  IL_044B  newobj System.Action::.ctor
+  IL_0450  call System.Delegate::Combine
+  IL_0455  castclass System.Action
+  IL_045A  stfld UIButtonBase::onButtonDown
+  IL_045F  ldarg.0 
+  IL_0460  ldfld DebugController::btnLogMissionTimes
+  IL_0465  dup 
+  IL_0466  ldfld UIButtonBase::onButtonDown
+  IL_046B  ldarg.0 
+  IL_046C  ldftn DebugController::LogMissionTimes
+  IL_0472  newobj System.Action::.ctor
+  IL_0477  call System.Delegate::Combine
+  IL_047C  castclass System.Action
+  IL_0481  stfld UIButtonBase::onButtonDown
+  IL_0486  ldarg.0 
+  IL_0487  ldfld DebugController::btnLogTutorialState
+  IL_048C  ldnull 
+  IL_048D  call UnityEngine.Object::op_Inequality
+  IL_0492  brfalse.s IL_04BB
+  IL_0494  ldarg.0 
+  IL_0495  ldfld DebugController::btnLogTutorialState
+  IL_049A  dup 
+  IL_049B  ldfld UIButtonBase::onButtonDown
+  IL_04A0  ldarg.0 
+  IL_04A1  ldftn DebugController::LogTutorialState
+  IL_04A7  newobj System.Action::.ctor
+  IL_04AC  call System.Delegate::Combine
+  IL_04B1  castclass System.Action
+  IL_04B6  stfld UIButtonBase::onButtonDown
+  IL_04BB  ldarg.0 
+  IL_04BC  ldfld DebugController::btnAITesters
+  IL_04C1  dup 
+  IL_04C2  ldfld UIButtonBase::onButtonDown
+  IL_04C7  ldarg.0 
+  IL_04C8  ldftn DebugController::OnVirtualPlayerPressed
+  IL_04CE  newobj System.Action::.ctor
+  IL_04D3  call System.Delegate::Combine
+  IL_04D8  castclass System.Action
+  IL_04DD  stfld UIButtonBase::onButtonDown
+  IL_04E2  ldarg.0 
+  IL_04E3  ldfld DebugController::btnSteamAchievements
+  IL_04E8  dup 
+  IL_04E9  ldfld UIButtonBase::onButtonDown
+  IL_04EE  ldarg.0 
+  IL_04EF  ldftn DebugController::DeleteStatsAndAchievements
+  IL_04F5  newobj System.Action::.ctor
+  IL_04FA  call System.Delegate::Combine
+  IL_04FF  castclass System.Action
+  IL_0504  stfld UIButtonBase::onButtonDown
+  IL_0509  ldarg.0 
+  IL_050A  ldfld DebugController::btnSteamStats
+  IL_050F  dup 
+  IL_0510  ldfld UIButtonBase::onButtonDown
+  IL_0515  ldarg.0 
+  IL_0516  ldftn DebugController::DeleteStats
+  IL_051C  newobj System.Action::.ctor
+  IL_0521  call System.Delegate::Combine
+  IL_0526  castclass System.Action
+  IL_052B  stfld UIButtonBase::onButtonDown
+  IL_0530  ldarg.0 
+  IL_0531  ldfld DebugController::btnDanceLine
+  IL_0536  dup 
+  IL_0537  ldfld UIButtonBase::onButtonDown
+  IL_053C  ldarg.0 
+  IL_053D  ldftn DebugController::ShowDanceLine
+  IL_0543  newobj System.Action::.ctor
+  IL_0548  call System.Delegate::Combine
+  IL_054D  castclass System.Action
+  IL_0552  stfld UIButtonBase::onButtonDown
+  IL_0557  ldarg.0 
+  IL_0558  ldfld DebugController::btnClearDarwinium
+  IL_055D  dup 
+  IL_055E  ldfld UIButtonBase::onButtonDown
+  IL_0563  ldarg.0 
+  IL_0564  ldftn DebugController::ClearDarwinium
+  IL_056A  newobj System.Action::.ctor
+  IL_056F  call System.Delegate::Combine
+  IL_0574  castclass System.Action
+  IL_0579  stfld UIButtonBase::onButtonDown
+  IL_057E  ldarg.0 
+  IL_057F  ldfld DebugController::btnClearPlayerPrefs
+  IL_0584  dup 
+  IL_0585  ldfld UIButtonBase::onButtonDown
+  IL_058A  ldarg.0 
+  IL_058B  ldftn DebugController::ClearPlayerPrefs
+  IL_0591  newobj System.Action::.ctor
+  IL_0596  call System.Delegate::Combine
+  IL_059B  castclass System.Action
+  IL_05A0  stfld UIButtonBase::onButtonDown
+  IL_05A5  ldarg.0 
+  IL_05A6  ldfld DebugController::btnIOSSave
+  IL_05AB  dup 
+  IL_05AC  ldfld UIButtonBase::onButtonDown
+  IL_05B1  ldarg.0 
+  IL_05B2  ldftn DebugController::ShowIOSSaveSence
+  IL_05B8  newobj System.Action::.ctor
+  IL_05BD  call System.Delegate::Combine
+  IL_05C2  castclass System.Action
+  IL_05C7  stfld UIButtonBase::onButtonDown
+  IL_05CC  ldarg.0 
+  IL_05CD  ldfld DebugController::btnChinaSDK
+  IL_05D2  dup 
+  IL_05D3  ldfld UIButtonBase::onButtonDown
+  IL_05D8  ldarg.0 
+  IL_05D9  ldftn DebugController::ShowChinaSDK
+  IL_05DF  newobj System.Action::.ctor
+  IL_05E4  call System.Delegate::Combine
+  IL_05E9  castclass System.Action
+  IL_05EE  stfld UIButtonBase::onButtonDown
+  IL_05F3  ldarg.0 
+  IL_05F4  ldfld DebugController::btnPrestige
+  IL_05F9  dup 
+  IL_05FA  ldfld UIButtonBase::onButtonDown
+  IL_05FF  ldarg.0 
+  IL_0600  ldftn DebugController::Prestige
+  IL_0606  newobj System.Action::.ctor
+  IL_060B  call System.Delegate::Combine
+  IL_0610  castclass System.Action
+  IL_0615  stfld UIButtonBase::onButtonDown
+  IL_061A  ldarg.0 
+  IL_061B  ldfld DebugController::btnTest
+  IL_0620  dup 
+  IL_0621  ldfld UIButtonBase::onButtonDown
+  IL_0626  ldarg.0 
+  IL_0627  ldftn DebugController::Test
+  IL_062D  newobj System.Action::.ctor
+  IL_0632  call System.Delegate::Combine
+  IL_0637  castclass System.Action
+  IL_063C  stfld UIButtonBase::onButtonDown
+  IL_0641  ldarg.0 
+  IL_0642  ldfld DebugController::btnTest2
+  IL_0647  dup 
+  IL_0648  ldfld UIButtonBase::onButtonDown
+  IL_064D  ldarg.0 
+  IL_064E  ldftn DebugController::Test2
+  IL_0654  newobj System.Action::.ctor
+  IL_0659  call System.Delegate::Combine
+  IL_065E  castclass System.Action
+  IL_0663  stfld UIButtonBase::onButtonDown
+  IL_0668  ldarg.0 
+  IL_0669  ldfld DebugController::btnResetTimers
+  IL_066E  dup 
+  IL_066F  ldfld UIButtonBase::onButtonDown
+  IL_0674  ldarg.0 
+  IL_0675  ldftn DebugController::ResetTimers
+  IL_067B  newobj System.Action::.ctor
+  IL_0680  call System.Delegate::Combine
+  IL_0685  castclass System.Action
+  IL_068A  stfld UIButtonBase::onButtonDown
+  IL_068F  ldarg.0 
+  IL_0690  ldfld DebugController::btnResetCheater
+  IL_0695  dup 
+  IL_0696  ldfld UIButtonBase::onButtonDown
+  IL_069B  ldarg.0 
+  IL_069C  ldftn DebugController::ResetCheater
+  IL_06A2  newobj System.Action::.ctor
+  IL_06A7  call System.Delegate::Combine
+  IL_06AC  castclass System.Action
+  IL_06B1  stfld UIButtonBase::onButtonDown
+  IL_06B6  ldarg.0 
+  IL_06B7  ldfld DebugController::showTimersButton
+  IL_06BC  dup 
+  IL_06BD  ldfld UIButtonBase::onButtonDown
+  IL_06C2  ldarg.0 
+  IL_06C3  ldftn DebugController::ShowTimers
+  IL_06C9  newobj System.Action::.ctor
+  IL_06CE  call System.Delegate::Combine
+  IL_06D3  castclass System.Action
+  IL_06D8  stfld UIButtonBase::onButtonDown
+  IL_06DD  ldarg.0 
+  IL_06DE  ldfld DebugController::resetDispatchBoost
+  IL_06E3  dup 
+  IL_06E4  ldfld UIButtonBase::onButtonDown
+  IL_06E9  ldarg.0 
+  IL_06EA  ldftn DebugController::ResetDisptchTimer
+  IL_06F0  newobj System.Action::.ctor
+  IL_06F5  call System.Delegate::Combine
+  IL_06FA  castclass System.Action
+  IL_06FF  stfld UIButtonBase::onButtonDown
+  IL_0704  ldarg.0 
+  IL_0705  ldfld DebugController::btnToggleSkipCutscenes
+  IL_070A  dup 
+  IL_070B  ldfld UIButtonBase::onButtonDown
+  IL_0710  ldarg.0 
+  IL_0711  ldftn DebugController::ToggleSkipCutscenes
+  IL_0717  newobj System.Action::.ctor
+  IL_071C  call System.Delegate::Combine
+  IL_0721  castclass System.Action
+  IL_0726  stfld UIButtonBase::onButtonDown
+  IL_072B  ldarg.0 
+  IL_072C  ldfld DebugController::btnAlwaysShowEPS
+  IL_0731  dup 
+  IL_0732  ldfld UIButtonBase::onButtonDown
+  IL_0737  ldarg.0 
+  IL_0738  ldftn DebugController::ToggleAlwaysShowEPS
+  IL_073E  newobj System.Action::.ctor
+  IL_0743  call System.Delegate::Combine
+  IL_0748  castclass System.Action
+  IL_074D  stfld UIButtonBase::onButtonDown
+  IL_0752  ldarg.0 
+  IL_0753  ldfld DebugController::btnSkipBeyondMissions
+  IL_0758  dup 
+  IL_0759  ldfld UIButtonBase::onButtonDown
+  IL_075E  ldarg.0 
+  IL_075F  ldftn DebugController::ToggleSkipBeyondMissions
+  IL_0765  newobj System.Action::.ctor
+  IL_076A  call System.Delegate::Combine
+  IL_076F  castclass System.Action
+  IL_0774  stfld UIButtonBase::onButtonDown
+  IL_0779  ldarg.0 
+  IL_077A  ldfld DebugController::btnBeyondNextMission
+  IL_077F  dup 
+  IL_0780  ldfld UIButtonBase::onButtonDown
+  IL_0785  ldarg.0 
+  IL_0786  ldftn DebugController::BeyondNextMission
+  IL_078C  newobj System.Action::.ctor
+  IL_0791  call System.Delegate::Combine
+  IL_0796  castclass System.Action
+  IL_079B  stfld UIButtonBase::onButtonDown
+  IL_07A0  ldarg.0 
+  IL_07A1  ldfld DebugController::btnBeyondNextRank
+  IL_07A6  dup 
+  IL_07A7  ldfld UIButtonBase::onButtonDown
+  IL_07AC  ldarg.0 
+  IL_07AD  ldftn DebugController::BeyondNextRank
+  IL_07B3  newobj System.Action::.ctor
+  IL_07B8  call System.Delegate::Combine
+  IL_07BD  castclass System.Action
+  IL_07C2  stfld UIButtonBase::onButtonDown
+  IL_07C7  ldarg.0 
+  IL_07C8  ldfld DebugController::btnBeyondUnlockAll
+  IL_07CD  dup 
+  IL_07CE  ldfld UIButtonBase::onButtonDown
+  IL_07D3  ldarg.0 
+  IL_07D4  ldftn DebugController::BeyondUnlockAll
+  IL_07DA  newobj System.Action::.ctor
+  IL_07DF  call System.Delegate::Combine
+  IL_07E4  castclass System.Action
+  IL_07E9  stfld UIButtonBase::onButtonDown
+  IL_07EE  ldarg.0 
+  IL_07EF  ldfld DebugController::btnShowTrailerBuddy
+  IL_07F4  dup 
+  IL_07F5  ldfld UIButtonBase::onButtonDown
+  IL_07FA  ldarg.0 
+  IL_07FB  ldftn DebugController::ToggleTrailerBuddy
+  IL_0801  newobj System.Action::.ctor
+  IL_0806  call System.Delegate::Combine
+  IL_080B  castclass System.Action
+  IL_0810  stfld UIButtonBase::onButtonDown
+  IL_0815  ldarg.0 
+  IL_0816  ldfld DebugController::btnCompleteDispatchMissions
+  IL_081B  dup 
+  IL_081C  ldfld UIButtonBase::onButtonDown
+  IL_0821  ldarg.0 
+  IL_0822  ldftn DebugController::CompleteDispatchMissions
+  IL_0828  newobj System.Action::.ctor
+  IL_082D  call System.Delegate::Combine
+  IL_0832  castclass System.Action
+  IL_0837  stfld UIButtonBase::onButtonDown
+  IL_083C  ldarg.0 
+  IL_083D  ldfld DebugController::halloween
+  IL_0842  dup 
+  IL_0843  ldfld UIButtonBase::onButtonDown
+  IL_0848  ldarg.0 
+  IL_0849  ldftn DebugController::FinishHalloween
+  IL_084F  newobj System.Action::.ctor
+  IL_0854  call System.Delegate::Combine
+  IL_0859  castclass System.Action
+  IL_085E  stfld UIButtonBase::onButtonDown
+  IL_0863  ldarg.0 
+  IL_0864  ldfld DebugController::easterEggHunt
+  IL_0869  dup 
+  IL_086A  ldfld UIButtonBase::onButtonDown
+  IL_086F  ldarg.0 
+  IL_0870  ldftn DebugController::FinishEasterEggHunt
+  IL_0876  newobj System.Action::.ctor
+  IL_087B  call System.Delegate::Combine
+  IL_0880  castclass System.Action
+  IL_0885  stfld UIButtonBase::onButtonDown
+  IL_088A  ldarg.0 
+  IL_088B  ldfld DebugController::resetEasterEggHunt
+  IL_0890  dup 
+  IL_0891  ldfld UIButtonBase::onButtonDown
+  IL_0896  ldarg.0 
+  IL_0897  ldftn DebugController::ResetEasterEggHunt
+  IL_089D  newobj System.Action::.ctor
+  IL_08A2  call System.Delegate::Combine
+  IL_08A7  castclass System.Action
+  IL_08AC  stfld UIButtonBase::onButtonDown
+  IL_08B1  ldarg.0 
+  IL_08B2  ldfld DebugController::playfabidle
+  IL_08B7  dup 
+  IL_08B8  ldfld UIButtonBase::onButtonDown
+  IL_08BD  ldarg.0 
+  IL_08BE  ldftn DebugController::PlayFabSetIdle
+  IL_08C4  newobj System.Action::.ctor
+  IL_08C9  call System.Delegate::Combine
+  IL_08CE  castclass System.Action
+  IL_08D3  stfld UIButtonBase::onButtonDown
+  IL_08D8  ldarg.0 
+  IL_08D9  ldfld DebugController::playfabinvalidsession
+  IL_08DE  dup 
+  IL_08DF  ldfld UIButtonBase::onButtonDown
+  IL_08E4  ldarg.0 
+  IL_08E5  ldftn DebugController::PlayFabSetStaleSession
+  IL_08EB  newobj System.Action::.ctor
+  IL_08F0  call System.Delegate::Combine
+  IL_08F5  castclass System.Action
+  IL_08FA  stfld UIButtonBase::onButtonDown
+  IL_08FF  ldarg.0 
+  IL_0900  ldfld DebugController::playfabresetGUID
+  IL_0905  dup 
+  IL_0906  ldfld UIButtonBase::onButtonDown
+  IL_090B  ldarg.0 
+  IL_090C  ldftn DebugController::PlayFabResetGUID
+  IL_0912  newobj System.Action::.ctor
+  IL_0917  call System.Delegate::Combine
+  IL_091C  castclass System.Action
+  IL_0921  stfld UIButtonBase::onButtonDown
+  IL_0926  ldarg.0 
+  IL_0927  ldfld DebugController::playfabPrintCalls
+  IL_092C  dup 
+  IL_092D  ldfld UIButtonBase::onButtonDown
+  IL_0932  ldarg.0 
+  IL_0933  ldftn DebugController::PlayFabPrintCalls
+  IL_0939  newobj System.Action::.ctor
+  IL_093E  call System.Delegate::Combine
+  IL_0943  castclass System.Action
+  IL_0948  stfld UIButtonBase::onButtonDown
+  IL_094D  ldarg.0 
+  IL_094E  ldfld DebugController::forceEventPrize
+  IL_0953  dup 
+  IL_0954  ldfld UIButtonBase::onButtonDown
+  IL_0959  ldarg.0 
+  IL_095A  ldftn DebugController::ForceClaimEventPrize
+  IL_0960  newobj System.Action::.ctor
+  IL_0965  call System.Delegate::Combine
+  IL_096A  castclass System.Action
+  IL_096F  stfld UIButtonBase::onButtonDown
+  IL_0974  ldarg.0 
+  IL_0975  ldfld DebugController::cloudSaveForceTokenExpiry
+  IL_097A  ldnull 
+  IL_097B  call UnityEngine.Object::op_Inequality
+  IL_0980  brfalse.s IL_09A9
+  IL_0982  ldarg.0 
+  IL_0983  ldfld DebugController::cloudSaveForceTokenExpiry
+  IL_0988  dup 
+  IL_0989  ldfld UIButtonBase::onButtonDown
+  IL_098E  ldarg.0 
+  IL_098F  ldftn DebugController::CloudSaveForceTokenExpiry
+  IL_0995  newobj System.Action::.ctor
+  IL_099A  call System.Delegate::Combine
+  IL_099F  castclass System.Action
+  IL_09A4  stfld UIButtonBase::onButtonDown
+  IL_09A9  ldarg.0 
+  IL_09AA  ldfld DebugController::cloudSaveForceSessionExpired
+  IL_09AF  ldnull 
+  IL_09B0  call UnityEngine.Object::op_Inequality
+  IL_09B5  brfalse.s IL_09DE
+  IL_09B7  ldarg.0 
+  IL_09B8  ldfld DebugController::cloudSaveForceSessionExpired
+  IL_09BD  dup 
+  IL_09BE  ldfld UIButtonBase::onButtonDown
+  IL_09C3  ldarg.0 
+  IL_09C4  ldftn DebugController::CloudSaveForceSessionExpired
+  IL_09CA  newobj System.Action::.ctor
+  IL_09CF  call System.Delegate::Combine
+  IL_09D4  castclass System.Action
+  IL_09D9  stfld UIButtonBase::onButtonDown
+  IL_09DE  ldarg.0 
+  IL_09DF  ldfld DebugController::playfabForceFail
+  IL_09E4  ldnull 
+  IL_09E5  call UnityEngine.Object::op_Inequality
+  IL_09EA  brfalse.s IL_0A13
+  IL_09EC  ldarg.0 
+  IL_09ED  ldfld DebugController::playfabForceFail
+  IL_09F2  dup 
+  IL_09F3  ldfld UIButtonBase::onButtonDown
+  IL_09F8  ldarg.0 
+  IL_09F9  ldftn DebugController::PlayFabToggleForceFail
+  IL_09FF  newobj System.Action::.ctor
+  IL_0A04  call System.Delegate::Combine
+  IL_0A09  castclass System.Action
+  IL_0A0E  stfld UIButtonBase::onButtonDown
+  IL_0A13  ldarg.0 
+  IL_0A14  ldfld DebugController::setExperimentA
+  IL_0A19  dup 
+  IL_0A1A  ldfld UIButtonBase::onButtonDown
+  IL_0A1F  ldarg.0 
+  IL_0A20  ldftn DebugController::SetFirebaseTestingToA
+  IL_0A26  newobj System.Action::.ctor
+  IL_0A2B  call System.Delegate::Combine
+  IL_0A30  castclass System.Action
+  IL_0A35  stfld UIButtonBase::onButtonDown
+  IL_0A3A  ldarg.0 
+  IL_0A3B  ldfld DebugController::setExperimentB
+  IL_0A40  dup 
+  IL_0A41  ldfld UIButtonBase::onButtonDown
+  IL_0A46  ldarg.0 
+  IL_0A47  ldftn DebugController::SetFirebaseTestingToB
+  IL_0A4D  newobj System.Action::.ctor
+  IL_0A52  call System.Delegate::Combine
+  IL_0A57  castclass System.Action
+  IL_0A5C  stfld UIButtonBase::onButtonDown
+  IL_0A61  ldarg.0 
+  IL_0A62  ldfld DebugController::setExperimentOff
+  IL_0A67  dup 
+  IL_0A68  ldfld UIButtonBase::onButtonDown
+  IL_0A6D  ldarg.0 
+  IL_0A6E  ldftn DebugController::SetFirebaseTestingToOff
+  IL_0A74  newobj System.Action::.ctor
+  IL_0A79  call System.Delegate::Combine
+  IL_0A7E  castclass System.Action
+  IL_0A83  stfld UIButtonBase::onButtonDown
+  IL_0A88  ldarg.0 
+  IL_0A89  ldfld DebugController::tuningUIButton
+  IL_0A8E  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0A93  ldarg.0 
+  IL_0A94  ldftn DebugController::<OnEnable>b__165_0
+  IL_0A9A  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0A9F  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0AA4  ldarg.0 
+  IL_0AA5  ldfld DebugController::debugUIButton
+  IL_0AAA  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0AAF  ldarg.0 
+  IL_0AB0  ldftn DebugController::<OnEnable>b__165_1
+  IL_0AB6  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0ABB  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0AC0  ldarg.0 
+  IL_0AC1  ldfld DebugController::turnOffDebugButton
+  IL_0AC6  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0ACB  ldarg.0 
+  IL_0ACC  ldftn DebugController::<OnEnable>b__165_2
+  IL_0AD2  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0AD7  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0ADC  ldarg.0 
+  IL_0ADD  ldfld DebugController::toggleDebugObjectsButton
+  IL_0AE2  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0AE7  ldarg.0 
+  IL_0AE8  ldftn DebugController::<OnEnable>b__165_3
+  IL_0AEE  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0AF3  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0AF8  ldarg.0 
+  IL_0AF9  ldfld DebugController::altSimUIButton
+  IL_0AFE  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0B03  ldarg.0 
+  IL_0B04  ldftn DebugController::<OnEnable>b__165_4
+  IL_0B0A  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0B0F  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0B14  ldarg.0 
+  IL_0B15  ldfld DebugController::btnEditName
+  IL_0B1A  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0B1F  ldarg.0 
+  IL_0B20  ldftn DebugController::EditPlaytestName
+  IL_0B26  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0B2B  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0B30  ldarg.0 
+  IL_0B31  ldfld DebugController::btnAutoMenu
+  IL_0B36  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0B3B  ldarg.0 
+  IL_0B3C  ldftn DebugController::OpenAutomationMenu
+  IL_0B42  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0B47  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0B4C  ldarg.0 
+  IL_0B4D  ldfld DebugController::cmdResetNanobotTimer
+  IL_0B52  dup 
+  IL_0B53  ldfld UIButtonBase::onButtonDown
+  IL_0B58  ldsfld <>c::<>9__165_5
+  IL_0B5D  dup 
+  IL_0B5E  brtrue.s IL_0B77
+  IL_0B60  pop 
+  IL_0B61  ldsfld <>c::<>9
+  IL_0B66  ldftn <>c::<OnEnable>b__165_5
+  IL_0B6C  newobj System.Action::.ctor
+  IL_0B71  dup 
+  IL_0B72  stsfld <>c::<>9__165_5
+  IL_0B77  call System.Delegate::Combine
+  IL_0B7C  castclass System.Action
+  IL_0B81  stfld UIButtonBase::onButtonDown
+  IL_0B86  ret 
+
+// DebugController::OnDisable  0x6001c23  void (this)
+//   maxstack=4 locals=0x00000000 codesize=2704
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DebugController::btn1
+  IL_0006  dup 
+  IL_0007  ldfld UIButtonBase::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DebugController::Time1
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIButtonBase::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DebugController::btn10Speed
+  IL_002D  dup 
+  IL_002E  ldfld UIButtonBase::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DebugController::Time10
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIButtonBase::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DebugController::btn30Speed
+  IL_0054  dup 
+  IL_0055  ldfld UIButtonBase::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DebugController::Time30
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIButtonBase::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DebugController::btn2
+  IL_007B  dup 
+  IL_007C  ldfld UIButtonBase::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DebugController::Time1000
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIButtonBase::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DebugController::btn3
+  IL_00A2  dup 
+  IL_00A3  ldfld UIButtonBase::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DebugController::Time1000000
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIButtonBase::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DebugController::btn4
+  IL_00C9  dup 
+  IL_00CA  ldfld UIButtonBase::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DebugController::UnlockCulture
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Remove
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIButtonBase::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DebugController::btn5
+  IL_00F0  dup 
+  IL_00F1  ldfld UIButtonBase::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DebugController::UnlockEnding
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Remove
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIButtonBase::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DebugController::btn5Mars
+  IL_0117  dup 
+  IL_0118  ldfld UIButtonBase::onButtonDown
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DebugController::UnlockMars
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Remove
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIButtonBase::onButtonDown
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DebugController::btnReward
+  IL_013E  dup 
+  IL_013F  ldfld UIButtonBase::onButtonDown
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DebugController::OpenReward
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Remove
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIButtonBase::onButtonDown
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DebugController::btnAfterFirstReboot
+  IL_0165  dup 
+  IL_0166  ldfld UIButtonBase::onButtonDown
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DebugController::Reset2XTimers
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Remove
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIButtonBase::onButtonDown
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DebugController::btnGiveMeta
+  IL_018C  dup 
+  IL_018D  ldfld UIButtonBase::onButtonDown
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DebugController::giveMetaBits
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Remove
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIButtonBase::onButtonDown
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DebugController::btnGiveCubes
+  IL_01B3  dup 
+  IL_01B4  ldfld UIButtonBase::onButtonDown
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DebugController::giveCubes
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Remove
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIButtonBase::onButtonDown
+  IL_01D4  ldarg.0 
+  IL_01D5  ldfld DebugController::btnGiveDoober
+  IL_01DA  dup 
+  IL_01DB  ldfld UIButtonBase::onButtonDown
+  IL_01E0  ldarg.0 
+  IL_01E1  ldftn DebugController::giveDoober
+  IL_01E7  newobj System.Action::.ctor
+  IL_01EC  call System.Delegate::Remove
+  IL_01F1  castclass System.Action
+  IL_01F6  stfld UIButtonBase::onButtonDown
+  IL_01FB  ldarg.0 
+  IL_01FC  ldfld DebugController::btnGiveDarkmatter
+  IL_0201  dup 
+  IL_0202  ldfld UIButtonBase::onButtonDown
+  IL_0207  ldarg.0 
+  IL_0208  ldftn DebugController::GiveDarkmatterBtn
+  IL_020E  newobj System.Action::.ctor
+  IL_0213  call System.Delegate::Remove
+  IL_0218  castclass System.Action
+  IL_021D  stfld UIButtonBase::onButtonDown
+  IL_0222  ldarg.0 
+  IL_0223  ldfld DebugController::btnGiveScience
+  IL_0228  dup 
+  IL_0229  ldfld UIButtonBase::onButtonDown
+  IL_022E  ldarg.0 
+  IL_022F  ldftn DebugController::GiveScienceBtn
+  IL_0235  newobj System.Action::.ctor
+  IL_023A  call System.Delegate::Remove
+  IL_023F  castclass System.Action
+  IL_0244  stfld UIButtonBase::onButtonDown
+  IL_0249  ldarg.0 
+  IL_024A  ldfld DebugController::btnGive1e30All
+  IL_024F  dup 
+  IL_0250  ldfld UIButtonBase::onButtonDown
+  IL_0255  ldarg.0 
+  IL_0256  ldftn DebugController::Give1e30All
+  IL_025C  newobj System.Action::.ctor
+  IL_0261  call System.Delegate::Remove
+  IL_0266  castclass System.Action
+  IL_026B  stfld UIButtonBase::onButtonDown
+  IL_0270  ldarg.0 
+  IL_0271  ldfld DebugController::btn1ad
+  IL_0276  dup 
+  IL_0277  ldfld UIButtonBase::onButtonDown
+  IL_027C  ldarg.0 
+  IL_027D  ldftn DebugController::ShowInterstialAd
+  IL_0283  newobj System.Action::.ctor
+  IL_0288  call System.Delegate::Remove
+  IL_028D  castclass System.Action
+  IL_0292  stfld UIButtonBase::onButtonDown
+  IL_0297  ldarg.0 
+  IL_0298  ldfld DebugController::btn2ad
+  IL_029D  dup 
+  IL_029E  ldfld UIButtonBase::onButtonDown
+  IL_02A3  ldarg.0 
+  IL_02A4  ldftn DebugController::ShowRewardVideoAd
+  IL_02AA  newobj System.Action::.ctor
+  IL_02AF  call System.Delegate::Remove
+  IL_02B4  castclass System.Action
+  IL_02B9  stfld UIButtonBase::onButtonDown
+  IL_02BE  ldarg.0 
+  IL_02BF  ldfld DebugController::btn3ad
+  IL_02C4  dup 
+  IL_02C5  ldfld UIButtonBase::onButtonDown
+  IL_02CA  ldarg.0 
+  IL_02CB  ldftn DebugController::ReLoadAds
+  IL_02D1  newobj System.Action::.ctor
+  IL_02D6  call System.Delegate::Remove
+  IL_02DB  castclass System.Action
+  IL_02E0  stfld UIButtonBase::onButtonDown
+  IL_02E5  ldarg.0 
+  IL_02E6  ldfld DebugController::btn5ad
+  IL_02EB  dup 
+  IL_02EC  ldfld UIButtonBase::onButtonDown
+  IL_02F1  ldarg.0 
+  IL_02F2  ldftn DebugController::ShowADDebug
+  IL_02F8  newobj System.Action::.ctor
+  IL_02FD  call System.Delegate::Remove
+  IL_0302  castclass System.Action
+  IL_0307  stfld UIButtonBase::onButtonDown
+  IL_030C  ldarg.0 
+  IL_030D  ldfld DebugController::btnJauntSpeed
+  IL_0312  dup 
+  IL_0313  ldfld UIButtonBase::onButtonDown
+  IL_0318  ldarg.0 
+  IL_0319  ldftn DebugController::ItsLongerThanYouThink_DadLongerThanYouThink
+  IL_031F  newobj System.Action::.ctor
+  IL_0324  call System.Delegate::Remove
+  IL_0329  castclass System.Action
+  IL_032E  stfld UIButtonBase::onButtonDown
+  IL_0333  ldarg.0 
+  IL_0334  ldfld DebugController::btnGiveMoney
+  IL_0339  dup 
+  IL_033A  ldfld UIButtonBase::onButtonDown
+  IL_033F  ldarg.0 
+  IL_0340  ldftn DebugController::GiveAShitTonOfCash
+  IL_0346  newobj System.Action::.ctor
+  IL_034B  call System.Delegate::Remove
+  IL_0350  castclass System.Action
+  IL_0355  stfld UIButtonBase::onButtonDown
+  IL_035A  ldarg.0 
+  IL_035B  ldfld DebugController::btnShowHide
+  IL_0360  dup 
+  IL_0361  ldfld UIButtonBase::onButtonDown
+  IL_0366  ldarg.0 
+  IL_0367  ldftn DebugController::ShowHideView
+  IL_036D  newobj System.Action::.ctor
+  IL_0372  call System.Delegate::Remove
+  IL_0377  castclass System.Action
+  IL_037C  stfld UIButtonBase::onButtonDown
+  IL_0381  ldarg.0 
+  IL_0382  ldfld DebugController::btnShowHide
+  IL_0387  dup 
+  IL_0388  ldfld UIButtonBase::onButtonDown
+  IL_038D  ldarg.0 
+  IL_038E  ldftn DebugController::SpawnFPSCounter
+  IL_0394  newobj System.Action::.ctor
+  IL_0399  call System.Delegate::Remove
+  IL_039E  castclass System.Action
+  IL_03A3  stfld UIButtonBase::onButtonDown
+  IL_03A8  ldarg.0 
+  IL_03A9  ldfld DebugController::btnUnlockAll
+  IL_03AE  dup 
+  IL_03AF  ldfld UIButtonBase::onButtonDown
+  IL_03B4  ldarg.0 
+  IL_03B5  ldftn DebugController::UnlockAll
+  IL_03BB  newobj System.Action::.ctor
+  IL_03C0  call System.Delegate::Remove
+  IL_03C5  castclass System.Action
+  IL_03CA  stfld UIButtonBase::onButtonDown
+  IL_03CF  ldarg.0 
+  IL_03D0  ldfld DebugController::btnUnlockAllDinos
+  IL_03D5  dup 
+  IL_03D6  ldfld UIButtonBase::onButtonDown
+  IL_03DB  ldarg.0 
+  IL_03DC  ldftn DebugController::UnlockAllDinos
+  IL_03E2  newobj System.Action::.ctor
+  IL_03E7  call System.Delegate::Remove
+  IL_03EC  castclass System.Action
+  IL_03F1  stfld UIButtonBase::onButtonDown
+  IL_03F6  ldarg.0 
+  IL_03F7  ldfld DebugController::btnLogMissionTimes
+  IL_03FC  dup 
+  IL_03FD  ldfld UIButtonBase::onButtonDown
+  IL_0402  ldarg.0 
+  IL_0403  ldftn DebugController::LogMissionTimes
+  IL_0409  newobj System.Action::.ctor
+  IL_040E  call System.Delegate::Remove
+  IL_0413  castclass System.Action
+  IL_0418  stfld UIButtonBase::onButtonDown
+  IL_041D  ldarg.0 
+  IL_041E  ldfld DebugController::btnLogTutorialState
+  IL_0423  ldnull 
+  IL_0424  call UnityEngine.Object::op_Inequality
+  IL_0429  brfalse.s IL_0452
+  IL_042B  ldarg.0 
+  IL_042C  ldfld DebugController::btnLogTutorialState
+  IL_0431  dup 
+  IL_0432  ldfld UIButtonBase::onButtonDown
+  IL_0437  ldarg.0 
+  IL_0438  ldftn DebugController::LogTutorialState
+  IL_043E  newobj System.Action::.ctor
+  IL_0443  call System.Delegate::Remove
+  IL_0448  castclass System.Action
+  IL_044D  stfld UIButtonBase::onButtonDown
+  IL_0452  ldarg.0 
+  IL_0453  ldfld DebugController::btnAITesters
+  IL_0458  dup 
+  IL_0459  ldfld UIButtonBase::onButtonDown
+  IL_045E  ldarg.0 
+  IL_045F  ldftn DebugController::OnVirtualPlayerPressed
+  IL_0465  newobj System.Action::.ctor
+  IL_046A  call System.Delegate::Remove
+  IL_046F  castclass System.Action
+  IL_0474  stfld UIButtonBase::onButtonDown
+  IL_0479  ldarg.0 
+  IL_047A  ldfld DebugController::btnSteamAchievements
+  IL_047F  dup 
+  IL_0480  ldfld UIButtonBase::onButtonDown
+  IL_0485  ldarg.0 
+  IL_0486  ldftn DebugController::DeleteStatsAndAchievements
+  IL_048C  newobj System.Action::.ctor
+  IL_0491  call System.Delegate::Remove
+  IL_0496  castclass System.Action
+  IL_049B  stfld UIButtonBase::onButtonDown
+  IL_04A0  ldarg.0 
+  IL_04A1  ldfld DebugController::btnSteamStats
+  IL_04A6  dup 
+  IL_04A7  ldfld UIButtonBase::onButtonDown
+  IL_04AC  ldarg.0 
+  IL_04AD  ldftn DebugController::DeleteStats
+  IL_04B3  newobj System.Action::.ctor
+  IL_04B8  call System.Delegate::Remove
+  IL_04BD  castclass System.Action
+  IL_04C2  stfld UIButtonBase::onButtonDown
+  IL_04C7  ldarg.0 
+  IL_04C8  ldfld DebugController::btnDanceLine
+  IL_04CD  dup 
+  IL_04CE  ldfld UIButtonBase::onButtonDown
+  IL_04D3  ldarg.0 
+  IL_04D4  ldftn DebugController::ShowDanceLine
+  IL_04DA  newobj System.Action::.ctor
+  IL_04DF  call System.Delegate::Remove
+  IL_04E4  castclass System.Action
+  IL_04E9  stfld UIButtonBase::onButtonDown
+  IL_04EE  ldarg.0 
+  IL_04EF  ldfld DebugController::btnClearDarwinium
+  IL_04F4  dup 
+  IL_04F5  ldfld UIButtonBase::onButtonDown
+  IL_04FA  ldarg.0 
+  IL_04FB  ldftn DebugController::ClearDarwinium
+  IL_0501  newobj System.Action::.ctor
+  IL_0506  call System.Delegate::Remove
+  IL_050B  castclass System.Action
+  IL_0510  stfld UIButtonBase::onButtonDown
+  IL_0515  ldarg.0 
+  IL_0516  ldfld DebugController::btnClearPlayerPrefs
+  IL_051B  dup 
+  IL_051C  ldfld UIButtonBase::onButtonDown
+  IL_0521  ldarg.0 
+  IL_0522  ldftn DebugController::ClearPlayerPrefs
+  IL_0528  newobj System.Action::.ctor
+  IL_052D  call System.Delegate::Remove
+  IL_0532  castclass System.Action
+  IL_0537  stfld UIButtonBase::onButtonDown
+  IL_053C  ldarg.0 
+  IL_053D  ldfld DebugController::btnIOSSave
+  IL_0542  dup 
+  IL_0543  ldfld UIButtonBase::onButtonDown
+  IL_0548  ldarg.0 
+  IL_0549  ldftn DebugController::ShowIOSSaveSence
+  IL_054F  newobj System.Action::.ctor
+  IL_0554  call System.Delegate::Remove
+  IL_0559  castclass System.Action
+  IL_055E  stfld UIButtonBase::onButtonDown
+  IL_0563  ldarg.0 
+  IL_0564  ldfld DebugController::btnChinaSDK
+  IL_0569  dup 
+  IL_056A  ldfld UIButtonBase::onButtonDown
+  IL_056F  ldarg.0 
+  IL_0570  ldftn DebugController::ShowChinaSDK
+  IL_0576  newobj System.Action::.ctor
+  IL_057B  call System.Delegate::Remove
+  IL_0580  castclass System.Action
+  IL_0585  stfld UIButtonBase::onButtonDown
+  IL_058A  ldarg.0 
+  IL_058B  ldfld DebugController::btnPrestige
+  IL_0590  dup 
+  IL_0591  ldfld UIButtonBase::onButtonDown
+  IL_0596  ldarg.0 
+  IL_0597  ldftn DebugController::Prestige
+  IL_059D  newobj System.Action::.ctor
+  IL_05A2  call System.Delegate::Remove
+  IL_05A7  castclass System.Action
+  IL_05AC  stfld UIButtonBase::onButtonDown
+  IL_05B1  ldarg.0 
+  IL_05B2  ldfld DebugController::btnTest
+  IL_05B7  dup 
+  IL_05B8  ldfld UIButtonBase::onButtonDown
+  IL_05BD  ldarg.0 
+  IL_05BE  ldftn DebugController::Test
+  IL_05C4  newobj System.Action::.ctor
+  IL_05C9  call System.Delegate::Remove
+  IL_05CE  castclass System.Action
+  IL_05D3  stfld UIButtonBase::onButtonDown
+  IL_05D8  ldarg.0 
+  IL_05D9  ldfld DebugController::btnTest2
+  IL_05DE  dup 
+  IL_05DF  ldfld UIButtonBase::onButtonDown
+  IL_05E4  ldarg.0 
+  IL_05E5  ldftn DebugController::Test2
+  IL_05EB  newobj System.Action::.ctor
+  IL_05F0  call System.Delegate::Remove
+  IL_05F5  castclass System.Action
+  IL_05FA  stfld UIButtonBase::onButtonDown
+  IL_05FF  ldarg.0 
+  IL_0600  ldfld DebugController::btnResetTimers
+  IL_0605  dup 
+  IL_0606  ldfld UIButtonBase::onButtonDown
+  IL_060B  ldarg.0 
+  IL_060C  ldftn DebugController::ResetTimers
+  IL_0612  newobj System.Action::.ctor
+  IL_0617  call System.Delegate::Remove
+  IL_061C  castclass System.Action
+  IL_0621  stfld UIButtonBase::onButtonDown
+  IL_0626  ldarg.0 
+  IL_0627  ldfld DebugController::btnResetCheater
+  IL_062C  dup 
+  IL_062D  ldfld UIButtonBase::onButtonDown
+  IL_0632  ldarg.0 
+  IL_0633  ldftn DebugController::ResetCheater
+  IL_0639  newobj System.Action::.ctor
+  IL_063E  call System.Delegate::Remove
+  IL_0643  castclass System.Action
+  IL_0648  stfld UIButtonBase::onButtonDown
+  IL_064D  ldarg.0 
+  IL_064E  ldfld DebugController::showTimersButton
+  IL_0653  dup 
+  IL_0654  ldfld UIButtonBase::onButtonDown
+  IL_0659  ldarg.0 
+  IL_065A  ldftn DebugController::ShowTimers
+  IL_0660  newobj System.Action::.ctor
+  IL_0665  call System.Delegate::Remove
+  IL_066A  castclass System.Action
+  IL_066F  stfld UIButtonBase::onButtonDown
+  IL_0674  ldarg.0 
+  IL_0675  ldfld DebugController::resetDispatchBoost
+  IL_067A  dup 
+  IL_067B  ldfld UIButtonBase::onButtonDown
+  IL_0680  ldarg.0 
+  IL_0681  ldftn DebugController::ResetDisptchTimer
+  IL_0687  newobj System.Action::.ctor
+  IL_068C  call System.Delegate::Remove
+  IL_0691  castclass System.Action
+  IL_0696  stfld UIButtonBase::onButtonDown
+  IL_069B  ldarg.0 
+  IL_069C  ldfld DebugController::btnToggleSkipCutscenes
+  IL_06A1  dup 
+  IL_06A2  ldfld UIButtonBase::onButtonDown
+  IL_06A7  ldarg.0 
+  IL_06A8  ldftn DebugController::ToggleSkipCutscenes
+  IL_06AE  newobj System.Action::.ctor
+  IL_06B3  call System.Delegate::Remove
+  IL_06B8  castclass System.Action
+  IL_06BD  stfld UIButtonBase::onButtonDown
+  IL_06C2  ldarg.0 
+  IL_06C3  ldfld DebugController::btnAlwaysShowEPS
+  IL_06C8  dup 
+  IL_06C9  ldfld UIButtonBase::onButtonDown
+  IL_06CE  ldarg.0 
+  IL_06CF  ldftn DebugController::ToggleAlwaysShowEPS
+  IL_06D5  newobj System.Action::.ctor
+  IL_06DA  call System.Delegate::Remove
+  IL_06DF  castclass System.Action
+  IL_06E4  stfld UIButtonBase::onButtonDown
+  IL_06E9  ldarg.0 
+  IL_06EA  ldfld DebugController::btnSkipBeyondMissions
+  IL_06EF  dup 
+  IL_06F0  ldfld UIButtonBase::onButtonDown
+  IL_06F5  ldarg.0 
+  IL_06F6  ldftn DebugController::ToggleSkipBeyondMissions
+  IL_06FC  newobj System.Action::.ctor
+  IL_0701  call System.Delegate::Remove
+  IL_0706  castclass System.Action
+  IL_070B  stfld UIButtonBase::onButtonDown
+  IL_0710  ldarg.0 
+  IL_0711  ldfld DebugController::btnBeyondNextMission
+  IL_0716  dup 
+  IL_0717  ldfld UIButtonBase::onButtonDown
+  IL_071C  ldarg.0 
+  IL_071D  ldftn DebugController::BeyondNextMission
+  IL_0723  newobj System.Action::.ctor
+  IL_0728  call System.Delegate::Remove
+  IL_072D  castclass System.Action
+  IL_0732  stfld UIButtonBase::onButtonDown
+  IL_0737  ldarg.0 
+  IL_0738  ldfld DebugController::btnBeyondNextRank
+  IL_073D  dup 
+  IL_073E  ldfld UIButtonBase::onButtonDown
+  IL_0743  ldarg.0 
+  IL_0744  ldftn DebugController::BeyondNextRank
+  IL_074A  newobj System.Action::.ctor
+  IL_074F  call System.Delegate::Remove
+  IL_0754  castclass System.Action
+  IL_0759  stfld UIButtonBase::onButtonDown
+  IL_075E  ldarg.0 
+  IL_075F  ldfld DebugController::btnBeyondUnlockAll
+  IL_0764  dup 
+  IL_0765  ldfld UIButtonBase::onButtonDown
+  IL_076A  ldarg.0 
+  IL_076B  ldftn DebugController::BeyondUnlockAll
+  IL_0771  newobj System.Action::.ctor
+  IL_0776  call System.Delegate::Remove
+  IL_077B  castclass System.Action
+  IL_0780  stfld UIButtonBase::onButtonDown
+  IL_0785  ldarg.0 
+  IL_0786  ldfld DebugController::btnShowTrailerBuddy
+  IL_078B  dup 
+  IL_078C  ldfld UIButtonBase::onButtonDown
+  IL_0791  ldarg.0 
+  IL_0792  ldftn DebugController::ToggleTrailerBuddy
+  IL_0798  newobj System.Action::.ctor
+  IL_079D  call System.Delegate::Combine
+  IL_07A2  castclass System.Action
+  IL_07A7  stfld UIButtonBase::onButtonDown
+  IL_07AC  ldarg.0 
+  IL_07AD  ldfld DebugController::btnCompleteDispatchMissions
+  IL_07B2  dup 
+  IL_07B3  ldfld UIButtonBase::onButtonDown
+  IL_07B8  ldarg.0 
+  IL_07B9  ldftn DebugController::CompleteDispatchMissions
+  IL_07BF  newobj System.Action::.ctor
+  IL_07C4  call System.Delegate::Remove
+  IL_07C9  castclass System.Action
+  IL_07CE  stfld UIButtonBase::onButtonDown
+  IL_07D3  ldarg.0 
+  IL_07D4  ldfld DebugController::halloween
+  IL_07D9  dup 
+  IL_07DA  ldfld UIButtonBase::onButtonDown
+  IL_07DF  ldarg.0 
+  IL_07E0  ldftn DebugController::FinishHalloween
+  IL_07E6  newobj System.Action::.ctor
+  IL_07EB  call System.Delegate::Remove
+  IL_07F0  castclass System.Action
+  IL_07F5  stfld UIButtonBase::onButtonDown
+  IL_07FA  ldarg.0 
+  IL_07FB  ldfld DebugController::easterEggHunt
+  IL_0800  dup 
+  IL_0801  ldfld UIButtonBase::onButtonDown
+  IL_0806  ldarg.0 
+  IL_0807  ldftn DebugController::FinishEasterEggHunt
+  IL_080D  newobj System.Action::.ctor
+  IL_0812  call System.Delegate::Remove
+  IL_0817  castclass System.Action
+  IL_081C  stfld UIButtonBase::onButtonDown
+  IL_0821  ldarg.0 
+  IL_0822  ldfld DebugController::resetEasterEggHunt
+  IL_0827  dup 
+  IL_0828  ldfld UIButtonBase::onButtonDown
+  IL_082D  ldarg.0 
+  IL_082E  ldftn DebugController::ResetEasterEggHunt
+  IL_0834  newobj System.Action::.ctor
+  IL_0839  call System.Delegate::Remove
+  IL_083E  castclass System.Action
+  IL_0843  stfld UIButtonBase::onButtonDown
+  IL_0848  ldarg.0 
+  IL_0849  ldfld DebugController::playfabidle
+  IL_084E  dup 
+  IL_084F  ldfld UIButtonBase::onButtonDown
+  IL_0854  ldarg.0 
+  IL_0855  ldftn DebugController::PlayFabSetIdle
+  IL_085B  newobj System.Action::.ctor
+  IL_0860  call System.Delegate::Remove
+  IL_0865  castclass System.Action
+  IL_086A  stfld UIButtonBase::onButtonDown
+  IL_086F  ldarg.0 
+  IL_0870  ldfld DebugController::playfabinvalidsession
+  IL_0875  dup 
+  IL_0876  ldfld UIButtonBase::onButtonDown
+  IL_087B  ldarg.0 
+  IL_087C  ldftn DebugController::PlayFabSetStaleSession
+  IL_0882  newobj System.Action::.ctor
+  IL_0887  call System.Delegate::Remove
+  IL_088C  castclass System.Action
+  IL_0891  stfld UIButtonBase::onButtonDown
+  IL_0896  ldarg.0 
+  IL_0897  ldfld DebugController::playfabresetGUID
+  IL_089C  dup 
+  IL_089D  ldfld UIButtonBase::onButtonDown
+  IL_08A2  ldarg.0 
+  IL_08A3  ldftn DebugController::PlayFabResetGUID
+  IL_08A9  newobj System.Action::.ctor
+  IL_08AE  call System.Delegate::Remove
+  IL_08B3  castclass System.Action
+  IL_08B8  stfld UIButtonBase::onButtonDown
+  IL_08BD  ldarg.0 
+  IL_08BE  ldfld DebugController::playfabPrintCalls
+  IL_08C3  dup 
+  IL_08C4  ldfld UIButtonBase::onButtonDown
+  IL_08C9  ldarg.0 
+  IL_08CA  ldftn DebugController::PlayFabPrintCalls
+  IL_08D0  newobj System.Action::.ctor
+  IL_08D5  call System.Delegate::Remove
+  IL_08DA  castclass System.Action
+  IL_08DF  stfld UIButtonBase::onButtonDown
+  IL_08E4  ldarg.0 
+  IL_08E5  ldfld DebugController::forceEventPrize
+  IL_08EA  dup 
+  IL_08EB  ldfld UIButtonBase::onButtonDown
+  IL_08F0  ldarg.0 
+  IL_08F1  ldftn DebugController::ForceClaimEventPrize
+  IL_08F7  newobj System.Action::.ctor
+  IL_08FC  call System.Delegate::Remove
+  IL_0901  castclass System.Action
+  IL_0906  stfld UIButtonBase::onButtonDown
+  IL_090B  ldarg.0 
+  IL_090C  ldfld DebugController::cloudSaveForceTokenExpiry
+  IL_0911  ldnull 
+  IL_0912  call UnityEngine.Object::op_Inequality
+  IL_0917  brfalse.s IL_0940
+  IL_0919  ldarg.0 
+  IL_091A  ldfld DebugController::cloudSaveForceTokenExpiry
+  IL_091F  dup 
+  IL_0920  ldfld UIButtonBase::onButtonDown
+  IL_0925  ldarg.0 
+  IL_0926  ldftn DebugController::CloudSaveForceTokenExpiry
+  IL_092C  newobj System.Action::.ctor
+  IL_0931  call System.Delegate::Remove
+  IL_0936  castclass System.Action
+  IL_093B  stfld UIButtonBase::onButtonDown
+  IL_0940  ldarg.0 
+  IL_0941  ldfld DebugController::cloudSaveForceSessionExpired
+  IL_0946  ldnull 
+  IL_0947  call UnityEngine.Object::op_Inequality
+  IL_094C  brfalse.s IL_0975
+  IL_094E  ldarg.0 
+  IL_094F  ldfld DebugController::cloudSaveForceSessionExpired
+  IL_0954  dup 
+  IL_0955  ldfld UIButtonBase::onButtonDown
+  IL_095A  ldarg.0 
+  IL_095B  ldftn DebugController::CloudSaveForceSessionExpired
+  IL_0961  newobj System.Action::.ctor
+  IL_0966  call System.Delegate::Remove
+  IL_096B  castclass System.Action
+  IL_0970  stfld UIButtonBase::onButtonDown
+  IL_0975  ldarg.0 
+  IL_0976  ldfld DebugController::playfabForceFail
+  IL_097B  ldnull 
+  IL_097C  call UnityEngine.Object::op_Inequality
+  IL_0981  brfalse.s IL_09AA
+  IL_0983  ldarg.0 
+  IL_0984  ldfld DebugController::playfabForceFail
+  IL_0989  dup 
+  IL_098A  ldfld UIButtonBase::onButtonDown
+  IL_098F  ldarg.0 
+  IL_0990  ldftn DebugController::PlayFabToggleForceFail
+  IL_0996  newobj System.Action::.ctor
+  IL_099B  call System.Delegate::Remove
+  IL_09A0  castclass System.Action
+  IL_09A5  stfld UIButtonBase::onButtonDown
+  IL_09AA  ldarg.0 
+  IL_09AB  ldfld DebugController::setExperimentA
+  IL_09B0  dup 
+  IL_09B1  ldfld UIButtonBase::onButtonDown
+  IL_09B6  ldarg.0 
+  IL_09B7  ldftn DebugController::SetFirebaseTestingToA
+  IL_09BD  newobj System.Action::.ctor
+  IL_09C2  call System.Delegate::Remove
+  IL_09C7  castclass System.Action
+  IL_09CC  stfld UIButtonBase::onButtonDown
+  IL_09D1  ldarg.0 
+  IL_09D2  ldfld DebugController::setExperimentB
+  IL_09D7  dup 
+  IL_09D8  ldfld UIButtonBase::onButtonDown
+  IL_09DD  ldarg.0 
+  IL_09DE  ldftn DebugController::SetFirebaseTestingToB
+  IL_09E4  newobj System.Action::.ctor
+  IL_09E9  call System.Delegate::Remove
+  IL_09EE  castclass System.Action
+  IL_09F3  stfld UIButtonBase::onButtonDown
+  IL_09F8  ldarg.0 
+  IL_09F9  ldfld DebugController::setExperimentOff
+  IL_09FE  dup 
+  IL_09FF  ldfld UIButtonBase::onButtonDown
+  IL_0A04  ldarg.0 
+  IL_0A05  ldftn DebugController::SetFirebaseTestingToOff
+  IL_0A0B  newobj System.Action::.ctor
+  IL_0A10  call System.Delegate::Remove
+  IL_0A15  castclass System.Action
+  IL_0A1A  stfld UIButtonBase::onButtonDown
+  IL_0A1F  ldarg.0 
+  IL_0A20  ldfld DebugController::tuningUIButton
+  IL_0A25  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0A2A  ldarg.0 
+  IL_0A2B  ldftn DebugController::<OnDisable>b__166_0
+  IL_0A31  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0A36  callvirt UnityEngine.Events.UnityEvent::RemoveListener
+  IL_0A3B  ldarg.0 
+  IL_0A3C  ldfld DebugController::debugUIButton
+  IL_0A41  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0A46  ldarg.0 
+  IL_0A47  ldftn DebugController::<OnDisable>b__166_1
+  IL_0A4D  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0A52  callvirt UnityEngine.Events.UnityEvent::RemoveListener
+  IL_0A57  ldarg.0 
+  IL_0A58  ldfld DebugController::turnOffDebugButton
+  IL_0A5D  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0A62  ldarg.0 
+  IL_0A63  ldftn DebugController::<OnDisable>b__166_2
+  IL_0A69  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0A6E  callvirt UnityEngine.Events.UnityEvent::RemoveListener
+  IL_0A73  ldarg.0 
+  IL_0A74  ldfld DebugController::toggleDebugObjectsButton
+  IL_0A79  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0A7E  ldarg.0 
+  IL_0A7F  ldftn DebugController::<OnDisable>b__166_3
+  IL_0A85  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0A8A  callvirt UnityEngine.Events.UnityEvent::RemoveListener
+  IL_0A8F  ret 
+
+// DebugController::DeleteStats  0x6001c24  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call SteamManager::DeleteStats
+  IL_0005  ret 
+
+// DebugController::DeleteStatsAndAchievements  0x6001c25  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call SteamManager::DeleteStatsAndAchievements
+  IL_0005  ret 
+
+// DebugController::Prestige  0x6001c26  void (this)
+//   maxstack=8 locals=0x00000000 codesize=11
+  IL_0000  ldsfld LteController::instance
+  IL_0005  callvirt LteController::ResetProgressDinoPrestage
+  IL_000A  ret 
+
+// DebugController::Test  0x6001c27  void (this)
+//   maxstack=2 locals=0x1100035b codesize=192
+  IL_0000  ldstr "stat_dino_rank"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  ldc.r8 50.0
+  IL_0013  callvirt ItemInfo::set_owned
+  IL_0018  call ItemInfo::get_items
+  IL_001D  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_0022  stloc.0 
+  IL_0023  br.s IL_00A3
+  IL_0025  ldloca.s 0
+  IL_0027  call TypeSpec<15118195020e129c84>::get_Current
+  IL_002C  stloc.1 
+  IL_002D  ldloca.s 1
+  IL_002F  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0034  ldstr "item_error"
+  IL_0039  call System.String::op_Inequality
+  IL_003E  brfalse.s IL_00A3
+  IL_0040  ldloca.s 1
+  IL_0042  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0047  call ItemInfo::FindItem
+  IL_004C  stloc.2 
+  IL_004D  ldloc.2 
+  IL_004E  ldfld ItemInfo::nodeType
+  IL_0053  stloc.3 
+  IL_0054  ldloc.3 
+  IL_0055  ldc.i4.2 
+  IL_0056  sub 
+  IL_0057  switch [IL_006A, IL_007B, IL_008C]
+  IL_0068  br.s IL_00A3
+  IL_006A  ldloc.2 
+  IL_006B  ldc.r8 1.0
+  IL_0074  callvirt ItemInfo::set_owned
+  IL_0079  br.s IL_00A3
+  IL_007B  ldloc.2 
+  IL_007C  ldc.r8 250.0
+  IL_0085  callvirt ItemInfo::set_owned
+  IL_008A  br.s IL_00A3
+  IL_008C  ldloc.2 
+  IL_008D  callvirt ItemInfo::IsCommonCardMetatype
+  IL_0092  brfalse.s IL_00A3
+  IL_0094  ldloc.2 
+  IL_0095  ldc.r8 20.0
+  IL_009E  callvirt ItemInfo::set_owned
+  IL_00A3  ldloca.s 0
+  IL_00A5  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_00AA  brtrue IL_0025
+  IL_00AF  leave.s IL_00BF
+  IL_00B1  ldloca.s 0
+  IL_00B3  constrained. TypeSpec<15118195020e129c84>
+  IL_00B9  callvirt System.IDisposable::Dispose
+  IL_00BE  endfinally 
+  IL_00BF  ret 
+
+// DebugController::Test2  0x6001c28  void (this)
+//   maxstack=2 locals=0x00000000 codesize=70
+  IL_0000  ldsfld UIWatchVideo::instance
+  IL_0005  ldc.r8 0.0
+  IL_000E  stfld UIWatchVideo::minutesLeft
+  IL_0013  ldstr "minBoostDino"
+  IL_0018  ldc.r4 0.0
+  IL_001D  call UnityEngine.PlayerPrefs::SetFloat
+  IL_0022  ldstr "minBoost"
+  IL_0027  ldc.r4 0.0
+  IL_002C  call UnityEngine.PlayerPrefs::SetFloat
+  IL_0031  ldsfld UIWatchVideo::instance
+  IL_0036  ldfld UIWatchVideo::minutesLeft
+  IL_003B  box System.Double
+  IL_0040  call UnityEngine.Debug::Log
+  IL_0045  ret 
+
+// DebugController::Test3  0x6001c29  void (this)
+//   maxstack=8 locals=0x00000000 codesize=42
+  IL_0000  ldstr "item_shark"
+  IL_0005  call ItemInfo::FindItem
+  IL_000A  dup 
+  IL_000B  callvirt ItemInfo::get_owned
+  IL_0010  ldc.r8 1.0
+  IL_0019  add 
+  IL_001A  callvirt ItemInfo::set_owned
+  IL_001F  ldstr "Adding 1 shark"
+  IL_0024  call UnityEngine.Debug::Log
+  IL_0029  ret 
+
+// DebugController::ResetTimers  0x6001c2a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call TimerManager::CompleteTimers
+  IL_0005  ret 
+
+// DebugController::ShowTimers  0x6001c2b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=19
+  IL_0000  ldsfld GameController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_0012
+  IL_000C  ldc.i4.1 
+  IL_000D  stsfld GameController::debugShowCompletionTimers
+  IL_0012  ret 
+
+// DebugController::ResetDisptchTimer  0x6001c2c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldstr "DispatchBoost"
+  IL_0005  call TimerManager::GetGameTimer
+  IL_000A  ldc.i4.0 
+  IL_000B  ldc.i4.0 
+  IL_000C  ldc.i4.1 
+  IL_000D  newobj System.TimeSpan::.ctor
+  IL_0012  stfld GameTimer::duration
+  IL_0017  ret 
+
+// DebugController::CompleteDispatchMissions  0x6001c2d  void (this)
+//   maxstack=2 locals=0x11000361 codesize=103
+  IL_0000  ldsfld DispatchManager::instance
+  IL_0005  ldnull 
+  IL_0006  call UnityEngine.Object::op_Equality
+  IL_000B  brtrue.s IL_0019
+  IL_000D  ldsfld DispatchManager::instance
+  IL_0012  ldfld DispatchManager::activeMissions
+  IL_0017  brtrue.s IL_0024
+  IL_0019  ldstr "No dispatch missions"
+  IL_001E  call UnityEngine.Debug::LogWarning
+  IL_0023  ret 
+  IL_0024  ldsfld DispatchManager::instance
+  IL_0029  ldfld DispatchManager::activeMissions
+  IL_002E  stloc.0 
+  IL_002F  ldc.i4.0 
+  IL_0030  stloc.1 
+  IL_0031  br.s IL_0060
+  IL_0033  ldloc.0 
+  IL_0034  ldloc.1 
+  IL_0035  ldelem.ref 
+  IL_0036  stloc.2 
+  IL_0037  ldloc.2 
+  IL_0038  ldnull 
+  IL_0039  call UnityEngine.Object::op_Inequality
+  IL_003E  brfalse.s IL_005C
+  IL_0040  ldloc.2 
+  IL_0041  ldfld Node::itemInfo
+  IL_0046  brfalse.s IL_005C
+  IL_0048  ldloc.2 
+  IL_0049  ldfld Node::itemInfo
+  IL_004E  ldc.r8 0.0
+  IL_0057  callvirt ItemInfo::set_progress
+  IL_005C  ldloc.1 
+  IL_005D  ldc.i4.1 
+  IL_005E  add 
+  IL_005F  stloc.1 
+  IL_0060  ldloc.1 
+  IL_0061  ldloc.0 
+  IL_0062  ldlen 
+  IL_0063  conv.i4 
+  IL_0064  blt.s IL_0033
+  IL_0066  ret 
+
+// DebugController::FinishHalloween  0x6001c2e  void (this)
+//   maxstack=3 locals=0x1100000f codesize=83
+  IL_0000  ldsfld Halloween_Event_Controller::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_0052
+  IL_000C  ldc.i4.0 
+  IL_000D  stloc.0 
+  IL_000E  br.s IL_0043
+  IL_0010  ldsfld SaveSystem::statesDictionary
+  IL_0015  ldsfld Halloween_Event_Controller::instance
+  IL_001A  ldfld Halloween_Event_Controller::halloweenKeys
+  IL_001F  ldloc.0 
+  IL_0020  ldelem.ref 
+  IL_0021  callvirt TypeSpec<15128189020e08>::ContainsKey
+  IL_0026  brfalse.s IL_003F
+  IL_0028  ldsfld SaveSystem::statesDictionary
+  IL_002D  ldsfld Halloween_Event_Controller::instance
+  IL_0032  ldfld Halloween_Event_Controller::halloweenKeys
+  IL_0037  ldloc.0 
+  IL_0038  ldelem.ref 
+  IL_0039  ldc.i4.1 
+  IL_003A  callvirt TypeSpec<15128189020e08>::set_Item
+  IL_003F  ldloc.0 
+  IL_0040  ldc.i4.1 
+  IL_0041  add 
+  IL_0042  stloc.0 
+  IL_0043  ldloc.0 
+  IL_0044  ldsfld Halloween_Event_Controller::instance
+  IL_0049  ldfld Halloween_Event_Controller::halloweenKeys
+  IL_004E  ldlen 
+  IL_004F  conv.i4 
+  IL_0050  blt.s IL_0010
+  IL_0052  ret 
+
+// DebugController::FinishEasterEggHunt  0x6001c2f  void (this)
+//   maxstack=3 locals=0x1100000f codesize=123
+  IL_0000  ldsfld EasterEggHuntController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse.s IL_007A
+  IL_000C  ldc.i4.0 
+  IL_000D  stloc.0 
+  IL_000E  br.s IL_0043
+  IL_0010  ldsfld SaveSystem::statesDictionary
+  IL_0015  ldsfld EasterEggHuntController::instance
+  IL_001A  ldfld EasterEggHuntController::easterKeys
+  IL_001F  ldloc.0 
+  IL_0020  ldelem.ref 
+  IL_0021  callvirt TypeSpec<15128189020e08>::ContainsKey
+  IL_0026  brfalse.s IL_003F
+  IL_0028  ldsfld SaveSystem::statesDictionary
+  IL_002D  ldsfld EasterEggHuntController::instance
+  IL_0032  ldfld EasterEggHuntController::easterKeys
+  IL_0037  ldloc.0 
+  IL_0038  ldelem.ref 
+  IL_0039  ldc.i4.1 
+  IL_003A  callvirt TypeSpec<15128189020e08>::set_Item
+  IL_003F  ldloc.0 
+  IL_0040  ldc.i4.1 
+  IL_0041  add 
+  IL_0042  stloc.0 
+  IL_0043  ldloc.0 
+  IL_0044  ldsfld EasterEggHuntController::instance
+  IL_0049  ldfld EasterEggHuntController::easterKeys
+  IL_004E  ldlen 
+  IL_004F  conv.i4 
+  IL_0050  blt.s IL_0010
+  IL_0052  ldsfld EasterEggHuntController::instance
+  IL_0057  ldfld EasterEggHuntController::updateObjects
+  IL_005C  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0061  ldsfld EasterEggHuntController::instance
+  IL_0066  ldfld EasterEggHuntController::enableMr
+  IL_006B  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0070  ldsfld EasterEggHuntController::instance
+  IL_0075  callvirt EasterEggHuntController::UpdateTracker
+  IL_007A  ret 
+
+// DebugController::ResetEasterEggHunt  0x6001c30  void (this)
+//   maxstack=3 locals=0x1100000f codesize=177
+  IL_0000  ldsfld EasterEggHuntController::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brfalse IL_0092
+  IL_000F  ldc.i4.0 
+  IL_0010  stloc.0 
+  IL_0011  br.s IL_0046
+  IL_0013  ldsfld SaveSystem::statesDictionary
+  IL_0018  ldsfld EasterEggHuntController::instance
+  IL_001D  ldfld EasterEggHuntController::easterKeys
+  IL_0022  ldloc.0 
+  IL_0023  ldelem.ref 
+  IL_0024  callvirt TypeSpec<15128189020e08>::ContainsKey
+  IL_0029  brfalse.s IL_0042
+  IL_002B  ldsfld SaveSystem::statesDictionary
+  IL_0030  ldsfld EasterEggHuntController::instance
+  IL_0035  ldfld EasterEggHuntController::easterKeys
+  IL_003A  ldloc.0 
+  IL_003B  ldelem.ref 
+  IL_003C  ldc.i4.0 
+  IL_003D  callvirt TypeSpec<15128189020e08>::set_Item
+  IL_0042  ldloc.0 
+  IL_0043  ldc.i4.1 
+  IL_0044  add 
+  IL_0045  stloc.0 
+  IL_0046  ldloc.0 
+  IL_0047  ldsfld EasterEggHuntController::instance
+  IL_004C  ldfld EasterEggHuntController::easterKeys
+  IL_0051  ldlen 
+  IL_0052  conv.i4 
+  IL_0053  blt.s IL_0013
+  IL_0055  ldsfld SaveSystem::statesDictionary
+  IL_005A  ldsfld EasterEggHuntController::instance
+  IL_005F  ldfld EasterEggHuntController::yearEventKey
+  IL_0064  ldc.i4.0 
+  IL_0065  callvirt TypeSpec<15128189020e08>::set_Item
+  IL_006A  ldsfld EasterEggHuntController::instance
+  IL_006F  ldfld EasterEggHuntController::updateObjects
+  IL_0074  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0079  ldsfld EasterEggHuntController::instance
+  IL_007E  ldfld EasterEggHuntController::enableMr
+  IL_0083  callvirt UnityEngine.Events.UnityEvent::Invoke
+  IL_0088  ldsfld EasterEggHuntController::instance
+  IL_008D  callvirt EasterEggHuntController::UpdateTracker
+  IL_0092  ldstr "ach_easteregghunt"
+  IL_0097  call ItemInfo::FindItem
+  IL_009C  ldc.r8 0.0
+  IL_00A5  callvirt ItemInfo::set_owned
+  IL_00AA  call SaveSystem::SaveGame
+  IL_00AF  pop 
+  IL_00B0  ret 
+
+// DebugController::PlayFabSetIdle  0x6001c31  void (this)
+//   maxstack=8 locals=0x00000000 codesize=16
+  IL_0000  ldstr "Simulating idle player"
+  IL_0005  call UnityEngine.Debug::Log
+  IL_000A  call PlayFabWrapper::DebugTestStaleLastActiveTime
+  IL_000F  ret 
+
+// DebugController::PlayFabToggleForceFail  0x6001c32  void (this)
+//   maxstack=8 locals=0x00000000 codesize=48
+  IL_0000  ldsfld PlayFabWrapper::debugForceFail
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld PlayFabWrapper::debugForceFail
+  IL_000D  ldstr "[PlayFab] DEBUG: force fail "
+  IL_0012  ldsfld PlayFabWrapper::debugForceFail
+  IL_0017  brtrue.s IL_0020
+  IL_0019  ldstr "OFF"
+  IL_001E  br.s IL_0025
+  IL_0020  ldstr "ON"
+  IL_0025  call System.String::Concat
+  IL_002A  call UnityEngine.Debug::Log
+  IL_002F  ret 
+
+// DebugController::CloudSaveForceTokenExpiry  0x6001c33  void (this)
+//   maxstack=3 locals=0x11000362 codesize=55
+  IL_0000  call System.DateTime::get_UtcNow
+  IL_0005  ldsfld Server.Global::epoch
+  IL_000A  call System.DateTime::op_Subtraction
+  IL_000F  stloc.1 
+  IL_0010  ldloca.s 1
+  IL_0012  call System.TimeSpan::get_TotalSeconds
+  IL_0017  conv.i4 
+  IL_0018  stloc.0 
+  IL_0019  ldstr "user_account_tokenExpiresInUnixTime"
+  IL_001E  ldloc.0 
+  IL_001F  ldc.i4.s 0x0a (10)
+  IL_0021  sub 
+  IL_0022  call UnityEngine.PlayerPrefs::SetInt
+  IL_0027  call UnityEngine.PlayerPrefs::Save
+  IL_002C  ldstr "[CloudSave] DEBUG: forced access token expiry."
+  IL_0031  call UnityEngine.Debug::Log
+  IL_0036  ret 
+
+// DebugController::CloudSaveForceSessionExpired  0x6001c34  void (this)
+//   maxstack=3 locals=0x1100000c codesize=54
+  IL_0000  ldstr "user_account_refreshToken"
+  IL_0005  call UnityEngine.PlayerPrefs::GetString
+  IL_000A  stloc.0 
+  IL_000B  ldstr "user_account_refreshToken"
+  IL_0010  ldstr "invalid-"
+  IL_0015  ldloc.0 
+  IL_0016  call System.String::Concat
+  IL_001B  call UnityEngine.PlayerPrefs::SetString
+  IL_0020  ldarg.0 
+  IL_0021  call DebugController::CloudSaveForceTokenExpiry
+  IL_0026  call UserAccount::CheckTokenExpired
+  IL_002B  ldstr "[CloudSave] DEBUG: corrupted refresh token, expecting rejection."
+  IL_0030  call UnityEngine.Debug::Log
+  IL_0035  ret 
+
+// DebugController::PlayFabSetStaleSession  0x6001c35  void (this)
+//   maxstack=8 locals=0x00000000 codesize=16
+  IL_0000  ldstr "Cleared session ticket"
+  IL_0005  call UnityEngine.Debug::Log
+  IL_000A  call PlayFabLogin::DebugClearSessionTicket
+  IL_000F  ret 
+
+// DebugController::PlayFabResetGUID  0x6001c36  void (this)
+//   maxstack=14 locals=0x11000363 codesize=213
+  IL_0000  ldstr "Resetting GUID"
+  IL_0005  call UnityEngine.Debug::Log
+  IL_000A  call PlayFabLogin::ClearAuthTicket
+  IL_000F  call System.Guid::NewGuid
+  IL_0014  stloc.0 
+  IL_0015  ldloca.s 0
+  IL_0017  constrained. System.Guid
+  IL_001D  callvirt System.Object::ToString
+  IL_0022  stloc.1 
+  IL_0023  ldsfld SaveSystem::save
+  IL_0028  ldfld SaveFile::customVars
+  IL_002D  ldstr "kGuid"
+  IL_0032  ldloc.1 
+  IL_0033  callvirt TypeSpec<15128189020e0e>::set_Item
+  IL_0038  call SaveSystem::SaveGame
+  IL_003D  pop 
+  IL_003E  newobj UIDecisionPanelParams::.ctor
+  IL_0043  dup 
+  IL_0044  ldstr "GUID RESET"
+  IL_0049  stfld UIDecisionPanelParams::headerText
+  IL_004E  dup 
+  IL_004F  ldstr "You must completely close the game and restart to reconnect and generate new PlatFab."
+  IL_0054  stfld UIDecisionPanelParams::bodyText
+  IL_0059  dup 
+  IL_005A  ldstr "sprites/ui/exit"
+  IL_005F  stfld UIDecisionPanelParams::spriteURL
+  IL_0064  dup 
+  IL_0065  ldc.i4.1 
+  IL_0066  stfld UIDecisionPanelParams::pause
+  IL_006B  dup 
+  IL_006C  ldc.i4.0 
+  IL_006D  stfld UIDecisionPanelParams::dismissOnBackgroundTouch
+  IL_0072  dup 
+  IL_0073  ldc.i4.0 
+  IL_0074  stfld UIDecisionPanelParams::showCloseButton
+  IL_0079  dup 
+  IL_007A  newobj TypeSpec<15126d0112abf8>::.ctor
+  IL_007F  dup 
+  IL_0080  newobj UIDecisionPanelButtonParams::.ctor
+  IL_0085  dup 
+  IL_0086  ldstr "w_ok"
+  IL_008B  ldc.i4.1 
+  IL_008C  ldc.i4.0 
+  IL_008D  ldc.i4.1 
+  IL_008E  ldc.i4.0 
+  IL_008F  ldnull 
+  IL_0090  ldnull 
+  IL_0091  ldc.i4.1 
+  IL_0092  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0097  stfld UIDecisionPanelButtonParams::text
+  IL_009C  dup 
+  IL_009D  ldsfld Constants::COLOR_BTN_BAD
+  IL_00A2  stfld UIDecisionPanelButtonParams::color
+  IL_00A7  dup 
+  IL_00A8  ldc.i4.1 
+  IL_00A9  stfld UIDecisionPanelButtonParams::closePanelOnButtonDown
+  IL_00AE  dup 
+  IL_00AF  ldc.i4.1 
+  IL_00B0  stfld UIDecisionPanelButtonParams::placeInRow
+  IL_00B5  dup 
+  IL_00B6  ldc.i4.s 0x50 (80)
+  IL_00B8  stfld UIDecisionPanelButtonParams::height
+  IL_00BD  callvirt TypeSpec<15126d0112abf8>::Add
+  IL_00C2  stfld UIDecisionPanelParams::buttonParams
+  IL_00C7  stloc.2 
+  IL_00C8  ldsfld GameController::UI
+  IL_00CD  ldloc.2 
+  IL_00CE  callvirt UIManager::ShowDecisionPanel
+  IL_00D3  pop 
+  IL_00D4  ret 
+
+// DebugController::PlayFabPrintCalls  0x6001c37  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call PlayFabWrapper::PlayFabPrintCalls
+  IL_0005  ret 
+
+// DebugController::EditPlaytestName  0x6001c38  void (this)
+//   maxstack=8 locals=0x00000000 codesize=1
+  IL_0000  ret 
+
+// DebugController::OpenAutomationMenu  0x6001c39  void (this)
+//   maxstack=8 locals=0x00000000 codesize=26
+  IL_0000  ldsfld AutoSimComplete::instance
+  IL_0005  ldnull 
+  IL_0006  call UnityEngine.Object::op_Equality
+  IL_000B  brfalse.s IL_0019
+  IL_000D  ldarg.0 
+  IL_000E  ldfld DebugController::autosimPrefab
+  IL_0013  call UnityEngine.Object::Instantiate
+  IL_0018  pop 
+  IL_0019  ret 
+
+// DebugController::CheckDebugMode  0x6001c3a  bool ()
+//   maxstack=2 locals=0x11000364 codesize=103
+  IL_0000  call Constants::get_mode
+  IL_0005  ldc.i4.1 
+  IL_0006  bne.un.s IL_000A
+  IL_0008  ldc.i4.1 
+  IL_0009  ret 
+  IL_000A  ldsfld Constants::DAB_DEBUG_OVERRIDE
+  IL_000F  brfalse.s IL_0013
+  IL_0011  ldc.i4.1 
+  IL_0012  ret 
+  IL_0013  nop 
+  IL_0014  call DebugController::GetUniqueIdentifier
+  IL_0019  stloc.0 
+  IL_001A  ldsfld DebugController::DebugIDs
+  IL_001F  stloc.1 
+  IL_0020  ldc.i4.0 
+  IL_0021  stloc.2 
+  IL_0022  br.s IL_004D
+  IL_0024  ldloc.1 
+  IL_0025  ldloc.2 
+  IL_0026  ldelem.ref 
+  IL_0027  stloc.3 
+  IL_0028  ldloc.3 
+  IL_0029  ldloc.0 
+  IL_002A  ldfld TypeSpec<1511820d020e0e>::Item1
+  IL_002F  call System.String::op_Equality
+  IL_0034  brtrue.s IL_0044
+  IL_0036  ldloc.3 
+  IL_0037  ldloc.0 
+  IL_0038  ldfld TypeSpec<1511820d020e0e>::Item2
+  IL_003D  call System.String::op_Equality
+  IL_0042  brfalse.s IL_0049
+  IL_0044  ldc.i4.1 
+  IL_0045  stloc.s 4
+  IL_0047  leave.s IL_0064
+  IL_0049  ldloc.2 
+  IL_004A  ldc.i4.1 
+  IL_004B  add 
+  IL_004C  stloc.2 
+  IL_004D  ldloc.2 
+  IL_004E  ldloc.1 
+  IL_004F  ldlen 
+  IL_0050  conv.i4 
+  IL_0051  blt.s IL_0024
+  IL_0053  leave.s IL_0062
+  IL_0055  pop 
+  IL_0056  ldstr "Error in CheckDebugMode"
+  IL_005B  call UnityEngine.Debug::LogError
+  IL_0060  leave.s IL_0062
+  IL_0062  ldc.i4.0 
+  IL_0063  ret 
+  IL_0064  ldloc.s 4
+  IL_0066  ret 
+
+// DebugController::CheckDebug  0x6001c3b  void (int)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  call DebugController::CheckDebugMode
+  IL_0005  brfalse.s IL_000C
+  IL_0007  call DebugController::EnableDabDebugOverride
+  IL_000C  ret 
+
+// DebugController::GetUniqueIdentifier  0x6001c3c  0x00000682<string, string> ()
+//   maxstack=3 locals=0x11000365 codesize=97
+  IL_0000  call UnityEngine.SystemInfo::get_deviceUniqueIdentifier
+  IL_0005  stloc.0 
+  IL_0006  ldstr ""
+  IL_000B  stloc.1 
+  IL_000C  call Steamworks.SteamAPI::IsSteamRunning
+  IL_0011  brfalse.s IL_0026
+  IL_0013  call Steamworks.SteamUser::GetSteamID
+  IL_0018  stloc.2 
+  IL_0019  ldloca.s 2
+  IL_001B  ldflda Steamworks.CSteamID::m_SteamID
+  IL_0020  call System.UInt64::ToString
+  IL_0025  stloc.1 
+  IL_0026  leave.s IL_0047
+  IL_0028  stloc.3 
+  IL_0029  ldstr "failed to get steam user id: "
+  IL_002E  ldloc.3 
+  IL_002F  dup 
+  IL_0030  brtrue.s IL_0036
+  IL_0032  pop 
+  IL_0033  ldnull 
+  IL_0034  br.s IL_003B
+  IL_0036  callvirt System.Object::ToString
+  IL_003B  call System.String::Concat
+  IL_0040  call UnityEngine.Debug::LogError
+  IL_0045  leave.s IL_0047
+  IL_0047  ldloc.0 
+  IL_0048  brtrue.s IL_0050
+  IL_004A  ldstr ""
+  IL_004F  stloc.0 
+  IL_0050  ldloc.1 
+  IL_0051  brtrue.s IL_0059
+  IL_0053  ldstr ""
+  IL_0058  stloc.1 
+  IL_0059  ldloc.0 
+  IL_005A  ldloc.1 
+  IL_005B  newobj TypeSpec<1511820d020e0e>::.ctor
+  IL_0060  ret 
+
+// DebugController::EnableDabDebugOverride  0x6001c3d  void ()
+//   maxstack=8 locals=0x00000000 codesize=15
+  IL_0000  ldsfld Constants::OVERRIDE_DAB_DEBUG_OVERRIDE
+  IL_0005  brfalse.s IL_0008
+  IL_0007  ret 
+  IL_0008  ldc.i4.1 
+  IL_0009  stsfld Constants::DAB_DEBUG_OVERRIDE
+  IL_000E  ret 
+
+// DebugController::.ctor  0x6001c3e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=15
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x14 (20)
+  IL_0003  stfld DebugController::danceLineAmt
+  IL_0008  ldarg.0 
+  IL_0009  call UnityEngine.MonoBehaviour::.ctor
+  IL_000E  ret 
+
+// DebugController::.cctor  0x6001c3f  void ()
+//   maxstack=4 locals=0x00000000 codesize=200
+  IL_0000  newobj TypeSpec<15126d011245>::.ctor
+  IL_0005  stsfld DebugController::debugObjects
+  IL_000A  ldc.i4.0 
+  IL_000B  stsfld DebugController::debugActive
+  IL_0010  ldc.i4.s 0x14 (20)
+  IL_0012  newarr System.String
+  IL_0017  dup 
+  IL_0018  ldc.i4.0 
+  IL_0019  ldstr "327dce2b0e29a214f10eedb02d5eb2c4"
+  IL_001E  stelem.ref 
+  IL_001F  dup 
+  IL_0020  ldc.i4.1 
+  IL_0021  ldstr "e87cb099645442bcf85667f321cdb1d4"
+  IL_0026  stelem.ref 
+  IL_0027  dup 
+  IL_0028  ldc.i4.2 
+  IL_0029  ldstr "76561198039007620"
+  IL_002E  stelem.ref 
+  IL_002F  dup 
+  IL_0030  ldc.i4.3 
+  IL_0031  ldstr "76561198280694979"
+  IL_0036  stelem.ref 
+  IL_0037  dup 
+  IL_0038  ldc.i4.4 
+  IL_0039  ldstr "900a5edb6bad9d8188978af778fdd3ea"
+  IL_003E  stelem.ref 
+  IL_003F  dup 
+  IL_0040  ldc.i4.5 
+  IL_0041  ldstr "720F876F-5EEA-4F38-8A20-E25A419CBD6F"
+  IL_0046  stelem.ref 
+  IL_0047  dup 
+  IL_0048  ldc.i4.6 
+  IL_0049  ldstr "A5984A2F-0312-58DD-A57A-FE383BDCB9EC"
+  IL_004E  stelem.ref 
+  IL_004F  dup 
+  IL_0050  ldc.i4.7 
+  IL_0051  ldstr "8ed6c9e4a3a98b7f0539808f69532595"
+  IL_0056  stelem.ref 
+  IL_0057  dup 
+  IL_0058  ldc.i4.8 
+  IL_0059  ldstr "76561198202408549"
+  IL_005E  stelem.ref 
+  IL_005F  dup 
+  IL_0060  ldc.i4.s 0x09 (9)
+  IL_0062  ldstr "7af44c260b1a5f6d27f1ddafeedf11e6"
+  IL_0067  stelem.ref 
+  IL_0068  dup 
+  IL_0069  ldc.i4.s 0x0a (10)
+  IL_006B  ldstr "61EAE5F1-024B-4C96-8C4C-15BF4CFF935C"
+  IL_0070  stelem.ref 
+  IL_0071  dup 
+  IL_0072  ldc.i4.s 0x0b (11)
+  IL_0074  ldstr "76561198030845400"
+  IL_0079  stelem.ref 
+  IL_007A  dup 
+  IL_007B  ldc.i4.s 0x0c (12)
+  IL_007D  ldstr "76561198159369906"
+  IL_0082  stelem.ref 
+  IL_0083  dup 
+  IL_0084  ldc.i4.s 0x0d (13)
+  IL_0086  ldstr "46390D69-A641-56F2-AA71-2022CB358564"
+  IL_008B  stelem.ref 
+  IL_008C  dup 
+  IL_008D  ldc.i4.s 0x0e (14)
+  IL_008F  ldstr "024C3660-5B47-46CD-BC9A-90A0D45EA34A"
+  IL_0094  stelem.ref 
+  IL_0095  dup 
+  IL_0096  ldc.i4.s 0x0f (15)
+  IL_0098  ldstr "76561198862732226"
+  IL_009D  stelem.ref 
+  IL_009E  dup 
+  IL_009F  ldc.i4.s 0x10 (16)
+  IL_00A1  ldstr "fd8bc996b86a6e107fa31247dbe562be"
+  IL_00A6  stelem.ref 
+  IL_00A7  dup 
+  IL_00A8  ldc.i4.s 0x11 (17)
+  IL_00AA  ldstr "afa3c2ae9ae33945a5037f98e24e26c4bd4cf58b"
+  IL_00AF  stelem.ref 
+  IL_00B0  dup 
+  IL_00B1  ldc.i4.s 0x12 (18)
+  IL_00B3  ldstr "d4ae69a3eea904a4a3057e4a322b480281c63314"
+  IL_00B8  stelem.ref 
+  IL_00B9  dup 
+  IL_00BA  ldc.i4.s 0x13 (19)
+  IL_00BC  ldstr "84334E88-F0E1-5F7B-BCC0-D4E4A85C6722"
+  IL_00C1  stelem.ref 
+  IL_00C2  stsfld DebugController::DebugIDs
+  IL_00C7  ret 
+
+// DebugController::<OnEnable>b__165_0  0x6001c40  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ShowTuningUI
+  IL_0006  ret 
+
+// DebugController::<OnEnable>b__165_1  0x6001c41  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ShowDebugUI
+  IL_0006  ret 
+
+// DebugController::<OnEnable>b__165_2  0x6001c42  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::TurnOffDebug
+  IL_0006  ret 
+
+// DebugController::<OnEnable>b__165_3  0x6001c43  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ToggleDebugObjects
+  IL_0006  ret 
+
+// DebugController::<OnEnable>b__165_4  0x6001c44  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ToggleAltSim
+  IL_0006  ret 
+
+// DebugController::<OnDisable>b__166_0  0x6001c45  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ShowTuningUI
+  IL_0006  ret 
+
+// DebugController::<OnDisable>b__166_1  0x6001c46  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ShowDebugUI
+  IL_0006  ret 
+
+// DebugController::<OnDisable>b__166_2  0x6001c47  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::TurnOffDebug
+  IL_0006  ret 
+
+// DebugController::<OnDisable>b__166_3  0x6001c48  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call DebugController::ToggleDebugObjects
+  IL_0006  ret 
+
+// LTEDebugController::Start  0x6004fe5  void (this)
+//   maxstack=5 locals=0x11000b7f codesize=699
+  IL_0000  ldloca.s 0
+  IL_0002  initobj LTEEntry
+  IL_0008  ldloca.s 0
+  IL_000A  ldc.i4.1 
+  IL_000B  stfld LTEEntry::bReset
+  IL_0010  ldloca.s 0
+  IL_0012  ldc.i4.0 
+  IL_0013  stfld LTEEntry::bSaved
+  IL_0018  ldloca.s 0
+  IL_001A  ldnull 
+  IL_001B  stfld LTEEntry::eventKey
+  IL_0020  ldloca.s 0
+  IL_0022  ldstr "Default /* "
+  IL_0027  call LteServer::GetDefaultEventCaption
+  IL_002C  ldstr " */"
+  IL_0031  call System.String::Concat
+  IL_0036  stfld LTEEntry::caption
+  IL_003B  ldarg.0 
+  IL_003C  ldfld LTEDebugController::eventDropdownValues
+  IL_0041  ldloc.0 
+  IL_0042  callvirt TypeSpec<15126d0111b290>::Add
+  IL_0047  ldloca.s 0
+  IL_0049  ldc.i4.0 
+  IL_004A  stfld LTEEntry::bReset
+  IL_004F  ldloca.s 0
+  IL_0051  ldc.i4.1 
+  IL_0052  stfld LTEEntry::bSaved
+  IL_0057  ldloca.s 0
+  IL_0059  ldnull 
+  IL_005A  stfld LTEEntry::eventKey
+  IL_005F  ldloca.s 0
+  IL_0061  ldstr "Saved /* "
+  IL_0066  ldsfld LteServer::SAVED_EVENT_ID
+  IL_006B  ldstr " */"
+  IL_0070  call System.String::Concat
+  IL_0075  stfld LTEEntry::caption
+  IL_007A  ldarg.0 
+  IL_007B  ldfld LTEDebugController::eventDropdownValues
+  IL_0080  ldloc.0 
+  IL_0081  callvirt TypeSpec<15126d0111b290>::Add
+  IL_0086  newobj TypeSpec<15128215010e>::.ctor
+  IL_008B  stloc.1 
+  IL_008C  call TypeSpec<151285940112b57c>::get_instance
+  IL_0091  ldnull 
+  IL_0092  call UnityEngine.Object::op_Inequality
+  IL_0097  brfalse IL_011E
+  IL_009C  call TypeSpec<151285940112b57c>::get_instance
+  IL_00A1  ldfld LteServer::masterLteData
+  IL_00A6  ldnull 
+  IL_00A7  call UnityEngine.Object::op_Inequality
+  IL_00AC  brfalse.s IL_011E
+  IL_00AE  call TypeSpec<151285940112b57c>::get_instance
+  IL_00B3  ldfld LteServer::masterLteData
+  IL_00B8  ldfld MasterLtEDatabase::lteData
+  IL_00BD  brfalse.s IL_011E
+  IL_00BF  call TypeSpec<151285940112b57c>::get_instance
+  IL_00C4  ldfld LteServer::masterLteData
+  IL_00C9  ldfld MasterLtEDatabase::lteData
+  IL_00CE  callvirt TypeSpec<15126d0112b4fc>::GetEnumerator
+  IL_00D3  stloc.3 
+  IL_00D4  br.s IL_0105
+  IL_00D6  ldloca.s 3
+  IL_00D8  call TypeSpec<151181010112b4fc>::get_Current
+  IL_00DD  stloc.s 4
+  IL_00DF  ldloc.s 4
+  IL_00E1  ldnull 
+  IL_00E2  call UnityEngine.Object::op_Inequality
+  IL_00E7  brfalse.s IL_0105
+  IL_00E9  ldloc.s 4
+  IL_00EB  ldfld LTEData::LTE_Name
+  IL_00F0  call System.String::IsNullOrEmpty
+  IL_00F5  brtrue.s IL_0105
+  IL_00F7  ldloc.1 
+  IL_00F8  ldloc.s 4
+  IL_00FA  ldfld LTEData::LTE_Name
+  IL_00FF  callvirt TypeSpec<15128215010e>::Add
+  IL_0104  pop 
+  IL_0105  ldloca.s 3
+  IL_0107  call TypeSpec<151181010112b4fc>::MoveNext
+  IL_010C  brtrue.s IL_00D6
+  IL_010E  leave.s IL_011E
+  IL_0110  ldloca.s 3
+  IL_0112  constrained. TypeSpec<151181010112b4fc>
+  IL_0118  callvirt System.IDisposable::Dispose
+  IL_011D  endfinally 
+  IL_011E  ldloc.1 
+  IL_011F  callvirt TypeSpec<15128215010e>::get_Count
+  IL_0124  brtrue.s IL_0176
+  IL_0126  ldtoken type EventId
+  IL_012B  call System.Type::GetTypeFromHandle
+  IL_0130  call System.Enum::GetValues
+  IL_0135  castclass TypeSpec<1d11b580>
+  IL_013A  stloc.s 5
+  IL_013C  ldc.i4.0 
+  IL_013D  stloc.s 6
+  IL_013F  br.s IL_016E
+  IL_0141  ldloc.s 5
+  IL_0143  ldloc.s 6
+  IL_0145  ldelem.i4 
+  IL_0146  stloc.s 7
+  IL_0148  ldloc.s 7
+  IL_014A  ldc.i4.s 0x16 (22)
+  IL_014C  beq.s IL_0168
+  IL_014E  ldloc.s 7
+  IL_0150  ldc.i4.s 0x15 (21)
+  IL_0152  beq.s IL_0168
+  IL_0154  ldloc.1 
+  IL_0155  ldloca.s 7
+  IL_0157  constrained. EventId
+  IL_015D  callvirt System.Object::ToString
+  IL_0162  callvirt TypeSpec<15128215010e>::Add
+  IL_0167  pop 
+  IL_0168  ldloc.s 6
+  IL_016A  ldc.i4.1 
+  IL_016B  add 
+  IL_016C  stloc.s 6
+  IL_016E  ldloc.s 6
+  IL_0170  ldloc.s 5
+  IL_0172  ldlen 
+  IL_0173  conv.i4 
+  IL_0174  blt.s IL_0141
+  IL_0176  ldloc.1 
+  IL_0177  newobj TypeSpec<15126d010e>::.ctor
+  IL_017C  dup 
+  IL_017D  call System.StringComparer::get_Ordinal
+  IL_0182  callvirt TypeSpec<15126d010e>::Sort
+  IL_0187  callvirt TypeSpec<15126d010e>::GetEnumerator
+  IL_018C  stloc.s 8
+  IL_018E  br.s IL_0203
+  IL_0190  ldloca.s 8
+  IL_0192  call TypeSpec<15118101010e>::get_Current
+  IL_0197  stloc.s 9
+  IL_0199  ldloca.s 0
+  IL_019B  initobj LTEEntry
+  IL_01A1  ldloca.s 0
+  IL_01A3  ldc.i4.0 
+  IL_01A4  stfld LTEEntry::bReset
+  IL_01A9  ldloca.s 0
+  IL_01AB  ldc.i4.0 
+  IL_01AC  stfld LTEEntry::bSaved
+  IL_01B1  ldloca.s 0
+  IL_01B3  ldloc.s 9
+  IL_01B5  stfld LTEEntry::eventKey
+  IL_01BA  ldloca.s 0
+  IL_01BC  ldc.i4.5 
+  IL_01BD  newarr System.String
+  IL_01C2  dup 
+  IL_01C3  ldc.i4.0 
+  IL_01C4  ldloc.s 9
+  IL_01C6  stelem.ref 
+  IL_01C7  dup 
+  IL_01C8  ldc.i4.1 
+  IL_01C9  ldstr " /* "
+  IL_01CE  stelem.ref 
+  IL_01CF  dup 
+  IL_01D0  ldc.i4.2 
+  IL_01D1  ldloc.s 9
+  IL_01D3  stelem.ref 
+  IL_01D4  dup 
+  IL_01D5  ldc.i4.3 
+  IL_01D6  ldc.i4 2147483615
+  IL_01DB  stloc.s 6
+  IL_01DD  ldloca.s 6
+  IL_01DF  call System.Int32::ToString
+  IL_01E4  stelem.ref 
+  IL_01E5  dup 
+  IL_01E6  ldc.i4.4 
+  IL_01E7  ldstr " */"
+  IL_01EC  stelem.ref 
+  IL_01ED  call System.String::Concat
+  IL_01F2  stfld LTEEntry::caption
+  IL_01F7  ldarg.0 
+  IL_01F8  ldfld LTEDebugController::eventDropdownValues
+  IL_01FD  ldloc.0 
+  IL_01FE  callvirt TypeSpec<15126d0111b290>::Add
+  IL_0203  ldloca.s 8
+  IL_0205  call TypeSpec<15118101010e>::MoveNext
+  IL_020A  brtrue.s IL_0190
+  IL_020C  leave.s IL_021C
+  IL_020E  ldloca.s 8
+  IL_0210  constrained. TypeSpec<15118101010e>
+  IL_0216  callvirt System.IDisposable::Dispose
+  IL_021B  endfinally 
+  IL_021C  newobj TypeSpec<15126d010e>::.ctor
+  IL_0221  stloc.2 
+  IL_0222  ldarg.0 
+  IL_0223  ldfld LTEDebugController::eventDropdownValues
+  IL_0228  callvirt TypeSpec<15126d0111b290>::GetEnumerator
+  IL_022D  stloc.s 10
+  IL_022F  br.s IL_0247
+  IL_0231  ldloca.s 10
+  IL_0233  call TypeSpec<151181010111b290>::get_Current
+  IL_0238  stloc.s 11
+  IL_023A  ldloc.2 
+  IL_023B  ldloc.s 11
+  IL_023D  ldfld LTEEntry::caption
+  IL_0242  callvirt TypeSpec<15126d010e>::Add
+  IL_0247  ldloca.s 10
+  IL_0249  call TypeSpec<151181010111b290>::MoveNext
+  IL_024E  brtrue.s IL_0231
+  IL_0250  leave.s IL_0260
+  IL_0252  ldloca.s 10
+  IL_0254  constrained. TypeSpec<151181010111b290>
+  IL_025A  callvirt System.IDisposable::Dispose
+  IL_025F  endfinally 
+  IL_0260  ldarg.0 
+  IL_0261  ldfld LTEDebugController::dropdown_pickLTE
+  IL_0266  ldloc.2 
+  IL_0267  callvirt TMPro.TMP_Dropdown::AddOptions
+  IL_026C  ldarg.0 
+  IL_026D  ldfld LTEDebugController::cmdTestEvent
+  IL_0272  dup 
+  IL_0273  ldfld UIButtonBase::onButtonDown
+  IL_0278  ldarg.0 
+  IL_0279  ldftn LTEDebugController::LoadTestEvent
+  IL_027F  newobj System.Action::.ctor
+  IL_0284  call System.Delegate::Combine
+  IL_0289  castclass System.Action
+  IL_028E  stfld UIButtonBase::onButtonDown
+  IL_0293  ldarg.0 
+  IL_0294  ldfld LTEDebugController::disableBadgeBoost
+  IL_0299  dup 
+  IL_029A  ldfld UIButtonBase::onButtonDown
+  IL_029F  ldarg.0 
+  IL_02A0  ldftn LTEDebugController::DisableBadgeBonus
+  IL_02A6  newobj System.Action::.ctor
+  IL_02AB  call System.Delegate::Combine
+  IL_02B0  castclass System.Action
+  IL_02B5  stfld UIButtonBase::onButtonDown
+  IL_02BA  ret 
+
+// LTEDebugController::OnDestroy  0x6004fe6  void (this)
+//   maxstack=4 locals=0x00000000 codesize=79
+  IL_0000  ldarg.0 
+  IL_0001  ldfld LTEDebugController::cmdTestEvent
+  IL_0006  dup 
+  IL_0007  ldfld UIButtonBase::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn LTEDebugController::LoadTestEvent
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIButtonBase::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld LTEDebugController::disableBadgeBoost
+  IL_002D  dup 
+  IL_002E  ldfld UIButtonBase::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn LTEDebugController::DisableBadgeBonus
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIButtonBase::onButtonDown
+  IL_004E  ret 
+
+// LTEDebugController::LoadTestEvent  0x6004fe7  void (this)
+//   maxstack=2 locals=0x11000b80 codesize=137
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld LteServer::openedfromDebug
+  IL_0006  ldarg.0 
+  IL_0007  ldfld LTEDebugController::dropdown_pickLTE
+  IL_000C  callvirt TMPro.TMP_Dropdown::get_value
+  IL_0011  stloc.0 
+  IL_0012  ldloc.0 
+  IL_0013  ldc.i4.0 
+  IL_0014  blt.s IL_0072
+  IL_0016  ldloc.0 
+  IL_0017  ldarg.0 
+  IL_0018  ldfld LTEDebugController::eventDropdownValues
+  IL_001D  callvirt TypeSpec<15126d0111b290>::get_Count
+  IL_0022  bge.s IL_0072
+  IL_0024  ldarg.0 
+  IL_0025  ldfld LTEDebugController::eventDropdownValues
+  IL_002A  ldloc.0 
+  IL_002B  callvirt TypeSpec<15126d0111b290>::get_Item
+  IL_0030  stloc.1 
+  IL_0031  ldloc.1 
+  IL_0032  ldfld LTEEntry::bReset
+  IL_0037  brtrue.s IL_0053
+  IL_0039  ldloc.1 
+  IL_003A  ldfld LTEEntry::bSaved
+  IL_003F  brfalse.s IL_0048
+  IL_0041  call LteServer::ForceSavedEvent
+  IL_0046  br.s IL_0053
+  IL_0048  ldloc.1 
+  IL_0049  ldfld LTEEntry::eventKey
+  IL_004E  call LteServer::ForceEvent
+  IL_0053  call ItemInfo::ClearLoadedImages
+  IL_0058  call LteServer::ForceReloadEventParams
+  IL_005D  ldstr "********************** TestEvent: LOAD SCENE: EventGame *****************************"
+  IL_0062  call UnityEngine.Debug::LogError
+  IL_0067  ldstr "EventGame"
+  IL_006C  call UnityEngine.SceneManagement.SceneManager::LoadScene
+  IL_0071  ret 
+  IL_0072  ldstr "Val out of bounds!: "
+  IL_0077  ldloca.s 0
+  IL_0079  call System.Int32::ToString
+  IL_007E  call System.String::Concat
+  IL_0083  call UnityEngine.Debug::LogError
+  IL_0088  ret 
+
+// LTEDebugController::DisableBadgeBonus  0x6004fe8  void (this)
+//   maxstack=2 locals=0x11000b81 codesize=35
+  IL_0000  ldc.i4.1 
+  IL_0001  stsfld Constants::DisableBadgeBoost
+  IL_0006  call UnityEngine.Object::FindObjectsOfType
+  IL_000B  stloc.0 
+  IL_000C  ldc.i4.0 
+  IL_000D  stloc.1 
+  IL_000E  br.s IL_001C
+  IL_0010  ldloc.0 
+  IL_0011  ldloc.1 
+  IL_0012  ldelem.ref 
+  IL_0013  callvirt LTE_Rerun_UI::DisableBoost
+  IL_0018  ldloc.1 
+  IL_0019  ldc.i4.1 
+  IL_001A  add 
+  IL_001B  stloc.1 
+  IL_001C  ldloc.1 
+  IL_001D  ldloc.0 
+  IL_001E  ldlen 
+  IL_001F  conv.i4 
+  IL_0020  blt.s IL_0010
+  IL_0022  ret 
+
+// LTEDebugController::.ctor  0x6004fe9  void (this)
+//   maxstack=8 locals=0x00000000 codesize=18
+  IL_0000  ldarg.0 
+  IL_0001  newobj TypeSpec<15126d0111b290>::.ctor
+  IL_0006  stfld LTEDebugController::eventDropdownValues
+  IL_000B  ldarg.0 
+  IL_000C  call UnityEngine.MonoBehaviour::.ctor
+  IL_0011  ret 

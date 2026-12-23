@@ -1,0 +1,803 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// BeyondDebugController::Start  0x6000552  void (this)
+//   maxstack=4 locals=0x00000000 codesize=358
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::cmdUnlockRank
+  IL_0006  dup 
+  IL_0007  ldfld UIButtonBase::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn BeyondDebugController::OnClickSetBeyondEpisode
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIButtonBase::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld BeyondDebugController::cmdToggleAlwaysShowNewLifeCR
+  IL_002D  dup 
+  IL_002E  ldfld UIButtonBase::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn BeyondDebugController::ToggleAlwaysShowNewLifeCutscenes
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIButtonBase::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld BeyondDebugController::cmdTriggerNewLife
+  IL_0054  dup 
+  IL_0055  ldfld UIButtonBase::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn BeyondDebugController::TriggerNewLifeOnCurrentSelection
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIButtonBase::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_007B  dup 
+  IL_007C  ldfld UIButtonBase::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn BeyondDebugController::ToggleUnlockMaxZoom
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIButtonBase::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld BeyondDebugController::cmdTriggerUniverseRankUp
+  IL_00A2  dup 
+  IL_00A3  ldfld UIButtonBase::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn BeyondDebugController::TriggerUniverseRankUpCutscene
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Combine
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIButtonBase::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld BeyondDebugController::cmdUnlockConstellation
+  IL_00C9  dup 
+  IL_00CA  ldfld UIButtonBase::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn BeyondDebugController::UnlockConstellation
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Combine
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIButtonBase::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld BeyondDebugController::cmdUnlockAllConstellations
+  IL_00F0  dup 
+  IL_00F1  ldfld UIButtonBase::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn BeyondDebugController::UnlockAllConstellations
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Combine
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIButtonBase::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  call BeyondDebugController::RefreshToggleMaxZoom
+  IL_0117  ldarg.0 
+  IL_0118  call BeyondDebugController::SetupConstellationDropdown
+  IL_011D  ldsfld LteBeyond::instance
+  IL_0122  call UnityEngine.Object::op_Implicit
+  IL_0127  brtrue.s IL_0165
+  IL_0129  ldarg.0 
+  IL_012A  ldfld BeyondDebugController::inputWhichRank
+  IL_012F  ldc.i4.0 
+  IL_0130  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0135  ldarg.0 
+  IL_0136  ldfld BeyondDebugController::cmdUnlockRank
+  IL_013B  ldc.i4.0 
+  IL_013C  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0141  ldarg.0 
+  IL_0142  ldfld BeyondDebugController::cmdTriggerUniverseRankUp
+  IL_0147  ldc.i4.0 
+  IL_0148  callvirt UnityEngine.Behaviour::set_enabled
+  IL_014D  ldarg.0 
+  IL_014E  ldfld BeyondDebugController::inputConstellation
+  IL_0153  ldc.i4.0 
+  IL_0154  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0159  ldarg.0 
+  IL_015A  ldfld BeyondDebugController::cmdUnlockConstellation
+  IL_015F  ldc.i4.0 
+  IL_0160  callvirt UnityEngine.Behaviour::set_enabled
+  IL_0165  ret 
+
+// BeyondDebugController::OnDestroy  0x6000553  void (this)
+//   maxstack=4 locals=0x00000000 codesize=196
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::cmdUnlockRank
+  IL_0006  dup 
+  IL_0007  ldfld UIButtonBase::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn BeyondDebugController::OnClickSetBeyondEpisode
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIButtonBase::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld BeyondDebugController::cmdToggleAlwaysShowNewLifeCR
+  IL_002D  dup 
+  IL_002E  ldfld UIButtonBase::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn BeyondDebugController::ToggleAlwaysShowNewLifeCutscenes
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIButtonBase::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld BeyondDebugController::cmdTriggerNewLife
+  IL_0054  dup 
+  IL_0055  ldfld UIButtonBase::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn BeyondDebugController::TriggerNewLifeOnCurrentSelection
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIButtonBase::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_007B  dup 
+  IL_007C  ldfld UIButtonBase::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn BeyondDebugController::ToggleUnlockMaxZoom
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIButtonBase::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld BeyondDebugController::cmdTriggerUniverseRankUp
+  IL_00A2  dup 
+  IL_00A3  ldfld UIButtonBase::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn BeyondDebugController::TriggerUniverseRankUpCutscene
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIButtonBase::onButtonDown
+  IL_00C3  ret 
+
+// BeyondDebugController::ToggleUnlockMaxZoom  0x6000554  void (this)
+//   maxstack=3 locals=0x110000e9 codesize=37
+  IL_0000  call GameViewBeyondGarden::GetInstance
+  IL_0005  stloc.0 
+  IL_0006  ldloc.0 
+  IL_0007  ldnull 
+  IL_0008  call UnityEngine.Object::op_Inequality
+  IL_000D  brfalse.s IL_001E
+  IL_000F  ldloc.0 
+  IL_0010  ldloc.0 
+  IL_0011  callvirt GameViewBeyondGarden::GetDisableZoomLimit
+  IL_0016  ldc.i4.0 
+  IL_0017  ceq 
+  IL_0019  callvirt GameViewBeyondGarden::SetDisableZoomLimit
+  IL_001E  ldarg.0 
+  IL_001F  call BeyondDebugController::RefreshToggleMaxZoom
+  IL_0024  ret 
+
+// BeyondDebugController::SetToggleUnlockText  0x6000555  void (this, string)
+//   maxstack=2 locals=0x00000000 codesize=75
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_001F
+  IL_000E  ldarg.0 
+  IL_000F  ldarg.0 
+  IL_0010  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_0015  callvirt UnityEngine.Component::GetComponentInChildren
+  IL_001A  stfld BeyondDebugController::toggleUnlockTextField
+  IL_001F  ldarg.0 
+  IL_0020  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_0025  ldnull 
+  IL_0026  call UnityEngine.Object::op_Inequality
+  IL_002B  brfalse.s IL_004A
+  IL_002D  ldarg.0 
+  IL_002E  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_0033  ldarg.1 
+  IL_0034  callvirt UnityEngine.UI.Text::set_text
+  IL_0039  ldarg.0 
+  IL_003A  ldfld BeyondDebugController::toggleUnlockTextField
+  IL_003F  callvirt UnityEngine.Component::get_gameObject
+  IL_0044  ldc.i4.1 
+  IL_0045  callvirt UnityEngine.GameObject::SetActive
+  IL_004A  ret 
+
+// BeyondDebugController::RefreshToggleMaxZoom  0x6000556  void (this)
+//   maxstack=2 locals=0x110000ea codesize=67
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::cmdToggleUnlockMaxZoom
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  call GameViewBeyondGarden::GetInstance
+  IL_0014  stloc.0 
+  IL_0015  ldloc.0 
+  IL_0016  ldnull 
+  IL_0017  call UnityEngine.Object::op_Inequality
+  IL_001C  brfalse.s IL_0035
+  IL_001E  ldloc.0 
+  IL_001F  callvirt GameViewBeyondGarden::GetDisableZoomLimit
+  IL_0024  brtrue.s IL_002D
+  IL_0026  ldstr "Unlock Zoom Limit"
+  IL_002B  br.s IL_0032
+  IL_002D  ldstr "Relock Zoom Limit"
+  IL_0032  stloc.1 
+  IL_0033  br.s IL_003B
+  IL_0035  ldstr "[Toggle Unlock Max Zoom - not in Beyond]"
+  IL_003A  stloc.1 
+  IL_003B  ldarg.0 
+  IL_003C  ldloc.1 
+  IL_003D  call BeyondDebugController::SetToggleUnlockText
+  IL_0042  ret 
+
+// BeyondDebugController::ToggleAlwaysShowNewLifeCutscenes  0x6000557  void (this)
+//   maxstack=8 locals=0x00000000 codesize=39
+  IL_0000  ldsfld Constants::AlwaysShowAllCutscenes
+  IL_0005  ldc.i4.0 
+  IL_0006  ceq 
+  IL_0008  stsfld Constants::AlwaysShowAllCutscenes
+  IL_000D  ldstr "Always force show NewLife cutscenes = "
+  IL_0012  ldsflda Constants::AlwaysShowAllCutscenes
+  IL_0017  call System.Boolean::ToString
+  IL_001C  call System.String::Concat
+  IL_0021  call UnityEngine.Debug::LogError
+  IL_0026  ret 
+
+// BeyondDebugController::TriggerUniverseRankUpCutscene  0x6000558  void (this)
+//   maxstack=2 locals=0x1100000f codesize=30
+  IL_0000  ldarg.0 
+  IL_0001  call BeyondDebugController::ReadInputWhichRank
+  IL_0006  stloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  call BeyondDebugController::HideDebugPanel
+  IL_000D  ldsfld LteBeyond::instance
+  IL_0012  ldfld LteBeyond::missionController
+  IL_0017  ldloc.0 
+  IL_0018  callvirt MissionController::TriggerBeyondUniverseRankUp
+  IL_001D  ret 
+
+// BeyondDebugController::TriggerNewLifeOnCurrentSelection  0x6000559  void (this)
+//   maxstack=2 locals=0x110000eb codesize=122
+  IL_0000  ldsfld GardenObject::selected
+  IL_0005  ldnull 
+  IL_0006  call UnityEngine.Object::op_Equality
+  IL_000B  brfalse.s IL_0018
+  IL_000D  ldstr "no gardenObject selection!"
+  IL_0012  call UnityEngine.Debug::LogError
+  IL_0017  ret 
+  IL_0018  ldsfld GardenObject::selected
+  IL_001D  callvirt UnityEngine.Component::get_gameObject
+  IL_0022  call Cells.TheBeyond.ApplyFloatingOrigin::TryResolvePrefabRoot
+  IL_0027  stloc.0 
+  IL_0028  ldloc.0 
+  IL_0029  ldnull 
+  IL_002A  call UnityEngine.Object::op_Equality
+  IL_002F  brfalse.s IL_0046
+  IL_0031  ldstr "Failed to find gardenobject root!"
+  IL_0036  ldsfld GardenObject::selected
+  IL_003B  callvirt UnityEngine.Component::get_gameObject
+  IL_0040  call UnityEngine.Debug::LogError
+  IL_0045  ret 
+  IL_0046  ldloc.0 
+  IL_0047  callvirt UnityEngine.GameObject::GetComponent
+  IL_004C  stloc.1 
+  IL_004D  ldloc.1 
+  IL_004E  ldnull 
+  IL_004F  call UnityEngine.Object::op_Equality
+  IL_0054  brfalse.s IL_006D
+  IL_0056  ldstr "gardenobject prefabroot missing gamestatemanager!: "
+  IL_005B  ldloc.0 
+  IL_005C  callvirt UnityEngine.Object::get_name
+  IL_0061  call System.String::Concat
+  IL_0066  ldloc.0 
+  IL_0067  call UnityEngine.Debug::LogError
+  IL_006C  ret 
+  IL_006D  ldloc.1 
+  IL_006E  call GameStateManager::DebugTriggerNewLife
+  IL_0073  ldarg.0 
+  IL_0074  call BeyondDebugController::HideDebugPanel
+  IL_0079  ret 
+
+// BeyondDebugController::ReadInputWhichRank  0x600055a  int (this)
+//   maxstack=3 locals=0x110000ec codesize=54
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BeyondDebugController::inputWhichRank
+  IL_0006  callvirt TMPro.TMP_InputField::get_text
+  IL_000B  stloc.0 
+  IL_000C  ldloc.0 
+  IL_000D  callvirt System.String::Trim
+  IL_0012  stloc.0 
+  IL_0013  ldloc.0 
+  IL_0014  ldloca.s 1
+  IL_0016  call Lunch.Util.StringUtil::TryParseIntInvariant
+  IL_001B  brfalse.s IL_001F
+  IL_001D  ldloc.1 
+  IL_001E  ret 
+  IL_001F  ldstr "invalid int in input field: '"
+  IL_0024  ldloc.0 
+  IL_0025  ldstr "'"
+  IL_002A  call System.String::Concat
+  IL_002F  call UnityEngine.Debug::LogError
+  IL_0034  ldc.i4.m1 
+  IL_0035  ret 
+
+// BeyondDebugController::HideDebugPanel  0x600055b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call UIPauseMenu::ClosePauseMenu
+  IL_0005  ret 
+
+// BeyondDebugController::OnClickSetBeyondEpisode  0x600055c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=31
+  IL_0000  ldsfld LteBeyond::instance
+  IL_0005  call UnityEngine.Object::op_Implicit
+  IL_000A  brtrue.s IL_0017
+  IL_000C  ldstr "Will modify other rank outside of the beyond. disabled outside the beyond!"
+  IL_0011  call UnityEngine.Debug::LogError
+  IL_0016  ret 
+  IL_0017  ldarg.0 
+  IL_0018  ldc.i4.1 
+  IL_0019  call BeyondDebugController::OnUnlock_Common
+  IL_001E  ret 
+
+// BeyondDebugController::SetupConstellationDropdown  0x600055d  void (this)
+//   maxstack=3 locals=0x110000ed codesize=108
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br.s IL_0059
+  IL_0004  ldsfld LteBeyond::instance
+  IL_0009  ldfld LteBeyond::constellationObjs
+  IL_000E  ldloc.0 
+  IL_000F  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0014  callvirt UnityEngine.GameObject::GetComponent
+  IL_0019  stloc.1 
+  IL_001A  ldloc.1 
+  IL_001B  ldfld Node::itemInfo
+  IL_0020  callvirt ItemInfo::get_owned
+  IL_0025  ldloc.1 
+  IL_0026  ldfld Node::itemInfo
+  IL_002B  ldfld ItemInfo::levels
+  IL_0030  ldc.i4.1 
+  IL_0031  ldelem.i4 
+  IL_0032  conv.r8 
+  IL_0033  bge.un.s IL_0055
+  IL_0035  ldarg.0 
+  IL_0036  ldfld BeyondDebugController::inputConstellation
+  IL_003B  callvirt TMPro.TMP_Dropdown::get_options
+  IL_0040  ldloc.1 
+  IL_0041  ldfld Constellation_Node::constellation
+  IL_0046  ldfld Constellation_Controller::constellationKey
+  IL_004B  newobj OptionData::.ctor
+  IL_0050  callvirt TypeSpec<15126d011283c5>::Add
+  IL_0055  ldloc.0 
+  IL_0056  ldc.i4.1 
+  IL_0057  add 
+  IL_0058  stloc.0 
+  IL_0059  ldloc.0 
+  IL_005A  ldsfld LteBeyond::instance
+  IL_005F  ldfld LteBeyond::constellationObjs
+  IL_0064  callvirt TypeSpec<15126d011245>::get_Count
+  IL_0069  blt.s IL_0004
+  IL_006B  ret 
+
+// BeyondDebugController::UnlockConstellation  0x600055e  void (this)
+//   maxstack=3 locals=0x110000ed codesize=231
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br IL_00D1
+  IL_0007  ldsfld LteBeyond::instance
+  IL_000C  ldfld LteBeyond::constellationObjs
+  IL_0011  ldloc.0 
+  IL_0012  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0017  callvirt UnityEngine.GameObject::GetComponent
+  IL_001C  stloc.1 
+  IL_001D  ldloc.1 
+  IL_001E  ldfld Constellation_Node::constellation
+  IL_0023  ldfld Constellation_Controller::constellationKey
+  IL_0028  ldarg.0 
+  IL_0029  ldfld BeyondDebugController::inputConstellation
+  IL_002E  callvirt TMPro.TMP_Dropdown::get_options
+  IL_0033  ldarg.0 
+  IL_0034  ldfld BeyondDebugController::inputConstellation
+  IL_0039  callvirt TMPro.TMP_Dropdown::get_value
+  IL_003E  callvirt TypeSpec<15126d011283c5>::get_Item
+  IL_0043  callvirt OptionData::get_text
+  IL_0048  call System.String::op_Equality
+  IL_004D  brfalse.s IL_00CD
+  IL_004F  ldloc.1 
+  IL_0050  ldfld Node::itemInfo
+  IL_0055  ldloc.1 
+  IL_0056  ldfld Node::itemInfo
+  IL_005B  ldfld ItemInfo::levels
+  IL_0060  ldc.i4.1 
+  IL_0061  ldelem.i4 
+  IL_0062  conv.r8 
+  IL_0063  callvirt ItemInfo::set_owned
+  IL_0068  ldloc.1 
+  IL_0069  ldfld Constellation_Node::constellation
+  IL_006E  ldfld Constellation_Controller::constellationInfo
+  IL_0073  ldloc.1 
+  IL_0074  ldfld Node::itemInfo
+  IL_0079  ldfld ItemInfo::levels
+  IL_007E  ldc.i4.1 
+  IL_007F  ldelem.i4 
+  IL_0080  conv.r8 
+  IL_0081  callvirt ItemInfo::set_owned
+  IL_0086  ldloc.1 
+  IL_0087  ldfld Constellation_Node::constellation
+  IL_008C  ldfld Constellation_Controller::constellationInfo
+  IL_0091  ldfld ItemInfo::levels
+  IL_0096  ldc.i4.2 
+  IL_0097  ldc.i4.1 
+  IL_0098  stelem.i4 
+  IL_0099  ldloc.1 
+  IL_009A  callvirt UnityEngine.Behaviour::get_enabled
+  IL_009F  brfalse.s IL_00E6
+  IL_00A1  ldloc.1 
+  IL_00A2  callvirt UnityEngine.Component::get_gameObject
+  IL_00A7  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_00AC  brfalse.s IL_00E6
+  IL_00AE  ldloc.1 
+  IL_00AF  ldloc.1 
+  IL_00B0  ldfld Constellation_Node::constellation
+  IL_00B5  ldfld Constellation_Controller::constellationInfo
+  IL_00BA  callvirt Constellation_Node::ShowConstellationIcon
+  IL_00BF  ldloc.1 
+  IL_00C0  ldloc.1 
+  IL_00C1  callvirt Constellation_Node::StarUnlockCR
+  IL_00C6  callvirt UnityEngine.MonoBehaviour::StartCoroutine
+  IL_00CB  pop 
+  IL_00CC  ret 
+  IL_00CD  ldloc.0 
+  IL_00CE  ldc.i4.1 
+  IL_00CF  add 
+  IL_00D0  stloc.0 
+  IL_00D1  ldloc.0 
+  IL_00D2  ldsfld LteBeyond::instance
+  IL_00D7  ldfld LteBeyond::constellationObjs
+  IL_00DC  callvirt TypeSpec<15126d011245>::get_Count
+  IL_00E1  blt IL_0007
+  IL_00E6  ret 
+
+// BeyondDebugController::UnlockAllConstellations  0x600055f  void (this)
+//   maxstack=3 locals=0x110000ed codesize=193
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br IL_00AB
+  IL_0007  ldsfld LteBeyond::instance
+  IL_000C  ldfld LteBeyond::constellationObjs
+  IL_0011  ldloc.0 
+  IL_0012  callvirt TypeSpec<15126d011245>::get_Item
+  IL_0017  callvirt UnityEngine.GameObject::GetComponent
+  IL_001C  stloc.1 
+  IL_001D  ldloc.1 
+  IL_001E  ldfld Node::itemInfo
+  IL_0023  callvirt ItemInfo::HasBeyondRankRequirement
+  IL_0028  brfalse.s IL_00A7
+  IL_002A  ldloc.1 
+  IL_002B  ldfld Node::itemInfo
+  IL_0030  ldloc.1 
+  IL_0031  ldfld Node::itemInfo
+  IL_0036  ldfld ItemInfo::levels
+  IL_003B  ldc.i4.1 
+  IL_003C  ldelem.i4 
+  IL_003D  conv.r8 
+  IL_003E  callvirt ItemInfo::set_owned
+  IL_0043  ldloc.1 
+  IL_0044  ldfld Constellation_Node::constellation
+  IL_0049  ldfld Constellation_Controller::constellationInfo
+  IL_004E  ldloc.1 
+  IL_004F  ldfld Node::itemInfo
+  IL_0054  ldfld ItemInfo::levels
+  IL_0059  ldc.i4.1 
+  IL_005A  ldelem.i4 
+  IL_005B  conv.r8 
+  IL_005C  callvirt ItemInfo::set_owned
+  IL_0061  ldloc.1 
+  IL_0062  ldfld Constellation_Node::constellation
+  IL_0067  ldfld Constellation_Controller::constellationInfo
+  IL_006C  ldfld ItemInfo::levels
+  IL_0071  ldc.i4.2 
+  IL_0072  ldc.i4.1 
+  IL_0073  stelem.i4 
+  IL_0074  ldloc.1 
+  IL_0075  callvirt UnityEngine.Behaviour::get_enabled
+  IL_007A  brfalse.s IL_00A7
+  IL_007C  ldloc.1 
+  IL_007D  callvirt UnityEngine.Component::get_gameObject
+  IL_0082  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0087  brfalse.s IL_00A7
+  IL_0089  ldloc.1 
+  IL_008A  ldloc.1 
+  IL_008B  ldfld Constellation_Node::constellation
+  IL_0090  ldfld Constellation_Controller::constellationInfo
+  IL_0095  callvirt Constellation_Node::ShowConstellationIcon
+  IL_009A  ldloc.1 
+  IL_009B  ldloc.1 
+  IL_009C  callvirt Constellation_Node::StarUnlockCR
+  IL_00A1  callvirt UnityEngine.MonoBehaviour::StartCoroutine
+  IL_00A6  pop 
+  IL_00A7  ldloc.0 
+  IL_00A8  ldc.i4.1 
+  IL_00A9  add 
+  IL_00AA  stloc.0 
+  IL_00AB  ldloc.0 
+  IL_00AC  ldsfld LteBeyond::instance
+  IL_00B1  ldfld LteBeyond::constellationObjs
+  IL_00B6  callvirt TypeSpec<15126d011245>::get_Count
+  IL_00BB  blt IL_0007
+  IL_00C0  ret 
+
+// BeyondDebugController::OnUnlock_Common  0x6000560  void (this, bool)
+//   maxstack=3 locals=0x110000ee codesize=104
+  IL_0000  ldarg.0 
+  IL_0001  call BeyondDebugController::ReadInputWhichRank
+  IL_0006  stloc.0 
+  IL_0007  ldloc.0 
+  IL_0008  ldc.i4.m1 
+  IL_0009  bne.un.s IL_0016
+  IL_000B  ldstr "invalid input rank!"
+  IL_0010  call UnityEngine.Debug::LogError
+  IL_0015  ret 
+  IL_0016  ldloc.0 
+  IL_0017  ldc.i4.1 
+  IL_0018  bge.s IL_0031
+  IL_001A  ldstr "rank must be > 0: "
+  IL_001F  ldloca.s 0
+  IL_0021  call System.Int32::ToString
+  IL_0026  call System.String::Concat
+  IL_002B  call UnityEngine.Debug::LogError
+  IL_0030  ret 
+  IL_0031  ldc.i4.0 
+  IL_0032  stloc.1 
+  IL_0033  ldloc.0 
+  IL_0034  call ItemInfo::GetCurrentRank
+  IL_0039  bge.s IL_0055
+  IL_003B  ldarg.1 
+  IL_003C  brtrue.s IL_0049
+  IL_003E  ldstr "can't downgrade!"
+  IL_0043  call UnityEngine.Debug::LogError
+  IL_0048  ret 
+  IL_0049  ldstr "downgrading rank!"
+  IL_004E  call UnityEngine.Debug::LogError
+  IL_0053  ldc.i4.1 
+  IL_0054  stloc.1 
+  IL_0055  ldarg.0 
+  IL_0056  ldloc.0 
+  IL_0057  ldloc.1 
+  IL_0058  call BeyondDebugController::Untested_UnlockAllRank
+  IL_005D  ldstr "you might need to reenter the scene to update some ui"
+  IL_0062  call UnityEngine.Debug::LogError
+  IL_0067  ret 
+
+// BeyondDebugController::Untested_UnlockAllRank  0x6000561  void (this, int, bool)
+//   maxstack=4 locals=0x110000ef codesize=595
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldc.i4 5000
+  IL_0007  stloc.1 
+  IL_0008  ldloc.1 
+  IL_0009  dup 
+  IL_000A  ldc.i4.1 
+  IL_000B  sub 
+  IL_000C  stloc.1 
+  IL_000D  ldc.i4.0 
+  IL_000E  bge.s IL_001B
+  IL_0010  ldstr "paranoia exceeded!"
+  IL_0015  call UnityEngine.Debug::LogError
+  IL_001A  ret 
+  IL_001B  ldc.i4.0 
+  IL_001C  stloc.2 
+  IL_001D  ldstr "stat_beyond_rank"
+  IL_0022  call ItemInfo::FindItemOrNull
+  IL_0027  stloc.3 
+  IL_0028  ldloc.3 
+  IL_0029  brfalse.s IL_0037
+  IL_002B  ldloc.3 
+  IL_002C  ldarg.1 
+  IL_002D  conv.r8 
+  IL_002E  callvirt ItemInfo::set_owned
+  IL_0033  ldc.i4.1 
+  IL_0034  stloc.2 
+  IL_0035  br.s IL_0041
+  IL_0037  ldstr "Failed to get beyondRank info!"
+  IL_003C  call UnityEngine.Debug::LogError
+  IL_0041  ldloc.2 
+  IL_0042  brtrue.s IL_005A
+  IL_0044  ldstr "failed to set rank to: "
+  IL_0049  ldarga.s 1
+  IL_004B  call System.Int32::ToString
+  IL_0050  call System.String::Concat
+  IL_0055  call UnityEngine.Debug::LogError
+  IL_005A  call ItemInfo::get_items
+  IL_005F  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_0064  stloc.s 4
+  IL_0066  br IL_0230
+  IL_006B  ldloca.s 4
+  IL_006D  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0072  stloc.s 5
+  IL_0074  ldloca.s 5
+  IL_0076  call TypeSpec<15118199020e129c84>::get_Key
+  IL_007B  ldstr "item_error"
+  IL_0080  call System.String::op_Inequality
+  IL_0085  brfalse IL_0230
+  IL_008A  ldloca.s 5
+  IL_008C  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0091  call ItemInfo::FindItem
+  IL_0096  stloc.s 6
+  IL_0098  ldloc.s 6
+  IL_009A  callvirt ItemInfo::GetRequiredRank
+  IL_009F  stloc.s 7
+  IL_00A1  ldc.i4.0 
+  IL_00A2  stloc.s 8
+  IL_00A4  ldarg.2 
+  IL_00A5  brtrue.s IL_00F1
+  IL_00A7  ldloc.s 7
+  IL_00A9  ldarg.1 
+  IL_00AA  cgt 
+  IL_00AC  ldc.i4.0 
+  IL_00AD  ceq 
+  IL_00AF  stloc.s 8
+  IL_00B1  ldloc.s 8
+  IL_00B3  brtrue.s IL_00F1
+  IL_00B5  ldloc.s 6
+  IL_00B7  ldfld ItemInfo::required
+  IL_00BC  ldlen 
+  IL_00BD  conv.i4 
+  IL_00BE  ldc.i4.1 
+  IL_00BF  bge.s IL_00C6
+  IL_00C1  ldc.i4.1 
+  IL_00C2  stloc.s 8
+  IL_00C4  br.s IL_00F1
+  IL_00C6  ldloc.s 6
+  IL_00C8  ldfld ItemInfo::required
+  IL_00CD  stloc.s 10
+  IL_00CF  ldc.i4.0 
+  IL_00D0  stloc.s 11
+  IL_00D2  br.s IL_00E9
+  IL_00D4  ldloc.s 10
+  IL_00D6  ldloc.s 11
+  IL_00D8  ldelem.ref 
+  IL_00D9  callvirt Req::IsMet
+  IL_00DE  brfalse.s IL_00E3
+  IL_00E0  ldc.i4.1 
+  IL_00E1  stloc.s 8
+  IL_00E3  ldloc.s 11
+  IL_00E5  ldc.i4.1 
+  IL_00E6  add 
+  IL_00E7  stloc.s 11
+  IL_00E9  ldloc.s 11
+  IL_00EB  ldloc.s 10
+  IL_00ED  ldlen 
+  IL_00EE  conv.i4 
+  IL_00EF  blt.s IL_00D4
+  IL_00F1  ldc.i4.0 
+  IL_00F2  stloc.s 9
+  IL_00F4  ldarg.2 
+  IL_00F5  brfalse.s IL_013A
+  IL_00F7  ldloc.s 8
+  IL_00F9  ldc.i4.0 
+  IL_00FA  ceq 
+  IL_00FC  ldarg.2 
+  IL_00FD  and 
+  IL_00FE  brfalse.s IL_013A
+  IL_0100  ldloc.s 7
+  IL_0102  ldc.i4.m1 
+  IL_0103  beq.s IL_010F
+  IL_0105  ldloc.s 7
+  IL_0107  ldarg.1 
+  IL_0108  ble.s IL_010F
+  IL_010A  ldc.i4.1 
+  IL_010B  stloc.s 9
+  IL_010D  br.s IL_013A
+  IL_010F  ldloc.s 6
+  IL_0111  ldfld ItemInfo::required
+  IL_0116  stloc.s 10
+  IL_0118  ldc.i4.0 
+  IL_0119  stloc.s 11
+  IL_011B  br.s IL_0132
+  IL_011D  ldloc.s 10
+  IL_011F  ldloc.s 11
+  IL_0121  ldelem.ref 
+  IL_0122  callvirt Req::IsMet
+  IL_0127  brtrue.s IL_012C
+  IL_0129  ldc.i4.1 
+  IL_012A  stloc.s 9
+  IL_012C  ldloc.s 11
+  IL_012E  ldc.i4.1 
+  IL_012F  add 
+  IL_0130  stloc.s 11
+  IL_0132  ldloc.s 11
+  IL_0134  ldloc.s 10
+  IL_0136  ldlen 
+  IL_0137  conv.i4 
+  IL_0138  blt.s IL_011D
+  IL_013A  ldloc.s 9
+  IL_013C  ldarg.2 
+  IL_013D  and 
+  IL_013E  stloc.s 9
+  IL_0140  ldloc.s 8
+  IL_0142  ldloc.s 9
+  IL_0144  or 
+  IL_0145  brfalse IL_0230
+  IL_014A  ldloc.s 8
+  IL_014C  ldloc.s 9
+  IL_014E  and 
+  IL_014F  brfalse.s IL_016A
+  IL_0151  ldstr "should unlock AND should lock! item="
+  IL_0156  ldloc.s 6
+  IL_0158  callvirt ItemInfo::GetId
+  IL_015D  call System.String::Concat
+  IL_0162  call UnityEngine.Debug::LogError
+  IL_0167  ldc.i4.0 
+  IL_0168  stloc.s 9
+  IL_016A  ldloc.s 6
+  IL_016C  ldfld ItemInfo::nodeType
+  IL_0171  ldc.i4.2 
+  IL_0172  bne.un IL_0203
+  IL_0177  ldloc.s 9
+  IL_0179  brfalse.s IL_01C7
+  IL_017B  ldloc.s 6
+  IL_017D  callvirt ItemInfo::get_owned
+  IL_0182  ldc.r8 0.0
+  IL_018B  bgt.s IL_01A3
+  IL_018D  ldloc.s 6
+  IL_018F  ldfld ItemInfo::maxLevelReached
+  IL_0194  ldc.i4.0 
+  IL_0195  bgt.s IL_01A3
+  IL_0197  ldloc.s 6
+  IL_0199  ldfld ItemInfo::didShowCutscene
+  IL_019E  brfalse IL_0230
+  IL_01A3  ldloc.s 6
+  IL_01A5  ldc.r8 0.0
+  IL_01AE  callvirt ItemInfo::set_owned
+  IL_01B3  ldloc.s 6
+  IL_01B5  ldc.i4.0 
+  IL_01B6  stfld ItemInfo::maxLevelReached
+  IL_01BB  ldloc.s 6
+  IL_01BD  ldc.i4.0 
+  IL_01BE  stfld ItemInfo::didShowCutscene
+  IL_01C3  ldc.i4.1 
+  IL_01C4  stloc.0 
+  IL_01C5  br.s IL_0230
+  IL_01C7  ldloc.s 6
+  IL_01C9  callvirt ItemInfo::get_owned
+  IL_01CE  ldc.r8 1.0
+  IL_01D7  bge.un.s IL_0230
+  IL_01D9  ldstr "unlocking: "
+  IL_01DE  ldloc.s 6
+  IL_01E0  callvirt ItemInfo::GetId
+  IL_01E5  call System.String::Concat
+  IL_01EA  call UnityEngine.Debug::Log
+  IL_01EF  ldloc.s 6
+  IL_01F1  ldc.r8 1.0
+  IL_01FA  callvirt ItemInfo::set_owned
+  IL_01FF  ldc.i4.1 
+  IL_0200  stloc.0 
+  IL_0201  br.s IL_0230
+  IL_0203  ldstr "unhandled nodetype: "
+  IL_0208  ldloc.s 6
+  IL_020A  ldflda ItemInfo::nodeType
+  IL_020F  constrained. NodeType
+  IL_0215  callvirt System.Object::ToString
+  IL_021A  ldstr ", id="
+  IL_021F  ldloc.s 6
+  IL_0221  callvirt ItemInfo::GetId
+  IL_0226  call System.String::Concat
+  IL_022B  call UnityEngine.Debug::LogError
+  IL_0230  ldloca.s 4
+  IL_0232  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_0237  brtrue IL_006B
+  IL_023C  leave.s IL_024C
+  IL_023E  ldloca.s 4
+  IL_0240  constrained. TypeSpec<15118195020e129c84>
+  IL_0246  callvirt System.IDisposable::Dispose
+  IL_024B  endfinally 
+  IL_024C  ldloc.0 
+  IL_024D  brtrue IL_0008
+  IL_0252  ret 
+
+// BeyondDebugController::.ctor  0x6000562  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 

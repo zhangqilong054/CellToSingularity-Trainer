@@ -1,0 +1,172 @@
+# D:\Program Files (x86)\Steam\steamapps\common\Cell to Singularity\CellToSingularity_Data\Managed\Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// InfinityPassDebugMenuController::Start  0x60052f8  void (this)
+//   maxstack=3 locals=0x00000000 codesize=166
+  IL_0000  ldarg.0 
+  IL_0001  ldfld InfinityPassDebugMenuController::add15MinsInfPass
+  IL_0006  callvirt UIButtonBase::get_Button
+  IL_000B  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0010  ldarg.0 
+  IL_0011  ldftn InfinityPassDebugMenuController::<Start>b__6_0
+  IL_0017  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_001C  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0021  ldarg.0 
+  IL_0022  ldfld InfinityPassDebugMenuController::add60MinsInfPass
+  IL_0027  callvirt UIButtonBase::get_Button
+  IL_002C  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0031  ldarg.0 
+  IL_0032  ldftn InfinityPassDebugMenuController::<Start>b__6_1
+  IL_0038  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_003D  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0042  ldarg.0 
+  IL_0043  ldfld InfinityPassDebugMenuController::setTMinus15Sec
+  IL_0048  callvirt UIButtonBase::get_Button
+  IL_004D  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0052  ldarg.0 
+  IL_0053  ldftn InfinityPassDebugMenuController::<Start>b__6_2
+  IL_0059  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_005E  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0063  ldarg.0 
+  IL_0064  ldfld InfinityPassDebugMenuController::setBonusTMinus15Sec
+  IL_0069  callvirt UIButtonBase::get_Button
+  IL_006E  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0073  ldarg.0 
+  IL_0074  ldftn InfinityPassDebugMenuController::<Start>b__6_3
+  IL_007A  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_007F  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0084  ldarg.0 
+  IL_0085  ldfld InfinityPassDebugMenuController::resetInfPass
+  IL_008A  callvirt UIButtonBase::get_Button
+  IL_008F  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0094  ldarg.0 
+  IL_0095  ldftn InfinityPassDebugMenuController::ResetInfPass
+  IL_009B  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_00A0  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_00A5  ret 
+
+// InfinityPassDebugMenuController::OnDestroy  0x60052f9  void (this)
+//   maxstack=1 locals=0x00000000 codesize=64
+  IL_0000  ldarg.0 
+  IL_0001  ldfld InfinityPassDebugMenuController::add15MinsInfPass
+  IL_0006  callvirt UIButtonBase::get_Button
+  IL_000B  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0010  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_0015  ldarg.0 
+  IL_0016  ldfld InfinityPassDebugMenuController::add60MinsInfPass
+  IL_001B  callvirt UIButtonBase::get_Button
+  IL_0020  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0025  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_002A  ldarg.0 
+  IL_002B  ldfld InfinityPassDebugMenuController::resetInfPass
+  IL_0030  callvirt UIButtonBase::get_Button
+  IL_0035  callvirt UnityEngine.UI.Button::get_onClick
+  IL_003A  callvirt UnityEngine.Events.UnityEventBase::RemoveAllListeners
+  IL_003F  ret 
+
+// InfinityPassDebugMenuController::GiftInfPass  0x60052fa  void (this, int)
+//   maxstack=8 locals=0x00000000 codesize=62
+  IL_0000  call SpecialOfferManager::GetInstance
+  IL_0005  ldarg.1 
+  IL_0006  callvirt SpecialOfferManager::GiftNoAdsInMins
+  IL_000B  ldstr "Infinity pass minutes gifted: "
+  IL_0010  ldarga.s 1
+  IL_0012  call System.Int32::ToString
+  IL_0017  call System.String::Concat
+  IL_001C  call UnityEngine.Debug::Log
+  IL_0021  call SaveSystem::SaveGame
+  IL_0026  pop 
+  IL_0027  ldarg.0 
+  IL_0028  ldfld InfinityPassDebugMenuController::debugController
+  IL_002D  ldfld DebugController::view
+  IL_0032  ldc.i4.0 
+  IL_0033  callvirt UnityEngine.GameObject::SetActive
+  IL_0038  call UIPauseMenu::ClosePauseMenu
+  IL_003D  ret 
+
+// InfinityPassDebugMenuController::SetToTMinus  0x60052fb  void (this, int)
+//   maxstack=8 locals=0x00000000 codesize=46
+  IL_0000  ldstr "ShopOfferNoAds"
+  IL_0005  ldarg.1 
+  IL_0006  conv.r8 
+  IL_0007  call System.TimeSpan::FromSeconds
+  IL_000C  call TimerManager::StartTimer
+  IL_0011  call SaveSystem::SaveGame
+  IL_0016  pop 
+  IL_0017  ldarg.0 
+  IL_0018  ldfld InfinityPassDebugMenuController::debugController
+  IL_001D  ldfld DebugController::view
+  IL_0022  ldc.i4.0 
+  IL_0023  callvirt UnityEngine.GameObject::SetActive
+  IL_0028  call UIPauseMenu::ClosePauseMenu
+  IL_002D  ret 
+
+// InfinityPassDebugMenuController::SetBonusToTMinus  0x60052fc  void (this, int)
+//   maxstack=8 locals=0x00000000 codesize=46
+  IL_0000  ldstr "ShopOfferInfBonus"
+  IL_0005  ldarg.1 
+  IL_0006  conv.r8 
+  IL_0007  call System.TimeSpan::FromSeconds
+  IL_000C  call TimerManager::StartTimer
+  IL_0011  call SaveSystem::SaveGame
+  IL_0016  pop 
+  IL_0017  ldarg.0 
+  IL_0018  ldfld InfinityPassDebugMenuController::debugController
+  IL_001D  ldfld DebugController::view
+  IL_0022  ldc.i4.0 
+  IL_0023  callvirt UnityEngine.GameObject::SetActive
+  IL_0028  call UIPauseMenu::ClosePauseMenu
+  IL_002D  ret 
+
+// InfinityPassDebugMenuController::ResetInfPass  0x60052fd  void (this)
+//   maxstack=2 locals=0x00000000 codesize=66
+  IL_0000  ldstr "ShopOfferNoAds"
+  IL_0005  call TimerManager::TimerExists
+  IL_000A  brfalse.s IL_0025
+  IL_000C  ldsfld TimerManager::timers
+  IL_0011  ldstr "ShopOfferNoAds"
+  IL_0016  callvirt TypeSpec<15128189020e12a978>::get_Item
+  IL_001B  ldsfld System.TimeSpan::Zero
+  IL_0020  stfld GameTimer::duration
+  IL_0025  call SaveSystem::SaveGame
+  IL_002A  pop 
+  IL_002B  ldarg.0 
+  IL_002C  ldfld InfinityPassDebugMenuController::debugController
+  IL_0031  ldfld DebugController::view
+  IL_0036  ldc.i4.0 
+  IL_0037  callvirt UnityEngine.GameObject::SetActive
+  IL_003C  call UIPauseMenu::ClosePauseMenu
+  IL_0041  ret 
+
+// InfinityPassDebugMenuController::.ctor  0x60052fe  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.MonoBehaviour::.ctor
+  IL_0006  ret 
+
+// InfinityPassDebugMenuController::<Start>b__6_0  0x60052ff  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x0f (15)
+  IL_0003  call InfinityPassDebugMenuController::GiftInfPass
+  IL_0008  ret 
+
+// InfinityPassDebugMenuController::<Start>b__6_1  0x6005300  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x3c (60)
+  IL_0003  call InfinityPassDebugMenuController::GiftInfPass
+  IL_0008  ret 
+
+// InfinityPassDebugMenuController::<Start>b__6_2  0x6005301  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x0f (15)
+  IL_0003  call InfinityPassDebugMenuController::SetToTMinus
+  IL_0008  ret 
+
+// InfinityPassDebugMenuController::<Start>b__6_3  0x6005302  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x0f (15)
+  IL_0003  call InfinityPassDebugMenuController::SetBonusToTMinus
+  IL_0008  ret 

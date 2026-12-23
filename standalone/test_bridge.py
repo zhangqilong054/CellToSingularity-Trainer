@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bridge_client import MonoBridge, BridgeError
+from bridge_client import MonoBridge, BridgeError, k32, PROCESS_ALL_ACCESS
 
 DLL = Path(__file__).resolve().parent / "mono_bridge.dll"
 assert DLL.is_file(), f"missing {DLL}"
@@ -49,4 +49,30 @@ print("ERROR BRANCHES OK")
 
 bridge.close()
 print("BRIDGE_SELFTEST_OK")
+
+# 远程注入：向另一个进程注入 DLL 并连接管道（覆盖 CreateRemoteThread 路径）
+import subprocess
+import time
+
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+try:
+    time.sleep(0.5)
+    remote = MonoBridge(child.pid, DLL)
+    remote.process = k32.OpenProcess(PROCESS_ALL_ACCESS, False, child.pid)
+    assert remote.process, "OpenProcess failed"
+    remote._inject_dll()
+    remote.pipe = remote._open_pipe(3.0)
+    assert remote.pipe, "remote pipe not available"
+    assert remote.ping(), "remote PING failed"
+    assert child.poll() is None, "target process crashed after injection"
+    remote.close()
+    print("REMOTE INJECT OK")
+finally:
+    child.terminate()
+    try:
+        child.wait(timeout=3)
+    except Exception:
+        child.kill()
+
+sys.stdout.flush()
 os._exit(0)

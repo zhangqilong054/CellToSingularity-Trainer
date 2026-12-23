@@ -56,9 +56,8 @@ k32.WriteFile.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD,
 k32.WriteFile.restype = wintypes.BOOL
 k32.IsWow64Process.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL)]
 k32.IsWow64Process.restype = wintypes.BOOL
-
-THREAD_START_ROUTINE = ctypes.WINFUNCTYPE(wintypes.DWORD, ctypes.c_void_p)
-
+k32.LoadLibraryW.argtypes = [wintypes.LPCWSTR]
+k32.LoadLibraryW.restype = wintypes.HMODULE
 
 class BridgeError(RuntimeError):
     pass
@@ -92,6 +91,7 @@ class MonoBridge:
         self.process = None
         self.pipe = None
         self.injected = False
+        self._rbuf = b""
 
     @property
     def pipe_name(self) -> str:
@@ -124,16 +124,21 @@ class MonoBridge:
             if not k32.WriteProcessMemory(self.process, remote, data, len(data),
                                           ctypes.byref(written)):
                 raise BridgeError("WriteProcessMemory 失败，可能是权限不足。")
-            load_lib = THREAD_START_ROUTINE(k32.LoadLibraryW)
-            thread = k32.CreateRemoteThread(self.process, None, 0, load_lib,
+            # 必须取 LoadLibraryW 的真实函数地址；直接把 ctypes 函数对象传给
+            # WINFUNCTYPE(...) 会生成一个本进程内的回调桩，远程线程跳到该地址会崩溃。
+            load_lib_addr = ctypes.cast(k32.LoadLibraryW, ctypes.c_void_p).value
+            thread = k32.CreateRemoteThread(self.process, None, 0,
+                                            ctypes.c_void_p(load_lib_addr),
                                             ctypes.c_void_p(remote), 0, None)
             if not thread:
                 raise BridgeError(f"CreateRemoteThread 失败（GetLastError={ctypes.get_last_error()}）。")
             try:
-                k32.WaitForSingleObject(thread, 10000)
+                wait = k32.WaitForSingleObject(thread, 10000)
+                if wait != WAIT_OBJECT_0:
+                    raise BridgeError("注入线程等待超时，目标进程可能已无响应。")
                 code = wintypes.DWORD()
                 k32.GetExitCodeThread(thread, ctypes.byref(code))
-                if code.value == 0:
+                if code.value in (0, 259):  # 0 = LoadLibrary 返回 NULL，259 = 线程仍在运行
                     raise BridgeError("目标进程加载 mono_bridge.dll 失败。")
             finally:
                 k32.CloseHandle(thread)
@@ -161,11 +166,17 @@ class MonoBridge:
         """Read one response line, return (status, rest). Raises BridgeError on ERR."""
         if not self.pipe:
             raise BridgeError("尚未连接到桥接管道。")
-        buf = ctypes.create_string_buffer(65536)
-        got = wintypes.DWORD()
-        if not k32.ReadFile(self.pipe, buf, len(buf), ctypes.byref(got), None):
-            raise BridgeError("管道读取失败。")
-        line = buf.raw[:got.value].decode("utf-8", errors="replace").strip()
+        # 管道以字节流方式读取，可能一次读到多行或半行，按换行符重新分帧。
+        while b"\n" not in self._rbuf:
+            buf = ctypes.create_string_buffer(65536)
+            got = wintypes.DWORD()
+            if not k32.ReadFile(self.pipe, buf, len(buf), ctypes.byref(got), None):
+                raise BridgeError("管道读取失败。")
+            if got.value == 0:
+                raise BridgeError("管道连接已断开。")
+            self._rbuf += buf.raw[:got.value]
+        raw, self._rbuf = self._rbuf.split(b"\n", 1)
+        line = raw.decode("utf-8", errors="replace").strip()
         parts = line.split(" ", 1)
         status = parts[0]
         rest = parts[1] if len(parts) > 1 else ""
@@ -173,8 +184,7 @@ class MonoBridge:
             raise BridgeError(rest or "桥接命令失败")
         return status, rest
 
-    def cmd(self, text: str):
-        """Send one line, return (status, rest)."""
+    def _send_line(self, text: str):
         if not self.pipe:
             raise BridgeError("尚未连接到桥接管道。")
         if "\n" in text or "\r" in text:
@@ -183,6 +193,10 @@ class MonoBridge:
         written = wintypes.DWORD()
         if not k32.WriteFile(self.pipe, raw, len(raw), ctypes.byref(written), None):
             raise BridgeError("管道写入失败。")
+
+    def cmd(self, text: str):
+        """Send one line, return (status, rest)."""
+        self._send_line(text)
         return self.read_line()
 
     def ping(self) -> bool:
@@ -207,7 +221,7 @@ class MonoBridge:
         """Yield dicts: name, offset, static_addr, type_code, type_class."""
         flag_s = 1 if static else 0
         flag_i = 1 if inherited else 0
-        self.cmd(f"ENUMFIELDS {cls:x} {flag_s} {flag_i}")
+        self._send_line(f"ENUMFIELDS {cls:x} {flag_s} {flag_i}")
         fields = []
         while True:
             status, rest = self.read_line()
@@ -289,6 +303,7 @@ class MonoBridge:
                 pass
             k32.CloseHandle(self.pipe)
             self.pipe = None
+        self._rbuf = b""
         if self.process:
             k32.CloseHandle(self.process)
             self.process = None

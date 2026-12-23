@@ -42,9 +42,13 @@ static HMODULE g_mono = NULL;
 static void *(*p_get_root_domain)(void);
 static void *(*p_thread_attach)(void *);
 static void *(*p_domain_get_assemblies)(void *, unsigned int *);
+static void (*p_domain_assembly_foreach)(void *, void (*)(void *, void *), void *);
+static void (*p_assembly_foreach)(void (*)(void *, void *), void *);
 static void *(*p_assembly_get_image)(void *);
 static int   (*p_image_get_class_count)(void *);
 static void *(*p_image_get_class)(void *, int);
+static int   (*p_image_get_table_rows)(void *, int);
+static void *(*p_class_get)(void *, unsigned int);
 static const char *(*p_class_get_name)(void *);
 static const char *(*p_class_get_namespace)(void *);
 static void *(*p_class_get_parent)(void *);
@@ -54,11 +58,13 @@ static const char *(*p_field_get_name)(void *);
 static int   (*p_field_get_offset)(void *);
 static void *(*p_field_get_type)(void *);
 static int   (*p_field_is_static)(void *);
+static unsigned int (*p_field_get_flags)(void *);
 static void *(*p_field_get_data)(void *);
 static void *(*p_field_get_parent)(void *);
 static void *(*p_type_get_class)(void *);
 static int   (*p_type_get_type)(void *);
 static void *(*p_method_get_return_type)(void *);
+static void *(*p_method_signature)(void *);
 static void *(*p_runtime_invoke)(void *, void *, void **, void **);
 static void *(*p_object_unbox)(void *);
 static void *(*p_string_new)(void *, const char *);
@@ -66,10 +72,15 @@ static void *(*p_object_to_string)(void *, void **);
 static char *(*p_string_to_utf8)(void *);
 static void  (*p_mono_free)(void *);
 
+#define LOAD_SYM_OPT(name, ptr) \
+  do { \
+    *(void **)(&(ptr)) = (void *)GetProcAddress(g_mono, #name); \
+  } while (0)
+
 #define LOAD_SYM(name, ptr) \
   do { \
     *(void **)(&(ptr)) = (void *)GetProcAddress(g_mono, #name); \
-    if (!(ptr)) { snprintf(err, sizeof(err), "missing mono export: %s", #name); return 0; } \
+    if (!(ptr)) { snprintf(err, errsz, "missing mono export: %s", #name); return 0; } \
   } while (0)
 
 static int load_mono(char *err, size_t errsz)
@@ -103,10 +114,7 @@ try_handles:
 got_handle:
   LOAD_SYM(mono_get_root_domain, p_get_root_domain);
   LOAD_SYM(mono_thread_attach, p_thread_attach);
-  LOAD_SYM(mono_domain_get_assemblies, p_domain_get_assemblies);
   LOAD_SYM(mono_assembly_get_image, p_assembly_get_image);
-  LOAD_SYM(mono_image_get_class_count, p_image_get_class_count);
-  LOAD_SYM(mono_image_get_class, p_image_get_class);
   LOAD_SYM(mono_class_get_name, p_class_get_name);
   LOAD_SYM(mono_class_get_namespace, p_class_get_namespace);
   LOAD_SYM(mono_class_get_parent, p_class_get_parent);
@@ -115,18 +123,46 @@ got_handle:
   LOAD_SYM(mono_field_get_name, p_field_get_name);
   LOAD_SYM(mono_field_get_offset, p_field_get_offset);
   LOAD_SYM(mono_field_get_type, p_field_get_type);
-  LOAD_SYM(mono_field_is_static, p_field_is_static);
   LOAD_SYM(mono_field_get_data, p_field_get_data);
   LOAD_SYM(mono_field_get_parent, p_field_get_parent);
   LOAD_SYM(mono_type_get_class, p_type_get_class);
   LOAD_SYM(mono_type_get_type, p_type_get_type);
-  LOAD_SYM(mono_method_get_return_type, p_method_get_return_type);
   LOAD_SYM(mono_runtime_invoke, p_runtime_invoke);
   LOAD_SYM(mono_object_unbox, p_object_unbox);
   LOAD_SYM(mono_string_new, p_string_new);
   LOAD_SYM(mono_object_to_string, p_object_to_string);
   LOAD_SYM(mono_string_to_utf8, p_string_to_utf8);
   LOAD_SYM(mono_free, p_mono_free);
+
+  /* 新版 Mono（Unity 6）移除了部分旧导出，以下符号按可用性回退。 */
+  LOAD_SYM_OPT(mono_domain_get_assemblies, p_domain_get_assemblies);
+  LOAD_SYM_OPT(mono_domain_assembly_foreach, p_domain_assembly_foreach);
+  LOAD_SYM_OPT(mono_assembly_foreach, p_assembly_foreach);
+  LOAD_SYM_OPT(mono_image_get_class_count, p_image_get_class_count);
+  LOAD_SYM_OPT(mono_image_get_class, p_image_get_class);
+  LOAD_SYM_OPT(mono_image_get_table_rows, p_image_get_table_rows);
+  LOAD_SYM_OPT(mono_class_get, p_class_get);
+  LOAD_SYM_OPT(mono_field_is_static, p_field_is_static);
+  LOAD_SYM_OPT(mono_field_get_flags, p_field_get_flags);
+  LOAD_SYM_OPT(mono_method_get_return_type, p_method_get_return_type);
+  LOAD_SYM_OPT(mono_method_signature, p_method_signature);
+
+  if (!p_domain_get_assemblies && !p_domain_assembly_foreach && !p_assembly_foreach) {
+    snprintf(err, errsz, "missing mono assembly enumeration export");
+    return 0;
+  }
+  if (!(p_image_get_class_count && p_image_get_class) && !(p_image_get_table_rows && p_class_get)) {
+    snprintf(err, errsz, "missing mono class enumeration export");
+    return 0;
+  }
+  if (!p_field_is_static && !p_field_get_flags) {
+    snprintf(err, errsz, "missing mono field flag export");
+    return 0;
+  }
+  if (!p_method_get_return_type && !p_method_signature) {
+    snprintf(err, errsz, "missing mono method signature export");
+    return 0;
+  }
 
   g_domain = p_get_root_domain();
   if (!g_domain) {
@@ -147,33 +183,76 @@ static BOOL send_line(HANDLE pipe, const char *fmt, ...)
   len = vsnprintf(buf, sizeof(buf), fmt, ap);
   va_end(ap);
   if (len < 0) return FALSE;
-  if (len >= (int)sizeof(buf)) len = (int)sizeof(buf) - 1;
+  if (len >= (int)sizeof(buf) - 1) len = (int)sizeof(buf) - 2;
+  buf[len++] = '\n';
   if (!WriteFile(pipe, buf, (DWORD)len, &written, NULL)) return FALSE;
   return written == (DWORD)len;
 }
 
-static void *find_class_by_name(const char *name)
+typedef struct {
+  const char *name;
+  void *found;
+} find_ctx;
+
+static void search_image_for_class(void *img, find_ctx *ctx)
 {
-  unsigned int acount = 0;
-  unsigned int i;
-  void **asms;
-  if (!g_domain || !p_domain_get_assemblies) return NULL;
-  asms = (void **)p_domain_get_assemblies(g_domain, &acount);
-  if (!asms) return NULL;
-  for (i = 0; i < acount; i++) {
-    void *img = p_assembly_get_image(asms[i]);
-    int ccount, j;
-    if (!img) continue;
-    ccount = p_image_get_class_count(img);
-    for (j = 0; j < ccount; j++) {
+  if (!img || ctx->found) return;
+  if (p_image_get_class_count && p_image_get_class) {
+    int ccount = p_image_get_class_count(img);
+    int j;
+    for (j = 0; j < ccount && !ctx->found; j++) {
       void *cls = p_image_get_class(img, j);
       const char *cn;
       if (!cls) continue;
       cn = p_class_get_name(cls);
-      if (cn && strcmp(cn, name) == 0) return cls;
+      if (cn && strcmp(cn, ctx->name) == 0) ctx->found = cls;
+    }
+    return;
+  }
+  if (p_image_get_table_rows && p_class_get) {
+    /* TypeDef 表（0x02）：遍历全部行，token = 0x02000000 | RID。 */
+    int rows = p_image_get_table_rows(img, 0x02);
+    int r;
+    for (r = 1; r <= rows && !ctx->found; r++) {
+      void *cls = p_class_get(img, 0x02000000u | (unsigned int)r);
+      const char *cn;
+      if (!cls) continue;
+      cn = p_class_get_name(cls);
+      if (cn && strcmp(cn, ctx->name) == 0) ctx->found = cls;
     }
   }
-  return NULL;
+}
+
+static void on_assembly(void *asm_ptr, void *user)
+{
+  find_ctx *ctx = (find_ctx *)user;
+  void *img;
+  if (!ctx || ctx->found || !asm_ptr) return;
+  img = p_assembly_get_image(asm_ptr);
+  if (img) search_image_for_class(img, ctx);
+}
+
+static void *find_class_by_name(const char *name)
+{
+  find_ctx ctx;
+  if (!g_domain) return NULL;
+  ctx.name = name;
+  ctx.found = NULL;
+  if (p_domain_assembly_foreach) {
+    p_domain_assembly_foreach(g_domain, on_assembly, &ctx);
+  } else if (p_assembly_foreach) {
+    p_assembly_foreach(on_assembly, &ctx);
+  } else if (p_domain_get_assemblies) {
+    unsigned int acount = 0, i;
+    void **asms = (void **)p_domain_get_assemblies(g_domain, &acount);
+    if (asms) {
+      for (i = 0; i < acount && !ctx.found; i++) {
+        void *img = p_assembly_get_image(asms[i]);
+        if (img) search_image_for_class(img, &ctx);
+      }
+    }
+  }
+  return ctx.found;
 }
 
 static void *find_method_in_chain(void *cls, const char *name, int pcount)
@@ -188,6 +267,25 @@ static void *find_method_in_chain(void *cls, const char *name, int pcount)
   return NULL;
 }
 
+static int field_is_static(void *f)
+{
+  if (p_field_is_static) return p_field_is_static(f) != 0;
+  if (p_field_get_flags) return (p_field_get_flags(f) & 0x0010u) != 0; /* FIELD_ATTRIBUTE_STATIC */
+  return 0;
+}
+
+static int method_return_type_code(void *m)
+{
+  void *rt = NULL;
+  if (p_method_get_return_type) {
+    rt = p_method_get_return_type(m);
+  } else if (p_method_signature) {
+    void *sig = p_method_signature(m);
+    if (sig) rt = *(void **)sig; /* MonoMethodSignature.ret 位于偏移 0 */
+  }
+  return rt ? p_type_get_type(rt) : 0;
+}
+
 static void emit_fields(HANDLE pipe, void *cls, int want_static, int inherited)
 {
   void *cur = cls;
@@ -196,7 +294,7 @@ static void emit_fields(HANDLE pipe, void *cls, int want_static, int inherited)
     void *iter = NULL;
     void *f;
     while ((f = p_class_get_fields(cur, &iter)) != NULL) {
-      int is_static = p_field_is_static(f) != 0;
+      int is_static = field_is_static(f);
       void *type;
       int tcode;
       void *tcls;
@@ -303,14 +401,13 @@ static void handle_invoke(HANDLE pipe, char *line)
         break;
       }
       case 'P': {
-        arg_objs[i] = (void *)(uintptr_t)strtoull(arg + 2, NULL, 16);
-        args[i] = &arg_objs[i];
+        /* 引用类型参数：params[i] 直接放对象指针（不是指针的地址）。 */
+        args[i] = (void *)(uintptr_t)strtoull(arg + 2, NULL, 16);
         break;
       }
       case 'S': {
-        void *s = p_string_new(g_domain, arg + 2);
-        arg_objs[i] = s;
-        args[i] = &s;
+        /* 引用类型参数：同上，直接传 MonoString*。 */
+        args[i] = p_string_new(g_domain, arg + 2);
         break;
       }
       default:
@@ -331,7 +428,7 @@ static void handle_invoke(HANDLE pipe, char *line)
     goto cleanup;
   }
 
-  rtype = p_type_get_type(p_method_get_return_type(method));
+  rtype = method_return_type_code(method);
   switch (rtype) {
     case MONO_TYPE_VOID:
       send_line(pipe, "RET V 0");
@@ -353,7 +450,7 @@ static void handle_invoke(HANDLE pipe, char *line)
 
 cleanup:
   for (i = 0; i < argc; i++) {
-    if (arg_objs[i] && args[i] == arg_objs[i]) free(arg_objs[i]);
+    if (arg_objs[i]) free(arg_objs[i]);
   }
   free(args);
   free(arg_objs);

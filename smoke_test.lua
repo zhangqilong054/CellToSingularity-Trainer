@@ -17,6 +17,8 @@ local logits_value = 100
 local darwinium_value = 100
 local item_owned = 500 -- ItemInfo["stat_science"].owned（UI 知识余额）
 local scene = "main" -- main | beyond | dino | event
+local shown_messages = {}
+function showMessage(msg) shown_messages[#shown_messages + 1] = tostring(msg) end
 
 local CLASS = {}
 local next_class = 500
@@ -644,6 +646,43 @@ if not edits[1].OnKeyPress then fail("EDIT ONKEYPRESS NOT SET") end
 local before_enter = #status_log
 edits[1].OnKeyPress(edits[1], 13)
 if not status_since(before_enter, "【Logits】已增加 1000") then fail("ENTER KEY SHOULD EXECUTE") end
+
+-- ===== 存档版本校验 =====
+if _G.CellToSingularityTrainerGameVersion ~= "52_46" then fail("GAME VERSION CONSTANT WRONG") end
+if type(_G.CellToSingularityTrainerCheckVersion) ~= "function" then fail("VERSION CHECK NOT EXPOSED") end
+local function write_version_save(ver)
+  local path = (os.getenv("TEMP") or ".") .. "/csts_smoke_version.gd"
+  local f = assert(io.open(path, "wb"))
+  f:write("\x01\x0bsaveVersion\x06\x15\x07\x00\x00" .. string.char(#ver) .. ver .. "\x01tail")
+  f:close()
+  return path
+end
+local vpath = write_version_save("52_46")
+shown_messages = {}
+if _G.CellToSingularityTrainerCheckVersion(vpath) ~= true then fail("VERSION MATCH SHOULD RETURN TRUE") end
+if #shown_messages ~= 0 then fail("VERSION MATCH SHOULD NOT POPUP") end
+if not find_label("存档版本 52_46，与适配版本一致。") then fail("VERSION MATCH STATUS MISSING") end
+
+vpath = write_version_save("53_1")
+shown_messages = {}
+local before_v = #status_log
+if _G.CellToSingularityTrainerCheckVersion(vpath) ~= false then fail("VERSION MISMATCH SHOULD RETURN FALSE") end
+if #shown_messages ~= 1 then fail("VERSION MISMATCH SHOULD POPUP ONCE, GOT " .. tostring(#shown_messages)) end
+if not shown_messages[1]:find("53_1", 1, true) or not shown_messages[1]:find("52_46", 1, true) then
+  fail("VERSION POPUP SHOULD MENTION BOTH VERSIONS")
+end
+if not status_since(before_v, "不一致") then fail("VERSION MISMATCH STATUS MISSING") end
+
+-- 版本不一致仍允许继续使用：写入照常生效
+scene = "main"
+monitor_timer.OnTimer(monitor_timer)
+edits[1].Text = "5"
+local before_after_mismatch = #status_log
+click(row_buttons[1])
+if not status_since(before_after_mismatch, "【Logits】已增加 5") then
+  fail("WRITE SHOULD STILL WORK AFTER VERSION MISMATCH")
+end
+os.remove(vpath)
 
 print("SMOKE_OK", action_count, #status_log, "buttons", #buttons)
 print("LAST_STATUS:/n" .. tostring(status_log[#status_log]))

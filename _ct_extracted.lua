@@ -2,6 +2,33 @@
 -- Cell to Singularity Trainer for Cheat Engine 7.x
 -- 货币/Logits 只做“增加指定数值”单次写入；面板按钮 + 可自定义热键。
 
+-- 适配的游戏版本（存档 savedGames.gd 中的 saveVersion）。
+local GAME_VERSION = "52_46"
+
+local function default_save_path()
+  local home = os.getenv("USERPROFILE")
+  if not home or home == "" then home = os.getenv("HOME") end
+  if not home or home == "" then return nil end
+  return home .. "\\AppData\\LocalLow\\Computer Lunch\\Cell to Singularity\\savedGames.gd"
+end
+
+-- 从存档读取 saveVersion；文件缺失或解析失败返回 nil。
+-- 存档为二进制格式，键与值之间隔着若干控制字节：
+--   ... saveVersion \x06\x15\x07\x00\x00\x05 52_46 ...
+local function read_save_version(path)
+  path = path or default_save_path()
+  if not path or path == "" then return nil end
+  local f = io.open(path, "rb")
+  if not f then return nil end
+  local ok, data = pcall(f.read, f, "*a")
+  f:close()
+  if not ok or type(data) ~= "string" then return nil end
+  local pos = data:find("saveVersion", 1, true)
+  if not pos then return nil end
+  local tail = data:sub(pos + #"saveVersion", pos + #"saveVersion" + 48)
+  return tail:match("[%g]+")
+end
+
 local function trim(s)
   s = tostring(s or "")
   return (s:gsub("^%s+", ""):gsub("%s+$", ""))
@@ -116,6 +143,8 @@ if _G.CSTS_TRAINER_TEST then
     big_add = big_add,
     format_number = format_number,
     format_big = format_big,
+    read_save_version = read_save_version,
+    GAME_VERSION = GAME_VERSION,
   }
   return
 end
@@ -360,6 +389,27 @@ local function add_status(msg, level)
     end)
   end
 end
+
+-- 存档版本校验：读取 saveVersion 与适配版本比对；不一致时弹窗提示，但仍允许继续使用。
+local function check_game_version(path)
+  local ver = read_save_version(path)
+  if not ver then
+    add_status("未读取到存档版本（适配版本 " .. GAME_VERSION .. "），跳过版本校验。", "info")
+    return nil
+  end
+  if ver == GAME_VERSION then
+    add_status("存档版本 " .. ver .. "，与适配版本一致。", "ok")
+    return true
+  end
+  local msg = "检测到存档版本为 " .. ver .. "，修改器适配版本为 " .. GAME_VERSION .. "。\n"
+    .. "版本不一致时部分货币或场景可能无法识别，修改器仍可继续使用。"
+  add_status("存档版本 " .. ver .. " 与适配版本 " .. GAME_VERSION .. " 不一致，仍可继续使用。", "err")
+  pcall(function() showMessage(msg) end)
+  return false
+end
+
+_G.CellToSingularityTrainerGameVersion = GAME_VERSION
+_G.CellToSingularityTrainerCheckVersion = check_game_version
 
 local function set_connection(ready, pid)
   if connDot then
@@ -1046,14 +1096,14 @@ speedLabel = track_advanced(add_label("1.00x", 320, 520, 52, 20, 10))
 resetBtn = track_advanced(add_button("重置", 376, 516, 78, 24))
 btnResetHotkeys = track_advanced(add_button("清除全部热键", 462, 516, 118, 24))
 
-local notesText = [==[
+local notesText = ([==[
 • 仅显示当前场景货币；未连接时显示全部。
 • 单次写入，支持科学计数法；诱变剂/暗物质仅可增加。
 • 上限：BigDouble 约 1e1003，double 约 1.8e308。
-• 修改前建议先「深度备份」。
-• 存档：AppData\LocalLow\Computer Lunch\Cell to Singularity\savedGames.gd
+• 修改前先「深度备份」。
+• 适配版本 @GAME_VERSION@；存档：AppData\LocalLow\Computer Lunch\Cell to Singularity\savedGames.gd
 • 隐藏面板：Ctrl+Alt+H
-]==]
+]==]):gsub("@GAME_VERSION@", GAME_VERSION)
 local notesMemo = createMemo(form)
 notesMemo.Left = 12
 notesMemo.Top = 548
@@ -1700,6 +1750,7 @@ do
 end
 form.show()
 add_status("正在连接游戏…")
+check_game_version()
 createTimer(500, function()
   connect_game(false)
 end)

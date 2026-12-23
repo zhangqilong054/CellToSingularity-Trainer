@@ -9,12 +9,53 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 from bridge_client import BridgeError
 
 EXE_NAME = "CellToSingularity.exe"
 MAX_BIG_EXP = 1002
 MAX_DOUBLE = 1.7976931348623157e308
+
+# 适配的游戏版本（存档 savedGames.gd 中的 saveVersion）。
+GAME_VERSION = "52_46"
+SAVE_RELATIVE_PATH = ("AppData", "LocalLow", "Computer Lunch", "Cell to Singularity", "savedGames.gd")
+
+
+def save_file_path() -> Path:
+    """游戏存档 savedGames.gd 的默认路径。"""
+    return Path.home().joinpath(*SAVE_RELATIVE_PATH)
+
+
+def read_save_version(path=None) -> str | None:
+    """从存档读取 saveVersion；文件缺失或解析失败返回 None。
+
+    存档为二进制格式，键与值之间隔着若干控制字节：
+    ``... saveVersion \\x06\\x15\\x07\\x00\\x00\\x05 52_46 ...``
+    """
+    p = Path(path) if path is not None else save_file_path()
+    try:
+        data = p.read_bytes()
+    except OSError:
+        return None
+    m = re.search(rb"saveVersion[^ -~]+([ -~]+)", data)
+    if not m:
+        return None
+    ver = m.group(1).decode("ascii", "ignore").strip()
+    return ver or None
+
+
+def check_save_version(path=None) -> dict:
+    """比对存档 saveVersion 与适配版本，返回 {"path","version","expected","found","ok"}。"""
+    p = Path(path) if path is not None else save_file_path()
+    ver = read_save_version(p)
+    return {
+        "path": str(p),
+        "version": ver,
+        "expected": GAME_VERSION,
+        "found": ver is not None,
+        "ok": ver == GAME_VERSION,
+    }
 
 SCENE_NAMES = {
     "main": "主模拟",
@@ -50,6 +91,33 @@ ITEMS = (
 )
 ITEM_BY_ID = {it.id: it for it in ITEMS}
 ITEM_INDEX = {it.id: i for i, it in enumerate(ITEMS)}
+
+# 当前场景不可用时的行内提示（与 CE 表一致）
+ROW_HINTS = {
+    "entropy": "仅主模拟 / 超越可用",
+    "ideas": "仅主模拟可用",
+    "metabits": "仅主模拟可用",
+    "knowledge": "仅主模拟可用",
+    "mutagen": "仅中生代山谷可用",
+    "fossils": "仅中生代山谷可用",
+    "dark": "仅超越可用",
+    "event1": "仅探索活动场景可用",
+    "event2": "仅探索活动场景可用",
+}
+
+
+def item_available(item_id: str, scene: str) -> bool:
+    """Return whether an item can be used in the given scene.
+
+    Unknown/other scenes keep every row available (conservative: let the game
+    call decide); known scenes restrict items to their scenes tuple.
+    """
+    item = ITEM_BY_ID.get(item_id)
+    if not item:
+        return False
+    if scene in ("unknown", "other"):
+        return True
+    return "all" in item.scenes or scene in item.scenes
 
 
 def parse_amount(text: str):
@@ -480,6 +548,94 @@ class TrainerCore:
         return "已执行深度备份（SaveDeepBackup）。" if deep else "已请求立即保存（WriteSaveFile）。"
 
     # ---------- 监视与探测 ----------
+    def row_values(self) -> dict[str, str]:
+        """Structured current values for the main table (item_id -> text).
+
+        Unavailable items are returned as "—". Returns {} when not connected.
+        """
+        if not self.ready or not self.symbols:
+            return {}
+        sym = self.symbols
+        methods, off = sym["methods"], sym["off"]
+        kind = self.scene_kind()
+        values = {it.id: "—" for it in ITEMS}
+        values["logits"] = format_number(self._read_static_double(methods["get_logits"]))
+        values["darwinium"] = format_number(self._read_static_double(methods["get_darwinium"]))
+        b = self._bank_address()
+        a_big = format_big(self.bridge.read_double(b + off["a_m"]),
+                           self.bridge.read_int64(b + off["a_e"]))
+        b_big = format_big(self.bridge.read_double(b + off["b_m"]),
+                           self.bridge.read_int64(b + off["b_e"]))
+        if kind == "event":
+            values["event1"] = a_big
+            values["event2"] = b_big
+        elif kind == "dino":
+            values["mutagen"] = format_number(self.bridge.read_double(b + off["e"]))
+            values["fossils"] = format_number(self.bridge.read_double(b + off["f"]))
+        elif kind == "beyond":
+            values["entropy"] = a_big
+            values["dark"] = format_number(self.bridge.read_double(b + off["e"]))
+        elif kind == "main":
+            values["entropy"] = a_big
+            values["ideas"] = b_big
+            values["metabits"] = format_number(self.bridge.read_double(b + off["d"]))
+            values["knowledge"] = format_number(self.bridge.read_double(b + off["g"]))
+        return values
+
+    def probe_data(self) -> dict | None:
+        """Structured read-only probe result for the diagnostics table."""
+        if not self.ready or not self.symbols:
+            return None
+        sym = self.symbols
+        methods, off = sym["methods"], sym["off"]
+        kind = self.scene_kind()
+        scene = SCENE_NAMES.get(kind, "其他场景")
+        a_label, b_label, e_label, f_label, g_label = "场景相关", "场景相关", "场景相关", "未确认", "未确认"
+        if kind == "event":
+            a_label, b_label = "活动货币①（stat_currency_event）", "活动货币②（stat_currency_event_2）"
+        elif kind == "dino":
+            a_label, b_label = "恐龙场景不更新", "想法（仅主模拟）"
+            e_label, f_label = "诱变剂结算缓冲（Cry.e）", "化石（stat_currency）"
+        elif kind == "beyond":
+            a_label, b_label, e_label = ("星尘（stat_stardust）", "超越能量（stat_energy）",
+                                         "暗物质（stat_dark_matter）")
+        elif kind == "main":
+            a_label, b_label, e_label, g_label = ("熵（stat_entropy）", "想法（Cry.b）",
+                                                  "知识结算缓冲（非 UI 余额）", "知识（bank_g）")
+
+        def big_str(moff, eoff):
+            return format_big(self.bridge.read_double(moff), self.bridge.read_int64(eoff))
+
+        b = self._bank_address()
+        slots = [
+            {"slot": "0", "name": "backingA", "value": big_str(b + off["a_m"], b + off["a_e"]), "note": a_label},
+            {"slot": "1", "name": "backingB", "value": big_str(b + off["b_m"], b + off["b_e"]), "note": b_label},
+            {"slot": "2", "name": "c", "value": format_number(self.bridge.read_double(b + off["c"])),
+             "note": "达尔文元素（推断）"},
+            {"slot": "3", "name": "d", "value": format_number(self.bridge.read_double(b + off["d"])),
+             "note": "元比特（主模拟）"},
+            {"slot": "4", "name": "e", "value": format_number(self.bridge.read_double(b + off["e"])),
+             "note": e_label},
+            {"slot": "5", "name": "f", "value": format_number(self.bridge.read_double(b + off["f"])),
+             "note": f_label},
+            {"slot": "6", "name": "g", "value": format_number(self.bridge.read_double(b + off["g"])),
+             "note": g_label},
+            {"slot": "7", "name": "h", "value": format_number(self.bridge.read_double(b + off["h"])),
+             "note": "未确认"},
+        ]
+        kn = self._read_item_double("stat_science")
+        import datetime
+        ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        return {
+            "time": ts,
+            "scene": kind,
+            "scene_text": scene,
+            "logits": format_number(self._read_static_double(methods["get_logits"])),
+            "darwinium": format_number(self._read_static_double(methods["get_darwinium"])),
+            "science": format_number(kn) if kn is not None else "读取失败",
+            "slots": slots,
+        }
+
     def monitor_text(self) -> str:
         if not self.ready or not self.symbols:
             return "未连接"
@@ -511,50 +667,20 @@ class TrainerCore:
         return "\r\n".join([x for x in (line1, line2, line3) if x])
 
     def probe_lines(self) -> list[str]:
-        if not self.ready or not self.symbols:
+        data = self.probe_data()
+        if data is None:
             return ["尚未连接游戏。"]
-        sym = self.symbols
-        methods, off = sym["methods"], sym["off"]
-        kind = self.scene_kind()
-        scene = SCENE_NAMES.get(kind, "其他场景")
-        a_label, b_label, e_label, f_label, g_label = "场景相关", "场景相关", "场景相关", "未确认", "未确认"
-        if kind == "event":
-            a_label, b_label = "活动货币①（stat_currency_event）", "活动货币②（stat_currency_event_2）"
-        elif kind == "dino":
-            a_label, b_label = "恐龙场景不更新", "想法（仅主模拟）"
-            e_label, f_label = "诱变剂结算缓冲（Cry.e）", "化石（stat_currency）"
-        elif kind == "beyond":
-            a_label, b_label, e_label = ("星尘（stat_stardust）", "超越能量（stat_energy）",
-                                         "暗物质（stat_dark_matter）")
-        elif kind == "main":
-            a_label, b_label, e_label, g_label = ("熵（stat_entropy）", "想法（Cry.b）",
-                                                  "知识结算缓冲（非 UI 余额）", "知识（bank_g）")
-
-        def big_str(moff, eoff):
-            return format_big(self.bridge.read_double(moff), self.bridge.read_int64(eoff))
-
-        b = self._bank_address()
-        slots = [
-            ("0", "backingA", big_str(b + off["a_m"], b + off["a_e"]), a_label),
-            ("1", "backingB", big_str(b + off["b_m"], b + off["b_e"]), b_label),
-            ("2", "c", format_number(self.bridge.read_double(b + off["c"])), "达尔文元素（推断）"),
-            ("3", "d", format_number(self.bridge.read_double(b + off["d"])), "元比特（主模拟）"),
-            ("4", "e", format_number(self.bridge.read_double(b + off["e"])), e_label),
-            ("5", "f", format_number(self.bridge.read_double(b + off["f"])), f_label),
-            ("6", "g", format_number(self.bridge.read_double(b + off["g"])), g_label),
-            ("7", "h", format_number(self.bridge.read_double(b + off["h"])), "未确认"),
+        lines = [
+            f"[{data['time']}] 场景：{data['scene_text']}  ｜  只读探测（未写入内存）",
+            f"Logits：{data['logits']}  ｜  达尔文元素：{data['darwinium']}",
+            "ItemInfo[stat_science].owned（累计诱变剂，非知识）：" + data["science"],
         ]
-        import datetime
-        ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        lines = [f"[{ts}] 场景：{scene}  ｜  只读探测（未写入内存）"]
-        lines.append(f"Logits：{format_number(self._read_static_double(methods['get_logits']))}"
-                     f"  ｜  达尔文元素：{format_number(self._read_static_double(methods['get_darwinium']))}")
-        kn = self._read_item_double("stat_science")
-        lines.append("ItemInfo[stat_science].owned（累计诱变剂，非知识）：" +
-                     (format_number(kn) if kn is not None else "读取失败"))
-        for idx, name, value, note in slots:
-            lines.append(f"槽位{idx} {name} = {value}  — {note}")
+        for row in data["slots"]:
+            lines.append(f"槽位{row['slot']} {row['name']} = {row['value']}  — {row['note']}")
         return lines
+
+    def is_available(self, item_id: str, scene: str | None = None) -> bool:
+        return item_available(item_id, self.scene_kind() if scene is None else scene)
 
     def label_for(self, item: Item, scene: str) -> str:
         if item.id == "entropy":

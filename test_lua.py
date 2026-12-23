@@ -108,6 +108,29 @@ check_fmt(T.format_big(0, 0), "0", "format_big 0")
 check_fmt(T.format_big(0 / 0, 3), "异常", "format_big NaN")
 check_fmt(T.format_big(nil, 3), "—", "format_big nil")
 
+-- 存档版本解析
+check_fmt(T.GAME_VERSION, "52_46", "GAME_VERSION")
+local vpath = (os.getenv("TEMP") or ".") .. "/csts_test_version.gd"
+local function write_bytes(s)
+  local f = assert(io.open(vpath, "wb"))
+  f:write(s)
+  f:close()
+end
+write_bytes(string.char(1, 11) .. "saveVersion" .. string.char(6, 21, 7, 0, 0, 5) .. "52_46" .. string.char(1) .. "rest")
+check_fmt(T.read_save_version(vpath), "52_46", "read_save_version match")
+write_bytes(string.char(11) .. "saveVersion" .. string.char(6, 21, 7, 0, 0, 4) .. "53_1" .. string.char(1))
+check_fmt(T.read_save_version(vpath), "53_1", "read_save_version other")
+write_bytes("no version marker here")
+if T.read_save_version(vpath) ~= nil then
+  io.stderr:write("FAIL read_save_version should be nil without marker\\n")
+  os.exit(1)
+end
+if T.read_save_version(vpath .. ".missing") ~= nil then
+  io.stderr:write("FAIL read_save_version should be nil for missing file\\n")
+  os.exit(1)
+end
+os.remove(vpath)
+
 print("ALL_TESTS_PASSED")
 """
 

@@ -1,6 +1,6 @@
 # 货币与场景归属映射
 
-依据 `_probe/calculator.il.txt`（`Calculator::UpdateStat` / `ForceUpdateScience`）、`iteminfo.il.txt`、`ltecontroller.il.txt`、`savesystem.il.txt` 与真机验证整理。
+依据 `_probe/calculator.il.txt`（`Calculator::UpdateStat` / `ForceUpdateScience`）、`iteminfo.il.txt`、`ltecontroller.il.txt`、`savesystem.il.txt` 与真机验证（游戏版本 `52_46`）整理。
 
 ## Cry 结构体槽位
 
@@ -40,7 +40,7 @@
 - **探索活动与主模拟共用 `Cry.a/b`**：活动场景禁用「熵/星尘」「想法」，必须通过活动货币项写入。
 - **星座货币**：存档中只有 `stat_constellation_currency` 键，无 `Cry` 槽位或写入方法证据，仅任务奖励获得，未接入。
 
-## 上限与风险
+## 上限与校验
 
 - Logits / 达尔文元素：double 上限约 `1.8e308`；源码作弊检测阈值 500000。
 - BigDouble 类（熵/星尘/想法/活动货币）：指数上限 1002（约 `1e1003`）。

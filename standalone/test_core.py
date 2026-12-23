@@ -280,6 +280,50 @@ for scene, expect_visible, write_ids in [
                 pass
 print("SCENE ISOLATION & PROBE OK")
 
+# --- 结构化接口：行当前值 / 探测数据 / 场景可用性 ---
+from trainer_core import item_available, ROW_HINTS
+check(item_available("entropy", "main") and item_available("entropy", "beyond"), "entropy scenes")
+check(not item_available("entropy", "dino") and not item_available("ideas", "event"), "scene rejection")
+check(item_available("logits", "dino") and item_available("logits", "unknown"), "all/unknown scenes")
+check(set(ROW_HINTS) == {"entropy", "ideas", "metabits", "knowledge", "mutagen",
+                         "fossils", "dark", "event1", "event2"}, "row hints keys")
+
+b.scene = "main"
+vals = t.row_values()
+check(set(vals) == {it.id for it in ITEMS}, "row_values keys")
+for iid in ("logits", "darwinium", "entropy", "ideas", "metabits", "knowledge"):
+    check(vals[iid] not in ("—", ""), f"main value missing for {iid}: {vals[iid]}")
+for iid in ("mutagen", "fossils", "dark", "event1", "event2"):
+    check(vals[iid] == "—", f"{iid} should be — in main: {vals[iid]}")
+
+b.scene = "dino"
+vals = t.row_values()
+for iid in ("mutagen", "fossils"):
+    check(vals[iid] not in ("—", ""), f"dino value missing for {iid}")
+for iid in ("entropy", "ideas", "metabits", "knowledge", "dark", "event1", "event2"):
+    check(vals[iid] == "—", f"{iid} should be — in dino: {vals[iid]}")
+
+b.scene = "beyond"
+vals = t.row_values()
+for iid in ("entropy", "dark"):
+    check(vals[iid] not in ("—", ""), f"beyond value missing for {iid}")
+check(vals["ideas"] == "—", "ideas should be — in beyond")
+
+b.scene = "event"
+vals = t.row_values()
+for iid in ("event1", "event2"):
+    check(vals[iid] not in ("—", ""), f"event value missing for {iid}")
+check(vals["entropy"] == "—", "entropy should be — in event")
+
+data = t.probe_data()
+check(data is not None and data["scene"] == "event", "probe_data scene")
+check(len(data["slots"]) == 8, "probe_data slots")
+check([row["slot"] for row in data["slots"]] == [str(i) for i in range(8)], "probe slot ids")
+check(all(set(row) == {"slot", "name", "value", "note"} for row in data["slots"]), "probe row keys")
+check(t.probe_lines()[0].startswith("[") and len(t.probe_lines()) == 11, "probe_lines compat")
+print("STRUCTURED API OK")
+
+
 # --- 上限保护 ---
 b.scene = "main"
 for item_id, val in [("logits", "1e400"), ("knowledge", "1e400"), ("entropy", "1e1005")]:
@@ -289,4 +333,28 @@ for item_id, val in [("logits", "1e400"), ("knowledge", "1e400"), ("entropy", "1
     except (TrainerError, ValueError):
         pass
 print("LIMITS OK")
+
+# --- 存档版本校验 ---
+import tempfile
+from trainer_core import (GAME_VERSION, read_save_version, check_save_version,
+                          save_file_path)
+
+check(GAME_VERSION == "52_46", "game version constant")
+check(save_file_path().parts[-2:] == ("Cell to Singularity", "savedGames.gd"),
+      f"save path suffix: {save_file_path()}")
+tmp = Path(tempfile.mkdtemp()) / "savedGames.gd"
+tmp.write_bytes(b"\x01\x0bsaveVersion\x06\x15\x07\x00\x00\x0552_46\x01rest")
+check(read_save_version(tmp) == "52_46", "read_save_version match")
+info = check_save_version(tmp)
+check(info["found"] and info["ok"] and info["version"] == "52_46"
+      and info["expected"] == "52_46", f"check_save_version ok: {info}")
+tmp.write_bytes(b"\x0bsaveVersion\x06\x15\x07\x00\x00\x0453_1\x01")
+info = check_save_version(tmp)
+check(info["found"] and not info["ok"] and info["version"] == "53_1",
+      f"check_save_version mismatch: {info}")
+tmp.write_bytes(b"no version marker here")
+check(read_save_version(tmp) is None, "read_save_version missing marker")
+check(not check_save_version(tmp)["found"], "check_save_version missing marker")
+check(read_save_version(tmp.parent / "missing.gd") is None, "read_save_version missing file")
+print("SAVE VERSION OK")
 print("ALL_CORE_TESTS_PASSED")

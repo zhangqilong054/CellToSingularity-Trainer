@@ -8,21 +8,27 @@ from __future__ import annotations
 import ctypes
 from ctypes import wintypes
 import datetime
-import os
+import string
 import sys
 import traceback
 from pathlib import Path
 
 from PyQt5.QtCore import (Qt, QThread, pyqtSignal, QTimer, QAbstractNativeEventFilter,
-                          QSettings)
-from PyQt5.QtGui import QFont, QFontDatabase
+                          QSettings, QAbstractTableModel, QModelIndex)
+from PyQt5.QtGui import (QFont, QFontDatabase, QColor, QIcon, QPixmap, QPainter,
+                         QLinearGradient, QBrush, QPen)
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
-                             QHBoxLayout, QGridLayout, QLabel, QLineEdit,
-                             QPushButton, QTextEdit, QFrame, QMessageBox)
+                             QHBoxLayout, QLabel, QLineEdit, QPushButton,
+                             QPlainTextEdit, QTableView, QHeaderView,
+                             QAbstractItemView, QTabWidget, QMenu, QTableWidget,
+                             QTableWidgetItem, QSystemTrayIcon, QSizePolicy,
+                             QMessageBox)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bridge_client import MonoBridge, find_process_id, BridgeError
-from trainer_core import TrainerCore, TrainerError, ITEMS, EXE_NAME, SCENE_NAMES
+from trainer_core import (TrainerCore, TrainerError, ITEMS, ITEM_BY_ID, EXE_NAME,
+                          SCENE_NAMES, ROW_HINTS, GAME_VERSION, check_save_version,
+                          item_available, parse_amount)
 
 PROBE_LOG = (Path(sys.executable).parent if getattr(sys, "frozen", False)
              else Path(__file__).resolve().parent) / "probe_log.txt"
@@ -31,6 +37,13 @@ FONT_FAMILY = "Microsoft YaHei UI"
 MOD_ALT, MOD_CONTROL, MOD_SHIFT, MOD_WIN, MOD_NOREPEAT = 0x0001, 0x0002, 0x0004, 0x0008, 0x4000
 HIDE_HOTKEY = (MOD_CONTROL | MOD_ALT, 0x48)  # Ctrl+Alt+H
 CAPTURE_VKS = tuple(range(0x30, 0x3A)) + tuple(range(0x41, 0x5B)) + tuple(range(0x70, 0x88))
+
+COL_NAME, COL_VALUE, COL_INPUT, COL_ACTION, COL_HOTKEY = range(5)
+HEADERS = ("货币", "当前值", "输入", "操作", "热键")
+ROW_HEIGHT = 40
+COMPACT_ROW_HEIGHT = 32
+HEADER_HEIGHT = 30
+DEFAULT_SIZE = (780, 700)
 
 
 def vk_name(vk: int) -> str:
@@ -55,9 +68,122 @@ def combo_label(mods: int, vk: int) -> str:
     return "+".join(parts)
 
 
+def infer_status_level(text: str) -> str:
+    s = str(text or "")
+    if "失败" in s[:8] or "占用" in s or "无效" in s:
+        return "err"
+    if s.startswith("已") and "取消" not in s:
+        return "ok"
+    if "已增加" in s or "已设为" in s:
+        return "ok"
+    return "info"
+
+
+def system_dark_theme() -> bool:
+    try:
+        import winreg
+        key = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as k:
+            val, _ = winreg.QueryValueEx(k, "AppsUseLightTheme")
+            return int(val) == 0
+    except Exception:
+        return False
+
+
+def build_qss(dark: bool) -> str:
+    if dark:
+        c = dict(
+            window="#1e1f22", surface="#2b2d31", input="#232529",
+            border="#3a3d44", disabled_border="#33363c",
+            text="#e6e8eb", muted="#9aa0a6", disabled_text="#6b6f78",
+            disabled_bg="#26282c", header="#313338", hover="#353a45",
+            pressed="#3d424d", accent="#4f8cff", accent_hover="#3d7bf0",
+            accent_soft="#2d3a52", accent_text="#ffffff",
+            ok="#4ade80", err="#f87171",
+            dot_on="#22c55e", busy="#f59e0b", off="#6b7280",
+        )
+    else:
+        c = dict(
+            window="#f4f5f7", surface="#ffffff", input="#ffffff",
+            border="#d9dde3", disabled_border="#e5e7eb",
+            text="#1f2328", muted="#6b7280", disabled_text="#a0a4ab",
+            disabled_bg="#f0f1f3", header="#f0f2f5", hover="#eef2f7",
+            pressed="#e2e8f0", accent="#2563eb", accent_hover="#1d4ed8",
+            accent_soft="#e0ecff", accent_text="#ffffff",
+            ok="#15803d", err="#dc2626",
+            dot_on="#16a34a", busy="#d97706", off="#9ca3af",
+        )
+    return string.Template(QSS_TEMPLATE).substitute(c)
+
+
+QSS_TEMPLATE = r"""
+QMainWindow { background: $window; }
+QWidget { color: $text; }
+QWidget#topBar { background: $surface; border: 1px solid $border; border-radius: 8px; }
+QLabel { background: transparent; }
+QLabel#connDot { color: $off; font-size: 15px; }
+QLabel#connDot[state="on"] { color: $dot_on; }
+QLabel#connDot[state="busy"] { color: $busy; }
+QLabel#sceneText, QLabel#hintLabel, QLabel#statusHint, QLabel#probeSummary { color: $muted; }
+QLabel#statusHint { padding-right: 10px; }
+QTabWidget::pane { border: 1px solid $border; border-radius: 8px; background: $surface; top: -1px; }
+QTabBar::tab { background: transparent; color: $muted; padding: 6px 16px; border: none; }
+QTabBar::tab:selected { color: $accent; border-bottom: 2px solid $accent; font-weight: bold; }
+QTabBar::tab:hover:!selected { color: $text; }
+QTableView { background: $surface; color: $text; border: none; gridline-color: $border; }
+QHeaderView::section { background: $header; color: $muted; border: none; border-bottom: 1px solid $border; padding: 5px 8px; font-weight: bold; }
+QTableWidget { background: $surface; color: $text; border: 1px solid $border; border-radius: 6px; gridline-color: $border; }
+QLineEdit { background: $input; border: 1px solid $border; border-radius: 6px; padding: 3px 8px; color: $text; selection-background-color: $accent; selection-color: $accent_text; }
+QLineEdit:focus { border: 1px solid $accent; }
+QLineEdit:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
+QPushButton { background: $surface; border: 1px solid $border; border-radius: 6px; padding: 5px 12px; color: $text; }
+QPushButton:hover { background: $hover; }
+QPushButton:pressed { background: $pressed; }
+QPushButton:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
+QPushButton:checked { background: $accent_soft; border-color: $accent; color: $accent; }
+QPushButton[primary="true"] { background: $accent; color: $accent_text; border: 1px solid $accent; font-weight: bold; }
+QPushButton[primary="true"]:hover { background: $accent_hover; }
+QPushButton[primary="true"]:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
+QPushButton[rowAction="true"] { padding: 3px 8px; }
+QPushButton[hotkey="true"] { padding: 3px 6px; color: $muted; }
+QPushButton[hotkey="true"][assigned="true"] { color: $text; }
+QPlainTextEdit { background: $input; border: 1px solid $border; border-radius: 6px; padding: 4px; }
+QStatusBar { background: $surface; border-top: 1px solid $border; }
+QStatusBar::item { border: none; }
+QLabel#statusLabel { padding: 2px 6px; color: $muted; }
+QLabel#statusLabel[level="ok"] { color: $ok; }
+QLabel#statusLabel[level="err"] { color: $err; }
+QMenu { background: $surface; border: 1px solid $border; padding: 4px; }
+QMenu::item { padding: 5px 22px; }
+QMenu::item:selected { background: $accent_soft; }
+QMenu::item:disabled { color: $disabled_text; }
+QToolTip { background: $surface; color: $text; border: 1px solid $border; padding: 3px; }
+"""
+
+
 def dll_path() -> Path:
     base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
     return base / "mono_bridge.dll"
+
+
+def make_app_icon() -> QIcon:
+    pix = QPixmap(64, 64)
+    pix.fill(Qt.transparent)
+    p = QPainter(pix)
+    p.setRenderHint(QPainter.Antialiasing, True)
+    grad = QLinearGradient(0, 0, 64, 64)
+    grad.setColorAt(0.0, QColor("#4f8cff"))
+    grad.setColorAt(1.0, QColor("#2563eb"))
+    p.setBrush(QBrush(grad))
+    p.setPen(Qt.NoPen)
+    p.drawRoundedRect(4, 4, 56, 56, 14, 14)
+    p.setPen(QPen(QColor("#ffffff")))
+    font = QFont("Microsoft YaHei UI", 26)
+    font.setBold(True)
+    p.setFont(font)
+    p.drawText(pix.rect(), Qt.AlignCenter, "C")
+    p.end()
+    return QIcon(pix)
 
 
 class ConnectWorker(QThread):
@@ -94,38 +220,257 @@ class HotkeyFilter(QAbstractNativeEventFilter):
         return False, 0
 
 
+class AmountEdit(QLineEdit):
+    """Numeric input: Enter executes, focus selects all, right-click quick fills."""
+
+    def __init__(self, default_value, parent=None):
+        super().__init__(parent)
+        self.default_value = str(default_value)
+        self.setText(self.default_value)
+        self.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.setToolTip("输入数值后按回车执行；右键可快捷填充")
+
+    def focusInEvent(self, event):
+        super().focusInEvent(event)
+        QTimer.singleShot(0, self.selectAll)
+
+    def contextMenuEvent(self, event):
+        menu = self.createStandardContextMenu()
+        menu.addSeparator()
+        quick = menu.addMenu("快捷填充")
+        for label in ("×10", "设为 1e6", "设为 1e9", "恢复默认"):
+            act = quick.addAction(label)
+            act.triggered.connect(lambda _checked=False, name=label: self.quick_fill(name))
+        menu.exec_(event.globalPos())
+
+    def quick_fill(self, name: str):
+        if name == "×10":
+            self.multiply_ten()
+        elif name == "设为 1e6":
+            self.setText("1e6")
+        elif name == "设为 1e9":
+            self.setText("1e9")
+        elif name == "恢复默认":
+            self.setText(self.default_value)
+        self.setFocus()
+        self.selectAll()
+
+    def multiply_ten(self) -> bool:
+        try:
+            m, E, _d = parse_amount(self.text())
+        except ValueError:
+            return False
+        self.setText(f"{m:.10g}e{E + 1}")
+        return True
+
+
+class RowTableModel(QAbstractTableModel):
+    """Table model for the 11 currency rows (always present, disabled when unavailable)."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.values: dict[str, str] = {}
+        self.inputs = {it.id: it.default for it in ITEMS}
+        self.hotkey_labels = {it.id: "未设置" for it in ITEMS}
+        self.labels = {it.id: it.label for it in ITEMS}
+        self.available = {it.id: True for it in ITEMS}
+        self.connected = False
+        self.scene = "unknown"
+        self.mode = "add"
+
+    def rowCount(self, parent=QModelIndex()):
+        return 0 if parent.isValid() else len(ITEMS)
+
+    def columnCount(self, parent=QModelIndex()):
+        return 0 if parent.isValid() else len(HEADERS)
+
+    def headerData(self, section, orientation, role=Qt.DisplayRole):
+        if orientation == Qt.Horizontal:
+            if role == Qt.DisplayRole:
+                if 0 <= section < len(HEADERS):
+                    return HEADERS[section]
+            elif role == Qt.TextAlignmentRole:
+                if section == COL_VALUE:
+                    return int(Qt.AlignRight | Qt.AlignVCenter)
+                if section in (COL_ACTION, COL_HOTKEY, COL_INPUT):
+                    return int(Qt.AlignCenter)
+                return int(Qt.AlignLeft | Qt.AlignVCenter)
+        return None
+
+    def _item(self, row):
+        return ITEMS[row] if 0 <= row < len(ITEMS) else None
+
+    def action_text(self, item_id: str) -> str:
+        item = ITEM_BY_ID[item_id]
+        if self.mode == "set" and item.kind in ("mutagen", "dark"):
+            return "仅增加"
+        return "设为" if self.mode == "set" else "增加"
+
+    def value_text(self, item_id: str) -> str:
+        if not self.connected:
+            return "—"
+        if not self.available.get(item_id, True):
+            return ROW_HINTS.get(item_id, "当前场景不可用")
+        return self.values.get(item_id, "—")
+
+    def data(self, index, role=Qt.DisplayRole):
+        if not index.isValid():
+            return None
+        row, col = index.row(), index.column()
+        item = self._item(row)
+        if not item:
+            return None
+        item_id = item.id
+        scene_ok = self.connected and self.available.get(item_id, True)
+        if role == Qt.DisplayRole:
+            if col == COL_NAME:
+                return self.labels.get(item_id, item.label)
+            if col == COL_VALUE:
+                return self.value_text(item_id)
+            if col == COL_INPUT:
+                return self.inputs.get(item_id, item.default)
+            if col == COL_ACTION:
+                return self.action_text(item_id)
+            if col == COL_HOTKEY:
+                return self.hotkey_labels.get(item_id, "未设置")
+        elif role == Qt.TextAlignmentRole:
+            if col == COL_VALUE:
+                return int(Qt.AlignRight | Qt.AlignVCenter)
+            if col in (COL_ACTION, COL_HOTKEY):
+                return int(Qt.AlignCenter)
+            return int(Qt.AlignLeft | Qt.AlignVCenter)
+        elif role == Qt.ForegroundRole:
+            if col != COL_HOTKEY and not scene_ok:
+                return QColor(150, 154, 160)
+        elif role == Qt.ToolTipRole:
+            if not self.connected and col != COL_HOTKEY:
+                return "尚未连接游戏，请先点击「连接 / 重连」。"
+            if not self.available.get(item_id, True) and col != COL_HOTKEY:
+                return ROW_HINTS.get(item_id, "当前场景不可用")
+            if col == COL_ACTION and self.mode == "set" and item.kind in ("mutagen", "dark"):
+                return "诱变剂 / 暗物质仅支持增加。"
+            if col == COL_HOTKEY:
+                return "点击设置热键，右键可清除该热键。"
+        return None
+
+    def _emit_all(self):
+        if self.rowCount() and self.columnCount():
+            self.dataChanged.emit(self.index(0, 0),
+                                  self.index(self.rowCount() - 1, self.columnCount() - 1))
+
+    def set_values(self, values):
+        self.values = dict(values or {})
+        if self.rowCount():
+            self.dataChanged.emit(self.index(0, COL_VALUE),
+                                  self.index(self.rowCount() - 1, COL_VALUE))
+
+    def set_connected(self, connected: bool):
+        connected = bool(connected)
+        if connected != self.connected:
+            self.connected = connected
+            self._emit_all()
+
+    def set_scene(self, scene: str):
+        self.scene = scene
+        self.available = {it.id: item_available(it.id, scene) for it in ITEMS}
+        self._emit_all()
+
+    def set_mode(self, mode: str):
+        self.mode = "set" if mode == "set" else "add"
+        self._emit_all()
+
+    def set_label(self, item_id: str, label: str):
+        self.labels[item_id] = label
+
+    def set_input(self, item_id: str, text: str):
+        self.inputs[item_id] = text
+
+    def set_hotkey(self, item_id: str, label: str):
+        self.hotkey_labels[item_id] = label
+        if self.rowCount():
+            row = next((i for i, it in enumerate(ITEMS) if it.id == item_id), -1)
+            if row >= 0:
+                self.dataChanged.emit(self.index(row, COL_HOTKEY), self.index(row, COL_HOTKEY))
+
+
+class StatusLabel(QLabel):
+    clicked = pyqtSignal()
+
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setToolTip("点击展开操作日志")
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.clicked.emit()
+        super().mouseReleaseEvent(event)
+
+
 class TrainerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.core = None
         self.worker = None
+        self.connected = False
         self.mode = "add"
+        self.compact = False
+        self.dark_theme = False
+        self.theme_mode = "auto"
         self.current_scene = "unknown"
-        self.row_widgets = {}
-        self.edits = {}
-        self.action_buttons = {}
-        self.hotkey_buttons = {}
-        self.hotkeys = {}
-        self.hotkey_specs = {}
+        self.edits: dict[str, AmountEdit] = {}
+        self.action_buttons: dict[str, QPushButton] = {}
+        self.hotkey_buttons: dict[str, QPushButton] = {}
+        self.hotkeys: dict[int, str] = {}
+        self.hotkey_specs: dict[str, tuple[int, int]] = {}
         self._capture_id = None
         self._capture_rejected = False
+        self._last_monitor_error = None
+        self._last_probe_text = ""
+        self._quitting = False
+        self._cleaned = False
+        self._tray_notice_shown = False
+        self.tray = None
+        self.tray_menu = None
         self._settings = QSettings("CellToSingularityTrainer", "Standalone")
         self._init_user32()
         self.hotkey_filter = HotkeyFilter(self._on_hotkey)
         QApplication.instance().installNativeEventFilter(self.hotkey_filter)
         self._build_ui()
         self.setFont(self._font(10))
+        self.setWindowIcon(make_app_icon())
         self._capture_timer = QTimer(self)
         self._capture_timer.setInterval(20)
         self._capture_timer.timeout.connect(self._poll_hotkey_capture)
         self._register_hide_hotkey()
         self._load_saved_hotkeys()
+        self._restore_settings()
+        self._setup_tray()
         self.setWindowTitle("Cell to Singularity 修改器（独立版）")
-        self.resize(660, 760)
         self.monitor_timer = QTimer(self)
         self.monitor_timer.timeout.connect(self.refresh_monitor)
         self.monitor_timer.start(1500)
+        QTimer.singleShot(0, self._fit_initial_height)
+        QTimer.singleShot(0, self._check_game_version)
         QTimer.singleShot(300, self.connect_game)
+
+    # ---------- 存档版本校验 ----------
+    def _check_game_version(self, interactive=True):
+        """读取存档 saveVersion 与适配版本比对；不一致时弹窗提示，但仍允许使用。"""
+        info = check_save_version()
+        ver = info.get("version")
+        if not info.get("found"):
+            self.add_status(f"未读取到存档版本（适配版本 {GAME_VERSION}），跳过版本校验。", "info")
+            return None
+        if info.get("ok"):
+            self.add_status(f"存档版本 {ver}，与适配版本一致。", "ok")
+            return True
+        text = (f"检测到存档版本为 {ver}，修改器适配版本为 {GAME_VERSION}。\n"
+                "版本不一致时部分货币或场景可能无法识别，修改器仍可继续使用。")
+        self.add_status(f"存档版本 {ver} 与适配版本 {GAME_VERSION} 不一致，仍可继续使用。", "err")
+        if interactive:
+            QMessageBox.warning(self, "游戏版本不一致", text)
+        return False
 
     # ---------- 字体 / 全局热键 ----------
     @staticmethod
@@ -159,10 +504,7 @@ class TrainerWindow(QMainWindow):
         return 0
 
     def _item(self, item_id):
-        for item in ITEMS:
-            if item.id == item_id:
-                return item
-        return None
+        return ITEM_BY_ID.get(item_id)
 
     def _item_label(self, item_id):
         item = self._item(item_id)
@@ -189,7 +531,8 @@ class TrainerWindow(QMainWindow):
             raw = self._settings.value(f"hotkey/{item.id}", "", type=str)
             spec = self._parse_hotkey_spec(raw)
             if spec:
-                self._register_hotkey(item.id, spec[0], spec[1], persist=False)
+                if not self._register_hotkey(item.id, spec[0], spec[1], persist=False):
+                    self.add_status(f"热键 {combo_label(*spec)} 注册失败（可能被其他程序占用）。", "err")
 
     def _register_hotkey(self, item_id, mods, vk, persist=True):
         hid = self._hotkey_hid(item_id)
@@ -208,17 +551,39 @@ class TrainerWindow(QMainWindow):
             self._settings.setValue(f"hotkey/{item_id}", f"{mods},{vk}")
         return True
 
-    def _update_hotkey_button(self, item_id):
-        btn = self.hotkey_buttons.get(item_id)
-        if not btn:
-            return
+    def _hotkey_tooltip(self, item_id):
         spec = self.hotkey_specs.get(item_id)
         if spec:
-            btn.setText(combo_label(*spec) + "  改")
-            btn.setStyleSheet("")
-        else:
-            btn.setText("未设置")
-            btn.setStyleSheet("color: #888888;")
+            return f"当前热键：{combo_label(*spec)}；点击修改，右键可清除。"
+        return "未设置热键：点击后按下组合键；右键可清除。"
+
+    def _update_hotkey_button(self, item_id):
+        btn = self.hotkey_buttons.get(item_id)
+        spec = self.hotkey_specs.get(item_id)
+        label = (combo_label(*spec) + "  改") if spec else "未设置"
+        if btn:
+            btn.setText(label)
+            btn.setProperty("assigned", bool(spec))
+            self._repolish(btn)
+            btn.setToolTip(self._hotkey_tooltip(item_id))
+        if hasattr(self, "model"):
+            self.model.set_hotkey(item_id, label)
+        if hasattr(self, "btn_clear_hotkeys"):
+            self.btn_clear_hotkeys.setEnabled(bool(self.hotkey_specs))
+
+    def _build_hotkey_menu(self, item_id):
+        menu = QMenu(self)
+        act_set = menu.addAction("设置 / 修改热键")
+        act_clear = menu.addAction("清除该热键")
+        act_clear.setEnabled(item_id in self.hotkey_specs)
+        act_set.triggered.connect(lambda _checked=False, iid=item_id: self.start_hotkey_capture(iid))
+        act_clear.triggered.connect(lambda _checked=False, iid=item_id: self.clear_hotkey(iid))
+        menu._act_set = act_set
+        menu._act_clear = act_clear
+        return menu
+
+    def _show_hotkey_menu(self, item_id, global_pos):
+        self._build_hotkey_menu(item_id).exec_(global_pos)
 
     def start_hotkey_capture(self, item_id):
         if self._capture_id:
@@ -229,7 +594,7 @@ class TrainerWindow(QMainWindow):
         if btn:
             btn.setText("按下组合键…")
         self._capture_timer.start()
-        self.add_status(f"【{self._item_label(item_id)}】设置热键：按下组合键，Esc 取消。")
+        self.add_status(f"【{self._item_label(item_id)}】设置热键：按下组合键，Esc 取消。", "info")
 
     def _cancel_capture(self, quiet=False):
         self._capture_timer.stop()
@@ -239,7 +604,7 @@ class TrainerWindow(QMainWindow):
         if item_id:
             self._update_hotkey_button(item_id)
             if not quiet:
-                self.add_status("已取消热键设置。")
+                self.add_status("已取消热键设置。", "info")
 
     def _poll_hotkey_capture(self):
         if not self._capture_id:
@@ -270,288 +635,776 @@ class TrainerWindow(QMainWindow):
         item_id = self._capture_id
         if mods == 0 and not (0x70 <= vk <= 0x87):
             self._capture_rejected = True
-            self.add_status("字母/数字需搭配 Ctrl/Alt/Shift；F1–F24 可单按。")
+            self.add_status("字母/数字需搭配 Ctrl/Alt/Shift；F1–F24 可单按。", "err")
             return
         if (mods, vk) == HIDE_HOTKEY:
             self._capture_rejected = True
-            self.add_status("Ctrl+Alt+H 为保留热键。")
+            self.add_status("Ctrl+Alt+H 为保留热键。", "err")
             return
         for other_id, spec in self.hotkey_specs.items():
             if other_id != item_id and spec == (mods, vk):
                 self._capture_rejected = True
-                self.add_status(f"已被【{self._item_label(other_id)}】占用。")
+                self.add_status(f"已被【{self._item_label(other_id)}】占用。", "err")
                 return
         if not self._register_hotkey(item_id, mods, vk):
             self._capture_rejected = True
-            self.add_status("注册热键失败（可能已被其他程序占用）。")
+            self.add_status("注册热键失败（可能已被其他程序占用）。", "err")
             return
         self._capture_timer.stop()
         self._capture_id = None
         self._capture_rejected = False
-        self.add_status(f"【{self._item_label(item_id)}】热键：{combo_label(mods, vk)}")
+        self.add_status(f"【{self._item_label(item_id)}】热键：{combo_label(mods, vk)}", "ok")
 
-    def clear_hotkey(self, item_id):
+    def clear_hotkey(self, item_id, announce=True):
+        if self._capture_id == item_id:
+            self._cancel_capture(quiet=True)
         hid = self._hotkey_hid(item_id)
         self.u32.UnregisterHotKey(None, hid)
         self.hotkeys.pop(hid, None)
         self.hotkey_specs.pop(item_id, None)
         self._settings.remove(f"hotkey/{item_id}")
         self._update_hotkey_button(item_id)
+        if announce:
+            self.add_status(f"已清除【{self._item_label(item_id)}】热键。", "ok")
 
     def clear_all_hotkeys(self):
         if self._capture_id:
             self._cancel_capture(quiet=True)
+        had = bool(self.hotkey_specs)
         for item in ITEMS:
             if item.id in self.hotkey_specs:
-                self.clear_hotkey(item.id)
-        self.add_status("已清除全部热键。")
+                self.clear_hotkey(item.id, announce=False)
+        self.add_status("已清除全部热键。" if had else "当前没有已设置的热键。",
+                        "ok" if had else "info")
 
     def _on_hotkey(self, hid):
         target = self.hotkeys.get(hid)
         if target == "hide":
-            self.hide_panel()
+            self.toggle_visible()
         elif isinstance(target, str):
             item = self._item(target)
-            if item and self._is_visible(item):
-                self.run_action(target)
+            if not item:
+                return
+            if not self.connected or not self.core or not self.core.ready:
+                self.add_status("失败：尚未连接游戏。", "err")
+                return
+            if not item_available(target, self.current_scene):
+                self.add_status(f"失败：{ROW_HINTS.get(target, '当前场景不可用')}。", "err")
+                return
+            self.run_action(target)
 
-    def closeEvent(self, event):
+    def _cleanup(self):
+        if self._cleaned:
+            return
+        self._cleaned = True
         if self._capture_id:
             self._cancel_capture(quiet=True)
         if hasattr(self, "_capture_timer"):
             self._capture_timer.stop()
+        if hasattr(self, "monitor_timer"):
+            self.monitor_timer.stop()
         for hid in list(self.hotkeys):
             self.u32.UnregisterHotKey(None, hid)
         self.hotkeys.clear()
         QApplication.instance().removeNativeEventFilter(self.hotkey_filter)
         if self.core:
-            self.core.disconnect()
+            try:
+                self.core.disconnect()
+            except Exception:
+                pass
+
+    def closeEvent(self, event):
+        if not self._quitting and self.tray is not None:
+            self.hide_panel()
+            event.ignore()
+            return
+        self._save_settings()
+        self._cleanup()
         super().closeEvent(event)
+
+    def quit_app(self):
+        self._quitting = True
+        self._save_settings()
+        self._cleanup()
+        if self.tray is not None:
+            self.tray.hide()
+        self.close()
+        app = QApplication.instance()
+        if app:
+            app.quit()
+
+    # ---------- 系统托盘 / 窗口行为 ----------
+    def _setup_tray(self):
+        if not QSystemTrayIcon.isSystemTrayAvailable():
+            self.tray = None
+            return
+        self.tray = QSystemTrayIcon(make_app_icon(), self)
+        self.tray.setToolTip("Cell to Singularity 修改器")
+        menu = QMenu(self)
+        act_toggle = menu.addAction("显示 / 隐藏")
+        act_toggle.triggered.connect(self.toggle_visible)
+        menu.addSeparator()
+        act_quit = menu.addAction("退出")
+        act_quit.triggered.connect(self.quit_app)
+        self.tray_menu = menu
+        self.tray.setContextMenu(menu)
+        self.tray.activated.connect(self._on_tray_activated)
+        self.tray.show()
+
+    def _on_tray_activated(self, reason):
+        if reason in (QSystemTrayIcon.DoubleClick, QSystemTrayIcon.Trigger):
+            self.show_panel()
+
+    def show_panel(self):
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def hide_panel(self):
+        if self.tray is not None and not self._tray_notice_shown:
+            self._tray_notice_shown = True
+            self.tray.showMessage("修改器仍在运行",
+                                  "按 Ctrl+Alt+H 或双击托盘图标恢复窗口。",
+                                  QSystemTrayIcon.Information, 2500)
+        self.hide()
+
+    def toggle_visible(self):
+        if self.isVisible() and not self.isMinimized():
+            self.hide_panel()
+        else:
+            self.show_panel()
+
+    # ---------- 主题 / 置顶 / 紧凑 ----------
+    @staticmethod
+    def _repolish(widget):
+        if widget is None:
+            return
+        st = widget.style()
+        if st is not None:
+            st.unpolish(widget)
+            st.polish(widget)
+        widget.update()
+
+    def _apply_theme(self, theme="auto", persist=True):
+        if theme not in ("auto", "light", "dark"):
+            theme = "auto"
+        self.theme_mode = theme
+        dark = system_dark_theme() if theme == "auto" else (theme == "dark")
+        self.dark_theme = dark
+        app = QApplication.instance()
+        if app is not None:
+            app.setStyleSheet(build_qss(dark))
+        self.btn_theme.blockSignals(True)
+        self.btn_theme.setChecked(dark)
+        self.btn_theme.setText("深色" if dark else "浅色")
+        self.btn_theme.blockSignals(False)
+        self.btn_theme.setToolTip("当前为%s主题，点击切换深色 / 浅色。" % ("深色" if dark else "浅色"))
+        if persist:
+            self._settings.setValue("theme", theme)
+        self._repolish(self.status_label)
+        self._repolish(self.connDot)
+
+    def _on_theme_toggled(self, checked):
+        self._apply_theme("dark" if checked else "light")
+
+    def set_topmost(self, on, persist=True):
+        on = bool(on)
+        if persist:
+            self._settings.setValue("topmost", on)
+        self.btn_topmost.blockSignals(True)
+        self.btn_topmost.setChecked(on)
+        self.btn_topmost.blockSignals(False)
+        flags = self.windowFlags()
+        if on:
+            flags |= Qt.WindowStaysOnTopHint
+        else:
+            flags &= ~Qt.WindowStaysOnTopHint
+        was_visible = self.isVisible()
+        self.setWindowFlags(flags)
+        if was_visible:
+            self.show()
+
+    def set_compact(self, on, persist=True):
+        on = bool(on)
+        self.compact = on
+        self.btn_compact.blockSignals(True)
+        self.btn_compact.setChecked(on)
+        self.btn_compact.blockSignals(False)
+        row_h = COMPACT_ROW_HEIGHT if on else ROW_HEIGHT
+        self.table.verticalHeader().setDefaultSectionSize(row_h)
+        for r in range(len(ITEMS)):
+            self.table.setRowHeight(r, row_h)
+        self.table.setMinimumHeight(HEADER_HEIGHT + len(ITEMS) * row_h + 4)
+        self.hint_label.setVisible(not on)
+        self._status_hint.setVisible(not on)
+        diag_idx = self.tabs.indexOf(self.diag_page)
+        if on:
+            if diag_idx != -1:
+                self.tabs.removeTab(diag_idx)
+        else:
+            if diag_idx == -1:
+                self.tabs.addTab(self.diag_page, "诊断")
+        if persist:
+            self._settings.setValue("compact", on)
+            self._activate_layouts()
+            QTimer.singleShot(0, self._fit_window_height)
+
+    def _fit_window_height(self):
+        self._activate_layouts()
+        need = self.minimumSizeHint().height()
+        if self.compact:
+            self.resize(self.width(), need)
+        else:
+            self.resize(self.width(), max(self.height(), need))
+
+    def _fit_initial_height(self):
+        if getattr(self, "_had_geometry", False):
+            return
+        self._activate_layouts()
+        need = self.minimumSizeHint().height()
+        if self.height() < need:
+            self.resize(self.width(), need)
+
+    def _activate_layouts(self):
+        for lay in (self.root_layout,
+                    self.main_page.layout() if hasattr(self, "main_page") else None,
+                    self.diag_page.layout() if hasattr(self, "diag_page") else None):
+            if lay is not None:
+                lay.activate()
+
+    def _on_topmost_toggled(self, checked):
+        self.set_topmost(checked)
+
+    def _on_compact_toggled(self, checked):
+        self.set_compact(checked)
+
+    # ---------- 设置持久化 ----------
+    @staticmethod
+    def _as_bool(v):
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, (int, float)):
+            return v != 0
+        return str(v).strip().lower() in ("1", "true", "yes", "on")
+
+    def _save_settings(self):
+        s = self._settings
+        for item in ITEMS:
+            edit = self.edits.get(item.id)
+            if edit is not None:
+                s.setValue(f"input/{item.id}", edit.text())
+        s.setValue("mode", self.mode)
+        s.setValue("topmost", self.btn_topmost.isChecked())
+        s.setValue("compact", self.compact)
+        s.setValue("theme", self.theme_mode)
+        idx = self.tabs.currentIndex()
+        if idx < 0 or not self.tabs.isTabVisible(idx):
+            idx = 0
+        s.setValue("tab", idx)
+        s.setValue("geometry", self.saveGeometry())
+        s.sync()
+
+    def _restore_settings(self):
+        s = self._settings
+        self._apply_theme(s.value("theme", "auto", type=str), persist=False)
+        self.set_topmost(self._as_bool(s.value("topmost", False)), persist=False)
+        self.set_compact(self._as_bool(s.value("compact", False)), persist=False)
+        mode = s.value("mode", "add", type=str)
+        self.set_mode(mode if mode in ("add", "set") else "add", persist=False)
+        geo = s.value("geometry")
+        self._had_geometry = bool(geo)
+        if geo:
+            self.restoreGeometry(geo)
+        else:
+            self._activate_layouts()
+            self.resize(DEFAULT_SIZE[0], max(600, self.minimumSizeHint().height()))
+        for item in ITEMS:
+            raw = s.value(f"input/{item.id}", "", type=str)
+            if raw:
+                self.edits[item.id].setText(raw)
+                self.model.set_input(item.id, raw)
+        tab = s.value("tab", 0, type=int)
+        if 0 <= tab < self.tabs.count() and self.tabs.isTabVisible(tab):
+            self.tabs.setCurrentIndex(tab)
 
     # ---------- UI ----------
     def _build_ui(self):
         root = QWidget()
         self.setCentralWidget(root)
-        lay = QVBoxLayout(root)
-        lay.setContentsMargins(10, 8, 10, 8)
-        lay.setSpacing(6)
+        self.root_layout = QVBoxLayout(root)
+        self.root_layout.setContentsMargins(12, 10, 12, 8)
+        self.root_layout.setSpacing(8)
 
-        title = QLabel("Cell to Singularity 数值修改器（独立版）")
-        title.setFont(self._font(13, bold=True))
-        lay.addWidget(title)
-        lay.addWidget(QLabel("输入数值后点击「增加 / 设为」，或使用已设置的热键；点击右侧热键可自行设置。"))
+        # 顶栏
+        top_bar = QWidget()
+        top_bar.setObjectName("topBar")
+        top = QHBoxLayout(top_bar)
+        top.setContentsMargins(10, 6, 10, 6)
+        top.setSpacing(8)
+        self.connDot = QLabel("●")
+        self.connDot.setObjectName("connDot")
+        self.connDot.setProperty("state", "off")
+        self.connText = QLabel("未连接")
+        self.connText.setObjectName("connText")
+        self.scene_text = QLabel("")
+        self.scene_text.setObjectName("sceneText")
+        top.addWidget(self.connDot)
+        top.addWidget(self.connText)
+        top.addWidget(self.scene_text)
+        top.addStretch(1)
+        self.btn_topmost = QPushButton("置顶")
+        self.btn_topmost.setCheckable(True)
+        self.btn_topmost.setToolTip("窗口置顶显示")
+        self.btn_topmost.toggled.connect(self._on_topmost_toggled)
+        self.btn_compact = QPushButton("紧凑")
+        self.btn_compact.setCheckable(True)
+        self.btn_compact.setToolTip("紧凑模式：缩小行高并隐藏诊断页")
+        self.btn_compact.toggled.connect(self._on_compact_toggled)
+        self.btn_theme = QPushButton("浅色")
+        self.btn_theme.setCheckable(True)
+        self.btn_theme.toggled.connect(self._on_theme_toggled)
+        self.btn_hide = QPushButton("隐藏")
+        self.btn_hide.setToolTip("隐藏到系统托盘（Ctrl+Alt+H 可再次显示）")
+        self.btn_hide.clicked.connect(self.hide_panel)
+        top.addWidget(self.btn_topmost)
+        top.addWidget(self.btn_compact)
+        top.addWidget(self.btn_theme)
+        top.addWidget(self.btn_hide)
+        self.root_layout.addWidget(top_bar)
+
+        # 分页
+        self.tabs = QTabWidget()
+        self.main_page = QWidget()
+        self.diag_page = QWidget()
+        self.tabs.addTab(self.main_page, "修改器")
+        self.tabs.addTab(self.diag_page, "诊断")
+        self.root_layout.addWidget(self.tabs, 1)
+
+        # ---- 主界面 ----
+        main_lay = QVBoxLayout(self.main_page)
+        main_lay.setContentsMargins(10, 10, 10, 10)
+        main_lay.setSpacing(8)
 
         mode_row = QHBoxLayout()
-        mode_row.addWidget(QLabel("模式："))
+        mode_row.setSpacing(6)
+        mode_row.addWidget(QLabel("模式"))
         self.btn_add = QPushButton("增加")
-        self.btn_set = QPushButton("设为")
+        self.btn_add.setCheckable(True)
+        self.btn_add.setToolTip("在现有数值基础上增加输入值")
         self.btn_add.clicked.connect(lambda: self.set_mode("add"))
+        self.btn_set = QPushButton("设为")
+        self.btn_set.setCheckable(True)
+        self.btn_set.setToolTip("把数值直接覆盖为输入值")
         self.btn_set.clicked.connect(lambda: self.set_mode("set"))
         mode_row.addWidget(self.btn_add)
         mode_row.addWidget(self.btn_set)
-        mode_row.addWidget(QLabel("（诱变剂 / 暗物质仅支持增加）"))
+        self.hint_label = QLabel("诱变剂 / 暗物质仅可增加；灰色行仅当前场景可用")
+        self.hint_label.setObjectName("hintLabel")
+        mode_row.addSpacing(6)
+        mode_row.addWidget(self.hint_label)
         mode_row.addStretch(1)
-        lay.addLayout(mode_row)
+        main_lay.addLayout(mode_row)
 
-        self.monitor = QTextEdit()
-        self.monitor.setReadOnly(True)
-        self.monitor.setMaximumHeight(76)
-        self.monitor.setFont(self._font(9))
-        lay.addWidget(self.monitor)
+        self.model = RowTableModel(self)
+        self.table = QTableView()
+        self.table.setModel(self.model)
+        self.table.setSelectionMode(QAbstractItemView.NoSelection)
+        self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.table.setFocusPolicy(Qt.NoFocus)
+        self.table.setShowGrid(False)
+        self.table.setAlternatingRowColors(False)
+        self.table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.table.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.table.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        vh = self.table.verticalHeader()
+        vh.setVisible(False)
+        vh.setDefaultSectionSize(ROW_HEIGHT)
+        vh.setSectionResizeMode(QHeaderView.Fixed)
+        hh = self.table.horizontalHeader()
+        hh.setFixedHeight(HEADER_HEIGHT)
+        hh.setSectionResizeMode(COL_NAME, QHeaderView.Interactive)
+        hh.setSectionResizeMode(COL_VALUE, QHeaderView.Stretch)
+        hh.setSectionResizeMode(COL_INPUT, QHeaderView.Fixed)
+        hh.setSectionResizeMode(COL_ACTION, QHeaderView.Fixed)
+        hh.setSectionResizeMode(COL_HOTKEY, QHeaderView.Fixed)
+        self.table.setColumnWidth(COL_NAME, 168)
+        self.table.setColumnWidth(COL_INPUT, 118)
+        self.table.setColumnWidth(COL_ACTION, 92)
+        self.table.setColumnWidth(COL_HOTKEY, 140)
+        self.table.setMinimumHeight(HEADER_HEIGHT + len(ITEMS) * ROW_HEIGHT + 4)
 
-        head = QHBoxLayout()
-        head.addWidget(QLabel("货币"), 1)
-        head.addWidget(QLabel("数量"), 2)
-        head.addWidget(QLabel("操作"), 1)
-        head.addWidget(QLabel("热键"), 1)
-        lay.addLayout(head)
-
-        self.rows_box = QVBoxLayout()
-        self.rows_box.setSpacing(3)
-        for i, item in enumerate(ITEMS):
-            row = QWidget()
-            grid = QHBoxLayout(row)
-            grid.setContentsMargins(0, 0, 0, 0)
-            label = QLabel(item.label)
-            edit = QLineEdit(item.default)
+        for row, item in enumerate(ITEMS):
+            self.table.setRowHeight(row, ROW_HEIGHT)
+            edit = AmountEdit(item.default)
+            edit.textChanged.connect(lambda text, iid=item.id: self.model.set_input(iid, text))
+            edit.returnPressed.connect(lambda iid=item.id: self.run_action(iid))
+            edit.editingFinished.connect(lambda iid=item.id: self._on_input_edited(iid))
             btn = QPushButton("增加")
+            btn.setProperty("rowAction", True)
+            btn.clicked.connect(lambda _checked=False, iid=item.id: self.run_action(iid))
             hbtn = QPushButton("未设置")
-            hbtn.setToolTip("点击设置热键，再次点击可修改")
-            hbtn.clicked.connect(lambda _, item_id=item.id: self.start_hotkey_capture(item_id))
-            grid.addWidget(label, 1)
-            grid.addWidget(edit, 2)
-            grid.addWidget(btn, 1)
-            grid.addWidget(hbtn, 1)
-            btn.clicked.connect(lambda _, item_id=item.id: self.run_action(item_id))
-            self.rows_box.addWidget(row)
-            self.row_widgets[item.id] = row
+            hbtn.setProperty("hotkey", True)
+            hbtn.setProperty("assigned", False)
+            hbtn.setContextMenuPolicy(Qt.CustomContextMenu)
+            hbtn.customContextMenuRequested.connect(
+                lambda pos, iid=item.id, b=hbtn: self._show_hotkey_menu(iid, b.mapToGlobal(pos)))
+            hbtn.clicked.connect(lambda _checked=False, iid=item.id: self.start_hotkey_capture(iid))
+            self.table.setIndexWidget(self.model.index(row, COL_INPUT), self._wrap_cell(edit))
+            self.table.setIndexWidget(self.model.index(row, COL_ACTION), self._wrap_cell(btn))
+            self.table.setIndexWidget(self.model.index(row, COL_HOTKEY), self._wrap_cell(hbtn))
             self.edits[item.id] = edit
             self.action_buttons[item.id] = btn
             self.hotkey_buttons[item.id] = hbtn
-        lay.addLayout(self.rows_box)
+        main_lay.addWidget(self.table)
 
-        line = QFrame()
-        line.setFrameShape(QFrame.HLine)
-        lay.addWidget(line)
-
-        status_row = QHBoxLayout()
+        bottom = QHBoxLayout()
+        bottom.setSpacing(8)
         self.btn_connect = QPushButton("连接 / 重连")
+        self.btn_connect.setProperty("primary", True)
+        self.btn_connect.setToolTip("查找游戏进程并连接 Mono 桥")
         self.btn_connect.clicked.connect(self.connect_game)
-        self.btn_hide = QPushButton("隐藏 (Ctrl+Alt+H)")
-        self.btn_hide.clicked.connect(self.hide_panel)
         self.btn_save = QPushButton("立即保存")
+        self.btn_save.setToolTip("请求游戏立即写入存档（WriteSaveFile）")
         self.btn_save.clicked.connect(lambda: self.save_game(False))
         self.btn_backup = QPushButton("深度备份")
+        self.btn_backup.setToolTip("执行 SaveDeepBackup，修改前先备份")
         self.btn_backup.clicked.connect(lambda: self.save_game(True))
         self.btn_clear_hotkeys = QPushButton("清除热键")
+        self.btn_clear_hotkeys.setToolTip("清除全部已设置的热键")
         self.btn_clear_hotkeys.clicked.connect(self.clear_all_hotkeys)
-        status_row.addWidget(self.btn_connect)
-        status_row.addWidget(self.btn_hide)
-        status_row.addWidget(self.btn_save)
-        status_row.addWidget(self.btn_backup)
-        status_row.addWidget(self.btn_clear_hotkeys)
-        status_row.addStretch(1)
-        lay.addLayout(status_row)
+        bottom.addWidget(self.btn_connect)
+        bottom.addWidget(self.btn_save)
+        bottom.addWidget(self.btn_backup)
+        bottom.addWidget(self.btn_clear_hotkeys)
+        bottom.addStretch(1)
+        main_lay.addLayout(bottom)
+        main_lay.addStretch(1)
 
-        self.status = QTextEdit()
-        self.status.setReadOnly(True)
-        self.status.setMaximumHeight(60)
-        lay.addWidget(self.status)
-
+        # ---- 诊断页 ----
+        diag_lay = QVBoxLayout(self.diag_page)
+        diag_lay.setContentsMargins(10, 10, 10, 10)
+        diag_lay.setSpacing(8)
+        diag_hint = QLabel("只读诊断：探测 Cry 的 8 个槽位，不会写入内存。")
+        diag_hint.setObjectName("hintLabel")
+        diag_lay.addWidget(diag_hint)
+        self.probe_summary = QLabel("尚未探测。")
+        self.probe_summary.setObjectName("probeSummary")
+        self.probe_summary.setWordWrap(True)
+        diag_lay.addWidget(self.probe_summary)
         probe_row = QHBoxLayout()
-        probe_row.addWidget(QLabel("Cry 槽位只读探测"))
-        btn_probe = QPushButton("探测一次")
-        btn_probe.clicked.connect(self.probe_once)
-        btn_export = QPushButton("导出日志")
-        btn_export.clicked.connect(self.export_probe)
-        probe_row.addWidget(btn_probe)
-        probe_row.addWidget(btn_export)
+        probe_row.setSpacing(8)
+        self.btn_probe = QPushButton("探测一次")
+        self.btn_probe.setToolTip("读取当前场景的 Cry 槽位（只读）")
+        self.btn_probe.clicked.connect(self.probe_once)
+        self.btn_export = QPushButton("导出日志")
+        self.btn_export.setToolTip("把最近一次探测结果追加到 probe_log.txt")
+        self.btn_export.clicked.connect(self.export_probe)
+        probe_row.addWidget(self.btn_probe)
+        probe_row.addWidget(self.btn_export)
         probe_row.addStretch(1)
-        lay.addLayout(probe_row)
-        self.probe = QTextEdit()
-        self.probe.setReadOnly(True)
-        self.probe.setMaximumHeight(180)
-        self.probe.setFont(self._font(9))
-        self.probe.setText("点击「探测一次」读取 Cry 的 8 个槽位（纯只读）。")
-        lay.addWidget(self.probe)
+        diag_lay.addLayout(probe_row)
+        self.probe_table = QTableWidget(0, 4)
+        self.probe_table.setHorizontalHeaderLabels(("槽位", "名称", "当前值", "含义"))
+        self.probe_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.probe_table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.probe_table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.probe_table.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        pvh = self.probe_table.verticalHeader()
+        pvh.setVisible(False)
+        pvh.setMinimumSectionSize(20)
+        pvh.setDefaultSectionSize(28)
+        pvh.setSectionResizeMode(QHeaderView.Fixed)
+        ph = self.probe_table.horizontalHeader()
+        ph.setFixedHeight(30)
+        ph.setSectionResizeMode(0, QHeaderView.Fixed)
+        ph.setSectionResizeMode(1, QHeaderView.Fixed)
+        ph.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        ph.setSectionResizeMode(3, QHeaderView.Stretch)
+        self.probe_table.setColumnWidth(0, 52)
+        self.probe_table.setColumnWidth(1, 96)
+        self.probe_table.setFixedHeight(30 + 8 * 28 + 12)
+        diag_lay.addWidget(self.probe_table)
+        diag_lay.addWidget(QLabel("操作日志"))
+        self.status = QPlainTextEdit()
+        self.status.setReadOnly(True)
+        self.status.setMaximumBlockCount(500)
+        self.status.setFont(self._font(9))
+        self.status.setPlaceholderText("操作记录会显示在这里。")
+        diag_lay.addWidget(self.status, 1)
 
-    def add_status(self, text):
-        ts = datetime.datetime.now().strftime("%H:%M:%S")
-        self.status.append(f"[{ts}] {text}")
+        # 底部单行状态条
+        self.status_label = StatusLabel("就绪")
+        self.status_label.setObjectName("statusLabel")
+        self.status_label.setProperty("level", "info")
+        self.status_label.clicked.connect(self.show_log)
+        sb = self.statusBar()
+        sb.setSizeGripEnabled(False)
+        sb.addWidget(self.status_label, 1)
+        self._status_hint = QLabel("点击查看日志")
+        self._status_hint.setObjectName("statusHint")
+        sb.addPermanentWidget(self._status_hint)
 
-    def set_mode(self, mode):
-        self.mode = mode
-        self.btn_add.setStyleSheet("background:#d0e4ff;" if mode == "add" else "")
-        self.btn_set.setStyleSheet("background:#d0e4ff;" if mode == "set" else "")
+        # 键盘 Tab 顺序
+        chain = [self.btn_connect, self.btn_add, self.btn_set]
         for item in ITEMS:
-            supported = not (mode == "set" and item.kind in ("mutagen", "dark"))
-            self.action_buttons[item.id].setText("设为" if mode == "set" else "增加")
-            self.action_buttons[item.id].setEnabled(supported)
+            chain += [self.edits[item.id], self.action_buttons[item.id], self.hotkey_buttons[item.id]]
+        chain += [self.btn_save, self.btn_backup, self.btn_clear_hotkeys,
+                  self.btn_topmost, self.btn_compact, self.btn_theme, self.btn_hide]
+        for a, b in zip(chain, chain[1:]):
+            self.setTabOrder(a, b)
 
-    def hide_panel(self):
-        self.hide()
-        # 双击托盘不可用时，用 Ctrl+Alt+H 恢复（全局热键仍注册）
+    @staticmethod
+    def _wrap_cell(widget):
+        box = QWidget()
+        lay = QHBoxLayout(box)
+        lay.setContentsMargins(4, 4, 4, 4)
+        lay.setSpacing(0)
+        lay.addWidget(widget)
+        return box
+
+    # ---------- 状态 / 日志 ----------
+    def add_status(self, text, level=None):
+        if level is None:
+            level = infer_status_level(text)
+        ts = datetime.datetime.now().strftime("%H:%M:%S")
+        line = f"[{ts}] {text}"
+        if self.status.toPlainText():
+            self.status.appendPlainText(line)
+        else:
+            self.status.setPlainText(line)
+        self.status_label.setText(str(text))
+        self.status_label.setProperty("level", level)
+        self._repolish(self.status_label)
+
+    def show_log(self):
+        if self.compact:
+            self.set_compact(False)
+        self.tabs.setCurrentWidget(self.diag_page)
+        self.status.setFocus()
+
+    def _on_input_edited(self, item_id):
+        edit = self.edits.get(item_id)
+        if edit is not None:
+            self._settings.setValue(f"input/{item_id}", edit.text())
+
+    # ---------- 模式 / 场景 / 启用状态 ----------
+    def set_mode(self, mode, persist=True):
+        if mode not in ("add", "set"):
+            mode = "add"
+        self.mode = mode
+        self.btn_add.setChecked(mode == "add")
+        self.btn_set.setChecked(mode == "set")
+        self.model.set_mode(mode)
+        self._update_enabled_states()
+        if persist:
+            self._settings.setValue("mode", mode)
 
     def _is_visible(self, item):
-        if self.current_scene in ("unknown", "other"):
-            return True
-        return "all" in item.scenes or self.current_scene in item.scenes
+        return item_available(item.id, self.current_scene)
 
-    def apply_scene_layout(self, kind):
-        if kind == self.current_scene:
-            return
-        self.current_scene = kind
+    def _update_enabled_states(self):
+        connected = bool(self.connected and self.core and self.core.ready)
+        self.model.set_connected(connected)
+        self.btn_save.setEnabled(connected)
+        self.btn_backup.setEnabled(connected)
+        self.btn_probe.setEnabled(connected)
+        self.btn_export.setEnabled(bool(self._last_probe_text))
+        self.btn_clear_hotkeys.setEnabled(bool(self.hotkey_specs))
         for item in ITEMS:
-            vis = self._is_visible(item)
-            self.row_widgets[item.id].setVisible(vis)
-            self.edits[item.id].setEnabled(vis)
-            self.action_buttons[item.id].setEnabled(vis)
-            self.hotkey_buttons[item.id].setEnabled(vis)
-            self.row_widgets[item.id].layout().itemAt(0).widget().setText(
-                self.core.label_for(item, kind) if self.core else item.label)
-        self.set_mode(self.mode)
-        if kind not in ("unknown", "other"):
-            self.add_status(f"场景切换：{SCENE_NAMES.get(kind, kind)}，已显示对应货币。")
-        self.adjustSize()
+            iid = item.id
+            avail = item_available(iid, self.current_scene)
+            set_ok = not (self.mode == "set" and item.kind in ("mutagen", "dark"))
+            self.edits[iid].setEnabled(connected and avail)
+            self.action_buttons[iid].setEnabled(connected and avail and set_ok)
+            self.action_buttons[iid].setText(self.model.action_text(iid))
+            if not connected:
+                tip = "尚未连接游戏，请先点击「连接 / 重连」。"
+            elif not avail:
+                tip = ROW_HINTS.get(iid, "当前场景不可用")
+            elif not set_ok:
+                tip = "诱变剂 / 暗物质仅支持增加。"
+            else:
+                verb = "设为" if self.mode == "set" else "增加"
+                tip = f"以「{verb}」写入输入数值（输入框回车同样执行）。"
+            self.action_buttons[iid].setToolTip(tip)
+            self.hotkey_buttons[iid].setToolTip(self._hotkey_tooltip(iid))
 
-    # ---------- 操作 ----------
+    def apply_scene(self, kind):
+        old = self.current_scene
+        self.current_scene = kind
+        if kind in ("unknown", "other"):
+            self.scene_text.setText("" if kind == "unknown" else "场景：其他场景")
+        else:
+            self.scene_text.setText(f"场景：{SCENE_NAMES.get(kind, kind)}")
+        for item in ITEMS:
+            label = self.core.label_for(item, kind) if self.core else item.label
+            self.model.set_label(item.id, label)
+        self.model.set_scene(kind)
+        self._update_enabled_states()
+        if kind != old and kind not in ("unknown", "other"):
+            self.add_status(f"场景切换：{SCENE_NAMES.get(kind, kind)}", "info")
+
+    # ---------- 连接 ----------
+    def _set_conn_state(self, state, text):
+        self.connDot.setProperty("state", state)
+        self._repolish(self.connDot)
+        self.connText.setText(text)
+
     def connect_game(self):
-        if self.worker and self.worker.isRunning():
+        if self.worker is not None and self.worker.isRunning():
             return
+        if self.core:
+            try:
+                self.core.disconnect()
+            except Exception:
+                pass
+        self.core = None
+        self.connected = False
+        self.current_scene = "unknown"
+        self._last_monitor_error = None
         self.btn_connect.setEnabled(False)
+        self.btn_connect.setText("连接中…")
+        self._set_conn_state("busy", "连接中…")
+        self.scene_text.setText("")
+        self.model.set_values({})
+        self._update_enabled_states()
+        self.add_status("正在查找游戏进程并连接…", "info")
         self.worker = ConnectWorker()
         self.worker.finished_signal.connect(self._on_connected)
         self.worker.start()
 
     def _on_connected(self, core, err):
         self.btn_connect.setEnabled(True)
+        self.btn_connect.setText("重连")
         if err:
-            self.add_status(f"连接失败：{err}")
-            self.monitor.setText("未连接")
+            self.core = None
+            self.connected = False
+            self.current_scene = "unknown"
+            self._set_conn_state("off", "未连接")
+            self.scene_text.setText("")
+            self.model.set_values({})
+            self._update_enabled_states()
+            self.add_status(f"连接失败：{err}", "err")
             return
         self.core = core
-        self.add_status(f"已连接（PID {core.pid}），Mono 已就绪。")
+        self.connected = True
+        self.current_scene = "unknown"
+        self._set_conn_state("on", f"已连接 · PID {core.pid}")
+        self.add_status(f"已连接（PID {core.pid}），Mono 已就绪。", "ok")
         self.refresh_monitor(force=True)
+        self._update_enabled_states()
 
     def refresh_monitor(self, force=False):
-        if not self.core or not self.core.ready:
+        if not self.core or not self.core.ready or not self.connected:
             if force:
-                self.monitor.setText("未连接")
+                self.model.set_values({})
+                self.scene_text.setText("")
+                self.model.set_connected(False)
+                self._update_enabled_states()
             return
         try:
-            self.apply_scene_layout(self.core.scene_kind())
-            self.monitor.setText(self.core.monitor_text())
+            kind = self.core.scene_kind()
+            if kind != self.current_scene:
+                self.apply_scene(kind)
+            self.model.set_values(self.core.row_values())
+            self._last_monitor_error = None
         except Exception as e:
-            self.monitor.setText(f"监视读取失败：{e}")
+            msg = f"读取失败：{e}"
+            if msg != self._last_monitor_error:
+                self._last_monitor_error = msg
+                self.add_status(msg, "err")
 
+    # ---------- 操作 ----------
     def run_action(self, item_id):
-        if not self.core or not self.core.ready:
-            self.add_status("失败：尚未连接游戏。")
+        if not self.core or not self.core.ready or not self.connected:
+            self.add_status("失败：尚未连接游戏。", "err")
             return
+        item = self._item(item_id)
+        if not item:
+            self.add_status("失败：未知项目。", "err")
+            return
+        if not item_available(item_id, self.current_scene):
+            self.add_status(f"失败：{ROW_HINTS.get(item_id, '当前场景不可用')}。", "err")
+            return
+        if self.mode == "set" and item.kind in ("mutagen", "dark"):
+            self.add_status("失败：诱变剂 / 暗物质只支持「增加」。", "err")
+            return
+        text = self.edits[item_id].text()
         try:
-            msg = self.core.execute(item_id, self.edits[item_id].text(), self.mode == "set")
-            self.add_status(msg)
+            msg = self.core.execute(item_id, text, self.mode == "set")
+            self._settings.setValue(f"input/{item_id}", text)
+            self.add_status(msg, "ok")
         except (TrainerError, ValueError, BridgeError) as e:
-            self.add_status(f"失败：{e}")
+            self.add_status(f"失败：{e}", "err")
         except Exception as e:
-            self.add_status(f"失败（异常）：{e}")
+            self.add_status(f"失败（异常）：{e}", "err")
         self.refresh_monitor(force=True)
 
     def save_game(self, deep: bool):
-        if not self.core or not self.core.ready:
-            self.add_status("失败：尚未连接游戏。")
+        if not self.core or not self.core.ready or not self.connected:
+            self.add_status("失败：尚未连接游戏。", "err")
             return
         try:
-            self.add_status(self.core.save_game(deep))
+            self.add_status(self.core.save_game(deep), "ok")
         except Exception as e:
-            self.add_status(f"失败：{e}")
+            self.add_status(f"失败：{e}", "err")
 
     def probe_once(self):
-        if not self.core or not self.core.ready:
-            self.add_status("失败：尚未连接游戏。")
+        if not self.core or not self.core.ready or not self.connected:
+            self.add_status("失败：尚未连接游戏。", "err")
             return
         try:
-            lines = self.core.probe_lines()
-            self.probe.setText("\n".join(lines))
+            data = self.core.probe_data()
         except Exception as e:
-            self.add_status(f"探测失败：{e}")
+            self.add_status(f"探测失败：{e}", "err")
+            return
+        if not data:
+            self.add_status("探测失败：尚未解析游戏数据。", "err")
+            return
+        self.probe_summary.setText(
+            f"时间：{data['time']} ｜ 场景：{data['scene_text']} ｜ "
+            f"Logits：{data['logits']} ｜ 达尔文元素：{data['darwinium']}\n"
+            f"累计诱变剂（stat_science）：{data['science']}")
+        slots = data["slots"]
+        self.probe_table.setRowCount(len(slots))
+        for r, row in enumerate(slots):
+            self.probe_table.setRowHeight(r, 28)
+            for c, key in enumerate(("slot", "name", "value", "note")):
+                cell = QTableWidgetItem(str(row[key]))
+                cell.setFlags(cell.flags() & ~Qt.ItemIsEditable)
+                if c in (0, 2):
+                    cell.setTextAlignment(int(Qt.AlignCenter))
+                self.probe_table.setItem(r, c, cell)
+        lines = [
+            f"[{data['time']}] 场景：{data['scene_text']}  ｜  只读探测（未写入内存）",
+            f"Logits：{data['logits']}  ｜  达尔文元素：{data['darwinium']}",
+            "ItemInfo[stat_science].owned（累计诱变剂，非知识）：" + data["science"],
+        ]
+        for row in slots:
+            lines.append(f"槽位{row['slot']} {row['name']} = {row['value']}  — {row['note']}")
+        self._last_probe_text = "\n".join(lines)
+        self.btn_export.setEnabled(True)
+        self.add_status("已读取 Cry 槽位（只读）。", "ok")
 
     def export_probe(self):
-        text = self.probe.toPlainText()
-        if not text or "点击「探测一次」" in text:
-            self.add_status("暂无探测记录可导出。")
+        text = self._last_probe_text
+        if not text:
+            self.add_status("暂无探测记录可导出。", "info")
             return
         try:
             with PROBE_LOG.open("a", encoding="utf-8") as f:
                 f.write(text + "\n" + "-" * 60 + "\n")
-            self.add_status(f"已导出探测日志：{PROBE_LOG}")
+            self.add_status(f"已导出探测日志：{PROBE_LOG}", "ok")
         except Exception as e:
-            self.add_status(f"导出失败：{e}")
+            self.add_status(f"导出失败：{e}", "err")
 
 
 def main():
+    QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
+    QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
     try:
         app = QApplication(sys.argv)
+        app.setApplicationName("CellToSingularityTrainer")
         app.setFont(TrainerWindow._font(10))
         win = TrainerWindow()
         win.show()

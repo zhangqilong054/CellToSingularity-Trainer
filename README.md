@@ -60,7 +60,13 @@ python test_lua.py
 python run_lua.py smoke_test.lua
 python build_ct.py
 
-# 独立修改器：见 standalone/README.md
+# 独立修改器：协议自测 / 业务层单测 / GUI 冒烟 / 打包
+python -u standalone/test_bridge.py
+python standalone/test_core.py
+QT_QPA_PLATFORM=offscreen python standalone/test_gui.py
+python standalone/build.py
 ```
+
+独立版通过注入 `mono_bridge.dll` 在游戏进程内调用 Mono 嵌入 API，以命名管道与宿主通信，等价替代 CE 的 `MonoDataCollector`；不含 CE Speedhack 倍率功能，其余货币、场景显隐、增加/设为、实时监视、Cry 只读探测与存档按钮均同源。详见 [`standalone/README.md`](standalone/README.md)。
 
 所有写入均为**单次写入**（非冻结/锁定），带上限保护、NaN/∞ 拒绝和写后回读校验。

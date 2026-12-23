@@ -1,0 +1,567 @@
+"""
+trainer_core.py - Business logic for the standalone Cell to Singularity trainer.
+
+Port of trainer.lua on top of MonoBridge. UI-independent and unit-testable with
+a mock bridge.
+"""
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass
+
+from bridge_client import BridgeError
+
+EXE_NAME = "CellToSingularity.exe"
+MAX_BIG_EXP = 1002
+MAX_DOUBLE = 1.7976931348623157e308
+
+SCENE_NAMES = {
+    "main": "主模拟",
+    "beyond": "超越",
+    "dino": "中生代山谷",
+    "event": "探索活动场景",
+    "other": "其他场景",
+    "unknown": "未连接",
+}
+
+
+@dataclass(frozen=True)
+class Item:
+    id: str
+    label: str
+    kind: str
+    default: str
+    scenes: tuple[str, ...]  # "all" means any scene
+
+
+ITEMS = (
+    Item("logits",    "Logits（罗吉特）", "logits",    "1000", ("all",)),
+    Item("darwinium", "达尔文元素",       "darwinium", "1000", ("all",)),
+    Item("entropy",   "熵 / 星尘",        "astral",    "1e6",  ("main", "beyond")),
+    Item("ideas",     "想法",             "ideas",     "1e6",  ("main",)),
+    Item("metabits",  "元比特",           "metabits",  "1e6",  ("main",)),
+    Item("knowledge", "知识",             "knowledge", "1e6",  ("main",)),
+    Item("mutagen",   "诱变剂",           "mutagen",   "1e6",  ("dino",)),
+    Item("fossils",   "化石",             "fossils",   "1e6",  ("dino",)),
+    Item("dark",      "暗物质",           "dark",      "1e6",  ("beyond",)),
+    Item("event1",    "探索活动货币①",    "event1",    "1e6",  ("event",)),
+    Item("event2",    "探索活动货币②",    "event2",    "1e6",  ("event",)),
+)
+ITEM_BY_ID = {it.id: it for it in ITEMS}
+ITEM_INDEX = {it.id: i for i, it in enumerate(ITEMS)}
+
+
+def parse_amount(text: str):
+    """Parse a positive number in decimal or scientific notation.
+
+    Returns (mantissa, exponent, double_value) or raises ValueError.
+    """
+    s = str(text or "").strip()
+    if s.startswith("+"):
+        s = s[1:]
+    if not s:
+        raise ValueError("请输入要增加的数值。")
+    if s.startswith("-"):
+        raise ValueError("只能增加，不支持负数。")
+    if not re.fullmatch(r"[0-9.eE+-]+", s):
+        raise ValueError("数字格式无效，请输入如 1000、1e6、2.5e15 的正数。")
+    m = re.fullmatch(r"([0-9.]+)[eE]([+-]?[0-9]+)", s)
+    if m:
+        mant, exp_str = m.group(1), m.group(2)
+    else:
+        if "e" in s or "E" in s:
+            raise ValueError("科学计数法格式无效，请输入如 1e6 或 2.5e15。")
+        mant, exp_str = s, "0"
+    im = re.fullmatch(r"([0-9]*)\.?([0-9]*)", mant)
+    if not im:
+        raise ValueError("数字格式无效，请输入如 1000、1e6、2.5e15 的正数。")
+    intpart, fracpart = im.group(1), im.group(2)
+    digits = intpart + fracpart
+    if not any(c.isdigit() for c in digits):
+        raise ValueError("数字格式无效，请输入如 1000、1e6、2.5e15 的正数。")
+    first = next((i for i, c in enumerate(digits) if c != "0"), None)
+    if first is None:
+        raise ValueError("数值必须大于 0。")
+    try:
+        e0 = int(exp_str)
+    except ValueError:
+        raise ValueError("指数格式无效。")
+    if e0 > 100000 or e0 < -100000:
+        raise ValueError("数值过大或过小，无法写入。")
+    E = e0 + len(intpart) - first - 1  # first is 0-based; Lua's string.find is 1-based
+    rest = digits[first + 1:]
+    mantissa = float(digits[first] + ("." + rest if rest else ""))
+    try:
+        d = float(s)
+    except ValueError:
+        d = float("nan")
+    return mantissa, E, d
+
+
+def big_add(m1: float, E1: int, m2: float, E2: int):
+    if m1 == 0:
+        return m2, E2
+    if m2 == 0:
+        return m1, E1
+    if E1 < E2:
+        m1, m2 = m2, m1
+        E1, E2 = E2, E1
+    diff = E1 - E2
+    if diff > 11:
+        return m1, E1
+    m = m1 + m2 / (10 ** diff)
+    E = E1
+    if m >= 10:
+        m /= 10
+        E += 1
+    return m, E
+
+
+def format_number(v) -> str:
+    if not isinstance(v, (int, float)):
+        return "—"
+    if math.isnan(v) or math.isinf(v):
+        return "异常"
+    if v == 0:
+        return "0"
+    return f"{v:.5g}"
+
+
+def format_big(m, E) -> str:
+    if not isinstance(m, (int, float)) or not isinstance(E, (int, float)):
+        return "—"
+    if math.isnan(m) or math.isinf(m) or math.isnan(E):
+        return "异常"
+    if m == 0:
+        return "0"
+    return f"{m:.5g}e{E}"
+
+
+class TrainerError(RuntimeError):
+    pass
+
+
+class TrainerCore:
+    def __init__(self, bridge):
+        self.bridge = bridge
+        self.ready = False
+        self.pid = 0
+        self.symbols = None
+
+    # ---------- 连接与符号解析 ----------
+    def connect(self):
+        self.ready = False
+        self.symbols = None
+        self.bridge.connect()
+        self.pid = self.bridge.pid
+        self.resolve_symbols()
+        self.ready = True
+        return self.pid
+
+    def disconnect(self):
+        self.ready = False
+        self.symbols = None
+        try:
+            self.bridge.close()
+        except Exception:
+            pass
+
+    def _find_class(self, name: str) -> int:
+        cls = self.bridge.find_class(name)
+        if not cls:
+            raise TrainerError(f"找不到 Mono 类：{name}（游戏可能已更新，或尚未加载完成）")
+        return cls
+
+    def _find_method(self, classname: str, methodname: str, pcount: int, optional: bool = False):
+        cls = self.bridge.find_class(classname)
+        if cls:
+            m = self.bridge.find_method(cls, methodname, pcount)
+            if m:
+                return m
+        if optional:
+            return None
+        raise TrainerError(f"找不到 Mono 方法：{classname}.{methodname}({pcount} 参数)")
+
+    def resolve_symbols(self):
+        b = self.bridge
+        methods = {
+            "modify_logits":    self._find_method("DooberAndLogitsDebugMenuController", "ModifyLogits", 2),
+            "get_logits":       self._find_method("DooberAndLogitsDebugMenuController", "GetLogitsCount", 0, True),
+            "modify_darwinium": self._find_method("DarwiniumDebugMenuController", "ModifyDarwiniumAmount", 2),
+            "get_darwinium":    self._find_method("DarwiniumDebugMenuController", "GetDarwiniumCount", 0, True),
+            "give_science":     self._find_method("DebugController", "GiveScience", 1),
+            "give_darkmatter":  self._find_method("DebugController", "GiveDarkmatter", 1),
+            "is_main":          self._find_method("GameScene", "IsMainSim", 0),
+            "is_beyond":        self._find_method("GameScene", "IsBeyond", 0),
+            "is_dino":          self._find_method("GameScene", "IsDinosaurSim", 0),
+            "is_event":         self._find_method("GameScene", "IsEventScene", 0, True),
+            "save_file":        self._find_method("SaveSystem", "WriteSaveFile", 0, True),
+            "deep_backup":      self._find_method("SaveSystem", "SaveDeepBackup", 0, True),
+            "item_find":        self._find_method("ItemInfo", "FindItem", 1, True),
+            "item_get_owned":   self._find_method("ItemInfo", "get_ownedDouble", 0, True),
+            "item_set_owned":   self._find_method("ItemInfo", "set_ownedDouble", 1, True),
+        }
+
+        calc_cls = self._find_class("Calculator")
+        calc_fields = b.enum_fields(calc_cls, static=True, inherited=True)
+        inst_field = next((f for f in calc_fields if f["name"] in ("_instance", "instance")), None)
+        bank_field = next((f for f in b.enum_fields(calc_cls, static=False, inherited=True)
+                           if f["name"] == "_bank"), None)
+        if not bank_field:
+            raise TrainerError("找不到 Calculator._bank 字段（游戏可能已更新）。")
+
+        static_addr = inst_field["static_addr"] if inst_field else 0
+        instance_getter = None
+        if not static_addr:
+            cur, guard = calc_cls, 0
+            while cur and guard < 64 and not instance_getter:
+                for name in ("get_instance", "GetInstance", "get_Instance"):
+                    instance_getter = b.find_method(cur, name, 0)
+                    if instance_getter:
+                        break
+                cur = b.class_parent(cur)
+                guard += 1
+        if not static_addr and not instance_getter:
+            raise TrainerError("找不到 Calculator 单例入口（_instance 静态字段或 get_instance 方法）。")
+
+        cry_cls = bank_field["type_class"]
+        if not cry_cls:
+            raise TrainerError("无法获取 Cry 类型。")
+        cry_fields = {f["name"]: f for f in b.enum_fields(cry_cls, static=False, inherited=False)}
+        if "_a" not in cry_fields:
+            raise TrainerError("找不到 Cry._a 字段。")
+        base = cry_fields["_a"]["offset"]
+
+        def rel(name):
+            if name not in cry_fields:
+                raise TrainerError(f"找不到 Cry 字段：{name}（游戏可能已更新）")
+            return cry_fields[name]["offset"] - base
+
+        def big_part(prefix):
+            parent = cry_fields.get(prefix)
+            if not parent:
+                raise TrainerError(f"找不到 Cry 字段：{prefix}")
+            bd_cls = parent["type_class"]
+            if bd_cls:
+                sub = {f["name"]: f for f in b.enum_fields(bd_cls, static=False, inherited=False)}
+                if "mantissa" in sub and "exponent" in sub:
+                    sub_base = sub["mantissa"]["offset"]
+                    return (parent["offset"] - base + sub["mantissa"]["offset"] - sub_base,
+                            parent["offset"] - base + sub["exponent"]["offset"] - sub_base)
+            mf, ef = cry_fields.get(prefix + ".mantissa"), cry_fields.get(prefix + ".exponent")
+            if mf and ef:
+                return mf["offset"] - base, ef["offset"] - base
+            raise TrainerError("找不到 BigDouble 的 mantissa/exponent 字段。")
+
+        a_m, a_e = big_part("backingA")
+        b_m, b_e = big_part("backingB")
+        off = {
+            "a_m": a_m, "a_e": a_e, "b_m": b_m, "b_e": b_e,
+            "a_cache": rel("_a"), "b_cache": rel("_b"),
+            "c": rel("c"), "d": rel("d"), "e": rel("e"),
+            "f": rel("f"), "g": rel("g"), "h": rel("h"),
+        }
+        self.symbols = {
+            "methods": methods,
+            "instance_addr": static_addr or None,
+            "instance_getter": instance_getter,
+            "bank_offset": bank_field["offset"],
+            "off": off,
+        }
+
+    # ---------- 基础 Mono 调用 ----------
+    def _invoke(self, method, obj=0, args=None):
+        if not method:
+            raise TrainerError("内部错误：方法句柄为空。")
+        return self.bridge.invoke(method, obj, args or [])
+
+    def _scene_flag(self, method) -> bool:
+        if not method:
+            return False
+        code, val = self._invoke(method)
+        return bool(val) if code in ("B", "I", "D") else False
+
+    def scene_kind(self) -> str:
+        if not self.symbols:
+            return "unknown"
+        m = self.symbols["methods"]
+        if m["is_event"] and self._scene_flag(m["is_event"]):
+            return "event"
+        if self._scene_flag(m["is_dino"]):
+            return "dino"
+        if self._scene_flag(m["is_beyond"]):
+            return "beyond"
+        if self._scene_flag(m["is_main"]):
+            return "main"
+        return "other"
+
+    def scene_text(self) -> str:
+        return SCENE_NAMES.get(self.scene_kind(), "其他场景")
+
+    def _read_static_double(self, method):
+        if not method:
+            return None
+        try:
+            code, val = self._invoke(method)
+            return float(val) if code in ("D", "I") else None
+        except Exception:
+            return None
+
+    def _read_item_double(self, item_id: str):
+        m = self.symbols["methods"]
+        if not (m["item_find"] and m["item_get_owned"]):
+            return None
+        try:
+            code, obj = self._invoke(m["item_find"], 0, [("S", item_id)])
+            if code != "P" or not obj:
+                return None
+            vcode, val = self._invoke(m["item_get_owned"], obj)
+            return float(val) if vcode in ("D", "I") else None
+        except Exception:
+            return None
+
+    def _bank_address(self) -> int:
+        sym = self.symbols
+        if not sym:
+            raise TrainerError("尚未解析游戏数据，请先连接游戏。")
+        inst = 0
+        getter_err = None
+        if sym["instance_getter"]:
+            try:
+                code, val = self._invoke(sym["instance_getter"])
+                if code == "P" and val:
+                    inst = val
+            except Exception as e:
+                getter_err = e
+        if not inst and sym["instance_addr"]:
+            import struct
+            raw = self.bridge.read(sym["instance_addr"], 8)
+            inst = struct.unpack("<Q", raw)[0]
+        if not inst:
+            raise TrainerError(f"获取 Calculator 单例失败：{getter_err}" if getter_err
+                               else "游戏中的 Calculator 单例尚未创建（可能还在加载）。")
+        return inst + sym["bank_offset"]
+
+    # ---------- 写入逻辑 ----------
+    def _update_big(self, b, moff, eoff, cacheoff, m, E, is_set):
+        cur_m = self.bridge.read_double(b + moff)
+        cur_E = self.bridge.read_int64(b + eoff)
+        if math.isnan(cur_m) or math.isinf(cur_m) or cur_m < 0 or not math.isfinite(cur_E):
+            raise TrainerError("当前值异常（NaN/∞/负数），未写入。")
+        if is_set or cur_m == 0:
+            nm, nE = m, E
+        else:
+            nm, nE = big_add(cur_m, cur_E, m, E)
+        if nE > MAX_BIG_EXP:
+            raise TrainerError(f"结果超过本面板上限（约 1e{MAX_BIG_EXP + 1}），未写入。")
+        self.bridge.write_double(b + moff, nm)
+        self.bridge.write_int64(b + eoff, nE)
+        self.bridge.write_double(b + cacheoff, float("-inf"))
+        if (self.bridge.read_int64(b + eoff) != nE or
+                self.bridge.read_double(b + moff) != nm):
+            raise TrainerError("写入后校验失败。")
+
+    def _update_double(self, b, foff, value, is_set):
+        cur = self.bridge.read_double(b + foff)
+        if math.isnan(cur) or math.isinf(cur):
+            raise TrainerError("当前值异常（NaN/∞），未写入。")
+        nv = value if is_set else cur + value
+        if math.isnan(nv) or math.isinf(nv):
+            raise TrainerError("结果超过 double 上限（约 1.8e308），未写入。")
+        self.bridge.write_double(b + foff, nv)
+        if self.bridge.read_double(b + foff) != nv:
+            raise TrainerError("写入后校验失败。")
+
+    def _check_double_room(self, method, value, is_set):
+        cur = self._read_static_double(method)
+        if cur is not None:
+            if math.isnan(cur) or math.isinf(cur) or cur < 0:
+                raise TrainerError("当前值异常（NaN/∞/负数），未写入。")
+            if not is_set and math.isinf(cur + value):
+                raise TrainerError("增加后会超过 double 上限（约 1.8e308），未写入。")
+
+    def execute(self, item_id: str, text: str, is_set: bool = False) -> str:
+        if not self.ready or not self.symbols:
+            raise TrainerError("尚未连接游戏，请先点「连接 / 重连」。")
+        item = ITEM_BY_ID.get(item_id)
+        if not item:
+            raise TrainerError("未知项目。")
+        m, E, d = parse_amount(text)
+        kind = item.kind
+        uses_double = kind in ("logits", "darwinium", "mutagen", "dark", "metabits", "knowledge", "fossils")
+        if uses_double:
+            if math.isnan(d) or math.isinf(d) or d <= 0 or d > MAX_DOUBLE:
+                raise TrainerError("数值超过 double 范围（约 1.8e308）或过小，无法写入。")
+        else:
+            if E > MAX_BIG_EXP:
+                raise TrainerError(f"数值过大：本面板上限约为 1e{MAX_BIG_EXP + 1}（指数最多 {MAX_BIG_EXP}）。")
+        if is_set and kind in ("mutagen", "dark"):
+            raise TrainerError("诱变剂 / 暗物质只支持「增加」，不支持「设为」。")
+
+        sym = self.symbols
+        methods, off = sym["methods"], sym["off"]
+        scene = self.scene_kind()
+        amount = str(text).strip()
+        verb = "设为" if is_set else "增加"
+        bank = None
+
+        def get_bank():
+            nonlocal bank
+            if bank is None:
+                bank = self._bank_address()
+            return bank
+
+        if kind == "logits":
+            self._check_double_room(methods["get_logits"], d, is_set)
+            self._invoke(methods["modify_logits"], 0, [("D", d), ("B", 1 if is_set else 0)])
+            return f"【{item.label}】已{verb} {amount}。"
+        if kind == "darwinium":
+            self._check_double_room(methods["get_darwinium"], d, is_set)
+            self._invoke(methods["modify_darwinium"], 0, [("D", d), ("B", 1 if is_set else 0)])
+            return f"【{item.label}】已{verb} {amount}。"
+        if kind == "mutagen":
+            if scene != "dino":
+                raise TrainerError("诱变剂仅在中生代山谷使用。")
+            self._invoke(methods["give_science"], 0, [("D", d)])
+            return f"【{item.label}】已增加 {amount}。"
+        if kind == "dark":
+            if scene != "beyond":
+                raise TrainerError("暗物质仅在超越场景使用。")
+            self._invoke(methods["give_darkmatter"], 0, [("D", d)])
+            return f"【{item.label}】已增加 {amount}。"
+        if kind == "astral":
+            if scene == "main":
+                self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
+                return f"【熵】已{verb} {amount}（主模拟）。"
+            if scene == "beyond":
+                self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
+                return f"【星尘】已{verb} {amount}（超越）。"
+            if scene == "event":
+                raise TrainerError("探索活动与主模拟共用 Cry.a/b，请改用【探索活动货币①】。")
+            raise TrainerError("熵 / 星尘只能在主模拟或超越界面使用。")
+        if kind == "ideas":
+            if scene != "main":
+                raise TrainerError("想法只在主模拟使用（探索活动请改用【探索活动货币②】）。")
+            self._update_big(get_bank(), off["b_m"], off["b_e"], off["b_cache"], m, E, is_set)
+            return f"【想法】已{verb} {amount}（主模拟）。"
+        if kind == "metabits":
+            if scene != "main":
+                raise TrainerError("元比特只在主模拟使用。")
+            self._update_double(get_bank(), off["d"], d, is_set)
+            return f"【元比特】已{verb} {amount}。"
+        if kind == "knowledge":
+            if scene != "main":
+                raise TrainerError("知识只在主模拟使用（想法 → 知识）。")
+            self._update_double(get_bank(), off["g"], d, is_set)
+            return f"【知识】已{verb} {amount}（bank_g）。"
+        if kind == "fossils":
+            if scene != "dino":
+                raise TrainerError("化石仅在中生代山谷使用。")
+            self._update_double(get_bank(), off["f"], d, is_set)
+            return f"【化石】已{verb} {amount}。"
+        if kind in ("event1", "event2"):
+            if scene != "event":
+                raise TrainerError("只能在探索活动场景使用。")
+            if kind == "event1":
+                self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
+                return f"【探索活动货币①】已{verb} {amount}。"
+            self._update_big(get_bank(), off["b_m"], off["b_e"], off["b_cache"], m, E, is_set)
+            return f"【探索活动货币②】已{verb} {amount}。"
+        raise TrainerError("未知项目。")
+
+    def save_game(self, deep: bool = False) -> str:
+        if not self.ready or not self.symbols:
+            raise TrainerError("尚未连接游戏。")
+        method = self.symbols["methods"]["deep_backup" if deep else "save_file"]
+        if not method:
+            raise TrainerError("找不到 SaveSystem 对应方法。")
+        self._invoke(method)
+        return "已执行深度备份（SaveDeepBackup）。" if deep else "已请求立即保存（WriteSaveFile）。"
+
+    # ---------- 监视与探测 ----------
+    def monitor_text(self) -> str:
+        if not self.ready or not self.symbols:
+            return "未连接"
+        sym = self.symbols
+        methods, off = sym["methods"], sym["off"]
+        kind = self.scene_kind()
+        scene = SCENE_NAMES.get(kind, "其他场景")
+        logits = self._read_static_double(methods["get_logits"])
+        darwinium = self._read_static_double(methods["get_darwinium"])
+        line1 = (f"场景：{scene}  ｜  Logits：{format_number(logits)}"
+                 f"  ｜  达尔文元素：{format_number(darwinium)}")
+        b = self._bank_address()
+        a_big = format_big(self.bridge.read_double(b + off["a_m"]), self.bridge.read_int64(b + off["a_e"]))
+        b_big = format_big(self.bridge.read_double(b + off["b_m"]), self.bridge.read_int64(b + off["b_e"]))
+        if kind == "event":
+            line2 = f"活动货币①：{a_big}  ｜  活动货币②：{b_big}"
+            line3 = "熵 / 想法项已禁用（与主模拟共用 Cry.a/b）"
+        elif kind == "dino":
+            line2 = (f"化石：{format_number(self.bridge.read_double(b + off['f']))}"
+                     f"  ｜  诱变剂缓冲 Cry.e：{format_number(self.bridge.read_double(b + off['e']))}")
+            line3 = ""
+        elif kind == "beyond":
+            line2 = (f"星尘：{a_big}  ｜  暗物质：{format_number(self.bridge.read_double(b + off['e']))}")
+            line3 = ""
+        else:
+            line2 = (f"熵：{a_big}  ｜  想法：{b_big}"
+                     f"  ｜  元比特：{format_number(self.bridge.read_double(b + off['d']))}")
+            line3 = f"知识（bank_g）：{format_number(self.bridge.read_double(b + off['g']))}"
+        return "\r\n".join([x for x in (line1, line2, line3) if x])
+
+    def probe_lines(self) -> list[str]:
+        if not self.ready or not self.symbols:
+            return ["尚未连接游戏。"]
+        sym = self.symbols
+        methods, off = sym["methods"], sym["off"]
+        kind = self.scene_kind()
+        scene = SCENE_NAMES.get(kind, "其他场景")
+        a_label, b_label, e_label, f_label, g_label = "场景相关", "场景相关", "场景相关", "未确认", "未确认"
+        if kind == "event":
+            a_label, b_label = "活动货币①（stat_currency_event）", "活动货币②（stat_currency_event_2）"
+        elif kind == "dino":
+            a_label, b_label = "恐龙场景不更新", "想法（仅主模拟）"
+            e_label, f_label = "诱变剂结算缓冲（Cry.e）", "化石（stat_currency）"
+        elif kind == "beyond":
+            a_label, b_label, e_label = ("星尘（stat_stardust）", "超越能量（stat_energy）",
+                                         "暗物质（stat_dark_matter）")
+        elif kind == "main":
+            a_label, b_label, e_label, g_label = ("熵（stat_entropy）", "想法（Cry.b）",
+                                                  "知识结算缓冲（非 UI 余额）", "知识（bank_g）")
+
+        def big_str(moff, eoff):
+            return format_big(self.bridge.read_double(moff), self.bridge.read_int64(eoff))
+
+        b = self._bank_address()
+        slots = [
+            ("0", "backingA", big_str(b + off["a_m"], b + off["a_e"]), a_label),
+            ("1", "backingB", big_str(b + off["b_m"], b + off["b_e"]), b_label),
+            ("2", "c", format_number(self.bridge.read_double(b + off["c"])), "达尔文元素（推断）"),
+            ("3", "d", format_number(self.bridge.read_double(b + off["d"])), "元比特（主模拟）"),
+            ("4", "e", format_number(self.bridge.read_double(b + off["e"])), e_label),
+            ("5", "f", format_number(self.bridge.read_double(b + off["f"])), f_label),
+            ("6", "g", format_number(self.bridge.read_double(b + off["g"])), g_label),
+            ("7", "h", format_number(self.bridge.read_double(b + off["h"])), "未确认"),
+        ]
+        import datetime
+        ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        lines = [f"[{ts}] 场景：{scene}  ｜  只读探测（未写入内存）"]
+        lines.append(f"Logits：{format_number(self._read_static_double(methods['get_logits']))}"
+                     f"  ｜  达尔文元素：{format_number(self._read_static_double(methods['get_darwinium']))}")
+        kn = self._read_item_double("stat_science")
+        lines.append("ItemInfo[stat_science].owned（累计诱变剂，非知识）：" +
+                     (format_number(kn) if kn is not None else "读取失败"))
+        for idx, name, value, note in slots:
+            lines.append(f"槽位{idx} {name} = {value}  — {note}")
+        return lines
+
+    def label_for(self, item: Item, scene: str) -> str:
+        if item.id == "entropy":
+            return "星尘" if scene == "beyond" else ("探索活动货币①" if scene == "event" else "熵")
+        return item.label
+
+    def visible_items(self, scene: str):
+        if scene in ("unknown", "other"):
+            return list(ITEMS)
+        return [it for it in ITEMS if "all" in it.scenes or scene in it.scenes]

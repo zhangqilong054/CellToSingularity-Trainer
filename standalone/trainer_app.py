@@ -526,8 +526,9 @@ class TrainerWindow(QMainWindow):
         self.btn_hide.setText(tr("隐藏", "Hide"))
         self.btn_hide.setToolTip(tr("隐藏到系统托盘（Ctrl+Alt+H 可再次显示）",
                                     "Hide to tray (Ctrl+Alt+H to show again)"))
-        self.btn_lang.setText(tr("English", "中文"))
-        self.btn_lang.setToolTip(tr("切换界面语言为英文", "Switch UI language to Chinese"))
+        self.btn_lang.setText(i18n.language_name())
+        self.btn_lang.setToolTip(tr("当前语言：简体中文，点击切换为 English",
+                                    "Current language: English, click to switch to 简体中文"))
         main_idx = self.tabs.indexOf(self.main_page)
         if main_idx >= 0:
             self.tabs.setTabText(main_idx, tr("修改器", "Trainer"))
@@ -1093,8 +1094,9 @@ class TrainerWindow(QMainWindow):
         self.btn_theme = QPushButton(tr("浅色", "Light"))
         self.btn_theme.setCheckable(True)
         self.btn_theme.toggled.connect(self._on_theme_toggled)
-        self.btn_lang = QPushButton(tr("English", "中文"))
-        self.btn_lang.setToolTip(tr("切换界面语言为英文", "Switch UI language to Chinese"))
+        self.btn_lang = QPushButton(i18n.language_name())
+        self.btn_lang.setToolTip(tr("当前语言：简体中文，点击切换为 English",
+                                    "Current language: English, click to switch to 简体中文"))
         self.btn_lang.clicked.connect(self.toggle_language)
         self.btn_hide = QPushButton(tr("隐藏", "Hide"))
         self.btn_hide.setToolTip(tr("隐藏到系统托盘（Ctrl+Alt+H 可再次显示）",

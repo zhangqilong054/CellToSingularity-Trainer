@@ -43,6 +43,11 @@ def get_language() -> str:
     return _current
 
 
+def language_name(lang: str | None = None) -> str:
+    """返回语言的自称（用于按钮显示当前语言）。"""
+    return LANGUAGE_NAMES.get(lang or _current, LANGUAGE_NAMES["zh"])
+
+
 def tr(zh: str, en: str, **kw) -> str:
     """按当前语言返回文案；kw 用于填充 ``{name}`` 占位符。"""
     s = zh if _current == "zh" else en

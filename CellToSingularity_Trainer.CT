@@ -1209,7 +1209,7 @@ btnProbe = track_advanced(add_button("探测一次", 82, 644, 96, 24, "Probe Now
 btnExportProbe = track_advanced(add_button("导出日志", 184, 644, 96, 24, "Export Log"))
 btnResetInputs = track_advanced(add_button("重置输入", 286, 644, 96, 24, "Reset Inputs"))
 track_advanced(add_label("只读，不写入", 390, 648, 190, 20, 9, "Read-only"))
-btnLang = add_button("English", 530, 6, 78, 26)
+btnLang = add_button("简体中文", 530, 6, 78, 26, "English")
 probeMemo = createMemo(form)
 probeMemo.Left = 12
 probeMemo.Top = 674
@@ -1605,7 +1605,6 @@ local function retranslate()
     pcall(function() t.ctrl.Caption = L(t.zh, t.en) end)
   end
   pcall(function() form.Caption = L(TITLE, "Cell to Singularity Trainer") end)
-  pcall(function() btnLang.Caption = L("English", "中文") end)
   apply_lang_layout()
   update_mode_ui()
   set_advanced(state.advanced, true)

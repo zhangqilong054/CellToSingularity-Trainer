@@ -134,11 +134,11 @@ assert win.status_label.property("level") == "ok"
 assert win.model.data(win.model.index(row_of("knowledge"), 1)) == format_number(1001000.0)
 
 # 多语言：切到英文后界面文案与操作结果均为英文，再切回中文
-assert win.btn_lang.text() == "English"
+assert win.btn_lang.text() == "简体中文"
 win.toggle_language()
 assert i18n.get_language() == "en"
 assert SETTINGS.value("language") == "en"
-assert win.btn_lang.text() == "中文"
+assert win.btn_lang.text() == "English"
 assert win.model.headerData(0, Qt.Horizontal) == "Currency"
 assert win.model.data(win.model.index(row_of("logits"), 0)) == "Logits"
 assert win.model.data(win.model.index(row_of("entropy"), 0)) == "Entropy"
@@ -153,7 +153,7 @@ assert "已增加" not in win.status_label.text()
 assert "已增加" not in win.status.toPlainText().splitlines()[-1]
 win.toggle_language()
 assert i18n.get_language() == "zh"
-assert win.btn_lang.text() == "English"
+assert win.btn_lang.text() == "简体中文"
 assert win.model.headerData(0, Qt.Horizontal) == "货币"
 assert win.model.data(win.model.index(row_of("entropy"), 0)) == "熵"
 assert win.btn_backup.text() == "深度备份"

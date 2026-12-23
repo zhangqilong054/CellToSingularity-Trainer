@@ -687,11 +687,11 @@ end
 os.remove(vpath)
 
 -- ===== 多语言：切换英文后可正常操作，再切回中文 =====
-if btn_lang.Caption ~= "English" then
+if btn_lang.Caption ~= "简体中文" then
   fail("LANG BUTTON INITIAL CAPTION WRONG: " .. tostring(btn_lang.Caption))
 end
 click(btn_lang)
-if btn_lang.Caption ~= "中文" then
+if btn_lang.Caption ~= "English" then
   fail("LANG BUTTON CAPTION AFTER TOGGLE WRONG: " .. tostring(btn_lang.Caption))
 end
 if settings["lang"] ~= "en" then fail("LANG SETTING NOT PERSISTED") end
@@ -717,7 +717,7 @@ if not shown_messages[1]:find("Save version is 53_1", 1, true) then fail("EN VER
 os.remove(en_vpath)
 
 click(btn_lang)
-if btn_lang.Caption ~= "English" then fail("LANG BUTTON CAPTION AFTER RESTORE WRONG") end
+if btn_lang.Caption ~= "简体中文" then fail("LANG BUTTON CAPTION AFTER RESTORE WRONG: " .. tostring(btn_lang.Caption)) end
 if settings["lang"] ~= "zh" then fail("LANG SETTING NOT RESTORED") end
 if not find_button("深度备份") then fail("ZH BACKUP BUTTON CAPTION MISSING") end
 if not find_label("已连接 · PID 4321") then fail("ZH CONN TEXT MISSING") end

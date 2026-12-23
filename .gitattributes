@@ -1,0 +1,2 @@
+# 禁用自动换行转换，确保 CT 内嵌 LuaScript 与 trainer.lua 字节级一致
+* -text

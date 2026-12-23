@@ -1,3 +1,5 @@
+简体中文 | [English](README.en.md)
+
 # Cell to Singularity Trainer
 
 《Cell to Singularity》的本地 Windows 修改器工具，适配游戏版本 `52_46`：

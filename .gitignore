@@ -22,3 +22,6 @@ probe_log.txt
 
 # 打包后的独立 exe（体积大，随 GitHub Release 分发）
 dist/*.exe
+
+# 本地 AI 工作区记忆
+.workbuddy-ai/

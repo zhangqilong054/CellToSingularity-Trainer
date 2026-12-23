@@ -6,8 +6,7 @@ local labels = {}
 local row_buttons = {}
 local memos = {}
 local status_log = {}
-local monitor_text_log = {}
-local status_memo, monitor_memo, probe_memo
+local notes_memo, status_memo, probe_memo
 local timers = {}
 local invoke_log = {}
 local auto_connect = nil
@@ -43,7 +42,8 @@ function convertKeyComboToString(...)
   local t = { ... }
   return table.concat(t, "+")
 end
-function isKeyPressed() return false end
+local pressed = {}
+function isKeyPressed(k) return pressed[k] == true end
 function speedhack_setSpeed() return true end
 function speedhack_getSpeed() return 1 end
 function getProcessIDFromProcessName(name) return 4321 end
@@ -141,14 +141,13 @@ function readDouble(addr) return mem[addr] or 0.0 end
 function writeDouble(addr, v) mem[addr] = v; return true end
 
 local function new_control(kind)
-  local c = { Font = {}, Lines = {}, Visible = false }
+  local c = { Font = {}, Lines = {}, Visible = false, Enabled = true }
   c.show = function() c.Visible = true end
   c.hide = function() c.Visible = false end
   c.bringToFront = function() end
   c.destroy = function() end
   if kind == "memo" then
     c.Lines.setText = function(text)
-      status_log[#status_log + 1] = text
       c._text = text
     end
   end
@@ -158,6 +157,7 @@ end
 function createForm(visible)
   local f = new_control("form")
   f.Visible = visible and true or false
+  form = f
   return f
 end
 function createLabel(owner)
@@ -178,13 +178,12 @@ end
 function createMemo(owner)
   local m = new_control("memo")
   memos[#memos + 1] = m
-  if #memos == 1 then monitor_memo = m
+  if #memos == 1 then notes_memo = m
   elseif #memos == 2 then status_memo = m
-  elseif #memos == 4 then probe_memo = m end
+  elseif #memos == 3 then probe_memo = m end
   m.Lines.setText = function(text)
     m._text = text
     if m == status_memo then status_log[#status_log + 1] = text end
-    if m == monitor_memo then monitor_text_log[#monitor_text_log + 1] = text end
   end
   return m
 end
@@ -296,17 +295,79 @@ if not f then fail("SYNTAX ERROR: " .. tostring(err)) end
 local ok, runerr = pcall(f)
 if not ok then fail("LOAD ERROR: " .. tostring(runerr)) end
 if not auto_connect then fail("NO AUTO CONNECT TIMER") end
+if #buttons ~= 35 or #edits ~= 11 or #memos ~= 3 then
+  fail(string.format("EXPECTED 35 BUTTONS / 11 EDITS / 3 MEMOS, GOT %d / %d / %d",
+    #buttons, #edits, #memos))
+end
+
+-- 按钮顺序：
+-- 1 置顶 / 2 隐藏 / 3 增加模式 / 4 设为模式
+-- 5..26 行按钮（每行：操作、热键） / 27 高级 / 28 深度备份 / 29 立即保存 / 30 连接
+-- 31 重置速度 / 32 恢复默认热键 / 33 探测一次 / 34 导出日志 / 35 重置输入
+for i = 1, 11 do row_buttons[i] = buttons[3 + 2 * i] end
+local btn_topmost, btn_hide = buttons[1], buttons[2]
+local btn_add_mode, btn_set_mode = buttons[3], buttons[4]
+local btn_advanced = buttons[27]
+local btn_backup, btn_save, btn_connect = buttons[28], buttons[29], buttons[30]
+local btn_reset_hotkeys = buttons[32]
+local btn_probe, btn_export_probe, btn_reset_inputs = buttons[33], buttons[34], buttons[35]
+
+-- 未连接时：写入按钮禁用、折叠高度 500、高级区隐藏
+if row_buttons[1].Enabled ~= false then fail("ROW BUTTON SHOULD BE DISABLED BEFORE CONNECT") end
+if btn_save.Enabled ~= false or btn_backup.Enabled ~= false then fail("SAVE BUTTONS SHOULD BE DISABLED BEFORE CONNECT") end
+if btn_add_mode.Caption ~= "● 增加" then fail("ADD MODE SHOULD BE ACTIVE BY DEFAULT: " .. tostring(btn_add_mode.Caption)) end
+if btn_set_mode.Caption ~= "设为（覆盖）" then fail("SET MODE CAPTION WRONG: " .. tostring(btn_set_mode.Caption)) end
+if form.Height ~= 500 then fail("COLLAPSED HEIGHT EXPECTED 500, GOT " .. tostring(form.Height)) end
+if notes_memo.Visible then fail("NOTES SHOULD BE HIDDEN WHEN COLLAPSED") end
+
 local okc, errc = pcall(auto_connect)
 if not okc then fail("AUTO CONNECT ERROR: " .. tostring(errc)) end
+if row_buttons[1].Enabled ~= true then fail("ROW BUTTON SHOULD BE ENABLED AFTER CONNECT") end
+if btn_save.Enabled ~= true or btn_backup.Enabled ~= true then fail("SAVE BUTTONS SHOULD BE ENABLED AFTER CONNECT") end
 
-if #buttons ~= 31 or #edits ~= 11 then
-  fail(string.format("EXPECTED 31 BUTTONS / 11 EDITS, GOT %d / %d", #buttons, #edits))
+-- 热键不设默认值：初始全部「未设置」
+for i = 1, 11 do
+  local hb = buttons[4 + 2 * i]
+  if hb.Caption ~= "未设置  改" then
+    fail("HOTKEY SHOULD BE UNSET BY DEFAULT AT ROW " .. i .. ": " .. tostring(hb.Caption))
+  end
 end
--- buttons[1]=增加模式, buttons[2]=设为模式；每行依次为操作按钮与热键按钮
-for i = 1, 11 do row_buttons[i] = buttons[2 + 2 * i - 1] end
--- P5：主模拟只显示通用 + 熵/想法/元比特/知识
-check_visible("1,2,3,4,5,8", "main")
+if btn_reset_hotkeys.Caption ~= "清除全部热键" then fail("CLEAR HOTKEYS CAPTION WRONG") end
+
+local function check_available(expected, tag)
+  local t = {}
+  for i = 1, 11 do
+    if edits[i].Visible then t[#t + 1] = i end
+  end
+  local got = table.concat(t, ",")
+  if got ~= expected then
+    fail("AVAILABLE ROWS " .. tag .. " EXPECTED [" .. expected .. "] GOT [" .. got .. "]")
+  end
+end
+
+-- P5：主模拟可用行 = 通用 + 熵/想法/元比特/知识；其余行常驻但置灰并显示提示
+check_available("1,2,3,4,5,8", "main")
+if not find_label("仅中生代山谷可用") then fail("MISSING UNAVAILABLE HINT (DINO)") end
+if not find_label("仅超越可用") then fail("MISSING UNAVAILABLE HINT (BEYOND)") end
+if not find_label("仅探索活动场景可用") then fail("MISSING UNAVAILABLE HINT (EVENT)") end
 if not find_label("熵") or find_label("星尘") then fail("MAIN SCENE ROW LABEL WRONG") end
+if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN MAIN, GOT " .. tostring(form.Height)) end
+
+local monitor_timer
+for _, t in ipairs(timers) do
+  if t.Interval == 1500 then monitor_timer = t end
+end
+if not monitor_timer then fail("NO MONITOR TIMER") end
+local ok_mon, err_mon = pcall(monitor_timer.OnTimer, monitor_timer)
+if not ok_mon then fail("MONITOR ERROR: " .. tostring(err_mon)) end
+
+-- 顶栏与行内当前值
+if not find_label("已连接 · PID 4321") then fail("TOP BAR CONNECTION TEXT MISSING") end
+if not find_label("主模拟") then fail("TOP BAR SCENE TEXT MISSING") end
+if not find_label("1e2") then fail("ROW VALUE ENTROPY MISSING") end
+if not find_label("2e3") then fail("ROW VALUE IDEAS MISSING") end
+if not find_label("1000") then fail("ROW VALUE METABITS MISSING") end
+
 local action_count = 0
 local status_before_clicks = #status_log
 for _, i in ipairs({ 1, 2, 3, 4, 5, 8 }) do
@@ -317,10 +378,9 @@ for _, i in ipairs({ 1, 2, 3, 4, 5, 8 }) do
 end
 if action_count ~= 6 then fail("EXPECTED 6 MAIN-SCENE ACTIONS") end
 if status_since(status_before_clicks, "失败") then fail("UNEXPECTED FAILURE IN MAIN SCENE") end
--- 隐藏行（诱变剂/暗物质/化石/活动货币）点击无效且无副作用
+-- 不可用行点击无效且无副作用
 for _, i in ipairs({ 6, 7, 9, 10, 11 }) do click_hidden(i) end
 
--- 冒烟校验：bank.a 从 1e2 加 1e6 -> 1.0001e6；bank.b 从 2e3 加 1e6 -> 1.002e6；bank.d 1000 加 1e6。
 if not approx(mem[bank + 0x08], 1.0001) or mem[bank + 0x10] ~= 6 or mem[bank + 0x14] ~= 0 then
   fail(string.format("A WRITE WRONG: m=%s e=%s hi=%s", tostring(mem[bank + 0x08]), tostring(mem[bank + 0x10]), tostring(mem[bank + 0x14])))
 end
@@ -343,37 +403,24 @@ if mem[bank + 0x00] ~= -math.huge or mem[bank + 0x18] ~= -math.huge then
   fail("CACHE MARKER WRONG")
 end
 
--- ===== P0 扩展：实时监视 / 设为模式 / 存档安全 =====
-local monitor_timer
-for _, t in ipairs(timers) do
-  if t.Interval == 1500 then monitor_timer = t end
-end
-if not monitor_timer then fail("NO MONITOR TIMER") end
-local ok_mon, err_mon = pcall(monitor_timer.OnTimer, monitor_timer)
-if not ok_mon then fail("MONITOR ERROR: " .. tostring(err_mon)) end
-local monitor_text = monitor_text_log[#monitor_text_log] or ""
-for _, needle in ipairs({
-  "场景：主模拟", "Logits：1100", "达尔文元素：1100",
-  "熵：1.0001e6", "想法：1.002e6", "元比特：1.001e+06",
-  "知识（Cry.g / bank_g）：1e+06",
-}) do
-  if not monitor_text:find(needle, 1, true) then
-    fail("MONITOR TEXT MISSING [" .. needle .. "]: " .. monitor_text)
-  end
+monitor_timer.OnTimer(monitor_timer)
+if not find_label("1100") then fail("ROW VALUE LOGITS/DARWINIUM MISSING AFTER WRITE") end
+if not find_label("1.0001e6") then fail("ROW VALUE ENTROPY MISSING AFTER WRITE") end
+if not find_label("1.002e6") then fail("ROW VALUE IDEAS MISSING AFTER WRITE") end
+if not find_label("1.001e+06") then fail("ROW VALUE METABITS MISSING AFTER WRITE") end
+if not find_label("1e+06") then fail("ROW VALUE KNOWLEDGE MISSING AFTER WRITE") end
+
+-- ===== 模式切换 / 设为模式 =====
+click(btn_set_mode)
+if btn_set_mode.Caption ~= "● 设为（覆盖）" then fail("SET MODE ACTIVE CAPTION WRONG: " .. tostring(btn_set_mode.Caption)) end
+if btn_add_mode.Caption ~= "增加" then fail("ADD MODE INACTIVE CAPTION WRONG") end
+for _, i in ipairs({ 1, 2, 3, 4, 5, 8 }) do
+  if row_buttons[i].Caption ~= "设为" then fail("EXPECTED 设为 AT ROW " .. i) end
 end
 
-local set_mode_btn = find_button("设为")
-if not set_mode_btn then fail("NO SET MODE BUTTON") end
-click(set_mode_btn)
-if count_buttons("设为") ~= 11 then fail("EXPECTED 11 SET BUTTONS, GOT " .. count_buttons("设为")) end
-
-local set_buttons = {}
-for _, b in ipairs(buttons) do
-  if b.Caption == "设为" then set_buttons[#set_buttons + 1] = b end
-end
 local targets = { "1234", "4321", "2.5e7", "3e4", "777", "1e6", "1e6" }
 for i = 1, 7 do edits[i].Text = targets[i] end
-for i = 1, 5 do click(set_buttons[i]) end
+for i = 1, 5 do click(row_buttons[i]) end
 if logits_value ~= 1234 or darwinium_value ~= 4321 then
   fail(string.format("SET STATIC WRONG: logits=%s darwinium=%s", tostring(logits_value), tostring(darwinium_value)))
 end
@@ -387,6 +434,7 @@ if not approx(mem[bank + 0x38], 777) then
   fail("SET D WRONG: " .. tostring(mem[bank + 0x38]))
 end
 
+-- ===== 存档 / 备份 =====
 local save_btn, backup_btn = find_button("立即保存"), find_button("深度备份")
 if not save_btn or not backup_btn then fail("MISSING SAVE BUTTONS") end
 local invoke_before = #invoke_log
@@ -398,13 +446,13 @@ end
 if not save_calls.WriteSaveFile or not save_calls.SaveDeepBackup then
   fail("SAVE METHODS NOT CALLED")
 end
+if not find_label("已深度备份。") then fail("LATEST STATUS SHOULD SHOW BACKUP MESSAGE") end
 
-local add_mode_btn = buttons[1]
-if add_mode_btn.Caption ~= "增加（当前）" and add_mode_btn.Caption ~= "增加" then
-  fail("NO ADD MODE BUTTON")
+click(btn_add_mode)
+if btn_add_mode.Caption ~= "● 增加" then fail("ADD MODE ACTIVE CAPTION WRONG") end
+for _, i in ipairs({ 1, 2, 3, 4, 5, 8 }) do
+  if row_buttons[i].Caption ~= "增加" then fail("EXPECTED 增加 AT ROW " .. i) end
 end
-click(add_mode_btn)
-if count_buttons("增加") ~= 11 then fail("MODE SWITCH BACK FAILED") end
 
 -- ===== P1：Cry 8 槽位只读探测 =====
 local readonly_methods = {
@@ -442,103 +490,160 @@ check_probe("主模拟", {
   "Logits：1234", "达尔文元素：4321",
   "槽位0 backingA  = 2.5e7", "槽位1 backingB  = 3e4",
   "槽位2 c         = 0", "槽位3 d         = 777", "槽位7 h         = 0",
-  "达尔文元素（Cry.c）", "熵（stat_entropy）", "想法（Cry.b）",
-  "知识结算缓冲（非 UI 余额）", "知识（bank_g）",
-  "ItemInfo[stat_science].owned（累计诱变剂 totalMutagen，非知识）：500",
+  "达尔文元素", "熵", "想法", "知识",
+  "累计诱变剂：500",
 })
 
 -- 知识「设为」同样写 bank.g，不触碰 Cry.e 与 ItemInfo[stat_science]
-click(set_mode_btn)
+click(btn_set_mode)
 edits[8].Text = "42"
-click(set_buttons[8])
+click(row_buttons[8])
 if not approx(mem[bank + 0x50] or 0, 42) then fail("SET KNOWLEDGE WRONG: " .. tostring(mem[bank + 0x50])) end
 if not approx(mem[bank + 0x40] or 0, 0) then fail("SET KNOWLEDGE TOUCHED CRY.E") end
 if not approx(item_owned, 500) then fail("SET KNOWLEDGE TOUCHED ITEMINFO") end
-click(add_mode_btn)
+click(btn_add_mode)
 
 -- ===== P2：探索活动 / 中生代山谷 / 超越场景隔离与新增货币 =====
--- 探索活动：Cry.a/b 是活动货币①②，熵/想法必须拒绝
 scene = "event"
 check_probe("探索活动场景", {
-  "活动货币①（stat_currency_event）", "活动货币②（stat_currency_event_2）",
+  "活动货币①", "活动货币②",
 })
 monitor_timer.OnTimer(monitor_timer)
-check_visible("1,2,10,11", "event")
-click_hidden(3) -- 熵/星尘
-click_hidden(4) -- 想法
+check_available("1,2,10,11", "event")
+if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN EVENT") end
+if not find_label("探索活动场景") then fail("EVENT SCENE LABEL MISSING") end
+if not find_label("场景：探索活动场景") then fail("EVENT SCENE STATUS MISSING") end
+click_hidden(3)
+click_hidden(4)
 for i = 1, 2 do edits[9 + i].Text = "5e8" end
-click(row_buttons[10]) -- 活动货币①
-click(row_buttons[11]) -- 活动货币②
+click(row_buttons[10])
+click(row_buttons[11])
 if not approx(mem[bank + 0x08], 5.25) or mem[bank + 0x10] ~= 8 then fail("EVENT CURRENCY 1 WRITE WRONG") end
 if not approx(mem[bank + 0x20], 5.0003) or mem[bank + 0x28] ~= 8 then fail("EVENT CURRENCY 2 WRITE WRONG") end
 monitor_timer.OnTimer(monitor_timer)
-monitor_text = monitor_text_log[#monitor_text_log] or ""
-for _, needle in ipairs({ "场景：探索活动场景", "活动货币①：5.25e8", "活动货币②：5.0003e8", "熵/想法项已禁用" }) do
-  if not monitor_text:find(needle, 1, true) then
-    fail("EVENT MONITOR MISSING [" .. needle .. "]: " .. monitor_text)
-  end
-end
+if not find_label("5.25e8") then fail("EVENT ROW VALUE 1 MISSING") end
+if not find_label("5.0003e8") then fail("EVENT ROW VALUE 2 MISSING") end
 
--- 中生代山谷：化石=Cry.f、诱变剂=GiveScience；知识与元比特仅限主模拟
 scene = "dino"
 check_probe("中生代山谷", {
-  "诱变剂结算缓冲（Cry.e）", "化石（stat_currency）",
+  "诱变剂", "化石",
 })
 monitor_timer.OnTimer(monitor_timer)
-check_visible("1,2,6,9", "dino")
-click_hidden(5) -- 元比特
-click_hidden(8) -- 知识
-click_hidden(10) -- 活动货币①
+check_available("1,2,6,9", "dino")
+if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN DINO") end
+if not find_label("中生代山谷") then fail("DINO SCENE LABEL MISSING") end
+click_hidden(5)
+click_hidden(8)
+click_hidden(10)
+click(btn_set_mode)
+if row_buttons[6].Caption ~= "仅增加" then
+  fail("MUTAGEN SHOULD SHOW 仅增加 IN SET MODE: " .. tostring(row_buttons[6].Caption))
+end
+if row_buttons[6].Enabled ~= false then fail("MUTAGEN SET BUTTON SHOULD BE DISABLED") end
 local before_set_reject = #status_log
-click(set_mode_btn)
-click(set_buttons[6]) -- 诱变剂设为应拒绝
+click(row_buttons[6])
 if not status_since(before_set_reject, "只支持增加") then
   fail("SET MODE SHOULD REJECT MUTAGEN")
 end
-click(add_mode_btn)
+click(btn_add_mode)
+if row_buttons[6].Caption ~= "增加" or row_buttons[6].Enabled ~= true then
+  fail("MUTAGEN BUTTON NOT RESTORED IN ADD MODE")
+end
 edits[9].Text = "2e5"
-click(row_buttons[9]) -- 化石
+click(row_buttons[9])
 if not approx(mem[bank + 0x48], 200000) then fail("FOSSILS WRITE WRONG") end
 local invoke_before_mutagen = #invoke_log
-click(row_buttons[6]) -- 诱变剂
+click(row_buttons[6])
 local mutagen_called = false
 for i = invoke_before_mutagen + 1, #invoke_log do
   if invoke_log[i].name == "GiveScience" then mutagen_called = true end
 end
 if not mutagen_called then fail("MUTAGEN SHOULD CALL GiveScience IN DINO") end
 monitor_timer.OnTimer(monitor_timer)
-monitor_text = monitor_text_log[#monitor_text_log] or ""
-for _, needle in ipairs({ "场景：中生代山谷", "化石：2e+05", "诱变剂缓冲（Cry.e）：0" }) do
-  if not monitor_text:find(needle, 1, true) then
-    fail("DINO MONITOR MISSING [" .. needle .. "]: " .. monitor_text)
-  end
-end
+if not find_label("2e+05") then fail("DINO FOSSIL ROW VALUE MISSING") end
 
--- 超越：星尘=Cry.a、暗物质=Cry.e，知识/化石/活动货币必须拒绝
 scene = "beyond"
 check_probe("超越", {
-  "星尘（stat_stardust）", "超越能量（stat_energy）", "暗物质（stat_dark_matter）",
+  "星尘", "超越能量", "暗物质",
 })
 monitor_timer.OnTimer(monitor_timer)
-check_visible("1,2,3,7", "beyond")
+check_available("1,2,3,7", "beyond")
+if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN BEYOND") end
 if not find_label("星尘") or find_label("熵") then fail("BEYOND SCENE ROW LABEL WRONG") end
 for _, idx in ipairs({ 5, 8, 9, 10, 11 }) do click_hidden(idx) end
+click(btn_set_mode)
+if row_buttons[7].Caption ~= "仅增加" or row_buttons[7].Enabled ~= false then
+  fail("DARK SET BUTTON SHOULD BE DISABLED")
+end
 local before_dark_reject = #status_log
-click(set_mode_btn)
-click(set_buttons[7]) -- 暗物质设为应拒绝
+click(row_buttons[7])
 if not status_since(before_dark_reject, "只支持增加") then
   fail("SET MODE SHOULD REJECT DARK MATTER")
 end
-click(add_mode_btn)
-click(row_buttons[3]) -- 星尘
+click(btn_add_mode)
+click(row_buttons[3])
 if not approx(mem[bank + 0x08], 5.5) or mem[bank + 0x10] ~= 8 then fail("STARDUST WRITE WRONG") end
 monitor_timer.OnTimer(monitor_timer)
-monitor_text = monitor_text_log[#monitor_text_log] or ""
-for _, needle in ipairs({ "场景：超越", "星尘：5.5e8", "超越能量：5.0003e8" }) do
-  if not monitor_text:find(needle, 1, true) then
-    fail("BEYOND MONITOR MISSING [" .. needle .. "]: " .. monitor_text)
-  end
+if not find_label("超越") then fail("BEYOND SCENE LABEL MISSING") end
+if not find_label("5.5e8") then fail("BEYOND STARDUST ROW VALUE MISSING") end
+
+-- ===== 高级折叠区 / 置顶 / 重置输入 / 恢复默认热键 / 回车执行 =====
+if form.Height ~= 500 then fail("HEIGHT SHOULD BE 500 COLLAPSED") end
+click(btn_advanced)
+if form.Height ~= 876 then fail("EXPANDED HEIGHT EXPECTED 876, GOT " .. tostring(form.Height)) end
+if not notes_memo.Visible or not status_memo.Visible or not probe_memo.Visible then
+  fail("ADVANCED MEMOS SHOULD BE VISIBLE")
 end
+if not btn_probe.Visible or not btn_reset_hotkeys.Visible then
+  fail("ADVANCED BUTTONS SHOULD BE VISIBLE")
+end
+if not btn_advanced.Caption:find("▾", 1, true) then fail("ADVANCED CAPTION SHOULD SHOW EXPANDED MARK") end
+click(btn_advanced)
+if form.Height ~= 500 or notes_memo.Visible then fail("ADVANCED SHOULD COLLAPSE BACK") end
+
+click(btn_topmost)
+if btn_topmost.Caption ~= "已置顶" then fail("TOPMOST CAPTION WRONG: " .. tostring(btn_topmost.Caption)) end
+if settings["topmost"] ~= "1" then fail("TOPMOST NOT PERSISTED") end
+click(btn_topmost)
+if btn_topmost.Caption ~= "置顶" then fail("TOPMOST OFF CAPTION WRONG") end
+
+edits[1].Text = "abc"
+click(btn_reset_inputs)
+if edits[1].Text ~= "1000" then fail("RESET INPUTS FAILED: " .. tostring(edits[1].Text)) end
+if not find_label("已重置输入。") then fail("LATEST STATUS LABEL NOT UPDATED") end
+
+local capture_timer
+for _, t in ipairs(timers) do
+  if t.Interval == 20 then capture_timer = t end
+end
+if not capture_timer then fail("NO CAPTURE TIMER") end
+local hk_btn = buttons[4 + 2 * 1]
+click(hk_btn)
+if hk_btn.Caption ~= "请按键…" then fail("HOTKEY CAPTURE PROMPT MISSING") end
+pressed[17] = true; pressed[18] = true; pressed[112] = true
+capture_timer.OnTimer(capture_timer)
+if hk_btn.Caption ~= "松开按键…" then
+  fail("HOTKEY CAPTURE ARMED CAPTION WRONG: " .. tostring(hk_btn.Caption))
+end
+pressed[17] = nil; pressed[18] = nil; pressed[112] = nil
+capture_timer.OnTimer(capture_timer)
+if hk_btn.Caption ~= "17+18+112  改" then
+  fail("HOTKEY CAPTION AFTER SET WRONG: " .. tostring(hk_btn.Caption))
+end
+if not find_label("【Logits】热键：17+18+112") then fail("HOTKEY SET STATUS MISSING") end
+click(btn_reset_hotkeys)
+if hk_btn.Caption ~= "未设置  改" then
+  fail("CLEAR HOTKEY SHOULD RESET CAPTION: " .. tostring(hk_btn.Caption))
+end
+if not find_label("已清除全部热键。") then fail("CLEAR HOTKEYS STATUS MISSING") end
+
+scene = "main"
+monitor_timer.OnTimer(monitor_timer)
+edits[1].Text = "1000"
+if not edits[1].OnKeyPress then fail("EDIT ONKEYPRESS NOT SET") end
+local before_enter = #status_log
+edits[1].OnKeyPress(edits[1], 13)
+if not status_since(before_enter, "【Logits】已增加 1000") then fail("ENTER KEY SHOULD EXECUTE") end
 
 print("SMOKE_OK", action_count, #status_log, "buttons", #buttons)
-print("LAST_STATUS:\n" .. tostring(status_log[#status_log]))
+print("LAST_STATUS:/n" .. tostring(status_log[#status_log]))

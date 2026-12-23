@@ -16,19 +16,19 @@ end
 local function parse_amount(text)
   local s = trim(text)
   if s == "" then
-    return nil, "请输入要增加的数值。"
+    return nil, "请输入数值。"
   end
   if s:sub(1, 1) == "+" then
     s = s:sub(2)
   end
   if s == "" then
-    return nil, "请输入要增加的数值。"
+    return nil, "请输入数值。"
   end
   if s:sub(1, 1) == "-" then
-    return nil, "只能增加，不支持负数。"
+    return nil, "不支持负数。"
   end
   if not s:match("^[%d%.eE%+%-]+$") then
-    return nil, "数字格式无效，请输入如 1000、1e6、2.5e15 的正数。"
+    return nil, "格式无效，示例：1000、1e6、2.5e15。"
   end
 
   local mant, exp = s:match("^([%d%.]+)[eE]([%+%-]?%d+)$")
@@ -36,7 +36,7 @@ local function parse_amount(text)
     -- ok
   else
     if s:find("[eE]") then
-      return nil, "科学计数法格式无效，请输入如 1e6 或 2.5e15。"
+      return nil, "科学计数法格式无效，如 1e6。"
     end
     mant = s
     exp = "0"
@@ -44,11 +44,11 @@ local function parse_amount(text)
 
   local intpart, fracpart = mant:match("^(%d*)%.?(%d*)$")
   if not intpart then
-    return nil, "数字格式无效，请输入如 1000、1e6、2.5e15 的正数。"
+    return nil, "格式无效，示例：1000、1e6、2.5e15。"
   end
   local digits = intpart .. fracpart
   if not digits:find("%d") then
-    return nil, "数字格式无效，请输入如 1000、1e6、2.5e15 的正数。"
+    return nil, "格式无效，示例：1000、1e6、2.5e15。"
   end
   local first = digits:find("[1-9]")
   if not first then
@@ -60,7 +60,7 @@ local function parse_amount(text)
     return nil, "指数格式无效。"
   end
   if e0 > 100000 or e0 < -100000 then
-    return nil, "数值过大或过小，无法写入。"
+    return nil, "数值超出范围。"
   end
   local E = e0 + #intpart - first
   local first_digit = digits:sub(first, first)
@@ -72,7 +72,7 @@ local function parse_amount(text)
     m = tonumber(first_digit)
   end
   if not m then
-    return nil, "数字格式无效。"
+    return nil, "格式无效。"
   end
   return { m = m, E = E, d = tonumber(s), text = s }
 end
@@ -135,9 +135,9 @@ local MAX_BIG_EXP = 1002
 local TITLE = "Cell to Singularity 修改器"
 
 local ITEMS = {
-  { id = "logits",    label = "Logits（罗吉特）", kind = "logits",    default = "1000" },
+  { id = "logits",    label = "Logits",          kind = "logits",    default = "1000" },
   { id = "darwinium", label = "达尔文元素",      kind = "darwinium", default = "1000" },
-  { id = "entropy",   label = "熵 / 星尘",       kind = "astral",    default = "1e6" },
+  { id = "entropy",   label = "熵/星尘",         kind = "astral",    default = "1e6" },
   { id = "ideas",     label = "想法",            kind = "ideas",     default = "1e6" },
   { id = "metabits",  label = "元比特",          kind = "metabits",  default = "1e6" },
   { id = "mutagen",   label = "诱变剂",          kind = "mutagen",   default = "1e6" },
@@ -201,6 +201,11 @@ local function combo_signature(keys)
   return table.concat(t, ",")
 end
 
+local function hotkey_caption(keys)
+  if not keys or #keys == 0 then return "未设置  改" end
+  return combo_text(keys) .. "  改"
+end
+
 local function validate_keys(keys)
   if type(keys) ~= "table" then return false, "invalid" end
   if #keys < 1 or #keys > 5 then return false, "length" end
@@ -252,38 +257,41 @@ local function parse_stored_keys(raw)
   return t
 end
 
-local function default_keys(i)
-  return { 17, 18, 111 + i } -- Ctrl+Alt+F1..F11
-end
-
 do
   local used = {}
   used[combo_signature(HIDE_KEYS)] = true
   for i, item in ipairs(ITEMS) do
     local keys = parse_stored_keys(sget("hk_" .. item.id, ""))
     local ok = keys and validate_keys(keys)
-    if not ok then keys = default_keys(i) end
-    local sig = combo_signature(keys)
-    if used[sig] then
-      keys = default_keys(i)
-      sig = combo_signature(keys)
+    -- 热键不设默认值：旧版本自动写入的 Ctrl+Alt+F1..F11 视为未设置。
+    if not ok or combo_signature(keys) == combo_signature({ 17, 18, 111 + i }) then
+      keys = {}
+    end
+    local sig = #keys > 0 and combo_signature(keys) or nil
+    if sig and used[sig] then
+      keys = {}
+      sig = nil
     end
     hotkeyKeys[i] = keys
-    used[sig] = true
-    sset("hk_" .. item.id, table.concat(keys, ","))
+    if sig then used[sig] = true end
+    sset("hk_" .. item.id, #keys > 0 and table.concat(keys, ",") or "")
   end
 end
 
 -- 重载表格时默认回到「增加」模式，避免误覆盖货币。
-local state = { ready = false, pid = 0, last_error = nil, speed = 1.0, symbols = nil, mode = "add", visibleRows = nil }
+local state = {
+  ready = false, pid = 0, last_error = nil, speed = 1.0, symbols = nil,
+  mode = "add", rowAvailable = nil, topmost = false, advanced = false,
+}
 local edits = {}
 local hotkeyButtons = {}
 local actionHotkeys = {}
 local statusLines = {}
-local form, statusMemo, connLabel, speedBar, speedLabel, captureTimer
-local btnConnect, btnHide, resetBtn, btnAddMode, btnSetMode, btnSave, btnBackup
-local monitorMemo, monitorTimer, probeMemo, btnProbe, btnExportProbe
-local apply_scene_layout
+local form, statusLogMemo, latestStatus, connDot, connText, sceneText, speedBar, speedLabel, captureTimer
+local btnConnect, btnHide, btnTopmost, resetBtn, btnAddMode, btnSetMode, btnSave, btnBackup
+local btnAdvanced, btnResetHotkeys, btnResetInputs
+local monitorTimer, probeMemo, btnProbe, btnExportProbe
+local apply_scene_layout, update_row_states, set_advanced, stop_capture
 local PROBE_LOG_PATH = "E:\\MOD\\CellToSingularity-Trainer\\probe_log.txt"
 local probeHistory = {}
 local capturingIndex = nil
@@ -320,35 +328,60 @@ local function set_font(ctrl, size)
   end)
 end
 
-local function add_status(msg)
-  local line = tostring(msg)
-  local ok, ts = pcall(os.date, "%H:%M:%S")
-  if ok and ts then line = ts .. "  " .. line end
-  statusLines[#statusLines + 1] = line
-  while #statusLines > 4 do
-    table.remove(statusLines, 1)
+local function set_color(ctrl, color)
+  if not ctrl then return end
+  pcall(function() ctrl.Font.Color = color end)
+end
+
+local STATUS_COLORS = { ok = 0x3C781E, err = 0x2828C8, info = 0x555555 }
+
+local function infer_status_level(msg)
+  if msg:find("失败") or msg:find("错误") or msg:find("无效") or msg:find("占用")
+    or msg:find("缺少") or msg:find("超出") or msg:find("无法") or msg:find("未找到")
+    or msg:find("未就绪") or msg:find("不支持") or msg:find("仅限") or msg:find("尚未")
+    or msg:find("请先") or msg:find("保留热键") then
+    return "err"
   end
-  if statusMemo then
+  return "ok"
+end
+
+local function add_status(msg, level)
+  local text = tostring(msg)
+  level = level or infer_status_level(text)
+  local ok, ts = pcall(os.date, "%H:%M:%S")
+  local line = (ok and ts) and (ts .. "  " .. text) or text
+  statusLines[#statusLines + 1] = line
+  while #statusLines > 100 do table.remove(statusLines, 1) end
+  if statusLogMemo then
     pcall(function()
-      statusMemo.Lines.setText(table.concat(statusLines, "\r\n"))
+      statusLogMemo.Lines.setText(table.concat(statusLines, "\r\n"))
+    end)
+  end
+  if latestStatus then
+    pcall(function()
+      latestStatus.Caption = text
+      latestStatus.Font.Color = STATUS_COLORS[level] or STATUS_COLORS.info
     end)
   end
 end
 
 local function set_connection(ready, pid)
-  if not connLabel then return end
-  if ready then
-    pcall(function() connLabel.Caption = "状态：已连接（PID " .. tostring(pid) .. "）" end)
-  else
-    pcall(function() connLabel.Caption = "状态：未连接" end)
+  if connDot then
+    pcall(function() connDot.Font.Color = ready and 0x4F9E2E or 0x909090 end)
   end
+  if connText then
+    pcall(function()
+      connText.Caption = ready and ("已连接 · PID " .. tostring(pid)) or "未连接"
+    end)
+  end
+  if update_row_states then pcall(update_row_states) end
 end
 
 local function invoke_static(method, args)
-  if not method then error("内部错误：方法句柄为空。") end
+  if not method then error("缺少方法句柄。") end
   local r, exc = mono_invoke_method(0, method, 0, args or {})
   if r == nil then
-    error("调用游戏方法失败：" .. tostring(exc))
+    error("调用失败：" .. tostring(exc))
   end
   if exc and exc ~= "" then
     error(tostring(exc))
@@ -408,10 +441,10 @@ end
 local function write_item_double(item_id, value, is_set)
   local sym = state.symbols
   if not sym or not sym.methods.item_set_owned then
-    error("找不到 ItemInfo.set_ownedDouble，无法写入 " .. item_id .. "。")
+    error("缺少 ItemInfo.set_ownedDouble。")
   end
   local obj = get_item_object(item_id)
-  if not obj then error("找不到 ItemInfo 条目：" .. item_id .. "。") end
+  if not obj then error("找不到条目：" .. item_id) end
   local cur
   if sym.methods.item_get_owned then
     local ok, val, exc = pcall(mono_invoke_method, 0, sym.methods.item_get_owned, obj, {})
@@ -419,24 +452,24 @@ local function write_item_double(item_id, value, is_set)
   end
   if cur then
     if cur ~= cur or cur == math.huge or cur == -math.huge or cur < 0 then
-      error("当前余额异常（NaN/∞/负数），未写入。")
+      error("当前值异常，未写入。")
     end
   end
   local nv = value
   if not is_set then
-    if not cur then error("无法读取当前余额，未写入。") end
+    if not cur then error("无法读取当前值，未写入。") end
     nv = cur + value
     if nv ~= nv or nv == math.huge or nv == -math.huge then
-      error("增加后会超过 double 上限（约 1.8e308），未写入。")
+      error("超出 double 上限，未写入。")
     end
   end
   local ok, r, exc = pcall(mono_invoke_method, 0, sym.methods.item_set_owned, obj, { nv })
   if not ok or (exc and exc ~= "") then
-    error("调用 ItemInfo.set_ownedDouble 失败：" .. tostring(exc or r))
+    error("写入失败：" .. tostring(exc or r))
   end
   local check = read_item_double(item_id)
   if not check or check ~= nv then
-    error("写入后校验失败（ItemInfo 读回值与目标不一致）。")
+    error("写入后校验失败。")
   end
 end
 
@@ -444,14 +477,14 @@ local function resolve_symbols()
   local function find_class(name)
     local c = mono_findClass("", name)
     if not c or c == 0 then
-      error("找不到 Mono 类：" .. name .. "（游戏可能已更新，或尚未加载完成）")
+      error("找不到类：" .. name .. "（游戏未加载或已更新）")
     end
     return c
   end
   local function find_method(classname, methodname, params)
     local m = mono_findMethod("", classname, methodname, params)
     if type(m) ~= "number" or m == 0 then
-      error("找不到 Mono 方法：" .. classname .. "." .. methodname .. "(" .. params .. ")")
+      error("找不到方法：" .. classname .. "." .. methodname)
     end
     return m
   end
@@ -490,13 +523,13 @@ local function resolve_symbols()
 
   local calcClass = find_class("Calculator")
   local fields = mono_class_enumFields(calcClass, true, false)
-  if not fields then error("无法枚举 Calculator 字段。") end
+  if not fields then error("无法读取 Calculator 字段。") end
   local bankField, instField
   for _, f in ipairs(fields) do
     if not f.isStatic and f.name == "_bank" then bankField = f end
     if f.isStatic and (f.name == "_instance" or f.name == "instance") then instField = f end
   end
-  if not bankField then error("找不到 Calculator._bank 字段（游戏可能已更新）。") end
+  if not bankField then error("找不到 Calculator._bank（游戏可能已更新）。") end
 
   -- Calculator 的单例字段在泛型父类上；某些 CE/Mono 版本拿不到该泛型类的静态字段地址。
   -- 这时改用从父类继承来的静态方法 get_instance() 取得单例对象。
@@ -524,13 +557,13 @@ local function resolve_symbols()
     end
   end
   if (not staticAddr or staticAddr == 0) and not instanceGetter then
-    error("找不到 Calculator 单例入口（_instance 静态字段或 get_instance 方法）。")
+    error("找不到 Calculator 单例。")
   end
 
   local cryClass = mono_field_getClass(bankField.field)
   if not cryClass or cryClass == 0 then error("无法获取 Cry 类型。") end
   local cryFields = mono_class_enumFields(cryClass, false, true)
-  if not cryFields then error("无法枚举 Cry 字段。") end
+  if not cryFields then error("无法读取 Cry 字段。") end
   local fm = {}
   for _, f in ipairs(cryFields) do fm[f.name] = f end
   local function need_field(name)
@@ -560,7 +593,7 @@ local function resolve_symbols()
         if f.name == "exponent" then be = f end
       end
     end
-    if not bm or not be then error("找不到 BigDouble 的 mantissa/exponent 字段。") end
+    if not bm or not be then error("找不到 BigDouble 字段。") end
     local bdBase = bm.offset
     return parentField.offset - base + (bm.offset - bdBase),
            parentField.offset - base + (be.offset - bdBase)
@@ -591,7 +624,7 @@ local function connect_game(silent)
 
   local pid = getProcessIDFromProcessName(EXE_NAME)
   if not pid or pid == 0 then
-    local msg = "未找到游戏进程 " .. EXE_NAME .. "，请先启动游戏。"
+    local msg = "未找到游戏进程，请先启动游戏。"
     state.last_error = msg
     set_connection(false)
     if not silent then add_status(msg) end
@@ -603,15 +636,15 @@ local function connect_game(silent)
       openProcess(pid)
     end
     if getOpenedProcessID() ~= pid then
-      error("CE 无法附加到游戏进程。")
+      error("无法附加到游戏进程。")
     end
     local mok, merr = LaunchMonoDataCollector()
     if not mok then
-      error("Mono 初始化失败" .. (merr and ("：" .. tostring(merr)) or "。请确认游戏已进入主界面后点「连接 / 重连」。"))
+      error("Mono 初始化失败" .. (merr and ("：" .. tostring(merr)) or "，请进入主界面后重试。"))
     end
     local valid = false
     pcall(function() valid = mono_isValid() end)
-    if not valid then error("Mono 尚未就绪，请进入游戏主界面后重试。") end
+    if not valid then error("Mono 未就绪，请进入主界面后重试。") end
     resolve_symbols()
   end)
 
@@ -633,10 +666,10 @@ local function connect_game(silent)
   end
   local sp_ok, sp_err = pcall(speedhack_setSpeed, state.speed)
   if not sp_ok and not silent then
-    add_status("已连接，但应用速度倍率失败：" .. tostring(sp_err))
+    add_status("应用速度失败：" .. tostring(sp_err))
   end
   if not silent then
-    add_status("已连接游戏（PID " .. tostring(pid) .. "），Mono 已就绪。")
+    add_status("已连接（PID " .. tostring(pid) .. "）。")
   end
   return true
 end
@@ -653,7 +686,7 @@ end
 
 local function get_bank_address()
   local sym = state.symbols
-  if not sym then error("尚未解析游戏数据，请先连接游戏。") end
+  if not sym then error("请先连接游戏。") end
   local inst
   local getter_err
   if sym.instance_getter then
@@ -669,9 +702,9 @@ local function get_bank_address()
   end
   if not inst or inst == 0 then
     if getter_err and getter_err ~= "" then
-      error("获取 Calculator 单例失败：" .. tostring(getter_err))
+      error("获取单例失败：" .. tostring(getter_err))
     end
-    error("游戏中的 Calculator 单例尚未创建（可能还在加载）。")
+    error("Calculator 尚未创建（可能还在加载）。")
   end
   return inst + sym.bank_offset
 end
@@ -679,11 +712,11 @@ end
 local function execute(i)
   local item = ITEMS[i]
   local edit = edits[i]
-  if not edit then error("内部错误：未找到输入框。") end
+  if not edit then error("未找到输入框。") end
 
   local is_set = (state.mode == "set")
   if is_set and (item.kind == "mutagen" or item.kind == "dark") then
-    error("【" .. item.label .. "】只支持增加，请切换到「增加」模式。")
+    error("【" .. item.label .. "】只支持增加。")
   end
 
   local num, perr = parse_amount(edit.Text)
@@ -695,11 +728,11 @@ local function execute(i)
                          item.kind == "mutagen" or item.kind == "dark" or is_bank_double)
   if is_double_arg then
     if not num.d or num.d ~= num.d or num.d <= 0 or num.d == math.huge then
-      error("数值超过 double 范围（约 1.8e308）或过小，无法写入。")
+      error("超出 double 范围（≤1.8e308）。")
     end
   else
     if num.E > MAX_BIG_EXP then
-      error("数值过大：本面板上限约为 1e1003（指数最多 1002）。")
+      error("超出上限（约 1e1003）。")
     end
   end
 
@@ -716,12 +749,12 @@ local function execute(i)
 
   local function write_big(moff, eoff, cacheoff, nm, nE)
     if nE > MAX_BIG_EXP then
-      error((is_set and "目标值" or "增加后") .. "会超过本面板上限（约 1e1003），未写入。")
+      error("超出上限（约 1e1003），未写入。")
     end
     local b = get_bank()
-    if not writeDouble(b + moff, nm) then error("写入 mantissa 失败。") end
-    if not write_int64(b + eoff, nE) then error("写入 exponent 失败。") end
-    if not writeDouble(b + cacheoff, -math.huge) then error("写入缓存标记失败。") end
+    if not writeDouble(b + moff, nm) then error("写入失败。") end
+    if not write_int64(b + eoff, nE) then error("写入失败。") end
+    if not writeDouble(b + cacheoff, -math.huge) then error("写入失败。") end
     if read_int64(b + eoff) ~= nE or readDouble(b + moff) ~= nm then
       error("写入后校验失败。")
     end
@@ -734,7 +767,7 @@ local function execute(i)
       local cm = readDouble(b + moff)
       local cE = read_int64(b + eoff)
       if cm ~= cm or cm == math.huge or cm == -math.huge or cm < 0 then
-        error("当前值异常（NaN/∞/负数），未写入。")
+        error("当前值异常，未写入。")
       end
       if cm ~= 0 then
         nm, nE = big_add(cm, cE, num.m, num.E)
@@ -749,11 +782,11 @@ local function execute(i)
       local b = get_bank()
       local cur = readDouble(b + foff)
       if cur ~= cur or cur == math.huge or cur == -math.huge then
-        error("当前值异常（NaN/∞），未写入。")
+        error("当前值异常，未写入。")
       end
       nv = cur + num.d
       if nv ~= nv or nv == math.huge or nv == -math.huge then
-        error("增加后会超过 double 上限（约 1.8e308），未写入。")
+        error("超出 double 上限，未写入。")
       end
     end
     if not writeDouble(get_bank() + foff, nv) then error("写入失败。") end
@@ -764,11 +797,11 @@ local function execute(i)
     local cur = read_static_double(getter)
     if cur then
       if cur ~= cur or cur == math.huge or cur == -math.huge or cur < 0 then
-        error("当前值异常（NaN/∞/负数），未写入。")
+        error("当前值异常，未写入。")
       end
       local nv = cur + num.d
       if nv ~= nv or nv == math.huge or nv == -math.huge then
-        error("增加后会超过 double 上限（约 1.8e308），未写入。")
+        error("超出 double 上限，未写入。")
       end
     end
   end
@@ -791,59 +824,59 @@ local function execute(i)
     msg = "【" .. item.label .. "】已增加 " .. amount_text .. "。"
   elseif item.kind == "astral" then
     if scene == "event" then
-      error("当前为探索活动场景：backingA 是活动货币①而非熵/星尘，请改用【探索活动货币①】。")
+      error("活动场景请用【探索活动货币①】。")
     elseif scene == "main" then
       update_big(off.a_m, off.a_e, off.a_cache)
-      msg = "【熵】已" .. verb .. " " .. amount_text .. "（主模拟）。"
+      msg = "【熵】已" .. verb .. " " .. amount_text .. "。"
     elseif scene == "beyond" then
       update_big(off.a_m, off.a_e, off.a_cache)
-      msg = "【星尘】已" .. verb .. " " .. amount_text .. "（超越）。"
+      msg = "【星尘】已" .. verb .. " " .. amount_text .. "。"
     else
-      error("熵 / 星尘只能在主模拟或超越界面使用（主模拟=熵，超越=星尘）。")
+      error("熵/星尘仅限主模拟或超越。")
     end
   elseif item.kind == "ideas" then
     if scene == "event" then
-      error("当前为探索活动场景：backingB 是活动货币②而非想法，请改用【探索活动货币②】。")
+      error("活动场景请用【探索活动货币②】。")
     elseif scene ~= "main" then
-      error("想法只能在主模拟界面使用。")
+      error("想法仅限主模拟。")
     end
     update_big(off.b_m, off.b_e, off.b_cache)
-    msg = "【想法】已" .. verb .. " " .. amount_text .. "（主模拟）。"
+    msg = "【想法】已" .. verb .. " " .. amount_text .. "。"
   elseif item.kind == "metabits" then
     if scene ~= "main" then
-      error("元比特只在主模拟使用（熵 → 元比特）。")
+      error("元比特仅限主模拟。")
     end
     update_double_field(off.d)
-    msg = "【元比特】已" .. verb .. " " .. amount_text .. "（主模拟）。"
+    msg = "【元比特】已" .. verb .. " " .. amount_text .. "。"
   elseif item.kind == "knowledge" then
     -- 主模拟知识余额 = bank.g（Cry.g / 存档键 bank_g），同时是知识升级的支付货币；
     -- ItemInfo["stat_science"] 是累计诱变剂（totalMutagen），Cry.e 是诱变剂结算缓冲，两者都不是知识。
     if scene ~= "main" then
-      error("知识只在主模拟使用（想法 → 知识）。")
+      error("知识仅限主模拟。")
     end
     update_double_field(off.g)
-    msg = "【知识】已" .. verb .. " " .. amount_text .. "（Cry.g / bank_g）。"
+    msg = "【知识】已" .. verb .. " " .. amount_text .. "。"
   elseif item.kind == "fossils" then
     -- Calculator::UpdateStat 恐龙分支：stat_currency（化石）= Cry.f
     if scene ~= "dino" then
-      error("化石仅在中生代山谷可用。")
+      error("化石仅限中生代山谷。")
     end
     update_double_field(off.f)
-    msg = "【化石】已" .. verb .. " " .. amount_text .. "（中生代山谷）。"
+    msg = "【化石】已" .. verb .. " " .. amount_text .. "。"
   elseif item.kind == "event1" then
     -- Calculator::UpdateStat 活动分支：stat_currency_event = Cry.backingA
     if scene ~= "event" then
-      error("探索活动货币①只能在探索活动场景使用。")
+      error("仅限探索活动场景。")
     end
     update_big(off.a_m, off.a_e, off.a_cache)
-    msg = "【探索活动货币①】已" .. verb .. " " .. amount_text .. "（活动场景）。"
+    msg = "【探索活动货币①】已" .. verb .. " " .. amount_text .. "。"
   elseif item.kind == "event2" then
     -- Calculator::UpdateStat 活动分支：stat_currency_event_2 = Cry.backingB
     if scene ~= "event" then
-      error("探索活动货币②只能在探索活动场景使用。")
+      error("仅限探索活动场景。")
     end
     update_big(off.b_m, off.b_e, off.b_cache)
-    msg = "【探索活动货币②】已" .. verb .. " " .. amount_text .. "（活动场景）。"
+    msg = "【探索活动货币②】已" .. verb .. " " .. amount_text .. "。"
   else
     error("未知项目。")
   end
@@ -854,8 +887,8 @@ end
 
 local function run_action(i)
   if capturingIndex then return end
-  -- 当前场景隐藏的货币行不响应点击或热键，避免误触发场景拒绝提示。
-  if state.visibleRows and state.visibleRows[i] == false then return end
+  -- 当前场景不可用的货币行不响应点击或热键，避免误触发场景拒绝提示。
+  if state.rowAvailable and state.rowAvailable[i] == false then return end
   local item = ITEMS[i]
   local ok, msg = pcall(execute, i)
   if ok then
@@ -869,20 +902,25 @@ end
 form = createForm(false)
 form.Caption = TITLE
 form.Width = 620
-form.Height = 940
+form.Height = 500
 form.Position = "poScreenCenter"
 pcall(function() form.DoNotSaveInTable = true end)
-pcall(function() form.FormStyle = "fsSystemStayOnTop" end)
 set_font(form, 9)
+
+local COLOR_NORMAL = 0x000000
+local COLOR_MUTED = 0x777777
+local COLOR_ACTIVE = 0xCC6600
+local COLOR_SEP = 0xB8B8B8
+local COLOR_DOT_OK = 0x4F9E2E
+local COLOR_DOT_OFF = 0x909090
 
 local actionButtons = {}
 local rowLabels = {}
-local lowerControls = {}
-
-local function track_lower(ctrl)
-  if ctrl then lowerControls[#lowerControls + 1] = { ctrl = ctrl, top = ctrl.Top } end
-  return ctrl
-end
+local valueLabels = {}
+local rowHints = {}
+local advancedControls = {}
+local BASE_FORM_HEIGHT = 500
+local ADV_FORM_HEIGHT = 876
 
 local function add_label(text, x, y, w, h, size)
   local l = createLabel(form)
@@ -910,160 +948,240 @@ local function add_button(caption, x, y, w, h)
   return b
 end
 
-local titleLabel = add_label("Cell to Singularity 数值修改器", 12, 6, 568, 22, 12)
-local introLabel = add_label(
-  "仅显示当前场景对应货币；输入数值后点击「增加 / 设为」或按热键（点行尾可改键）。",
-  12, 28, 568, 22, 9)
+local function add_separator(y)
+  local l = add_label(string.rep("─", 46), 12, y, 568, 12, 9)
+  set_color(l, COLOR_SEP)
+  return l
+end
 
-add_label("模式：", 12, 54, 46, 22, 9)
-btnAddMode = add_button("增加", 60, 52, 110, 24)
-btnSetMode = add_button("设为", 178, 52, 110, 24)
-add_label("「设为」对诱变剂/暗物质不可用", 298, 54, 282, 22, 9)
+local function track_advanced(ctrl)
+  if ctrl then
+    advancedControls[#advancedControls + 1] = ctrl
+    pcall(function() ctrl.Visible = false end)
+  end
+  return ctrl
+end
 
-monitorMemo = createMemo(form)
-monitorMemo.Left = 12
-monitorMemo.Top = 80
-monitorMemo.Width = 568
-monitorMemo.Height = 58
-set_font(monitorMemo, 9)
-pcall(function() monitorMemo.ReadOnly = true end)
-pcall(function() monitorMemo.WordWrap = true end)
-pcall(function() monitorMemo.ScrollBars = "ssAutoVertical" end)
-pcall(function() monitorMemo.Lines.setText("场景：未连接｜等待游戏…") end)
+-- 顶栏：连接状态 + 当前场景 + 窗口操作
+connDot = add_label("●", 12, 10, 16, 22, 11)
+set_color(connDot, COLOR_DOT_OFF)
+connText = add_label("未连接", 30, 10, 180, 22, 10)
+sceneText = add_label("", 214, 10, 130, 22, 9)
+btnTopmost = add_button("置顶", 386, 6, 58, 26)
+btnHide = add_button("隐藏 (Ctrl+Alt+H)", 450, 6, 130, 26)
 
-local head1 = add_label("货币", 12, 146, 120, 18, 9)
-local head2 = add_label("要输入的数量", 136, 146, 190, 18, 9)
-local head3 = add_label("操作", 330, 146, 76, 18, 9)
-local head4 = add_label("热键（点击可改）", 410, 146, 170, 18, 9)
+-- 模式
+btnAddMode = add_button("增加", 12, 40, 86, 28)
+btnSetMode = add_button("设为（覆盖）", 102, 40, 112, 28)
+add_label("诱变剂/暗物质仅可增加；灰色行仅当前场景可用", 222, 44, 358, 22, 9)
 
-local rowStart = 166
+-- 表格
+add_separator(72)
+add_label("货币", 12, 86, 64, 18, 9)
+add_label("当前值", 80, 86, 76, 18, 9)
+add_label("输入", 160, 86, 158, 18, 9)
+add_label("操作", 322, 86, 72, 18, 9)
+add_label("热键", 398, 86, 182, 18, 9)
+
+local rowStart = 106
 local rowStep = 26
 for i, item in ipairs(ITEMS) do
   local y = rowStart + (i - 1) * rowStep
-  local lbl = add_label(item.label, 12, y, 120, 22, 9)
-  rowLabels[i] = lbl
+  rowLabels[i] = add_label(item.label, 12, y, 64, 24, 9)
+
+  local vl = add_label("—", 80, y, 76, 24, 10)
+  set_color(vl, COLOR_MUTED)
+  valueLabels[i] = vl
 
   local ed = createEdit(form)
-  ed.Left = 136
+  ed.Left = 160
   ed.Top = y
-  ed.Width = 190
-  ed.Height = 22
+  ed.Width = 158
+  ed.Height = 24
   ed.Text = tostring(sget("val_" .. item.id, item.default))
   set_font(ed, 9)
+  pcall(function() ed.Visible = true end)
   edits[i] = ed
 
-  local btn = add_button(state.mode == "set" and "设为" or "增加", 330, y, 76, 22)
+  local btn = add_button("增加", 322, y, 72, 24)
   local idx = i
   btn.OnClick = function(sender) run_action(idx) end
   actionButtons[i] = btn
 
-  local hb = add_button(combo_text(hotkeyKeys[i]), 410, y, 170, 22)
+  local hb = add_button(hotkey_caption(hotkeyKeys[i]), 398, y, 182, 24)
   hotkeyButtons[i] = hb
+
+  local hint = add_label("", 160, y, 420, 24, 9)
+  set_color(hint, COLOR_MUTED)
+  pcall(function() hint.Visible = false end)
+  rowHints[i] = hint
+
+  pcall(function()
+    ed.OnKeyPress = function(sender, key)
+      if key == 13 then run_action(idx) end
+    end
+  end)
 end
 
-local function update_mode_ui()
-  btnAddMode.Caption = (state.mode == "add") and "增加（当前）" or "增加"
-  btnSetMode.Caption = (state.mode == "set") and "设为（当前）" or "设为"
-  local caption = (state.mode == "set") and "设为" or "增加"
-  for i = 1, #ITEMS do
-    if actionButtons[i] then actionButtons[i].Caption = caption end
-  end
-end
+-- 状态条（最新一条，颜色区分成败）
+latestStatus = add_label("", 12, 398, 568, 24, 10)
+btnAdvanced = add_button("▸ 高级：速度 / 槽位探测 / 说明 / 日志", 12, 428, 568, 26)
 
-local function set_mode(mode)
-  state.mode = mode
-  update_mode_ui()
-  add_status("已切换为「" .. (mode == "set" and "设为" or "增加") .. "」模式。")
-end
+-- 底部：存档与连接
+btnBackup = add_button("深度备份", 12, 462, 120, 28)
+btnSave = add_button("立即保存", 140, 462, 120, 28)
+add_label("修改前先备份", 270, 466, 160, 20, 9)
+btnConnect = add_button("连接/重连", 448, 462, 132, 28)
+btnConnect.OnClick = function(sender) connect_game(false) end
 
-btnAddMode.OnClick = function(sender) set_mode("add") end
-btnSetMode.OnClick = function(sender) set_mode("set") end
-update_mode_ui()
-
-track_lower(add_label("速度倍率（0.10x–10.00x）", 12, 460, 210, 20, 9))
+-- 高级区（默认折叠）
+track_advanced(add_separator(500))
+track_advanced(add_label("速度", 12, 520, 48, 20, 9))
 speedBar = createTrackBar(form)
-speedBar.Left = 226
-speedBar.Top = 452
-speedBar.Width = 200
+speedBar.Left = 64
+speedBar.Top = 512
+speedBar.Width = 250
 speedBar.Height = 30
 speedBar.Min = 10
 speedBar.Max = 1000
 speedBar.Position = 100
-track_lower(speedBar)
-speedLabel = track_lower(add_label("1.00x", 432, 460, 56, 20, 9))
-resetBtn = track_lower(add_button("重置 1.00x", 498, 454, 82, 24))
-
-statusMemo = createMemo(form)
-statusMemo.Left = 12
-statusMemo.Top = 494
-statusMemo.Width = 568
-statusMemo.Height = 54
-set_font(statusMemo, 9)
-pcall(function() statusMemo.ReadOnly = true end)
-pcall(function() statusMemo.WordWrap = true end)
-pcall(function() statusMemo.ScrollBars = "ssAutoVertical" end)
-track_lower(statusMemo)
+track_advanced(speedBar)
+speedLabel = track_advanced(add_label("1.00x", 320, 520, 52, 20, 10))
+resetBtn = track_advanced(add_button("重置", 376, 516, 78, 24))
+btnResetHotkeys = track_advanced(add_button("清除全部热键", 462, 516, 118, 24))
 
 local notesText = [==[
-【常用货币归属（已确认）】
-• 通用：Logits、达尔文元素（任意场景）
-• 主模拟：熵(Cry.a) → 元比特(Cry.d)；想法(Cry.b) → 知识(Cry.g / bank_g)
-• 中生代山谷：化石(Cry.f)、诱变剂(GiveScience → stat_stored_muta)
-• 超越：星尘(Cry.a)、暗物质(GiveDarkmatter → stat_stored_dark)；星座货币仅任务奖励获得，未接入
-• 探索活动：活动货币①②(Cry.a/b)，名称随活动变化
-• 面板自动按当前场景只显示对应货币，其余隐藏；未连接时显示全部项。
-【规则与风险】
-• 单次写入（非冻结），支持科学计数法；「设为」覆盖（诱变剂/暗物质仅增加）。
-• 知识是 bank.g（知识升级的支付货币）；Cry.e 只是诱变剂结算缓冲（中生代山谷=诱变剂、超越=暗物质），ItemInfo[stat_science] 是累计诱变剂（totalMutagen），均不是知识。
-• 活动与主模拟共用 Cry.a/b，活动场景禁用「熵/星尘/想法」；知识仅主模拟开放。
-• BigDouble 指数上限 1002（约 1e1003）；double 类上限约 1.8e308。
-• Logits/达尔文作弊检测阈值 500000，元比特约 1e75（源码，未官方证实）。
-• 修改前点「深度备份」；存档：%USERPROFILE%\AppData\LocalLow\Computer Lunch\Cell to Singularity\savedGames.gd
-• 速度用 CE Speedhack（0.10x–10.00x）；隐藏热键 Ctrl+Alt+H。游戏更新后若类/方法失效需更新偏移。
+• 仅显示当前场景货币；未连接时显示全部。
+• 单次写入，支持科学计数法；诱变剂/暗物质仅可增加。
+• 上限：BigDouble 约 1e1003，double 约 1.8e308。
+• 修改前建议先「深度备份」。
+• 存档：AppData\LocalLow\Computer Lunch\Cell to Singularity\savedGames.gd
+• 隐藏面板：Ctrl+Alt+H
 ]==]
 local notesMemo = createMemo(form)
 notesMemo.Left = 12
-notesMemo.Top = 556
+notesMemo.Top = 548
 notesMemo.Width = 568
-notesMemo.Height = 150
+notesMemo.Height = 92
 set_font(notesMemo, 9)
 pcall(function() notesMemo.ReadOnly = true end)
 pcall(function() notesMemo.WordWrap = true end)
 pcall(function() notesMemo.ScrollBars = "ssAutoVertical" end)
 pcall(function() notesMemo.Lines.setText(notesText) end)
-track_lower(notesMemo)
+track_advanced(notesMemo)
 
-track_lower(add_label("存档安全", 12, 718, 62, 20, 9))
-btnSave = track_lower(add_button("立即保存", 80, 714, 120, 26))
-btnBackup = track_lower(add_button("深度备份", 208, 714, 120, 26))
-track_lower(add_label("WriteSaveFile / SaveDeepBackup", 338, 718, 242, 20, 9))
+statusLogMemo = createMemo(form)
+statusLogMemo.Left = 12
+statusLogMemo.Top = 802
+statusLogMemo.Width = 568
+statusLogMemo.Height = 66
+set_font(statusLogMemo, 9)
+pcall(function() statusLogMemo.ReadOnly = true end)
+pcall(function() statusLogMemo.WordWrap = true end)
+pcall(function() statusLogMemo.ScrollBars = "ssAutoVertical" end)
+track_advanced(statusLogMemo)
 
-btnConnect = track_lower(add_button("连接 / 重连", 12, 750, 120, 26))
-btnConnect.OnClick = function(sender) connect_game(false) end
-
-btnHide = track_lower(add_button("隐藏（Ctrl+Alt+H）", 140, 750, 140, 26))
-
-connLabel = track_lower(add_label("状态：未连接", 290, 754, 290, 22, 9))
-
-track_lower(add_label("Cry 槽位只读探测", 12, 782, 160, 20, 9))
-btnProbe = track_lower(add_button("探测一次", 12, 804, 110, 24))
-btnExportProbe = track_lower(add_button("导出日志", 130, 804, 110, 24))
-track_lower(add_label("切换场景/操作后再探测，标注随场景自动变化", 250, 806, 328, 20, 9))
+track_advanced(add_label("槽位探测", 12, 648, 66, 20, 9))
+btnProbe = track_advanced(add_button("探测一次", 82, 644, 96, 24))
+btnExportProbe = track_advanced(add_button("导出日志", 184, 644, 96, 24))
+btnResetInputs = track_advanced(add_button("重置输入", 286, 644, 96, 24))
+track_advanced(add_label("只读，不写入", 390, 648, 190, 20, 9))
 probeMemo = createMemo(form)
 probeMemo.Left = 12
-probeMemo.Top = 830
+probeMemo.Top = 674
 probeMemo.Width = 568
 probeMemo.Height = 96
 set_font(probeMemo, 9)
 pcall(function() probeMemo.ReadOnly = true end)
 pcall(function() probeMemo.WordWrap = true end)
 pcall(function() probeMemo.ScrollBars = "ssAutoVertical" end)
-pcall(function() probeMemo.Lines.setText("点击「探测一次」读取 Cry 的 8 个槽位（纯只读，不写入内存）。") end)
-track_lower(probeMemo)
+pcall(function() probeMemo.Lines.setText("点击「探测一次」读取 8 个槽位（只读）。") end)
+track_advanced(probeMemo)
+
+track_advanced(add_label("操作日志", 12, 780, 80, 20, 9))
 
 captureTimer = createTimer(form, false)
 captureTimer.Interval = 20
 captureTimer.Enabled = false
+
+-- ---------- 模式 / 高级区 / 置顶 ----------
+local function update_mode_ui()
+  local add_active = state.mode == "add"
+  btnAddMode.Caption = add_active and "● 增加" or "增加"
+  btnSetMode.Caption = (not add_active) and "● 设为（覆盖）" or "设为（覆盖）"
+  set_color(btnAddMode, add_active and COLOR_ACTIVE or COLOR_NORMAL)
+  set_color(btnSetMode, (not add_active) and COLOR_ACTIVE or COLOR_NORMAL)
+  local caption = (state.mode == "set") and "设为" or "增加"
+  for i = 1, #ITEMS do
+    if actionButtons[i] then actionButtons[i].Caption = caption end
+  end
+  if update_row_states then update_row_states() end
+end
+
+local function set_mode(mode)
+  state.mode = mode
+  update_mode_ui()
+  add_status("已切换为「" .. (mode == "set" and "设为" or "增加") .. "」。")
+end
+
+btnAddMode.OnClick = function(sender) set_mode("add") end
+btnSetMode.OnClick = function(sender) set_mode("set") end
+
+set_advanced = function(expanded, silent)
+  state.advanced = expanded and true or false
+  for _, ctrl in ipairs(advancedControls) do
+    pcall(function() ctrl.Visible = state.advanced end)
+  end
+  pcall(function() form.Height = state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT end)
+  if btnAdvanced then
+    btnAdvanced.Caption = state.advanced and "▾ 高级：速度 / 槽位探测 / 说明 / 日志"
+                           or "▸ 高级：速度 / 槽位探测 / 说明 / 日志"
+  end
+  if not silent then sset("advanced", state.advanced and "1" or "0") end
+end
+
+btnAdvanced.OnClick = function(sender)
+  set_advanced(not state.advanced)
+end
+
+local function apply_topmost()
+  pcall(function() form.FormStyle = state.topmost and "fsSystemStayOnTop" or "fsNormal" end)
+  if btnTopmost then
+    btnTopmost.Caption = state.topmost and "已置顶" or "置顶"
+    set_color(btnTopmost, state.topmost and COLOR_ACTIVE or COLOR_NORMAL)
+  end
+end
+
+btnTopmost.OnClick = function(sender)
+  state.topmost = not state.topmost
+  sset("topmost", state.topmost and "1" or "0")
+  apply_topmost()
+  add_status(state.topmost and "已置顶。" or "已取消置顶。")
+end
+
+btnResetInputs.OnClick = function(sender)
+  for i, item in ipairs(ITEMS) do
+    if edits[i] then
+      edits[i].Text = tostring(item.default)
+      sset("val_" .. item.id, tostring(item.default))
+    end
+  end
+  add_status("已重置输入。")
+end
+
+btnResetHotkeys.OnClick = function(sender)
+  if capturingIndex then stop_capture(false, true) end
+  for i, item in ipairs(ITEMS) do
+    if actionHotkeys[i] then
+      pcall(function() actionHotkeys[i].destroy() end)
+      actionHotkeys[i] = nil
+    end
+    hotkeyKeys[i] = {}
+    sset("hk_" .. item.id, "")
+    if hotkeyButtons[i] then hotkeyButtons[i].Caption = hotkey_caption({}) end
+  end
+  add_status("已清除全部热键。")
+end
 
 -- ---------- 速度 ----------
 local function on_speed_change()
@@ -1085,7 +1203,7 @@ resetBtn.OnClick = function(sender)
 end
 
 -- ---------- 热键捕获 ----------
-local function stop_capture(apply, quiet)
+stop_capture = function(apply, quiet)
   if captureTimer then captureTimer.Enabled = false end
   local idx = capturingIndex
   local newkeys = captureCombo
@@ -1096,7 +1214,7 @@ local function stop_capture(apply, quiet)
   if not idx then return end
 
   if hotkeyButtons[idx] then
-    hotkeyButtons[idx].Caption = combo_text(hotkeyKeys[idx])
+    hotkeyButtons[idx].Caption = hotkey_caption(hotkeyKeys[idx])
   end
   if apply and newkeys then
     hotkeyKeys[idx] = newkeys
@@ -1104,13 +1222,24 @@ local function stop_capture(apply, quiet)
     if actionHotkeys[idx] then
       local ok, err = pcall(actionHotkeys[idx].setKeys, unpack_fn(newkeys))
       if not ok then add_status("更新热键失败：" .. tostring(err)) end
+    else
+      local ok, hk = pcall(createHotkeyEx,
+        function() run_action(idx) end,
+        function() end,
+        unpack_fn(newkeys))
+      if ok and hk then
+        actionHotkeys[idx] = hk
+        pcall(function() hk.DelayBetweenActivate = 200 end)
+      else
+        add_status("注册热键失败（" .. ITEMS[idx].label .. "）：" .. tostring(hk))
+      end
     end
-    if hotkeyButtons[idx] then hotkeyButtons[idx].Caption = combo_text(newkeys) end
+    if hotkeyButtons[idx] then hotkeyButtons[idx].Caption = hotkey_caption(newkeys) end
     if not quiet then
-      add_status("已为【" .. ITEMS[idx].label .. "】设置热键：" .. combo_text(newkeys))
+      add_status("【" .. ITEMS[idx].label .. "】热键：" .. combo_text(newkeys))
     end
   else
-    if not quiet then add_status("已取消热键设置。") end
+    if not quiet then add_status("已取消热键设置。", "info") end
   end
 end
 
@@ -1122,7 +1251,7 @@ local function start_capture(i)
   captureCombo = nil
   if hotkeyButtons[i] then hotkeyButtons[i].Caption = "请按键…" end
   if captureTimer then captureTimer.Enabled = true end
-  add_status("正在为【" .. ITEMS[i].label .. "】设置热键：按下新组合键（Esc 取消）。捕获期间动作热键暂停。")
+  add_status("【" .. ITEMS[i].label .. "】设置热键：按下新组合，Esc 取消。")
 end
 
 local function poll_capture()
@@ -1155,22 +1284,22 @@ local function poll_capture()
         if not ok then
           captureRejected = true
           if reason == "needsmod" then
-            add_status("字母/数字等键需要搭配 Ctrl、Alt 或 Shift；F1–F24 可以单独使用。请重新按下组合键（Esc 取消）。")
+            add_status("字母/数字需搭配 Ctrl/Alt/Shift；F1–F24 可单按。")
           elseif reason == "reserved" then
-            add_status("Ctrl+Alt+H 是隐藏面板的保留热键，请换一个组合。")
+            add_status("Ctrl+Alt+H 为保留热键。")
           else
-            add_status("无效组合键：需要恰好一个主键，可搭配 Ctrl/Alt/Shift（最多 5 键）。请重新按下。")
+            add_status("无效组合：需 1 个主键，可配 Ctrl/Alt/Shift。")
           end
         else
           local conflict = keys_conflict(keys, capturingIndex)
           if conflict then
             captureRejected = true
-            add_status("该组合键已被【" .. conflict .. "】占用，请换一个。")
+            add_status("已被【" .. conflict .. "】占用。")
           else
             captureCombo = keys
             captureArmed = true
             if hotkeyButtons[capturingIndex] then hotkeyButtons[capturingIndex].Caption = "松开按键…" end
-            add_status("已记录组合键：" .. combo_text(keys) .. "，请松开所有按键。")
+            add_status("已记录 " .. combo_text(keys) .. "，请松开按键。")
           end
         end
       end
@@ -1186,7 +1315,7 @@ end
 
 captureTimer.OnTimer = function(timer) poll_capture() end
 
--- ---------- 按场景显示对应货币（其余隐藏并紧凑重排） ----------
+-- ---------- 按场景标记可用货币（不可用行置灰，窗体高度固定） ----------
 local SCENE_NAMES = {
   main = "主模拟", beyond = "超越", dino = "中生代山谷",
   event = "探索活动场景", other = "其他场景", unknown = "未连接",
@@ -1195,30 +1324,69 @@ local COMMON_IDS = { logits = true, darwinium = true }
 local SCENE_VISIBLE_IDS = {
   main   = { entropy = true, ideas = true, metabits = true, knowledge = true },
   dino   = { mutagen = true, fossils = true },
-  beyond = { entropy = true, dark = true }, -- 星尘复用「熵 / 星尘」行
+  beyond = { entropy = true, dark = true }, -- 星尘复用「熵/星尘」行
   event  = { event1 = true, event2 = true },
 }
-local BASE_FORM_HEIGHT = 940
+local ROW_HINTS = {
+  entropy = "仅主模拟 / 超越可用",
+  ideas = "仅主模拟可用",
+  metabits = "仅主模拟可用",
+  knowledge = "仅主模拟可用",
+  mutagen = "仅中生代山谷可用",
+  fossils = "仅中生代山谷可用",
+  dark = "仅超越可用",
+  event1 = "仅探索活动场景可用",
+  event2 = "仅探索活动场景可用",
+}
 local lastLayoutScene = nil
+
+local function row_is_available(item, kind)
+  if kind == "unknown" then return true end
+  if COMMON_IDS[item.id] then return true end
+  return (SCENE_VISIBLE_IDS[kind] and SCENE_VISIBLE_IDS[kind][item.id]) and true or false
+end
+
+update_row_states = function()
+  local avail = state.rowAvailable or {}
+  for i, item in ipairs(ITEMS) do
+    local ok_row = avail[i] ~= false
+    local ed, btn, hb, hint = edits[i], actionButtons[i], hotkeyButtons[i], rowHints[i]
+    if ok_row then
+      if ed then pcall(function() ed.Visible = true; ed.Enabled = true end) end
+      if btn then
+        local set_blocked = (state.mode == "set") and (item.kind == "mutagen" or item.kind == "dark")
+        pcall(function()
+          btn.Visible = true
+          btn.Caption = set_blocked and "仅增加" or ((state.mode == "set") and "设为" or "增加")
+          btn.Enabled = state.ready and not set_blocked
+        end)
+      end
+      if hb then pcall(function() hb.Visible = true; hb.Enabled = true end) end
+      if hint then pcall(function() hint.Visible = false end) end
+      set_color(rowLabels[i], COLOR_NORMAL)
+    else
+      if ed then pcall(function() ed.Visible = false; ed.Enabled = false end) end
+      if btn then pcall(function() btn.Visible = false; btn.Enabled = false end) end
+      if hb then pcall(function() hb.Visible = false; hb.Enabled = false end) end
+      if hint then
+        pcall(function()
+          hint.Visible = true
+          hint.Caption = ROW_HINTS[item.id] or "当前场景不可用"
+        end)
+      end
+      set_color(rowLabels[i], COLOR_MUTED)
+      set_color(valueLabels[i], COLOR_MUTED)
+    end
+  end
+  if btnSave then pcall(function() btnSave.Enabled = state.ready end) end
+  if btnBackup then pcall(function() btnBackup.Enabled = state.ready end) end
+end
 
 apply_scene_layout = function(kind)
   if not form then return end
-  local visible = {}
-  local visCount = 0
+  local avail = {}
   for i, item in ipairs(ITEMS) do
-    local show = (kind == "unknown") or COMMON_IDS[item.id] or
-                 (SCENE_VISIBLE_IDS[kind] and SCENE_VISIBLE_IDS[kind][item.id])
-    show = show and true or false
-    visible[i] = show
-    local y = rowStart + visCount * rowStep
-    if show then visCount = visCount + 1 end
-    local row = { rowLabels[i], edits[i], actionButtons[i], hotkeyButtons[i] }
-    for _, ctrl in ipairs(row) do
-      if ctrl then
-        pcall(function() ctrl.Visible = show end)
-        if show then pcall(function() ctrl.Top = y end) end
-      end
-    end
+    avail[i] = row_is_available(item, kind)
     if rowLabels[i] then
       if item.id == "entropy" and kind == "main" then
         rowLabels[i].Caption = "熵"
@@ -1229,20 +1397,16 @@ apply_scene_layout = function(kind)
       end
     end
   end
-  state.visibleRows = visible
-  if capturingIndex and not visible[capturingIndex] then
+  state.rowAvailable = avail
+  if capturingIndex and avail[capturingIndex] == false then
     stop_capture(false, true)
   end
-
-  local dy = (visCount - #ITEMS) * rowStep
-  for _, entry in ipairs(lowerControls) do
-    pcall(function() entry.ctrl.Top = entry.top + dy end)
-  end
-  pcall(function() form.Height = BASE_FORM_HEIGHT + dy end)
+  update_row_states()
+  pcall(function() form.Height = state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT end)
 
   if lastLayoutScene ~= kind then
     if lastLayoutScene ~= nil and kind ~= "unknown" then
-      add_status("当前场景：" .. (SCENE_NAMES[kind] or "其他场景") .. "，仅显示对应货币。")
+      add_status("场景：" .. (SCENE_NAMES[kind] or "其他场景"), "info")
     end
     lastLayoutScene = kind
   end
@@ -1252,15 +1416,17 @@ for i = 1, #ITEMS do
   local idx = i
   local hb = hotkeyButtons[idx]
   hb.OnClick = function(sender) start_capture(idx) end
-  local ok, hk = pcall(createHotkeyEx,
-    function() run_action(idx) end,
-    function() end,
-    unpack_fn(hotkeyKeys[idx]))
-  if ok and hk then
-    actionHotkeys[idx] = hk
-    pcall(function() hk.DelayBetweenActivate = 200 end)
-  else
-    add_status("注册热键失败（" .. ITEMS[idx].label .. "）：" .. tostring(hk))
+  if #hotkeyKeys[idx] > 0 then
+    local ok, hk = pcall(createHotkeyEx,
+      function() run_action(idx) end,
+      function() end,
+      unpack_fn(hotkeyKeys[idx]))
+    if ok and hk then
+      actionHotkeys[idx] = hk
+      pcall(function() hk.DelayBetweenActivate = 200 end)
+    else
+      add_status("注册热键失败（" .. ITEMS[idx].label .. "）：" .. tostring(hk))
+    end
   end
 end
 
@@ -1269,14 +1435,14 @@ btnSave.OnClick = function(sender)
   local ok, msg = pcall(function()
     ensure_ready()
     local m = state.symbols.methods.save_file
-    if not m then error("当前游戏版本没有 SaveSystem.WriteSaveFile，无法立即保存。") end
+    if not m then error("缺少 WriteSaveFile。") end
     local r = invoke_static(m, {})
     if r == false or r == 0 then error("WriteSaveFile 返回失败。") end
   end)
   if ok then
-    add_status("已触发游戏存档写入（WriteSaveFile）。")
+    add_status("已保存。")
   else
-    add_status("立即保存失败：" .. tostring(msg))
+    add_status("保存失败：" .. tostring(msg))
   end
 end
 
@@ -1284,66 +1450,85 @@ btnBackup.OnClick = function(sender)
   local ok, msg = pcall(function()
     ensure_ready()
     local m = state.symbols.methods.deep_backup
-    if not m then error("当前游戏版本没有 SaveSystem.SaveDeepBackup，无法深度备份。") end
+    if not m then error("缺少 SaveDeepBackup。") end
     invoke_static(m, {})
   end)
   if ok then
-    add_status("已触发游戏深度备份（SaveDeepBackup）。")
+    add_status("已深度备份。")
   else
     add_status("深度备份失败：" .. tostring(msg))
   end
 end
 
--- ---------- 实时数值监视 ----------
+-- ---------- 行内实时数值与顶栏状态 ----------
 local function current_scene_text()
   return SCENE_NAMES[scene_kind()] or "其他场景"
 end
 
-local function refresh_monitor()
-  if not monitorMemo then return end
-  local ok, text = pcall(function()
-    if not state.ready or not state.symbols then
-      return "场景：未连接｜点击「连接 / 重连」或稍候自动连接"
+local function set_row_values(vals)
+  for i, txt in ipairs(vals) do
+    if valueLabels[i] then
+      pcall(function() valueLabels[i].Caption = txt end)
     end
+  end
+end
+
+local function clear_row_values()
+  for i = 1, #ITEMS do
+    if valueLabels[i] then
+      pcall(function() valueLabels[i].Caption = "—" end)
+    end
+  end
+end
+
+local function refresh_monitor()
+  if not form then return end
+  if not state.ready or not state.symbols then
+    clear_row_values()
+    pcall(function() connDot.Font.Color = COLOR_DOT_OFF end)
+    pcall(function() connText.Caption = "未连接" end)
+    pcall(function() sceneText.Caption = "" end)
+    return
+  end
+  local ok = pcall(function()
     ensure_ready()
     local sym = state.symbols
     local kind = scene_kind()
     apply_scene_layout(kind)
-    local scene = current_scene_text()
+    local off = sym.off
     local logits = read_static_double(sym.methods.get_logits)
     local darwinium = read_static_double(sym.methods.get_darwinium)
     local b = get_bank_address()
-    local off = sym.off
-    local line1 = "场景：" .. scene .. "  ｜  Logits：" .. format_number(logits) ..
-                  "  ｜  达尔文元素：" .. format_number(darwinium)
     local a_big = format_big(readDouble(b + off.a_m), read_int64(b + off.a_e))
     local b_big = format_big(readDouble(b + off.b_m), read_int64(b + off.b_e))
-    local line2, line3
-    if kind == "event" then
-      line2 = "活动货币①：" .. a_big .. "  ｜  活动货币②：" .. b_big
-      line3 = "（活动场景与主模拟共用 Cry.a/b，熵/想法项已禁用）"
-    elseif kind == "dino" then
-      line2 = "化石：" .. format_number(readDouble(b + off.f)) ..
-              "  ｜  诱变剂缓冲（Cry.e）：" .. format_number(readDouble(b + off.e))
-      line3 = ""
-    elseif kind == "beyond" then
-      line2 = "星尘：" .. a_big .. "  ｜  超越能量：" .. b_big ..
-              "  ｜  暗物质：" .. format_number(readDouble(b + off.e))
-      line3 = ""
-    else
-      line2 = "熵：" .. a_big .. "  ｜  想法：" .. b_big ..
-              "  ｜  元比特：" .. format_number(readDouble(b + off.d))
-      line3 = "知识（Cry.g / bank_g）：" .. format_number(readDouble(b + off.g))
-    end
-    if line3 ~= "" then
-      return line1 .. "\r\n" .. line2 .. "\r\n" .. line3
-    end
-    return line1 .. "\r\n" .. line2
+    local d_txt = format_number(readDouble(b + off.d))
+    local e_txt = format_number(readDouble(b + off.e))
+    local f_txt = format_number(readDouble(b + off.f))
+    local g_txt = format_number(readDouble(b + off.g))
+    local vals = {
+      format_number(logits),
+      format_number(darwinium),
+      (kind == "main" or kind == "beyond") and a_big or "—",
+      kind == "main" and b_big or "—",
+      kind == "main" and d_txt or "—",
+      kind == "dino" and e_txt or "—",
+      kind == "beyond" and e_txt or "—",
+      kind == "main" and g_txt or "—",
+      kind == "dino" and f_txt or "—",
+      kind == "event" and a_big or "—",
+      kind == "event" and b_big or "—",
+    }
+    set_row_values(vals)
+    pcall(function() connDot.Font.Color = COLOR_DOT_OK end)
+    pcall(function() connText.Caption = "已连接 · PID " .. tostring(state.pid) end)
+    pcall(function() sceneText.Caption = SCENE_NAMES[kind] or "其他场景" end)
   end)
   if not ok then
-    text = "场景：读取失败（将在下次刷新重试）"
+    pcall(function()
+      connDot.Font.Color = 0xB06000
+      connText.Caption = "读取失败，重试中…"
+    end)
   end
-  pcall(function() monitorMemo.Lines.setText(text) end)
 end
 
 monitorTimer = createTimer(form, false)
@@ -1367,29 +1552,27 @@ local function run_probe()
       return format_number(readDouble(b + foff))
     end
     local kind = scene_kind()
-    local a_label, b_label, e_label, f_label, g_label = "场景相关", "场景相关", "未确认", "未确认", "未确认"
+    local a_label, b_label, e_label, f_label, g_label = "—", "—", "—", "—", "—"
     if kind == "event" then
-      a_label, b_label = "活动货币①（stat_currency_event）", "活动货币②（stat_currency_event_2）"
+      a_label, b_label = "活动货币①", "活动货币②"
     elseif kind == "dino" then
-      a_label = "恐龙场景不更新"
-      b_label = "想法（仅主模拟）"
-      e_label, f_label = "诱变剂结算缓冲（Cry.e）", "化石（stat_currency）"
+      e_label, f_label = "诱变剂", "化石"
     elseif kind == "beyond" then
-      a_label = "星尘（stat_stardust）"
-      b_label = "超越能量（stat_energy）"
-      e_label = "暗物质（stat_dark_matter）"
+      a_label = "星尘"
+      b_label = "超越能量"
+      e_label = "暗物质"
     elseif kind == "main" then
-      a_label, b_label, e_label, g_label = "熵（stat_entropy）", "想法（Cry.b）", "知识结算缓冲（非 UI 余额）", "知识（bank_g）"
+      a_label, b_label, g_label = "熵", "想法", "知识"
     end
     local slots = {
       { "0", "backingA", big_str(off.a_m, off.a_e), a_label },
       { "1", "backingB", big_str(off.b_m, off.b_e), b_label },
-      { "2", "c",        dbl_str(off.c), "达尔文元素（Cry.c）" },
-      { "3", "d",        dbl_str(off.d), "元比特（主模拟）" },
+      { "2", "c",        dbl_str(off.c), "达尔文元素" },
+      { "3", "d",        dbl_str(off.d), "元比特" },
       { "4", "e",        dbl_str(off.e), e_label },
       { "5", "f",        dbl_str(off.f), f_label },
       { "6", "g",        dbl_str(off.g), g_label },
-      { "7", "h",        dbl_str(off.h), "未确认" },
+      { "7", "h",        dbl_str(off.h), "—" },
     }
     local ok_ts, ts = pcall(os.date, "%Y-%m-%d %H:%M:%S")
     if not ok_ts then ts = "" end
@@ -1397,8 +1580,7 @@ local function run_probe()
     lines[#lines + 1] = "Logits：" .. format_number(read_static_double(sym.methods.get_logits)) ..
                         "  ｜  达尔文元素：" .. format_number(read_static_double(sym.methods.get_darwinium))
     local kn = read_item_double("stat_science")
-    lines[#lines + 1] = "ItemInfo[stat_science].owned（累计诱变剂 totalMutagen，非知识）：" ..
-                        (kn and format_number(kn) or "读取失败")
+    lines[#lines + 1] = "累计诱变剂：" .. (kn and format_number(kn) or "读取失败")
     for _, s in ipairs(slots) do
       lines[#lines + 1] = string.format("槽位%s %-9s = %-16s  %s", s[1], s[2], s[3], s[4])
     end
@@ -1413,15 +1595,15 @@ local function run_probe()
     pcall(function() probeMemo.Lines.setText(result) end)
   end
   if ok then
-    add_status("Cry 8 槽位只读探测完成。")
+    add_status("探测完成。")
   else
-    add_status("Cry 槽位探测失败：" .. tostring(result))
+    add_status("探测失败：" .. tostring(result))
   end
 end
 
 local function export_probe_log()
   if #probeHistory == 0 then
-    add_status("尚无探测记录，请先点「探测一次」。")
+    add_status("尚无记录。")
     return
   end
   local f, err = io.open(PROBE_LOG_PATH, "a")
@@ -1437,7 +1619,7 @@ local function export_probe_log()
   end)
   f:close()
   if ok then
-    add_status("已导出 " .. #probeHistory .. " 条探测记录到 " .. PROBE_LOG_PATH)
+    add_status("已导出 " .. #probeHistory .. " 条到 probe_log.txt")
   else
     add_status("导出失败：" .. tostring(werr))
   end
@@ -1447,8 +1629,16 @@ btnProbe.OnClick = function(sender) run_probe() end
 btnExportProbe.OnClick = function(sender) export_probe_log() end
 
 -- ---------- 面板显示/隐藏 ----------
+local function save_window_state()
+  pcall(function()
+    sset("win_left", math.floor(form.Left))
+    sset("win_top", math.floor(form.Top))
+  end)
+end
+
 local function hide_panel()
   if capturingIndex then stop_capture(false, true) end
+  save_window_state()
   form.hide()
 end
 
@@ -1477,6 +1667,7 @@ end
 
 form.OnClose = function(sender)
   if capturingIndex then stop_capture(false, true) end
+  save_window_state()
   return caHide
 end
 
@@ -1496,8 +1687,23 @@ _G.CellToSingularityTrainerCleanup = function()
   if form then pcall(function() form.destroy() end) end
 end
 
+state.topmost = (tostring(sget("topmost", "0")) == "1")
+apply_topmost()
+update_mode_ui()
+set_advanced(tostring(sget("advanced", "0")) == "1", true)
+do
+  local wl = tonumber(sget("win_left", ""))
+  local wt = tonumber(sget("win_top", ""))
+  if wl and wt then
+    pcall(function()
+      form.Left = math.floor(wl)
+      form.Top = math.floor(wt)
+      form.Position = "poDesigned"
+    end)
+  end
+end
 form.show()
-add_status("面板已加载。正在尝试连接游戏……")
+add_status("正在连接游戏…")
 createTimer(500, function()
   connect_game(false)
 end)

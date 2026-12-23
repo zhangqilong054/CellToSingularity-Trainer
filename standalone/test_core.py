@@ -7,8 +7,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import i18n
 from trainer_core import (TrainerCore, TrainerError, ITEMS, ITEM_INDEX,
-                          parse_amount, big_add, format_number, format_big)
+                          parse_amount, big_add, format_number, format_big,
+                          item_label, scene_name, row_hint)
 
 
 class MockBridge:
@@ -357,4 +359,29 @@ check(read_save_version(tmp) is None, "read_save_version missing marker")
 check(not check_save_version(tmp)["found"], "check_save_version missing marker")
 check(read_save_version(tmp.parent / "missing.gd") is None, "read_save_version missing file")
 print("SAVE VERSION OK")
+
+# --- 多语言（English） ---
+i18n.set_language("en")
+check(item_label("knowledge") == "Knowledge", "en item label")
+check(scene_name("beyond") == "Beyond", "en scene name")
+check(row_hint("dark") == "Beyond only", "en row hint")
+check(t.label_for(ITEMS[ITEM_INDEX["entropy"]], "beyond") == "Stardust", "en scene label")
+b.scene = "main"
+check(t.execute("knowledge", "10") == "[Knowledge] Added 10 (bank_g).", "en execute message")
+try:
+    parse_amount("abc")
+    raise AssertionError("abc should be rejected")
+except ValueError as e:
+    check("Invalid number" in str(e), f"en parse error: {e}")
+b.scene = "beyond"
+try:
+    t.execute("ideas", "10")
+    raise AssertionError("ideas should be rejected in beyond")
+except TrainerError as e:
+    check("Main Simulation" in str(e), f"en scene error: {e}")
+check(t.monitor_text().startswith("Scene: Beyond"), t.monitor_text())
+check(t.probe_lines()[1].startswith("Logits:"), t.probe_lines()[1])
+i18n.set_language("zh")
+check(t.label_for(ITEMS[ITEM_INDEX["entropy"]], "beyond") == "星尘", "zh label restored")
+print("I18N OK")
 print("ALL_CORE_TESTS_PASSED")

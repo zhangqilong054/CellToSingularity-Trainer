@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PyQt5.QtCore import Qt, QSettings
 from PyQt5.QtWidgets import QApplication, QSystemTrayIcon
 import trainer_app
+import i18n
 from trainer_core import TrainerCore, ITEMS, ROW_HINTS, format_number
 from test_core import MockBridge
 
@@ -19,6 +20,7 @@ trainer_app.TrainerWindow.connect_game = lambda self: None
 
 SETTINGS = QSettings("CellToSingularityTrainer", "Standalone")
 SETTINGS.clear()
+SETTINGS.setValue("language", "zh")  # 测试固定中文文案
 app = QApplication(sys.argv)
 app.setFont(trainer_app.TrainerWindow._font(10))
 win = trainer_app.TrainerWindow()
@@ -77,9 +79,9 @@ assert win.model.data(win.model.index(row_of("logits"), 1)) == "—"
 edit = win.edits["knowledge"]
 edit.setText("1000")
 assert edit.multiply_ten() and edit.text() == "1e4"
-edit.quick_fill("设为 1e9")
+edit.quick_fill("1e9")
 assert edit.text() == "1e9"
-edit.quick_fill("恢复默认")
+edit.quick_fill("default")
 assert edit.text() == "1e6"
 
 # 连接（模拟 _on_connected）
@@ -130,6 +132,34 @@ assert "已增加" in win.status.toPlainText()
 assert "已增加" in win.status_label.text()
 assert win.status_label.property("level") == "ok"
 assert win.model.data(win.model.index(row_of("knowledge"), 1)) == format_number(1001000.0)
+
+# 多语言：切到英文后界面文案与操作结果均为英文，再切回中文
+assert win.btn_lang.text() == "English"
+win.toggle_language()
+assert i18n.get_language() == "en"
+assert SETTINGS.value("language") == "en"
+assert win.btn_lang.text() == "中文"
+assert win.model.headerData(0, Qt.Horizontal) == "Currency"
+assert win.model.data(win.model.index(row_of("logits"), 0)) == "Logits"
+assert win.model.data(win.model.index(row_of("entropy"), 0)) == "Entropy"
+assert win.btn_backup.text() == "Deep Backup" and win.btn_hide.text() == "Hide"
+assert win.mode_label.text() == "Mode" and win.tabs.tabText(0) == "Trainer"
+assert win.connText.text() == f"Connected · PID {bridge.pid}"
+assert win.scene_text.text() == "Scene: Main Simulation"
+win.edits["knowledge"].setText("1")
+win.run_action("knowledge")
+assert win.status_label.text().startswith("[Knowledge] Added 1"), win.status_label.text()
+assert "已增加" not in win.status_label.text()
+assert "已增加" not in win.status.toPlainText().splitlines()[-1]
+win.toggle_language()
+assert i18n.get_language() == "zh"
+assert win.btn_lang.text() == "English"
+assert win.model.headerData(0, Qt.Horizontal) == "货币"
+assert win.model.data(win.model.index(row_of("entropy"), 0)) == "熵"
+assert win.btn_backup.text() == "深度备份"
+assert win.connText.text() == f"已连接 · PID {bridge.pid}"
+assert win.scene_text.text() == "场景：主模拟"
+print("I18N OK")
 
 # 「设为」模式 + 诱变剂/暗物质仅增加
 win.set_mode("set")

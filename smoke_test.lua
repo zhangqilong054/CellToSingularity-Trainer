@@ -292,20 +292,21 @@ local function find_label(caption)
   return nil
 end
 
+_G.CSTS_TRAINER_LANG = "zh" -- 测试固定中文文案
 local f, err = loadfile("E:/MOD/CellToSingularity-Trainer/trainer.lua")
 if not f then fail("SYNTAX ERROR: " .. tostring(err)) end
 local ok, runerr = pcall(f)
 if not ok then fail("LOAD ERROR: " .. tostring(runerr)) end
 if not auto_connect then fail("NO AUTO CONNECT TIMER") end
-if #buttons ~= 35 or #edits ~= 11 or #memos ~= 3 then
-  fail(string.format("EXPECTED 35 BUTTONS / 11 EDITS / 3 MEMOS, GOT %d / %d / %d",
+if #buttons ~= 36 or #edits ~= 11 or #memos ~= 3 then
+  fail(string.format("EXPECTED 36 BUTTONS / 11 EDITS / 3 MEMOS, GOT %d / %d / %d",
     #buttons, #edits, #memos))
 end
 
 -- 按钮顺序：
 -- 1 置顶 / 2 隐藏 / 3 增加模式 / 4 设为模式
 -- 5..26 行按钮（每行：操作、热键） / 27 高级 / 28 深度备份 / 29 立即保存 / 30 连接
--- 31 重置速度 / 32 恢复默认热键 / 33 探测一次 / 34 导出日志 / 35 重置输入
+-- 31 重置速度 / 32 恢复默认热键 / 33 探测一次 / 34 导出日志 / 35 重置输入 / 36 语言
 for i = 1, 11 do row_buttons[i] = buttons[3 + 2 * i] end
 local btn_topmost, btn_hide = buttons[1], buttons[2]
 local btn_add_mode, btn_set_mode = buttons[3], buttons[4]
@@ -313,6 +314,7 @@ local btn_advanced = buttons[27]
 local btn_backup, btn_save, btn_connect = buttons[28], buttons[29], buttons[30]
 local btn_reset_hotkeys = buttons[32]
 local btn_probe, btn_export_probe, btn_reset_inputs = buttons[33], buttons[34], buttons[35]
+local btn_lang = buttons[36]
 
 -- 未连接时：写入按钮禁用、折叠高度 500、高级区隐藏
 if row_buttons[1].Enabled ~= false then fail("ROW BUTTON SHOULD BE DISABLED BEFORE CONNECT") end
@@ -683,6 +685,48 @@ if not status_since(before_after_mismatch, "【Logits】已增加 5") then
   fail("WRITE SHOULD STILL WORK AFTER VERSION MISMATCH")
 end
 os.remove(vpath)
+
+-- ===== 多语言：切换英文后可正常操作，再切回中文 =====
+if btn_lang.Caption ~= "English" then
+  fail("LANG BUTTON INITIAL CAPTION WRONG: " .. tostring(btn_lang.Caption))
+end
+click(btn_lang)
+if btn_lang.Caption ~= "中文" then
+  fail("LANG BUTTON CAPTION AFTER TOGGLE WRONG: " .. tostring(btn_lang.Caption))
+end
+if settings["lang"] ~= "en" then fail("LANG SETTING NOT PERSISTED") end
+if not find_button("Deep Backup") or find_button("深度备份") then
+  fail("EN BACKUP BUTTON CAPTION WRONG")
+end
+if btn_reset_hotkeys.Caption ~= "Clear All Hotkeys" then fail("EN RESET HOTKEYS CAPTION WRONG") end
+if not find_label("Connected · PID 4321") then fail("EN CONN TEXT MISSING") end
+if not notes_memo._text:find("Game version 52_46", 1, true) then fail("EN NOTES TEXT MISSING") end
+scene = "main"
+monitor_timer.OnTimer(monitor_timer)
+edits[1].Text = "7"
+local before_en = #status_log
+click(row_buttons[1])
+if not status_since(before_en, "[Logits] Added 7") then fail("EN WRITE STATUS WRONG") end
+if not find_label("仅主模拟可用") and not find_label("Main only") then
+  fail("EN ROW HINT MISSING")
+end
+shown_messages = {}
+local en_vpath = write_version_save("53_1")
+if _G.CellToSingularityTrainerCheckVersion(en_vpath) ~= false then fail("EN VERSION MISMATCH RESULT WRONG") end
+if not shown_messages[1]:find("Save version is 53_1", 1, true) then fail("EN VERSION POPUP WRONG") end
+os.remove(en_vpath)
+
+click(btn_lang)
+if btn_lang.Caption ~= "English" then fail("LANG BUTTON CAPTION AFTER RESTORE WRONG") end
+if settings["lang"] ~= "zh" then fail("LANG SETTING NOT RESTORED") end
+if not find_button("深度备份") then fail("ZH BACKUP BUTTON CAPTION MISSING") end
+if not find_label("已连接 · PID 4321") then fail("ZH CONN TEXT MISSING") end
+if not notes_memo._text:find("适配版本 52_46", 1, true) then fail("ZH NOTES TEXT MISSING") end
+monitor_timer.OnTimer(monitor_timer)
+edits[1].Text = "3"
+local before_zh = #status_log
+click(row_buttons[1])
+if not status_since(before_zh, "【Logits】已增加 3") then fail("ZH WRITE STATUS WRONG AFTER RESTORE") end
 
 print("SMOKE_OK", action_count, #status_log, "buttons", #buttons)
 print("LAST_STATUS:/n" .. tostring(status_log[#status_log]))

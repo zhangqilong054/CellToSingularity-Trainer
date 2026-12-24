@@ -258,7 +258,7 @@ print("SET MODE OK")
 # --- 场景隔离 + 只读探测 ---
 for scene, expect_visible, write_ids in [
     ("dino",    {"logits", "darwinium", "mutagen", "fossils"}, ["mutagen", "fossils"]),
-    ("beyond",  {"logits", "darwinium", "entropy", "dark"},    ["entropy", "dark"]),
+    ("beyond",  {"logits", "darwinium", "stardust", "dark"},   ["stardust", "dark"]),
     ("event",   {"logits", "darwinium", "event1", "event2"},   ["event1", "event2"]),
 ]:
     b.scene = scene
@@ -284,31 +284,33 @@ print("SCENE ISOLATION & PROBE OK")
 
 # --- 结构化接口：行当前值 / 探测数据 / 场景可用性 ---
 from trainer_core import item_available, ROW_HINTS
-check(item_available("entropy", "main") and item_available("entropy", "beyond"), "entropy scenes")
+check(item_available("entropy", "main") and not item_available("entropy", "beyond"), "entropy scenes")
+check(item_available("stardust", "beyond") and not item_available("stardust", "main"), "stardust scenes")
 check(not item_available("entropy", "dino") and not item_available("ideas", "event"), "scene rejection")
 check(item_available("logits", "dino") and item_available("logits", "unknown"), "all/unknown scenes")
 check(set(ROW_HINTS) == {"entropy", "ideas", "metabits", "knowledge", "mutagen",
-                         "fossils", "dark", "event1", "event2"}, "row hints keys")
+                         "fossils", "stardust", "dark", "event1", "event2"}, "row hints keys")
 
 b.scene = "main"
 vals = t.row_values()
 check(set(vals) == {it.id for it in ITEMS}, "row_values keys")
 for iid in ("logits", "darwinium", "entropy", "ideas", "metabits", "knowledge"):
     check(vals[iid] not in ("—", ""), f"main value missing for {iid}: {vals[iid]}")
-for iid in ("mutagen", "fossils", "dark", "event1", "event2"):
+for iid in ("mutagen", "fossils", "stardust", "dark", "event1", "event2"):
     check(vals[iid] == "—", f"{iid} should be — in main: {vals[iid]}")
 
 b.scene = "dino"
 vals = t.row_values()
 for iid in ("mutagen", "fossils"):
     check(vals[iid] not in ("—", ""), f"dino value missing for {iid}")
-for iid in ("entropy", "ideas", "metabits", "knowledge", "dark", "event1", "event2"):
+for iid in ("entropy", "ideas", "metabits", "knowledge", "stardust", "dark", "event1", "event2"):
     check(vals[iid] == "—", f"{iid} should be — in dino: {vals[iid]}")
 
 b.scene = "beyond"
 vals = t.row_values()
-for iid in ("entropy", "dark"):
+for iid in ("stardust", "dark"):
     check(vals[iid] not in ("—", ""), f"beyond value missing for {iid}")
+check(vals["entropy"] == "—", "entropy should be — in beyond")
 check(vals["ideas"] == "—", "ideas should be — in beyond")
 
 b.scene = "event"
@@ -316,6 +318,7 @@ vals = t.row_values()
 for iid in ("event1", "event2"):
     check(vals[iid] not in ("—", ""), f"event value missing for {iid}")
 check(vals["entropy"] == "—", "entropy should be — in event")
+check(vals["stardust"] == "—", "stardust should be — in event")
 
 data = t.probe_data()
 check(data is not None and data["scene"] == "event", "probe_data scene")
@@ -365,7 +368,7 @@ i18n.set_language("en")
 check(item_label("knowledge") == "Knowledge", "en item label")
 check(scene_name("beyond") == "Beyond", "en scene name")
 check(row_hint("dark") == "Beyond only", "en row hint")
-check(t.label_for(ITEMS[ITEM_INDEX["entropy"]], "beyond") == "Stardust", "en scene label")
+check(t.label_for(ITEMS[ITEM_INDEX["stardust"]], "beyond") == "Stardust", "en stardust label")
 b.scene = "main"
 check(t.execute("knowledge", "10") == "[Knowledge] Added 10 (bank_g).", "en execute message")
 try:
@@ -384,6 +387,6 @@ check(t.probe_lines()[1].startswith("Logits:"), t.probe_lines()[1])
 check(i18n.language_name() == "English", "en button label")
 i18n.set_language("zh")
 check(i18n.language_name() == "简体中文", "zh button label")
-check(t.label_for(ITEMS[ITEM_INDEX["entropy"]], "beyond") == "星尘", "zh label restored")
+check(t.label_for(ITEMS[ITEM_INDEX["stardust"]], "beyond") == "星尘", "zh stardust label restored")
 print("I18N OK")
 print("ALL_CORE_TESTS_PASSED")

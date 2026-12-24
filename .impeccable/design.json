@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T12:48:00+08:00",
+  "title": "Design System: Cell to Singularity Trainer",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Bioluminescent Teal",
+        "canonical": "#2dd4bf",
+        "tonalRamp": [
+          "#083b37",
+          "#0c5b54",
+          "#0f8f83",
+          "#14b8a6",
+          "#2dd4bf",
+          "#5eead4",
+          "#99f6e4",
+          "#ccfbf1"
+        ]
+      },
+      "primary-deep": {
+        "role": "primary-light-mode",
+        "displayName": "Deep Teal",
+        "canonical": "#0f8f83",
+        "tonalRamp": [
+          "#083b37",
+          "#0b6b62",
+          "#0f8f83",
+          "#16a397",
+          "#2dd4bf",
+          "#5eead4",
+          "#99f6e4",
+          "#ccfbf1"
+        ]
+      },
+      "neutral-bg": {
+        "role": "neutral-dark",
+        "displayName": "Window Ground",
+        "canonical": "#1e1f22",
+        "tonalRamp": [
+          "#14161a",
+          "#191d29",
+          "#1e1f22",
+          "#202533",
+          "#272e40",
+          "#31394e",
+          "#98a3bc",
+          "#edf1fa"
+        ]
+      },
+      "neutral-light": {
+        "role": "neutral-light",
+        "displayName": "Cool Porcelain",
+        "canonical": "#f4f5f7",
+        "tonalRamp": [
+          "#e9eef7",
+          "#f2f5fa",
+          "#f4f5f7",
+          "#f8fafd",
+          "#ffffff",
+          "#d6dfec",
+          "#5d6982",
+          "#172033"
+        ]
+      },
+      "violet-accent": {
+        "role": "scene-chip-dark",
+        "displayName": "Nebula Violet",
+        "canonical": "#b9a8ff",
+        "tonalRamp": [
+          "#241f3d",
+          "#2a2547",
+          "#3d3468",
+          "#5b3ec9",
+          "#7c66e8",
+          "#b9a8ff",
+          "#d8cffc",
+          "#efeaff"
+        ]
+      },
+      "amber-accent": {
+        "role": "backup-busy-dark",
+        "displayName": "Energy Amber",
+        "canonical": "#f0b429",
+        "tonalRamp": [
+          "#2b210f",
+          "#3a2d16",
+          "#7a5410",
+          "#9a6400",
+          "#c47a06",
+          "#f0b429",
+          "#f7d47a",
+          "#fdf2d9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls, inputs, status, and operation log."
+      },
+      "title": {
+        "displayName": "App Title",
+        "purpose": "Product identity in the header band."
+      },
+      "value": {
+        "displayName": "Live Value",
+        "purpose": "Right-aligned tabular currency figures."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "channel-flash",
+        "value": "3600ms hold then clear",
+        "purpose": "Changed channel stays teal-tinted until noticed."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Connect / Reconnect action, the single filled teal CTA.",
+      "html": "<button class=\"ds-btn-primary\">Connect / Reconnect</button>",
+      "css": ".ds-btn-primary { background: #2dd4bf; color: #052e2b; font-weight: bold; border: 1px solid #2dd4bf; border-radius: 8px; padding: 6px 13px; } .ds-btn-primary:hover { background: #14b8a6; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Save, Clear Hotkeys, and window utility controls.",
+      "html": "<button class=\"ds-btn-secondary\">Save Now</button>",
+      "css": ".ds-btn-secondary { background: #272e40; color: #edf1fa; border: 1px solid #31394e; border-radius: 8px; padding: 6px 13px; } .ds-btn-secondary:hover { background: #2e374c; } .ds-btn-secondary:disabled { background: #1b1f2b; color: #6a738b; border-color: #2b3142; }"
+    },
+    {
+      "name": "Amount Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Right-aligned numeric input with Enter-to-execute and right-click quick fill.",
+      "html": "<input class=\"ds-input\" value=\"1000\" />",
+      "css": ".ds-input { background: #171b26; color: #edf1fa; border: 1px solid #31394e; border-radius: 6px; padding: 4px 9px; text-align: right; } .ds-input:focus { border-color: #2dd4bf; } .ds-input:disabled { background: #1b1f2b; color: #6a738b; border-color: #2b3142; }"
+    },
+    {
+      "name": "Core Status LED",
+      "kind": "chip",
+      "description": "Drawn circular connection indicator (off / busy / on) in the header core module.",
+      "html": "<span class=\"ds-core-led\" data-state=\"on\"></span>",
+      "css": ".ds-core-led { display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #5c657d; } .ds-core-led[data-state=\"on\"] { background: #2dd4bf; } .ds-core-led[data-state=\"busy\"] { background: #f0b429; }"
+    },
+    {
+      "name": "Scene Chip",
+      "kind": "chip",
+      "description": "Violet-tinted badge naming the active game simulation.",
+      "html": "<span class=\"ds-scene-chip\">Scene: Main Simulation</span>",
+      "css": ".ds-scene-chip { background: #2a2547; color: #b9a8ff; border-radius: 5px; padding: 3px 9px; font-size: 9px; font-weight: bold; }"
+    },
+    {
+      "name": "Channel Row",
+      "kind": "custom",
+      "description": "Authored glyph + label, tabular live value, input, action, hotkey; dims when out of scene and holds a teal flash after a write.",
+      "html": "<div class=\"ds-channel\"><span class=\"ds-channel-glyph\"></span><span class=\"ds-channel-name\">Logits</span><span class=\"ds-channel-value\">100</span></div>",
+      "css": ".ds-channel { background: #222838; border-bottom: 1px solid #2b3244; display: flex; align-items: center; padding: 10px 14px; color: #edf1fa; } .ds-channel-value { color: #e9fff9; font-weight: bold; text-align: right; } .ds-channel.locked { background: #1c202b; color: #6a738b; } .ds-channel.flash { background: #143c3b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Evolution Console",
+    "overview": "The standalone trainer is an instrument that belongs to Cell to Singularity's universe — a research console watching living currency channels in an evolving simulation. Rather than a generic grey Windows utility panel, it reads as a calm, calibrated telemetry surface: a drawn core sigil anchors the header, live channel glyphs mark each currency, and a luminous core indicator reports the link to the game. The world contributes only palette, type, density, and one signature move; navigation and controls stay standard native Qt so a player already knows where everything is before they notice the world.",
+    "keyCharacteristics": [
+      "Cosmic-tinted slate neutrals with a single bioluminescent teal accent for live/primary state.",
+      "Violet reserved for the active-scene chip, amber for the mode/backup emphasis; semantic green/red for status only.",
+      "Authored vector glyphs in one consistent 1.45px stroke — never unicode symbols.",
+      "Tabular, right-aligned live value figures separated from the input controls by clear column rhythm."
+    ],
+    "rules": [
+      {
+        "name": "The Single Live Accent Rule",
+        "body": "Teal marks what is connected, available, and actionable; out-of-scene channels recede to muted neutrals and never borrow the accent. Violet and amber never appear decoratively — only as the scene chip and the backup/busy signal.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep teal as the only live/primary accent and reserve violet for the scene chip and amber for backup/busy.",
+      "Do draw icons as authored vector glyphs in one consistent stroke weight; never substitute unicode symbols or emoji.",
+      "Do keep all 12 channel rows present and stable in height across scenes, dimming unavailable rows with their scene hint.",
+      "Do pair every write with an immediate timestamped status line and a brief held highlight on the changed channel."
+    ],
+    "donts": [
+      "Don't add side accent bars on rows, gradient text, or drop shadows — depth is tonal layering and hairlines.",
+      "Don't use decorative neon glow or turn the console into a game HUD costume; standard native Qt controls govern navigation and interaction.",
+      "Don't break the bilingual (zh/en), light/dark, or test compatibility contract (#1e1f22, #f4f5f7, Microsoft YaHei UI, widget attributes)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "35cccb06f911d286fbb4b5f9dc2ac8111a1f8a47f7fa31e2125c2056a501e11d"
+  }
+}

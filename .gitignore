@@ -25,3 +25,6 @@ dist/*.exe
 
 # 本地 AI 工作区记忆
 .workbuddy-ai/
+
+# 设计参考素材（从 Wiki 下载的第三方游戏截图/图标，仅本地参考）
+.impeccable/reference/

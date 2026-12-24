@@ -30,11 +30,11 @@ def row_of(item_id):
     return next(i for i, it in enumerate(ITEMS) if it.id == item_id)
 
 
-# 表格模型：11 行常驻 × 5 列
-assert win.model.rowCount() == len(ITEMS) == 11
+# 表格模型：12 行常驻 × 5 列
+assert win.model.rowCount() == len(ITEMS) == 12
 assert win.model.columnCount() == 5
 assert [win.model.headerData(c, Qt.Horizontal) for c in range(5)] == ["货币", "当前值", "输入", "操作", "热键"]
-assert len(win.edits) == len(win.action_buttons) == len(win.hotkey_buttons) == 11
+assert len(win.edits) == len(win.action_buttons) == len(win.hotkey_buttons) == 12
 for item in ITEMS:
     assert win.model.data(win.model.index(row_of(item.id), 0)) == item.label
 
@@ -95,11 +95,11 @@ assert win.btn_save.isEnabled() and win.btn_backup.isEnabled() and win.btn_probe
 assert win.model.data(win.model.index(row_of("logits"), 1)) == format_number(bridge.logits)
 assert win.model.data(win.model.index(row_of("entropy"), 1)) != "—"
 
-# 场景切换：11 行常驻，不可用行置灰并显示提示
+# 场景切换：12 行常驻，不可用行置灰并显示提示
 expected = {
     "main":   {"logits", "darwinium", "entropy", "ideas", "metabits", "knowledge"},
     "dino":   {"logits", "darwinium", "mutagen", "fossils"},
-    "beyond": {"logits", "darwinium", "entropy", "dark"},
+    "beyond": {"logits", "darwinium", "stardust", "dark"},
     "event":  {"logits", "darwinium", "event1", "event2"},
 }
 for scene, want in expected.items():
@@ -117,9 +117,8 @@ for scene, want in expected.items():
         assert win.action_buttons[item.id].isEnabled() == avail, f"{scene}/{item.id} action"
         assert win.edits[item.id].isEnabled() == avail, f"{scene}/{item.id} edit"
     if scene == "beyond":
-        assert win.model.labels["entropy"] == "星尘"
-    if scene == "event":
-        assert win.model.labels["entropy"] == "探索活动货币①"
+        assert win.model.labels["stardust"] == "星尘"
+        assert win.model.labels["entropy"] == "熵"
 
 # 回车执行「增加」
 bridge.scene = "main"
@@ -210,11 +209,11 @@ trainer_app.PROBE_LOG = old_probe_log
 win.save_game(True)
 assert "backup" in bridge.saved
 
-# 紧凑模式：隐藏诊断页但 11 行仍在
+# 紧凑模式：隐藏诊断页但 12 行仍在
 win.set_compact(True)
 assert win.tabs.indexOf(win.diag_page) == -1
 assert win.tabs.currentIndex() == 0
-assert win.model.rowCount() == 11
+assert win.model.rowCount() == 12
 win.set_compact(False)
 assert win.tabs.indexOf(win.diag_page) >= 0
 

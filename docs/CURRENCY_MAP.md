@@ -23,7 +23,8 @@
 |---|---|---|---|
 | Logits | 通用 | `DooberAndLogitsDebugMenuController::ModifyLogits(double,bool)` | 增加 / 设为 |
 | 达尔文元素 | 通用 | `DarwiniumDebugMenuController::ModifyDarwiniumAmount(double,bool)` | 增加 / 设为 |
-| 熵 / 星尘 | 主模拟 / 超越 | `Cry.backingA` | 增加 / 设为 |
+| 熵 | 主模拟 | `Cry.backingA` | 增加 / 设为 |
+| 星尘 | 超越 | `Cry.backingA` | 增加 / 设为 |
 | 想法 | 主模拟 | `Cry.backingB` | 增加 / 设为 |
 | 元比特 | 主模拟 | `Cry.d` | 增加 / 设为 |
 | 知识 | 主模拟 | `Cry.g`（`bank_g`） | 增加 / 设为 |
@@ -37,7 +38,8 @@
 
 - **`Cry.e` 不是主模拟 UI 知识余额**：`LteController::TryFixMutagenPre` 中它被称为 `mutagen`（诱变剂结算缓冲）；`ItemInfo["stat_science"].ownedDouble` 是累计诱变剂 `totalMutagen`。
 - **主模拟知识在 `Cry.g`**：`ItemInfo::MaxPlayerCanBuy` 以 `bank.g` 支付知识升级；`LegacyMutagenSaveRepair` 将溢出诱变剂返还给 Knowledge 时写 `bank_g`。
-- **探索活动与主模拟共用 `Cry.a/b`**：活动场景禁用「熵/星尘」「想法」，必须通过活动货币项写入。
+- **熵与星尘共用 `Cry.backingA`**：二者在不同场景含义不同（主模拟为熵、超越为星尘），独立成行、按场景分别启用，避免玩家误解为同一货币。
+- **探索活动与主模拟共用 `Cry.a/b`**：活动场景禁用「熵」「星尘」「想法」，必须通过活动货币项写入。
 - **星座货币**：存档中只有 `stat_constellation_currency` 键，无 `Cry` 槽位或写入方法证据，仅任务奖励获得，未接入。
 
 ## 上限与校验

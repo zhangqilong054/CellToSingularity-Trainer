@@ -96,12 +96,13 @@ class Item:
 ITEMS = (
     Item("logits",    "Logits（罗吉特）", "logits",    "1000", ("all",)),
     Item("darwinium", "达尔文元素",       "darwinium", "1000", ("all",)),
-    Item("entropy",   "熵 / 星尘",        "astral",    "1e6",  ("main", "beyond")),
+    Item("entropy",   "熵",               "entropy",   "1e6",  ("main",)),
     Item("ideas",     "想法",             "ideas",     "1e6",  ("main",)),
     Item("metabits",  "元比特",           "metabits",  "1e6",  ("main",)),
     Item("knowledge", "知识",             "knowledge", "1e6",  ("main",)),
     Item("mutagen",   "诱变剂",           "mutagen",   "1e6",  ("dino",)),
     Item("fossils",   "化石",             "fossils",   "1e6",  ("dino",)),
+    Item("stardust",  "星尘",             "stardust",  "1e6",  ("beyond",)),
     Item("dark",      "暗物质",           "dark",      "1e6",  ("beyond",)),
     Item("event1",    "探索活动货币①",    "event1",    "1e6",  ("event",)),
     Item("event2",    "探索活动货币②",    "event2",    "1e6",  ("event",)),
@@ -111,24 +112,26 @@ ITEM_INDEX = {it.id: i for i, it in enumerate(ITEMS)}
 
 # 当前场景不可用时的行内提示（与 CE 表一致）
 ROW_HINTS = {
-    "entropy": "仅主模拟 / 超越可用",
+    "entropy": "仅主模拟可用",
     "ideas": "仅主模拟可用",
     "metabits": "仅主模拟可用",
     "knowledge": "仅主模拟可用",
     "mutagen": "仅中生代山谷可用",
     "fossils": "仅中生代山谷可用",
+    "stardust": "仅超越可用",
     "dark": "仅超越可用",
     "event1": "仅探索活动场景可用",
     "event2": "仅探索活动场景可用",
 }
 
 ROW_HINTS_EN = {
-    "entropy": "Main Simulation / Beyond only",
+    "entropy": "Main Simulation only",
     "ideas": "Main Simulation only",
     "metabits": "Main Simulation only",
     "knowledge": "Main Simulation only",
     "mutagen": "Mesozoic Valley only",
     "fossils": "Mesozoic Valley only",
+    "stardust": "Beyond only",
     "dark": "Beyond only",
     "event1": "Exploration Event only",
     "event2": "Exploration Event only",
@@ -137,12 +140,13 @@ ROW_HINTS_EN = {
 ITEM_LABELS_EN = {
     "logits": "Logits",
     "darwinium": "Darwinium",
-    "entropy": "Entropy / Stardust",
+    "entropy": "Entropy",
     "ideas": "Ideas",
     "metabits": "Metabits",
     "knowledge": "Knowledge",
     "mutagen": "Mutagen",
     "fossils": "Fossils",
+    "stardust": "Stardust",
     "dark": "Dark Matter",
     "event1": "Event Currency 1",
     "event2": "Event Currency 2",
@@ -584,20 +588,19 @@ class TrainerCore:
             self._invoke(methods["give_darkmatter"], 0, [("D", d)])
             return tr("【{label}】已增加 {amount}。", "[{label}] Added {amount}.",
                            label=item_label(item.id), amount=amount)
-        if kind == "astral":
-            if scene == "main":
-                self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
+        if kind in ("entropy", "stardust"):
+            # 熵（主模拟）与星尘（超越）底层同为 Cry.backingA，按场景分别接入。
+            want = "main" if kind == "entropy" else "beyond"
+            if scene != want:
+                if kind == "entropy":
+                    raise TrainerError(tr("熵仅在主模拟使用。", "Entropy is only used in the Main Simulation."))
+                raise TrainerError(tr("星尘仅在超越场景使用。", "Stardust is only used in Beyond."))
+            self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
+            if kind == "entropy":
                 return tr("【熵】已{verb} {amount}（主模拟）。", "[Entropy] {verb} {amount} (Main Simulation).",
                                verb=verb, amount=amount)
-            if scene == "beyond":
-                self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
-                return tr("【星尘】已{verb} {amount}（超越）。", "[Stardust] {verb} {amount} (Beyond).",
-                               verb=verb, amount=amount)
-            if scene == "event":
-                raise TrainerError(tr("探索活动与主模拟共用 Cry.a/b，请改用【探索活动货币①】。",
-                                      "Exploration Event shares Cry.a/b with the Main Simulation; use [Event Currency 1] instead."))
-            raise TrainerError(tr("熵 / 星尘只能在主模拟或超越界面使用。",
-                                      "Entropy / Stardust can only be used in the Main Simulation or Beyond."))
+            return tr("【星尘】已{verb} {amount}（超越）。", "[Stardust] {verb} {amount} (Beyond).",
+                           verb=verb, amount=amount)
         if kind == "ideas":
             if scene != "main":
                 raise TrainerError(tr("想法只在主模拟使用（探索活动请改用【探索活动货币②】）。",
@@ -672,7 +675,7 @@ class TrainerCore:
             values["mutagen"] = format_number(self.bridge.read_double(b + off["e"]))
             values["fossils"] = format_number(self.bridge.read_double(b + off["f"]))
         elif kind == "beyond":
-            values["entropy"] = a_big
+            values["stardust"] = a_big
             values["dark"] = format_number(self.bridge.read_double(b + off["e"]))
         elif kind == "main":
             values["entropy"] = a_big
@@ -800,12 +803,7 @@ class TrainerCore:
         return item_available(item_id, self.scene_kind() if scene is None else scene)
 
     def label_for(self, item: Item, scene: str) -> str:
-        if item.id == "entropy":
-            if scene == "beyond":
-                return tr("星尘", "Stardust")
-            if scene == "event":
-                return tr("探索活动货币①", "Event Currency 1")
-            return tr("熵", "Entropy")
+        # 熵与星尘已拆分为独立行，各行的名称固定，不再随场景改写。
         return item_label(item.id)
 
     def visible_items(self, scene: str):

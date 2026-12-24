@@ -8,21 +8,22 @@ from __future__ import annotations
 import ctypes
 from ctypes import wintypes
 import datetime
+import math
 import string
 import sys
 import traceback
 from pathlib import Path
 
 from PyQt5.QtCore import (Qt, QThread, pyqtSignal, QTimer, QAbstractNativeEventFilter,
-                          QSettings, QAbstractTableModel, QModelIndex)
+                          QSettings, QAbstractTableModel, QModelIndex, QRect, QRectF, QPointF)
 from PyQt5.QtGui import (QFont, QFontDatabase, QColor, QIcon, QPixmap, QPainter,
-                         QLinearGradient, QBrush, QPen)
+                         QLinearGradient, QBrush, QPen, QPainterPath)
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QHBoxLayout, QLabel, QLineEdit, QPushButton,
                              QPlainTextEdit, QTableView, QHeaderView,
                              QAbstractItemView, QTabWidget, QMenu, QTableWidget,
                              QTableWidgetItem, QSystemTrayIcon, QSizePolicy,
-                             QMessageBox)
+                             QMessageBox, QFrame, QStyledItemDelegate)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n
@@ -47,10 +48,11 @@ def table_headers():
     """表头文案（随语言切换）。"""
     return (tr("货币", "Currency"), tr("当前值", "Value"), tr("输入", "Input"),
             tr("操作", "Action"), tr("热键", "Hotkey"))
-ROW_HEIGHT = 40
-COMPACT_ROW_HEIGHT = 32
-HEADER_HEIGHT = 30
-DEFAULT_SIZE = (780, 700)
+ROW_HEIGHT = 46
+COMPACT_ROW_HEIGHT = 34
+HEADER_HEIGHT = 32
+DEFAULT_SIZE = (920, 740)
+APP_VERSION = "52_46"
 
 
 def vk_name(vk: int) -> str:
@@ -99,75 +101,457 @@ def system_dark_theme() -> bool:
         return False
 
 
-def build_qss(dark: bool) -> str:
+def theme_palette(dark: bool) -> dict:
+    """One cosmic-tinted palette shared by QSS and the custom item delegate."""
     if dark:
-        c = dict(
-            window="#1e1f22", surface="#2b2d31", input="#232529",
-            border="#3a3d44", disabled_border="#33363c",
-            text="#e6e8eb", muted="#9aa0a6", disabled_text="#6b6f78",
-            disabled_bg="#26282c", header="#313338", hover="#353a45",
-            pressed="#3d424d", accent="#4f8cff", accent_hover="#3d7bf0",
-            accent_soft="#2d3a52", accent_text="#ffffff",
+        return dict(
+            # Required anchor tokens (also asserted by test_gui.py).
+            window="#1e1f22",
+            # Layered surfaces: deep-field indigo slate, not generic flat grey.
+            band="#191d29", surface="#202533", elevated="#272e40", row="#222838",
+            row_alt="#252c3c", row_locked="#1c202b", input="#171b26",
+            border="#31394e", hairline="#2b3244", disabled_border="#2b3142",
+            text="#edf1fa", muted="#98a3bc", disabled_text="#6a738b",
+            disabled_bg="#1b1f2b", header="#1b202c", hover="#2e374c",
+            pressed="#333e56",
+            # Bioluminescent teal — the single live/primary accent.
+            accent="#2dd4bf", accent_hover="#14b8a6", accent_soft="#143c3b",
+            accent_text="#052e2b",
+            # Violet & amber appear only with meaning (scene chip, mode / busy).
+            scene_soft="#2a2547", scene_text="#b9a8ff",
+            mode_soft="#3a2d16", mode_text="#f0b429",
             ok="#4ade80", err="#f87171",
-            dot_on="#22c55e", busy="#f59e0b", off="#6b7280",
+            dot_on="#2dd4bf", busy="#f0b429", off="#5c657d",
+            channel_icon="#3ddbc8", channel_locked="#49536c",
+            value_live="#e9fff9", value_locked="#6a738b",
+            flash="#1c4d48",
         )
-    else:
-        c = dict(
-            window="#f4f5f7", surface="#ffffff", input="#ffffff",
-            border="#d9dde3", disabled_border="#e5e7eb",
-            text="#1f2328", muted="#6b7280", disabled_text="#a0a4ab",
-            disabled_bg="#f0f1f3", header="#f0f2f5", hover="#eef2f7",
-            pressed="#e2e8f0", accent="#2563eb", accent_hover="#1d4ed8",
-            accent_soft="#e0ecff", accent_text="#ffffff",
-            ok="#15803d", err="#dc2626",
-            dot_on="#16a34a", busy="#d97706", off="#9ca3af",
-        )
-    return string.Template(QSS_TEMPLATE).substitute(c)
+    return dict(
+        window="#f4f5f7",
+        band="#e9eef7", surface="#ffffff", elevated="#f7f9fd", row="#ffffff",
+        row_alt="#f8fafd", row_locked="#fafbfd", input="#f2f5fa",
+        border="#d6dfec", hairline="#e6ecf5", disabled_border="#e4e9f1",
+        text="#172033", muted="#5d6982", disabled_text="#9aa4b8",
+        disabled_bg="#f3f5f9", header="#eef2f8", hover="#e8eef7",
+        pressed="#dde6f2",
+        accent="#0f8f83", accent_hover="#0b776d", accent_soft="#d8f3ee",
+        accent_text="#ffffff",
+        scene_soft="#ebe6fc", scene_text="#5b3ec9",
+        mode_soft="#fdf2d9", mode_text="#9a6400",
+        ok="#15803d", err="#dc2626",
+        dot_on="#0f8f83", busy="#c47a06", off="#9aa4b8",
+        channel_icon="#0f8f83", channel_locked="#aab4c6",
+        value_live="#0c4a44", value_locked="#9aa4b8",
+        flash="#d8f3ee",
+    )
+
+
+def build_qss(dark: bool) -> str:
+    return string.Template(QSS_TEMPLATE).substitute(theme_palette(dark))
 
 
 QSS_TEMPLATE = r"""
 QMainWindow { background: $window; }
 QWidget { color: $text; }
-QWidget#topBar { background: $surface; border: 1px solid $border; border-radius: 8px; }
-QLabel { background: transparent; }
-QLabel#connDot { color: $off; font-size: 15px; }
-QLabel#connDot[state="on"] { color: $dot_on; }
-QLabel#connDot[state="busy"] { color: $busy; }
-QLabel#sceneText, QLabel#hintLabel, QLabel#statusHint, QLabel#probeSummary { color: $muted; }
-QLabel#statusHint { padding-right: 10px; }
-QTabWidget::pane { border: 1px solid $border; border-radius: 8px; background: $surface; top: -1px; }
-QTabBar::tab { background: transparent; color: $muted; padding: 6px 16px; border: none; }
+
+/* ---- Header band: the console's core identity ---- */
+QWidget#headerBand {
+    background: $band;
+    border: 1px solid $border;
+    border-radius: 10px;
+}
+QLabel#appTitle { color: $text; font-weight: bold; font-size: 13px; }
+QLabel#appSub { color: $muted; font-size: 9px; }
+QLabel#versionChip {
+    background: $elevated; color: $muted; border: 1px solid $border;
+    border-radius: 5px; padding: 2px 6px; font-size: 8px; font-weight: bold;
+}
+QWidget#coreModule {
+    background: $surface; border: 1px solid $border; border-radius: 8px;
+}
+QLabel#connDot {
+    background: $off; border-radius: 5px; min-width: 10px; max-width: 10px;
+    min-height: 10px; max-height: 10px; margin-left: 2px;
+}
+QLabel#connDot[state="on"] { background: $dot_on; }
+QLabel#connDot[state="busy"] { background: $busy; }
+QLabel#connText { color: $text; font-weight: bold; font-size: 10px; }
+QLabel#sceneText {
+    background: $scene_soft; color: $scene_text; border-radius: 5px;
+    padding: 3px 9px; font-size: 9px; font-weight: bold;
+}
+
+/* ---- Tabs ---- */
+QTabWidget::pane {
+    border: 1px solid $border; border-radius: 10px; background: $surface; top: -1px;
+}
+QTabBar::tab { background: transparent; color: $muted; padding: 7px 18px; border: none; }
 QTabBar::tab:selected { color: $accent; border-bottom: 2px solid $accent; font-weight: bold; }
 QTabBar::tab:hover:!selected { color: $text; }
-QTableView { background: $surface; color: $text; border: none; gridline-color: $border; }
-QHeaderView::section { background: $header; color: $muted; border: none; border-bottom: 1px solid $border; padding: 5px 8px; font-weight: bold; }
-QTableWidget { background: $surface; color: $text; border: 1px solid $border; border-radius: 6px; gridline-color: $border; }
-QLineEdit { background: $input; border: 1px solid $border; border-radius: 6px; padding: 3px 8px; color: $text; selection-background-color: $accent; selection-color: $accent_text; }
+
+/* ---- Mode segmented control ---- */
+QWidget#modeGroup {
+    background: $elevated; border: 1px solid $border; border-radius: 8px; padding: 2px;
+}
+QLabel#modeLabel { color: $muted; font-weight: bold; font-size: 10px; }
+QPushButton[seg="true"] {
+    background: transparent; border: 1px solid transparent; border-radius: 6px;
+    padding: 4px 14px; color: $muted; font-weight: bold;
+}
+QPushButton[seg="true"]:hover { color: $text; }
+QPushButton[seg="true"]:checked {
+    background: $accent; border-color: $accent; color: $accent_text;
+}
+QLabel#hintLabel, QLabel#diagHint, QLabel#statusHint, QLabel#probeSummary, QLabel#logLabel {
+    color: $muted;
+}
+QLabel#statusHint { padding-right: 8px; }
+QLabel#sectionLabel { color: $muted; font-size: 9px; font-weight: bold; }
+
+/* ---- Cell backdrops (match delegate-painted channel strip) ---- */
+QWidget#cellWrap { background: $row; }
+QWidget#cellWrap[tone="alt"] { background: $row_alt; }
+QWidget#cellWrap[tone="locked"] { background: $row_locked; }
+QWidget#cellWrap[tone="flash"] { background: $flash; }
+QLabel#headerEmblem, QLabel#coreEmblem { background: transparent; }
+
+/* ---- Channel table ---- */
+QTableView {
+    background: $surface; color: $text; border: 1px solid $border;
+    border-radius: 8px; gridline-color: $hairline;
+}
+QHeaderView::section {
+    background: $header; color: $muted; border: none;
+    border-bottom: 1px solid $border; padding: 6px 8px; font-size: 9px; font-weight: bold;
+}
+QTableWidget {
+    background: $surface; color: $text; border: 1px solid $border;
+    border-radius: 8px; gridline-color: $hairline;
+}
+
+/* ---- Inputs ---- */
+QLineEdit {
+    background: $input; border: 1px solid $border; border-radius: 6px;
+    padding: 4px 9px; color: $text;
+    selection-background-color: $accent; selection-color: $accent_text;
+}
 QLineEdit:focus { border: 1px solid $accent; }
 QLineEdit:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
-QPushButton { background: $surface; border: 1px solid $border; border-radius: 6px; padding: 5px 12px; color: $text; }
+
+/* ---- Buttons ---- */
+QPushButton {
+    background: $elevated; border: 1px solid $border; border-radius: 7px;
+    padding: 6px 13px; color: $text;
+}
 QPushButton:hover { background: $hover; }
 QPushButton:pressed { background: $pressed; }
 QPushButton:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
 QPushButton:checked { background: $accent_soft; border-color: $accent; color: $accent; }
-QPushButton[primary="true"] { background: $accent; color: $accent_text; border: 1px solid $accent; font-weight: bold; }
+QPushButton[primary="true"] {
+    background: $accent; color: $accent_text; border: 1px solid $accent; font-weight: bold;
+}
 QPushButton[primary="true"]:hover { background: $accent_hover; }
-QPushButton[primary="true"]:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
-QPushButton[rowAction="true"] { padding: 3px 8px; }
-QPushButton[hotkey="true"] { padding: 3px 6px; color: $muted; }
-QPushButton[hotkey="true"][assigned="true"] { color: $text; }
-QPlainTextEdit { background: $input; border: 1px solid $border; border-radius: 6px; padding: 4px; }
-QStatusBar { background: $surface; border-top: 1px solid $border; }
+QPushButton[primary="true"]:disabled {
+    background: $disabled_bg; color: $disabled_text; border-color: $disabled_border;
+}
+QPushButton[modeBtn="true"] {
+    background: $mode_soft; color: $mode_text; border: 1px solid $mode_soft; font-weight: bold;
+}
+QPushButton[rowAction="true"] { padding: 4px 10px; font-weight: bold; }
+QPushButton[hotkey="true"] { padding: 4px 7px; color: $muted; }
+QPushButton[hotkey="true"][assigned="true"] { color: $accent; border-color: $accent; }
+
+QFrame#divider { background: $border; max-width: 1px; min-width: 1px; }
+QFrame#sep { background: $hairline; height: 1px; max-height: 1px; }
+
+/* ---- Status bar ---- */
+QStatusBar { background: $band; border-top: 1px solid $border; }
 QStatusBar::item { border: none; }
-QLabel#statusLabel { padding: 2px 6px; color: $muted; }
+QLabel#statusLabel { padding: 3px 6px; color: $muted; }
 QLabel#statusLabel[level="ok"] { color: $ok; }
 QLabel#statusLabel[level="err"] { color: $err; }
-QMenu { background: $surface; border: 1px solid $border; padding: 4px; }
-QMenu::item { padding: 5px 22px; }
-QMenu::item:selected { background: $accent_soft; }
+
+QMenu { background: $elevated; border: 1px solid $border; padding: 5px; border-radius: 8px; }
+QMenu::item { padding: 6px 24px; border-radius: 5px; }
+QMenu::item:selected { background: $accent_soft; color: $text; }
 QMenu::item:disabled { color: $disabled_text; }
-QToolTip { background: $surface; color: $text; border: 1px solid $border; padding: 3px; }
+QToolTip { background: $elevated; color: $text; border: 1px solid $border; padding: 4px 6px; }
 """
+
+
+# Silhouettes echo the game's official currency icons (cell-to-singularity.fandom.com),
+# redrawn as authored single-stroke vector glyphs.
+CHANNEL_GLYPHS = {
+    "logits": "plus", "darwinium": "cube", "entropy": "entropy",
+    "ideas": "bulb", "metabits": "datacube", "knowledge": "amber",
+    "mutagen": "mutagen", "fossils": "ammonite", "stardust": "starcluster",
+    "dark": "darkmatter", "event1": "ring_a", "event2": "ring_b",
+}
+
+
+def _star4(p: QPainter, cx: float, cy: float, r: float):
+    """A four-point sparkle used by Stardust / exploration currencies."""
+    path = QPainterPath()
+    mid = r * 0.22
+    path.moveTo(cx, cy - r)
+    path.quadTo(cx + mid * 0.4, cy - mid * 0.4, cx + r, cy)
+    path.quadTo(cx + mid * 0.4, cy + mid * 0.4, cx, cy + r)
+    path.quadTo(cx - mid * 0.4, cy + mid * 0.4, cx - r, cy)
+    path.quadTo(cx - mid * 0.4, cy - mid * 0.4, cx, cy - r)
+    path.closeSubpath()
+    p.drawPath(path)
+
+
+def _iso_cube(p: QPainter, cx: float, cy: float, s: float):
+    """Isometric cube outline with its three interior edges."""
+    k = 0.866
+    top = QPointF(cx, cy - s)
+    ur = QPointF(cx + s * k, cy - s * 0.5)
+    lr = QPointF(cx + s * k, cy + s * 0.5)
+    bot = QPointF(cx, cy + s)
+    ll = QPointF(cx - s * k, cy + s * 0.5)
+    ul = QPointF(cx - s * k, cy - s * 0.5)
+    p.drawPolygon([top, ur, lr, bot, ll, ul])
+    p.drawLine(QPointF(cx, cy), top)
+    p.drawLine(QPointF(cx, cy), ll)
+    p.drawLine(QPointF(cx, cy), lr)
+
+
+def draw_channel_glyph(p: QPainter, cx: float, cy: float, glyph: str,
+                       color: QColor, size: float = 9.0):
+    """Draw a small authored vector glyph in one consistent stroke weight.
+
+    Silhouettes follow the game's currency icons (Logits block-cross, Darwinium
+    cube, Entropy radiating arrows, Ideas bulb, Metabits data cube, Knowledge
+    amber, Mutagen spiked orb, Fossil ammonite, Dark Matter three orbs, Stardust
+    sparkles) without reproducing the original artwork.
+    """
+    p.save()
+    p.setRenderHint(QPainter.Antialiasing, True)
+    p.setPen(QPen(color, 1.45, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin))
+    p.setBrush(Qt.NoBrush)
+    g = glyph
+    if g == "plus":
+        # Logits: chunky 3D block cross.
+        a, b = size * 0.34, size * 0.98
+        pts = [
+            (cx - a, cy - b), (cx + a, cy - b), (cx + a, cy - a),
+            (cx + b, cy - a), (cx + b, cy + a), (cx + a, cy + a),
+            (cx + a, cy + b), (cx - a, cy + b), (cx - a, cy + a),
+            (cx - b, cy + a), (cx - b, cy - a), (cx - a, cy - a),
+        ]
+        p.drawPolygon([QPointF(x, y) for x, y in pts])
+        p.drawLine(QPointF(cx - a, cy - a), QPointF(cx + a, cy - a))
+        p.drawLine(QPointF(cx - a, cy - a), QPointF(cx - a, cy + a))
+    elif g == "cube":
+        # Darwinium: lavender/pink isometric cube.
+        _iso_cube(p, cx, cy, size * 0.92)
+    elif g == "entropy":
+        # Entropy: central orb with three radiating arrows.
+        p.drawEllipse(QPointF(cx, cy), size * 0.34, size * 0.34)
+        p.setBrush(QBrush(color))
+        p.drawEllipse(QPointF(cx, cy), size * 0.14, size * 0.14)
+        p.setBrush(Qt.NoBrush)
+        for ang in (-30, 90, 210):
+            rad = math.radians(ang)
+            dx, dy = math.cos(rad), math.sin(rad)
+            x0, y0 = cx + dx * size * 0.46, cy + dy * size * 0.46
+            x1, y1 = cx + dx * size * 1.08, cy + dy * size * 1.08
+            p.drawLine(QPointF(x0, y0), QPointF(x1, y1))
+            # arrowhead wings
+            for side in (-1, 1):
+                ar = rad + math.radians(145 * side)
+                p.drawLine(QPointF(x1, y1),
+                           QPointF(x1 + math.cos(ar) * size * 0.34,
+                                   y1 + math.sin(ar) * size * 0.34))
+    elif g == "bulb":
+        # Ideas: glowing lightbulb.
+        top_cy = cy - size * 0.28
+        p.drawArc(QRectF(cx - size * 0.55, top_cy - size * 0.55,
+                         size * 1.1, size * 1.1), 145, 250)
+        p.drawLine(QPointF(cx - size * 0.47, cy + size * 0.02),
+                   QPointF(cx - size * 0.24, cy + size * 0.42))
+        p.drawLine(QPointF(cx + size * 0.47, cy + size * 0.02),
+                   QPointF(cx + size * 0.24, cy + size * 0.42))
+        p.drawLine(QPointF(cx - size * 0.24, cy + size * 0.42),
+                   QPointF(cx + size * 0.24, cy + size * 0.42))
+        p.drawLine(QPointF(cx - size * 0.22, cy + size * 0.62),
+                   QPointF(cx + size * 0.22, cy + size * 0.62))
+        p.drawLine(QPointF(cx - size * 0.16, cy + size * 0.82),
+                   QPointF(cx + size * 0.16, cy + size * 0.82))
+        # filament
+        p.drawPolyline([QPointF(cx - size * 0.2, cy + size * 0.4),
+                        QPointF(cx, cy - size * 0.12),
+                        QPointF(cx + size * 0.2, cy + size * 0.4)])
+    elif g == "datacube":
+        # Metabits: data cube with vertical binary columns.
+        _iso_cube(p, cx, cy, size * 0.92)
+        for dx in (-0.30, 0.0, 0.30):
+            p.drawLine(QPointF(cx + size * dx, cy - size * 0.36),
+                       QPointF(cx + size * dx, cy + size * 0.36))
+    elif g == "amber":
+        # Knowledge: faceted amber gem with glowing core.
+        pts = []
+        for i in range(5):
+            ang = math.radians(-90 + i * 72)
+            pts.append(QPointF(cx + math.cos(ang) * size * 0.95,
+                               cy + math.sin(ang) * size * 0.95))
+        p.drawPolygon(pts)
+        p.drawEllipse(QPointF(cx, cy), size * 0.36, size * 0.36)
+        p.setBrush(QBrush(color))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx, cy), size * 0.16, size * 0.16)
+    elif g == "mutagen":
+        # Mutagen: spiked circular cell with luminous centre.
+        lobes = 6
+        path = QPainterPath()
+        for i in range(lobes * 8 + 1):
+            a = 2 * math.pi * i / (lobes * 8)
+            r = size * (0.68 + 0.30 * math.cos(lobes * a))
+            pt = QPointF(cx + math.cos(a) * r, cy + math.sin(a) * r)
+            if i == 0:
+                path.moveTo(pt)
+            else:
+                path.lineTo(pt)
+        p.drawPath(path)
+        p.drawEllipse(QPointF(cx, cy), size * 0.34, size * 0.34)
+    elif g == "ammonite":
+        # Fossil: coiled ammonite shell with segmented ridges.
+        path = QPainterPath()
+        turns = 2.15
+        steps = 44
+        for i in range(steps + 1):
+            t = i / steps
+            a = -math.pi * 0.5 + t * turns * 2 * math.pi
+            r = size * (0.08 + 0.92 * t)
+            pt = QPointF(cx + math.cos(a) * r, cy + math.sin(a) * r)
+            if i == 0:
+                path.moveTo(pt)
+            else:
+                path.lineTo(pt)
+        p.drawPath(path)
+        for t in (0.58, 0.74, 0.88, 1.0):
+            a = -math.pi * 0.5 + t * turns * 2 * math.pi
+            r1, r2 = size * (0.08 + 0.92 * (t - 0.09)), size * (0.08 + 0.92 * t)
+            p.drawLine(QPointF(cx + math.cos(a) * r1, cy + math.sin(a) * r1),
+                       QPointF(cx + math.cos(a) * r2, cy + math.sin(a) * r2))
+    elif g == "darkmatter":
+        # Dark Matter: large dark orb with two satellite orbs.
+        p.drawEllipse(QPointF(cx - size * 0.22, cy + size * 0.05),
+                      size * 0.62, size * 0.62)
+        p.drawEllipse(QPointF(cx + size * 0.62, cy - size * 0.58),
+                      size * 0.26, size * 0.26)
+        p.drawEllipse(QPointF(cx + size * 0.58, cy + size * 0.56),
+                      size * 0.38, size * 0.38)
+        p.setBrush(QBrush(color))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx - size * 0.22, cy + size * 0.05), 1.3, 1.3)
+    elif g == "starcluster":
+        # Stardust / exploration: three four-point sparkles.
+        p.setBrush(QBrush(color))
+        p.setPen(Qt.NoPen)
+        _star4(p, cx - size * 0.34, cy + size * 0.14, size * 0.82)
+        _star4(p, cx + size * 0.52, cy - size * 0.42, size * 0.44)
+        _star4(p, cx + size * 0.58, cy + size * 0.55, size * 0.30)
+    elif g in ("ring_a", "ring_b"):
+        # Exploration event currencies change per event: neutral concentric ring.
+        p.drawEllipse(QPointF(cx, cy), size * 0.9, size * 0.9)
+        p.drawEllipse(QPointF(cx, cy), size * 0.45, size * 0.45)
+        ang = -45 if g == "ring_a" else 135
+        rad = math.radians(ang)
+        p.setBrush(QBrush(color))
+        p.setPen(Qt.NoPen)
+        p.drawEllipse(QPointF(cx + math.cos(rad) * size * 0.9,
+                              cy + math.sin(rad) * size * 0.9), 1.8, 1.8)
+    p.restore()
+
+
+def make_core_emblem(size: int, palette: dict) -> QPixmap:
+    """Drawn cell-to-singularity sigil — orbital rings around a luminous core."""
+    d = size * 2  # 2x for crisp HiDPI
+    pix = QPixmap(d, d)
+    pix.fill(Qt.transparent)
+    p = QPainter(pix)
+    p.setRenderHint(QPainter.Antialiasing, True)
+    c = QColor(palette["accent"])
+    v = QColor(palette["scene_text"])
+    cx = cy = d / 2.0
+    p.setPen(QPen(v, 1.8 * 2))
+    p.setBrush(Qt.NoBrush)
+    p.drawEllipse(QPointF(cx, cy), d * 0.40, d * 0.18)
+    p.save()
+    p.translate(cx, cy)
+    p.rotate(-32)
+    p.drawEllipse(QPointF(0, 0), d * 0.40, d * 0.18)
+    p.restore()
+    p.setPen(QPen(c, 2.0 * 2))
+    p.drawEllipse(QPointF(cx, cy), d * 0.24, d * 0.24)
+    p.setPen(Qt.NoPen)
+    p.setBrush(QBrush(c))
+    p.drawEllipse(QPointF(cx, cy), d * 0.11, d * 0.11)
+    p.setBrush(QBrush(v))
+    p.drawEllipse(QPointF(cx + d * 0.34, cy - d * 0.14), 2.6 * 2, 2.6 * 2)
+    p.end()
+    return pix
+
+
+class ChannelDelegate(QStyledItemDelegate):
+    """Paints the channel strip: authored glyph + label, and live tabular values."""
+
+    def __init__(self, model: "RowTableModel", palette_getter, parent=None):
+        super().__init__(parent)
+        self.model = model
+        self.palette_getter = palette_getter
+
+    def paint(self, painter, option, index):
+        c = self.palette_getter()
+        row, col = index.row(), index.column()
+        item = self.model._item(row)
+        if item is None:
+            return super().paint(painter, option, index)
+        iid = item.id
+        active = self.model.connected and self.model.available.get(iid, True)
+        flashed = self.model.flash_item == iid
+        if flashed:
+            bg = QColor(c["flash"])
+        else:
+            bg = QColor(c["row"] if row % 2 == 0 else c["row_alt"])
+            if not active:
+                bg = QColor(c["row_locked"])
+        painter.save()
+        painter.setRenderHint(QPainter.Antialiasing, True)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(bg)
+        rect = option.rect
+        painter.drawRect(rect)
+        # hairline between channels
+        painter.setPen(QColor(c["hairline"]))
+        painter.drawLine(rect.left(), rect.bottom() - 1, rect.right(), rect.bottom() - 1)
+
+        if col == COL_NAME:
+            glyph = CHANNEL_GLYPHS.get(iid, "plus")
+            gx = rect.left() + 17
+            gy = rect.center().y()
+            gcol = QColor(c["channel_icon"] if active else c["channel_locked"])
+            draw_channel_glyph(painter, gx, gy, glyph, gcol)
+            painter.setPen(QColor(c["text"] if active else c["disabled_text"]))
+            font = painter.font()
+            font.setBold(active)
+            painter.setFont(font)
+            painter.drawText(rect.adjusted(34, 0, -10, 0), int(Qt.AlignVCenter | Qt.AlignLeft),
+                             str(index.data(Qt.DisplayRole) or ""))
+        elif col == COL_VALUE:
+            txt = str(index.data(Qt.DisplayRole) or "")
+            painter.setPen(QColor(c["value_live"] if active and self.model.connected
+                                  else c["value_locked"]))
+            font = painter.font()
+            font.setBold(active and self.model.connected)
+            painter.setFont(font)
+            painter.drawText(rect.adjusted(6, 0, -16, 0), int(Qt.AlignVCenter | Qt.AlignRight), txt)
+        else:
+            painter.restore()
+            return super().paint(painter, option, index)
+        painter.restore()
 
 
 def dll_path() -> Path:
@@ -181,16 +565,16 @@ def make_app_icon() -> QIcon:
     p = QPainter(pix)
     p.setRenderHint(QPainter.Antialiasing, True)
     grad = QLinearGradient(0, 0, 64, 64)
-    grad.setColorAt(0.0, QColor("#4f8cff"))
-    grad.setColorAt(1.0, QColor("#2563eb"))
+    grad.setColorAt(0.0, QColor("#191d29"))
+    grad.setColorAt(1.0, QColor("#272e40"))
     p.setBrush(QBrush(grad))
-    p.setPen(Qt.NoPen)
-    p.drawRoundedRect(4, 4, 56, 56, 14, 14)
-    p.setPen(QPen(QColor("#ffffff")))
-    font = QFont("Microsoft YaHei UI", 26)
-    font.setBold(True)
-    p.setFont(font)
-    p.drawText(pix.rect(), Qt.AlignCenter, "C")
+    p.setPen(QPen(QColor("#31394e"), 2))
+    p.drawRoundedRect(3, 3, 58, 58, 15, 15)
+    p.end()
+    em = make_core_emblem(22, theme_palette(True))
+    p = QPainter(pix)
+    p.setRenderHint(QPainter.Antialiasing, True)
+    p.drawPixmap(10, 10, em)
     p.end()
     return QIcon(pix)
 
@@ -284,7 +668,7 @@ class AmountEdit(QLineEdit):
 
 
 class RowTableModel(QAbstractTableModel):
-    """Table model for the 11 currency rows (always present, disabled when unavailable)."""
+    """Table model for the 12 currency rows (always present, disabled when unavailable)."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -296,6 +680,7 @@ class RowTableModel(QAbstractTableModel):
         self.connected = False
         self.scene = "unknown"
         self.mode = "add"
+        self.flash_item = None
 
     def rowCount(self, parent=QModelIndex()):
         return 0 if parent.isValid() else len(ITEMS)
@@ -407,6 +792,13 @@ class RowTableModel(QAbstractTableModel):
     def set_input(self, item_id: str, text: str):
         self.inputs[item_id] = text
 
+    def set_flash(self, item_id: str | None):
+        old = self.flash_item
+        self.flash_item = item_id
+        if self.rowCount():
+            self.dataChanged.emit(self.index(0, 0),
+                                  self.index(self.rowCount() - 1, COL_VALUE))
+
     def set_hotkey(self, item_id: str, label: str):
         self.hotkey_labels[item_id] = label
         if self.rowCount():
@@ -517,10 +909,14 @@ class TrainerWindow(QMainWindow):
     def _retranslate_ui(self):
         """切换语言后就地刷新所有界面文案（不重建控件）。"""
         self.setWindowTitle(tr("Cell to Singularity 修改器（独立版）", "Cell to Singularity Trainer (Standalone)"))
+        self.app_title.setText(tr("Cell to Singularity 修改器", "Cell to Singularity Trainer"))
+        self.app_sub.setText(tr("进化核心控制台 · 单次安全写入", "Evolution console · single-shot safe writes"))
         self._refresh_conn_text()
         self._update_connect_button()
         self._refresh_scene_text()
+        self.btn_topmost.setText(tr("置顶", "Top"))
         self.btn_topmost.setToolTip(tr("窗口置顶显示", "Keep window on top"))
+        self.btn_compact.setText(tr("紧凑", "Compact"))
         self.btn_compact.setToolTip(tr("紧凑模式：缩小行高并隐藏诊断页",
                                        "Compact mode: smaller rows, diagnostics hidden"))
         self.btn_hide.setText(tr("隐藏", "Hide"))
@@ -839,20 +1235,17 @@ class TrainerWindow(QMainWindow):
                 pass
 
     def closeEvent(self, event):
-        if not self._quitting and self.tray is not None:
-            self.hide_panel()
-            event.ignore()
-            return
-        self._save_settings()
-        self._cleanup()
-        super().closeEvent(event)
-
-    def quit_app(self):
+        # 关闭窗口即真正退出，避免「以为已关闭、实际退到托盘」的残留进程占用 exe。
+        # 需要隐藏到托盘请使用「隐藏」按钮或 Ctrl+Alt+H 热键。
         self._quitting = True
         self._save_settings()
         self._cleanup()
         if self.tray is not None:
             self.tray.hide()
+        super().closeEvent(event)
+
+    def quit_app(self):
+        self._quitting = True
         self.close()
         app = QApplication.instance()
         if app:
@@ -891,8 +1284,8 @@ class TrainerWindow(QMainWindow):
         if self.tray is not None and not self._tray_notice_shown:
             self._tray_notice_shown = True
             self.tray.showMessage(tr("修改器仍在运行", "Trainer still running"),
-                                  tr("按 Ctrl+Alt+H 或双击托盘图标恢复窗口。",
-                                     "Press Ctrl+Alt+H or double-click the tray icon to restore the window."),
+                                  tr("按 Ctrl+Alt+H 或双击托盘图标恢复；关闭窗口可彻底退出。",
+                                     "Press Ctrl+Alt+H or double-click the tray icon to restore; close the window to quit."),
                                   QSystemTrayIcon.Information, 2500)
         self.hide()
 
@@ -933,6 +1326,16 @@ class TrainerWindow(QMainWindow):
             self._settings.setValue("theme", theme)
         self._repolish(self.status_label)
         self._repolish(self.connDot)
+        if hasattr(self, "table"):
+            self.table.viewport().update()
+            self.model._emit_all()
+        if hasattr(self, "core_emblem") and hasattr(self, "header_emblem"):
+            pal = theme_palette(dark)
+            self.header_emblem.setPixmap(make_core_emblem(22, pal))
+            self.core_emblem.setPixmap(make_core_emblem(13, pal))
+        if hasattr(self, "cell_wraps"):
+            for iid in self.cell_wraps:
+                self._sync_cell_wrap(iid)
 
     def _on_theme_toggled(self, checked):
         self._apply_theme("dark" if checked else "light")
@@ -1062,26 +1465,63 @@ class TrainerWindow(QMainWindow):
         root = QWidget()
         self.setCentralWidget(root)
         self.root_layout = QVBoxLayout(root)
-        self.root_layout.setContentsMargins(12, 10, 12, 8)
-        self.root_layout.setSpacing(8)
+        self.root_layout.setContentsMargins(14, 12, 14, 10)
+        self.root_layout.setSpacing(10)
 
-        # 顶栏
-        top_bar = QWidget()
-        top_bar.setObjectName("topBar")
-        top = QHBoxLayout(top_bar)
-        top.setContentsMargins(10, 6, 10, 6)
-        top.setSpacing(8)
-        self.connDot = QLabel("●")
+        # ---- Header band: identity + core connection module + utilities ----
+        pal = theme_palette(self.dark_theme)
+        header = QWidget()
+        header.setObjectName("headerBand")
+        hl = QHBoxLayout(header)
+        hl.setContentsMargins(12, 9, 10, 9)
+        hl.setSpacing(10)
+
+        self.header_emblem = QLabel()
+        self.header_emblem.setObjectName("headerEmblem")
+        self.header_emblem.setFixedSize(28, 28)
+        self.header_emblem.setPixmap(make_core_emblem(22, pal))
+        hl.addWidget(self.header_emblem)
+
+        brand = QVBoxLayout()
+        brand.setSpacing(1)
+        title_row = QHBoxLayout()
+        title_row.setSpacing(8)
+        self.app_title = QLabel(tr("Cell to Singularity 修改器", "Cell to Singularity Trainer"))
+        self.app_title.setObjectName("appTitle")
+        title_row.addWidget(self.app_title)
+        self.version_chip = QLabel(f"v{APP_VERSION}")
+        self.version_chip.setObjectName("versionChip")
+        title_row.addWidget(self.version_chip)
+        title_row.addStretch(1)
+        brand.addLayout(title_row)
+        self.app_sub = QLabel(tr("进化核心控制台 · 单次安全写入", "Evolution console · single-shot safe writes"))
+        self.app_sub.setObjectName("appSub")
+        brand.addWidget(self.app_sub)
+        hl.addLayout(brand, 1)
+
+        # Core status module
+        core_box = QWidget()
+        core_box.setObjectName("coreModule")
+        cl = QHBoxLayout(core_box)
+        cl.setContentsMargins(10, 4, 9, 4)
+        cl.setSpacing(8)
+        self.connDot = QLabel("")
         self.connDot.setObjectName("connDot")
         self.connDot.setProperty("state", "off")
         self.connText = QLabel(tr("未连接", "Not connected"))
         self.connText.setObjectName("connText")
         self.scene_text = QLabel("")
         self.scene_text.setObjectName("sceneText")
-        top.addWidget(self.connDot)
-        top.addWidget(self.connText)
-        top.addWidget(self.scene_text)
-        top.addStretch(1)
+        self.core_emblem = QLabel()
+        self.core_emblem.setObjectName("coreEmblem")
+        self.core_emblem.setFixedSize(18, 18)
+        self.core_emblem.setPixmap(make_core_emblem(13, pal))
+        cl.addWidget(self.connDot)
+        cl.addWidget(self.connText)
+        cl.addWidget(self.scene_text)
+        cl.addWidget(self.core_emblem)
+        hl.addWidget(core_box)
+
         self.btn_topmost = QPushButton(tr("置顶", "Top"))
         self.btn_topmost.setCheckable(True)
         self.btn_topmost.setToolTip(tr("窗口置顶显示", "Keep window on top"))
@@ -1102,14 +1542,11 @@ class TrainerWindow(QMainWindow):
         self.btn_hide.setToolTip(tr("隐藏到系统托盘（Ctrl+Alt+H 可再次显示）",
                                     "Hide to tray (Ctrl+Alt+H to show again)"))
         self.btn_hide.clicked.connect(self.hide_panel)
-        top.addWidget(self.btn_topmost)
-        top.addWidget(self.btn_compact)
-        top.addWidget(self.btn_theme)
-        top.addWidget(self.btn_lang)
-        top.addWidget(self.btn_hide)
-        self.root_layout.addWidget(top_bar)
+        for b in (self.btn_topmost, self.btn_compact, self.btn_theme, self.btn_lang, self.btn_hide):
+            hl.addWidget(b)
+        self.root_layout.addWidget(header)
 
-        # 分页
+        # ---- Tabs ----
         self.tabs = QTabWidget()
         self.main_page = QWidget()
         self.diag_page = QWidget()
@@ -1117,31 +1554,40 @@ class TrainerWindow(QMainWindow):
         self.tabs.addTab(self.diag_page, tr("诊断", "Diagnostics"))
         self.root_layout.addWidget(self.tabs, 1)
 
-        # ---- 主界面 ----
+        # ---- Main page ----
         main_lay = QVBoxLayout(self.main_page)
-        main_lay.setContentsMargins(10, 10, 10, 10)
-        main_lay.setSpacing(8)
+        main_lay.setContentsMargins(12, 12, 12, 10)
+        main_lay.setSpacing(10)
 
         mode_row = QHBoxLayout()
-        mode_row.setSpacing(6)
+        mode_row.setSpacing(10)
+        mode_group = QWidget()
+        mode_group.setObjectName("modeGroup")
+        mg = QHBoxLayout(mode_group)
+        mg.setContentsMargins(2, 2, 2, 2)
+        mg.setSpacing(3)
         self.mode_label = QLabel(tr("模式", "Mode"))
-        mode_row.addWidget(self.mode_label)
+        self.mode_label.setObjectName("modeLabel")
+        mg.addWidget(self.mode_label)
+        mg.addSpacing(4)
         self.btn_add = QPushButton(tr("增加", "Add"))
         self.btn_add.setCheckable(True)
+        self.btn_add.setProperty("seg", True)
         self.btn_add.setToolTip(tr("在现有数值基础上增加输入值",
                                    "Add the input value to the current value"))
         self.btn_add.clicked.connect(lambda: self.set_mode("add"))
         self.btn_set = QPushButton(tr("设为", "Set"))
         self.btn_set.setCheckable(True)
+        self.btn_set.setProperty("seg", True)
         self.btn_set.setToolTip(tr("把数值直接覆盖为输入值",
                                    "Overwrite the value with the input value"))
         self.btn_set.clicked.connect(lambda: self.set_mode("set"))
-        mode_row.addWidget(self.btn_add)
-        mode_row.addWidget(self.btn_set)
+        mg.addWidget(self.btn_add)
+        mg.addWidget(self.btn_set)
+        mode_row.addWidget(mode_group)
         self.hint_label = QLabel(tr("诱变剂 / 暗物质仅可增加；灰色行仅当前场景可用",
                                     "Mutagen / Dark Matter are add-only; greyed rows are unavailable here"))
         self.hint_label.setObjectName("hintLabel")
-        mode_row.addSpacing(6)
         mode_row.addWidget(self.hint_label)
         mode_row.addStretch(1)
         main_lay.addLayout(mode_row)
@@ -1149,6 +1595,8 @@ class TrainerWindow(QMainWindow):
         self.model = RowTableModel(self)
         self.table = QTableView()
         self.table.setModel(self.model)
+        self.delegate = ChannelDelegate(self.model, lambda: theme_palette(self.dark_theme), self.table)
+        self.table.setItemDelegate(self.delegate)
         self.table.setSelectionMode(QAbstractItemView.NoSelection)
         self.table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.table.setFocusPolicy(Qt.NoFocus)
@@ -1168,12 +1616,13 @@ class TrainerWindow(QMainWindow):
         hh.setSectionResizeMode(COL_INPUT, QHeaderView.Fixed)
         hh.setSectionResizeMode(COL_ACTION, QHeaderView.Fixed)
         hh.setSectionResizeMode(COL_HOTKEY, QHeaderView.Fixed)
-        self.table.setColumnWidth(COL_NAME, 168)
+        self.table.setColumnWidth(COL_NAME, 196)
         self.table.setColumnWidth(COL_INPUT, 118)
-        self.table.setColumnWidth(COL_ACTION, 92)
-        self.table.setColumnWidth(COL_HOTKEY, 140)
+        self.table.setColumnWidth(COL_ACTION, 88)
+        self.table.setColumnWidth(COL_HOTKEY, 132)
         self.table.setMinimumHeight(HEADER_HEIGHT + len(ITEMS) * ROW_HEIGHT + 4)
 
+        self.cell_wraps: dict[str, list] = {}
         for row, item in enumerate(ITEMS):
             self.table.setRowHeight(row, ROW_HEIGHT)
             edit = AmountEdit(item.default)
@@ -1190,9 +1639,11 @@ class TrainerWindow(QMainWindow):
             hbtn.customContextMenuRequested.connect(
                 lambda pos, iid=item.id, b=hbtn: self._show_hotkey_menu(iid, b.mapToGlobal(pos)))
             hbtn.clicked.connect(lambda _checked=False, iid=item.id: self.start_hotkey_capture(iid))
-            self.table.setIndexWidget(self.model.index(row, COL_INPUT), self._wrap_cell(edit))
-            self.table.setIndexWidget(self.model.index(row, COL_ACTION), self._wrap_cell(btn))
-            self.table.setIndexWidget(self.model.index(row, COL_HOTKEY), self._wrap_cell(hbtn))
+            wraps = [self._wrap_cell(edit), self._wrap_cell(btn), self._wrap_cell(hbtn)]
+            self.table.setIndexWidget(self.model.index(row, COL_INPUT), wraps[0])
+            self.table.setIndexWidget(self.model.index(row, COL_ACTION), wraps[1])
+            self.table.setIndexWidget(self.model.index(row, COL_HOTKEY), wraps[2])
+            self.cell_wraps[item.id] = wraps
             self.edits[item.id] = edit
             self.action_buttons[item.id] = btn
             self.hotkey_buttons[item.id] = hbtn
@@ -1205,18 +1656,22 @@ class TrainerWindow(QMainWindow):
         self.btn_connect.setToolTip(tr("查找游戏进程并连接 Mono 桥",
                                        "Find the game process and connect to the Mono bridge"))
         self.btn_connect.clicked.connect(self.connect_game)
+        bottom.addWidget(self.btn_connect)
+        sep = QFrame()
+        sep.setObjectName("divider")
+        bottom.addWidget(sep)
         self.btn_save = QPushButton(tr("立即保存", "Save Now"))
         self.btn_save.setToolTip(tr("请求游戏立即写入存档（WriteSaveFile）",
                                     "Ask the game to write the save file now (WriteSaveFile)"))
         self.btn_save.clicked.connect(lambda: self.save_game(False))
         self.btn_backup = QPushButton(tr("深度备份", "Deep Backup"))
+        self.btn_backup.setProperty("modeBtn", True)
         self.btn_backup.setToolTip(tr("执行 SaveDeepBackup，修改前先备份",
                                       "Run SaveDeepBackup before making changes"))
         self.btn_backup.clicked.connect(lambda: self.save_game(True))
         self.btn_clear_hotkeys = QPushButton(tr("清除热键", "Clear Hotkeys"))
         self.btn_clear_hotkeys.setToolTip(tr("清除全部已设置的热键", "Clear all configured hotkeys"))
         self.btn_clear_hotkeys.clicked.connect(self.clear_all_hotkeys)
-        bottom.addWidget(self.btn_connect)
         bottom.addWidget(self.btn_save)
         bottom.addWidget(self.btn_backup)
         bottom.addWidget(self.btn_clear_hotkeys)
@@ -1224,10 +1679,10 @@ class TrainerWindow(QMainWindow):
         main_lay.addLayout(bottom)
         main_lay.addStretch(1)
 
-        # ---- 诊断页 ----
+        # ---- Diagnostics page ----
         diag_lay = QVBoxLayout(self.diag_page)
-        diag_lay.setContentsMargins(10, 10, 10, 10)
-        diag_lay.setSpacing(8)
+        diag_lay.setContentsMargins(12, 12, 12, 10)
+        diag_lay.setSpacing(9)
         self.diag_hint = QLabel(tr("只读诊断：探测 Cry 的 8 个槽位，不会写入内存。",
                                     "Read-only diagnostics: inspect the 8 Cry slots without writing memory."))
         self.diag_hint.setObjectName("hintLabel")
@@ -1273,6 +1728,7 @@ class TrainerWindow(QMainWindow):
         self.probe_table.setFixedHeight(30 + 8 * 28 + 12)
         diag_lay.addWidget(self.probe_table)
         self.log_label = QLabel(tr("操作日志", "Operation Log"))
+        self.log_label.setObjectName("logLabel")
         diag_lay.addWidget(self.log_label)
         self.status = QPlainTextEdit()
         self.status.setReadOnly(True)
@@ -1281,7 +1737,7 @@ class TrainerWindow(QMainWindow):
         self.status.setPlaceholderText(tr("操作记录会显示在这里。", "Operation records appear here."))
         diag_lay.addWidget(self.status, 1)
 
-        # 底部单行状态条
+        # ---- Status bar ----
         self.status_label = StatusLabel(tr("就绪", "Ready"))
         self.status_label.setObjectName("statusLabel")
         self.status_label.setProperty("level", "info")
@@ -1293,7 +1749,7 @@ class TrainerWindow(QMainWindow):
         self._status_hint.setObjectName("statusHint")
         sb.addPermanentWidget(self._status_hint)
 
-        # 键盘 Tab 顺序
+        # ---- Keyboard Tab order ----
         chain = [self.btn_connect, self.btn_add, self.btn_set]
         for item in ITEMS:
             chain += [self.edits[item.id], self.action_buttons[item.id], self.hotkey_buttons[item.id]]
@@ -1306,10 +1762,26 @@ class TrainerWindow(QMainWindow):
     def _wrap_cell(widget):
         box = QWidget()
         lay = QHBoxLayout(box)
-        lay.setContentsMargins(4, 4, 4, 4)
+        lay.setContentsMargins(4, 2, 4, 2)
         lay.setSpacing(0)
         lay.addWidget(widget)
         return box
+
+    def _sync_cell_wrap(self, item_id: str):
+        """Match the widget-cell backdrop to the delegate-painted channel strip."""
+        wraps = self.cell_wraps.get(item_id, ())
+        row = next((i for i, it in enumerate(ITEMS) if it.id == item_id), 0)
+        active = self.connected and self.model.available.get(item_id, True)
+        if self.model.flash_item == item_id:
+            tone = "flash"
+        elif not active:
+            tone = "locked"
+        else:
+            tone = "alt" if row % 2 else "row"
+        for w in wraps:
+            w.setObjectName("cellWrap")
+            w.setProperty("tone", tone)
+            self._repolish(w)
 
     # ---------- 状态 / 日志 ----------
     def add_status(self, text, level=None):
@@ -1380,6 +1852,7 @@ class TrainerWindow(QMainWindow):
                          verb=verb)
             self.action_buttons[iid].setToolTip(tip)
             self.hotkey_buttons[iid].setToolTip(self._hotkey_tooltip(iid))
+            self._sync_cell_wrap(iid)
 
     def _refresh_scene_text(self):
         kind = self.current_scene
@@ -1515,11 +1988,22 @@ class TrainerWindow(QMainWindow):
             msg = self.core.execute(item_id, text, self.mode == "set")
             self._settings.setValue(f"input/{item_id}", text)
             self.add_status(msg, "ok")
+            # Signature move: the changed channel stays lit until noticed.
+            self.model.set_flash(item_id)
+            self._sync_cell_wrap(item_id)
+            QTimer.singleShot(3600, lambda iid=item_id: self._clear_flash(iid))
         except (TrainerError, ValueError, BridgeError) as e:
             self.add_status(tr("失败：{err}", "Failed: {err}", err=e), "err")
         except Exception as e:
             self.add_status(tr("失败（异常）：{err}", "Failed (exception): {err}", err=e), "err")
         self.refresh_monitor(force=True)
+
+    def _clear_flash(self, item_id: str):
+        if getattr(self, "_cleaned", False):
+            return
+        if self.model.flash_item == item_id:
+            self.model.set_flash(None)
+            self._sync_cell_wrap(item_id)
 
     def save_game(self, deep: bool):
         if not self.core or not self.core.ready or not self.connected:

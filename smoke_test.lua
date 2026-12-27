@@ -20,6 +20,7 @@ local scene = "main" -- main | beyond | dino | event
 local shown_messages = {}
 function showMessage(msg) shown_messages[#shown_messages + 1] = tostring(msg) end
 
+local event_sprites = {}
 local CLASS = {}
 local next_class = 500
 local function class_id(name)
@@ -90,9 +91,14 @@ function mono_invoke_method(domain, method, obj, args)
   if n == "get_ownedDouble" then return item_owned end
   if n == "set_ownedDouble" then item_owned = args[1]; return 0 end
   if n == "get_instance" then return mem[0x2000] or 0 end
+  if n == "get_name" then return event_sprites[obj] or 0 end
   return 0
 end
 function mono_class_findMethod(cls, name)
+  if name == "get_name" then
+    if not method_by_name[name] then method_by_name[name] = new_method("Sprite", name) end
+    return method_by_name[name]
+  end
   return method_by_name[name] or 0
 end
 function mono_method_get_parameters() return { parameters = {} } end
@@ -107,6 +113,8 @@ end
 function mono_class_getParent() return 0 end
 function mono_field_getClass(field)
   if field == 9001 then return class_id("__Cry") end
+  if field == 9100 then return class_id("LTEData") end
+  if field >= 9120 and field <= 9124 then return class_id("Sprite") end
   return 0
 end
 function mono_class_enumFields(cls, includeParents, expanded)
@@ -116,6 +124,25 @@ function mono_class_enumFields(cls, includeParents, expanded)
       -- 模拟 CE 拿不到泛型父类静态字段地址的情况，迫使走 get_instance() 分支。
       { name = "_instance", isStatic = true, offset = 0, field = 9002 },
     }
+  end
+  if cls == CLASS["LteServer"] then
+    return {
+      { name = "loadedData", isStatic = false, offset = 0x38, field = 9100 },
+      { name = "_instance", isStatic = true, offset = 0, staticAddress = 0x15200, field = 9101 },
+    }
+  end
+  if cls == CLASS["LTEData"] then
+    local f = {
+      { name = "LTE_Name", isStatic = false, offset = 0x18, field = 9110 },
+      { name = "currencyCount", isStatic = false, offset = 0xD4, field = 9111 },
+    }
+    for i, suffix in ipairs({ "One", "Two", "Three", "Four" }) do
+      f[#f + 1] = { name = "currency" .. suffix, isStatic = false,
+                    offset = 0x80 + (i - 1) * 0x10, field = 9120 + i }
+      f[#f + 1] = { name = "currency" .. suffix .. "Key", isStatic = false,
+                    offset = 0x88 + (i - 1) * 0x10, field = 9130 + i }
+    end
+    return f
   end
   if cls == CLASS["__Cry"] then
     return {
@@ -138,6 +165,35 @@ end
 
 function readPointer(addr) return mem[addr] or 0 end
 function readInteger(addr) return mem[addr] or 0 end
+local wide_strings = {}
+function readString(addr, size, wide) return wide_strings[addr] or "" end
+local function put_mono_string(field_addr, sptr, text)
+  if field_addr and field_addr ~= 0 then mem[field_addr] = sptr end
+  mem[sptr + 16] = #text
+  wide_strings[sptr + 20] = text
+end
+local EVENT_LTE, EVENT_LTD = 0x15000, 0x15100
+local function set_event_data(name, count, icons)
+  mem[0x15200] = EVENT_LTE
+  mem[EVENT_LTE + 0x38] = EVENT_LTD
+  mem[EVENT_LTD + 0xD4] = count
+  put_mono_string(EVENT_LTD + 0x18, 0x15300, name or "money")
+  event_sprites = {}
+  for i = 1, 4 do
+    local coff = 0x80 + (i - 1) * 0x10
+    local koff = 0x88 + (i - 1) * 0x10
+    mem[EVENT_LTD + koff] = 0
+    if i <= count and icons and icons[i] then
+      local saddr = 0x15400 + (i - 1) * 0x40
+      local sptr = 0x15500 + (i - 1) * 0x40
+      mem[EVENT_LTD + coff] = saddr
+      put_mono_string(0, sptr, icons[i])
+      event_sprites[saddr] = sptr
+    else
+      mem[EVENT_LTD + coff] = 0
+    end
+  end
+end
 function writeInteger(addr, v) mem[addr] = v; return true end
 function readDouble(addr) return mem[addr] or 0.0 end
 function writeDouble(addr, v) mem[addr] = v; return true end
@@ -267,7 +323,7 @@ local function click(b)
 end
 local function visible_rows()
   local t = {}
-  for i = 1, 11 do
+  for i = 1, 13 do
     if edits[i].Visible and row_buttons[i].Visible then t[#t + 1] = i end
   end
   return table.concat(t, ",")
@@ -298,23 +354,23 @@ if not f then fail("SYNTAX ERROR: " .. tostring(err)) end
 local ok, runerr = pcall(f)
 if not ok then fail("LOAD ERROR: " .. tostring(runerr)) end
 if not auto_connect then fail("NO AUTO CONNECT TIMER") end
-if #buttons ~= 36 or #edits ~= 11 or #memos ~= 3 then
-  fail(string.format("EXPECTED 36 BUTTONS / 11 EDITS / 3 MEMOS, GOT %d / %d / %d",
+if #buttons ~= 40 or #edits ~= 13 or #memos ~= 3 then
+  fail(string.format("EXPECTED 40 BUTTONS / 13 EDITS / 3 MEMOS, GOT %d / %d / %d",
     #buttons, #edits, #memos))
 end
 
 -- 按钮顺序：
 -- 1 置顶 / 2 隐藏 / 3 增加模式 / 4 设为模式
--- 5..26 行按钮（每行：操作、热键） / 27 高级 / 28 深度备份 / 29 立即保存 / 30 连接
--- 31 重置速度 / 32 恢复默认热键 / 33 探测一次 / 34 导出日志 / 35 重置输入 / 36 语言
-for i = 1, 11 do row_buttons[i] = buttons[3 + 2 * i] end
+-- 5..30 行按钮（13 行，每行：操作、热键） / 31 高级 / 32 深度备份 / 33 立即保存 / 34 连接
+-- 35 重置速度 / 36 恢复默认热键 / 37 探测一次 / 38 导出日志 / 39 重置输入 / 40 语言
+for i = 1, 13 do row_buttons[i] = buttons[3 + 2 * i] end
 local btn_topmost, btn_hide = buttons[1], buttons[2]
 local btn_add_mode, btn_set_mode = buttons[3], buttons[4]
-local btn_advanced = buttons[27]
-local btn_backup, btn_save, btn_connect = buttons[28], buttons[29], buttons[30]
-local btn_reset_hotkeys = buttons[32]
-local btn_probe, btn_export_probe, btn_reset_inputs = buttons[33], buttons[34], buttons[35]
-local btn_lang = buttons[36]
+local btn_advanced = buttons[31]
+local btn_backup, btn_save, btn_connect = buttons[32], buttons[33], buttons[34]
+local btn_reset_hotkeys = buttons[36]
+local btn_probe, btn_export_probe, btn_reset_inputs = buttons[37], buttons[38], buttons[39]
+local btn_lang = buttons[40]
 
 -- 未连接时：写入按钮禁用、折叠高度 500、高级区隐藏
 if row_buttons[1].Enabled ~= false then fail("ROW BUTTON SHOULD BE DISABLED BEFORE CONNECT") end
@@ -330,7 +386,7 @@ if row_buttons[1].Enabled ~= true then fail("ROW BUTTON SHOULD BE ENABLED AFTER 
 if btn_save.Enabled ~= true or btn_backup.Enabled ~= true then fail("SAVE BUTTONS SHOULD BE ENABLED AFTER CONNECT") end
 
 -- 热键不设默认值：初始全部「未设置」
-for i = 1, 11 do
+for i = 1, 13 do
   local hb = buttons[4 + 2 * i]
   if hb.Caption ~= "未设置  改" then
     fail("HOTKEY SHOULD BE UNSET BY DEFAULT AT ROW " .. i .. ": " .. tostring(hb.Caption))
@@ -340,7 +396,7 @@ if btn_reset_hotkeys.Caption ~= "清除全部热键" then fail("CLEAR HOTKEYS CA
 
 local function check_available(expected, tag)
   local t = {}
-  for i = 1, 11 do
+  for i = 1, 13 do
     if edits[i].Visible then t[#t + 1] = i end
   end
   local got = table.concat(t, ",")
@@ -351,11 +407,12 @@ end
 
 -- P5：主模拟可用行 = 通用 + 熵/想法/元比特/知识；其余行常驻但置灰并显示提示
 check_available("1,2,3,4,5,8", "main")
-if not find_label("仅中生代山谷可用") then fail("MISSING UNAVAILABLE HINT (DINO)") end
-if not find_label("仅超越可用") then fail("MISSING UNAVAILABLE HINT (BEYOND)") end
-if not find_label("仅探索活动场景可用") then fail("MISSING UNAVAILABLE HINT (EVENT)") end
+-- 只显示当前场景可用货币：隐藏行不再显示提示标签，6 行布局高度 500 + (6-11)*26 = 370
+if find_label("仅中生代山谷可用") or find_label("仅超越可用") or find_label("仅探索活动场景可用") then
+  fail("HIDDEN ROWS SHOULD NOT SHOW HINTS")
+end
 if not find_label("熵") or find_label("星尘") then fail("MAIN SCENE ROW LABEL WRONG") end
-if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN MAIN, GOT " .. tostring(form.Height)) end
+if form.Height ~= 370 then fail("MAIN HEIGHT EXPECTED 370, GOT " .. tostring(form.Height)) end
 
 local monitor_timer
 for _, t in ipairs(timers) do
@@ -514,7 +571,7 @@ check_probe("探索活动场景", {
 })
 monitor_timer.OnTimer(monitor_timer)
 check_available("1,2,10,11", "event")
-if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN EVENT") end
+if form.Height ~= 318 then fail("EVENT (2 CURRENCIES) HEIGHT EXPECTED 318, GOT " .. tostring(form.Height)) end
 if not find_label("探索活动场景") then fail("EVENT SCENE LABEL MISSING") end
 if not find_label("场景：探索活动场景") then fail("EVENT SCENE STATUS MISSING") end
 click_hidden(3)
@@ -528,13 +585,46 @@ monitor_timer.OnTimer(monitor_timer)
 if not find_label("5.25e8") then fail("EVENT ROW VALUE 1 MISSING") end
 if not find_label("5.0003e8") then fail("EVENT ROW VALUE 2 MISSING") end
 
+-- ===== 探索活动 4 货币：动态显示 event3/event4，布局整体下移 =====
+set_event_data("money", 4, { "EmojiTwo_4", "EmojiTwo_5", "EmojiTwo_13", "EmojiTwo_14" })
+_G.CellToSingularityTrainerRefreshEvent(true)
+monitor_timer.OnTimer(monitor_timer)
+check_available("1,2,10,11,12,13", "event4")
+if form.Height ~= 370 then fail("4-CURRENCY EVENT HEIGHT EXPECTED 370, GOT " .. tostring(form.Height)) end
+if btn_advanced.Top ~= 428 - 130 then fail("BELOW CONTROLS SHOULD SHIFT WITH ROWS: " .. tostring(btn_advanced.Top)) end
+if not find_label("探索活动货币①（EmojiTwo_4）") then fail("DYNAMIC EVENT LABEL 1 MISSING") end
+if not find_label("探索活动货币④（EmojiTwo_14）") then fail("DYNAMIC EVENT LABEL 4 MISSING") end
+edits[12].Text = "10"
+edits[13].Text = "20"
+click(row_buttons[12])
+click(row_buttons[13])
+if not approx(mem[bank + 0x40] or 0, 10) then
+  fail("EVENT CURRENCY 3 (Cry.e) WRITE WRONG: " .. tostring(mem[bank + 0x40]))
+end
+if not approx(mem[bank + 0x48] or 0, 20) then
+  fail("EVENT CURRENCY 4 (Cry.f) WRITE WRONG: " .. tostring(mem[bank + 0x48]))
+end
+monitor_timer.OnTimer(monitor_timer)
+if not find_label("10") then fail("EVENT CURRENCY 3 VALUE MISSING") end
+-- 清理测试写入的 Cry.e / Cry.f，避免与中生代山谷（诱变剂缓冲 / 化石）用例串扰
+mem[bank + 0x40] = 0
+mem[bank + 0x48] = 0
+-- 切回 2 货币活动：event3/event4 行隐藏，布局恢复
+set_event_data("import", 2, { "IconA", "IconB" })
+_G.CellToSingularityTrainerRefreshEvent(true)
+monitor_timer.OnTimer(monitor_timer)
+check_available("1,2,10,11", "event2")
+if form.Height ~= 318 then fail("2-CURRENCY EVENT HEIGHT EXPECTED 318, GOT " .. tostring(form.Height)) end
+if btn_advanced.Top ~= 428 - 182 then fail("BELOW CONTROLS SHOULD RETURN: " .. tostring(btn_advanced.Top)) end
+if find_label("探索活动货币③（EmojiTwo_13）") then fail("STALE DYNAMIC LABEL AFTER SHRINK") end
+
 scene = "dino"
 check_probe("中生代山谷", {
   "诱变剂", "化石",
 })
 monitor_timer.OnTimer(monitor_timer)
 check_available("1,2,6,9", "dino")
-if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN DINO") end
+if form.Height ~= 318 then fail("DINO HEIGHT EXPECTED 318, GOT " .. tostring(form.Height)) end
 if not find_label("中生代山谷") then fail("DINO SCENE LABEL MISSING") end
 click_hidden(5)
 click_hidden(8)
@@ -572,7 +662,7 @@ check_probe("超越", {
 })
 monitor_timer.OnTimer(monitor_timer)
 check_available("1,2,3,7", "beyond")
-if form.Height ~= 500 then fail("HEIGHT SHOULD STAY 500 IN BEYOND") end
+if form.Height ~= 318 then fail("BEYOND HEIGHT EXPECTED 318, GOT " .. tostring(form.Height)) end
 if not find_label("星尘") or find_label("熵") then fail("BEYOND SCENE ROW LABEL WRONG") end
 for _, idx in ipairs({ 5, 8, 9, 10, 11 }) do click_hidden(idx) end
 click(btn_set_mode)
@@ -592,9 +682,9 @@ if not find_label("超越") then fail("BEYOND SCENE LABEL MISSING") end
 if not find_label("5.5e8") then fail("BEYOND STARDUST ROW VALUE MISSING") end
 
 -- ===== 高级折叠区 / 置顶 / 重置输入 / 恢复默认热键 / 回车执行 =====
-if form.Height ~= 500 then fail("HEIGHT SHOULD BE 500 COLLAPSED") end
+if form.Height ~= 318 then fail("HEIGHT SHOULD BE 318 COLLAPSED IN BEYOND, GOT " .. tostring(form.Height)) end
 click(btn_advanced)
-if form.Height ~= 876 then fail("EXPANDED HEIGHT EXPECTED 876, GOT " .. tostring(form.Height)) end
+if form.Height ~= 694 then fail("EXPANDED HEIGHT EXPECTED 694, GOT " .. tostring(form.Height)) end
 if not notes_memo.Visible or not status_memo.Visible or not probe_memo.Visible then
   fail("ADVANCED MEMOS SHOULD BE VISIBLE")
 end
@@ -603,7 +693,7 @@ if not btn_probe.Visible or not btn_reset_hotkeys.Visible then
 end
 if not btn_advanced.Caption:find("▾", 1, true) then fail("ADVANCED CAPTION SHOULD SHOW EXPANDED MARK") end
 click(btn_advanced)
-if form.Height ~= 500 or notes_memo.Visible then fail("ADVANCED SHOULD COLLAPSE BACK") end
+if form.Height ~= 318 or notes_memo.Visible then fail("ADVANCED SHOULD COLLAPSE BACK") end
 
 click(btn_topmost)
 if btn_topmost.Caption ~= "已置顶" then fail("TOPMOST CAPTION WRONG: " .. tostring(btn_topmost.Caption)) end
@@ -707,9 +797,8 @@ edits[1].Text = "7"
 local before_en = #status_log
 click(row_buttons[1])
 if not status_since(before_en, "[Logits] Added 7") then fail("EN WRITE STATUS WRONG") end
-if not find_label("仅主模拟可用") and not find_label("Main only") then
-  fail("EN ROW HINT MISSING")
-end
+check_available("1,2,3,4,5,8", "en-main")
+if find_label("Main only") or find_label("仅主模拟可用") then fail("HIDDEN ROWS SHOULD NOT SHOW HINTS") end
 shown_messages = {}
 local en_vpath = write_version_save("53_1")
 if _G.CellToSingularityTrainerCheckVersion(en_vpath) ~= false then fail("EN VERSION MISMATCH RESULT WRONG") end

@@ -23,15 +23,17 @@ from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QPlainTextEdit, QTableView, QHeaderView,
                              QAbstractItemView, QTabWidget, QMenu, QTableWidget,
                              QTableWidgetItem, QSystemTrayIcon, QSizePolicy,
-                             QMessageBox, QFrame, QStyledItemDelegate)
+                             QMessageBox, QFrame, QStyledItemDelegate, QScrollArea)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n
 from i18n import tr
 from bridge_client import MonoBridge, find_process_id, BridgeError
 from trainer_core import (TrainerCore, TrainerError, ITEMS, ITEM_BY_ID, EXE_NAME,
-                          GAME_VERSION, check_save_version, scene_name, row_hint,
-                          item_label, item_available, parse_amount)
+                          BASE_ITEMS, EVENT_ITEM_TEMPLATES, ALL_ITEM_IDS,
+                          item_by_id, GAME_VERSION, check_save_version, scene_name,
+                          row_hint, item_label, item_available, parse_amount,
+                          save_item_ids)
 
 PROBE_LOG = (Path(sys.executable).parent if getattr(sys, "frozen", False)
              else Path(__file__).resolve().parent) / "probe_log.txt"
@@ -48,11 +50,88 @@ def table_headers():
     """表头文案（随语言切换）。"""
     return (tr("货币", "Currency"), tr("当前值", "Value"), tr("输入", "Input"),
             tr("操作", "Action"), tr("热键", "Hotkey"))
-ROW_HEIGHT = 46
-COMPACT_ROW_HEIGHT = 34
-HEADER_HEIGHT = 32
-DEFAULT_SIZE = (920, 740)
+ROW_HEIGHT = 30
+COMPACT_ROW_HEIGHT = 26
+HEADER_HEIGHT = 24
+DEFAULT_SIZE = (640, 620)
+MIN_TABLE_ROWS = 5
+LAYOUT_VERSION = 2  # 窗口布局版本：旧版过大的保存几何会被忽略
 APP_VERSION = "52_46"
+
+
+def unlock_desc():
+    return tr("开启后自动持续购买研究面板中买得起的进化 / 技术节点："
+              "买下节点后新解锁出来的节点、以及货币增加后都会继续，"
+              "没有可买节点时待命，直到再次点击关闭。"
+              "走游戏原生购买流程，总花费不会超过当前货币。",
+              "While on, keeps buying affordable evolution / tech nodes in the research panel: "
+              "newly unlocked nodes and growing currency are picked up automatically, and it "
+              "stands by when nothing is affordable until you click again to turn it off. "
+              "Uses the game's own purchase flow; total cost never exceeds your currency.")
+
+
+def upgrade_desc():
+    return tr("在超越 / 中生代山谷等卡片玩法中，把已收集够且买得起的卡片逐个升级，"
+              "买不起即停。不会改变收集进度，也不模拟抽卡。",
+              "In card-upgrade scenes such as Beyond / Mesozoic Valley, upgrades cards "
+              "that are ready and affordable, one by one, stopping when unaffordable. "
+              "Does not change collection progress or simulate drawing cards.")
+
+
+def faq_text():
+    return tr(
+        "Q：熵和星尘为什么分成两行？\n"
+        "A：它们是不同场景里的同类资源（主模拟叫「熵」，超越叫「星尘」），分开显示更清楚，按场景自动启用对应一行。\n\n"
+        "Q：诱变剂、暗物质为什么只能「增加」？\n"
+        "A：这两种资源与游戏进度挂钩，直接覆盖成较小值可能影响进度，因此只允许增加。\n\n"
+        "Q：探索活动货币有几种？\n"
+        "A：由当前活动配置决定（1~4 种），只在活动场景出现，名称按活动图标自动生成；修改器只显示当前场景可用的货币。\n\n"
+        "Q：「自动解锁」和直接改货币有什么区别？\n"
+        "A：自动解锁走游戏自己的购买流程，开启后会自动把研究面板里买得起的节点逐个买下；买下前置节点后新解锁的节点、以及之后货币增加时都会自动继续，直到你再次点击关闭；不会凭空产钱，也不绕过购买力检测。\n\n"
+        "Q：「一键升级」会帮我攒卡片吗？\n"
+        "A：不会。它只升级已经收集够、且买得起的卡片，不改变收集进度，也不模拟抽卡。\n\n"
+        "Q：修改后游戏里没生效？\n"
+        "A：先确认已连接，再到「诊断」页点「立即保存」；若仍不显示，重启游戏让存档重新载入。",
+        "Q: Why are Entropy and Stardust on separate rows?\n"
+        "A: They are the same kind of resource in different scenes (Entropy in the Main Simulation, "
+        "Stardust in Beyond). Splitting them is clearer; the matching row enables per scene.\n\n"
+        "Q: Why are Mutagen / Dark Matter add-only?\n"
+        "A: These tie to game progress; overwriting them with a smaller value could disrupt "
+        "progress, so only adding is allowed.\n\n"
+        "Q: How many event currencies are there?\n"
+        "A: The current event decides (1–4); they only appear in event scenes and their "
+        "labels are generated from the event's icons. Only currencies usable in the current "
+        "scene are shown.\n\n"
+        "Q: How is Auto Unlock different from editing currency directly?\n"
+        "A: Auto Unlock uses the game's own purchase flow. Once turned on, it buys affordable "
+        "research nodes automatically, keeps going as newly unlocked nodes appear or currency "
+        "grows, and stays on until you click again to turn it off. It never creates currency "
+        "or bypasses affordability checks.\n\n"
+        "Q: Does Bulk Upgrade collect cards for me?\n"
+        "A: No. It only upgrades cards that are already ready and affordable; it never changes "
+        "collection progress or simulates card draws.\n\n"
+        "Q: Changes do not show up in the game?\n"
+        "A: Confirm you are connected, then use \"Save Now\" on the Diagnostics tab. "
+        "If it still does not appear, restart the game to reload the save.")
+
+
+def bulk_reason_text(reason: str) -> str:
+    """把批量操作结束原因翻译成玩家语言。"""
+    if reason == "cannot_afford":
+        return tr("货币不足，已停止", "not enough currency, stopped")
+    if reason in ("empty", "no_progress", "done"):
+        return tr("已到当前可购买上限", "reached the current limit")
+    if reason == "limit":
+        return tr("达到本次操作上限", "reached this run's limit")
+    if reason == "stopped":
+        return tr("已手动停止", "stopped manually")
+    if reason == "wrong_scene":
+        return tr("仅主模拟研究面板支持自动解锁；卡片场景请用一键升级",
+                  "Auto Unlock works only in the Main Simulation research panel; use Bulk Upgrade for card scenes")
+    if reason == "no_display":
+        return tr("未找到研究面板显示列表，请先打开研究面板",
+                  "Research panel list not found; open the research panel first")
+    return str(reason)
 
 
 def vk_name(vk: int) -> str:
@@ -153,6 +232,8 @@ def build_qss(dark: bool) -> str:
 QSS_TEMPLATE = r"""
 QMainWindow { background: $window; }
 QWidget { color: $text; }
+QScrollArea { background: transparent; border: none; }
+QScrollArea > QWidget > QWidget { background: transparent; }
 
 /* ---- Header band: the console's core identity ---- */
 QWidget#headerBand {
@@ -160,8 +241,8 @@ QWidget#headerBand {
     border: 1px solid $border;
     border-radius: 10px;
 }
-QLabel#appTitle { color: $text; font-weight: bold; font-size: 13px; }
-QLabel#appSub { color: $muted; font-size: 9px; }
+QLabel#appTitle { color: $text; font-weight: bold; font-size: 12px; }
+QLabel#appSub { color: $muted; font-size: 8px; }
 QLabel#versionChip {
     background: $elevated; color: $muted; border: 1px solid $border;
     border-radius: 5px; padding: 2px 6px; font-size: 8px; font-weight: bold;
@@ -185,7 +266,7 @@ QLabel#sceneText {
 QTabWidget::pane {
     border: 1px solid $border; border-radius: 10px; background: $surface; top: -1px;
 }
-QTabBar::tab { background: transparent; color: $muted; padding: 7px 18px; border: none; }
+QTabBar::tab { background: transparent; color: $muted; padding: 4px 14px; border: none; }
 QTabBar::tab:selected { color: $accent; border-bottom: 2px solid $accent; font-weight: bold; }
 QTabBar::tab:hover:!selected { color: $text; }
 
@@ -196,8 +277,9 @@ QWidget#modeGroup {
 QLabel#modeLabel { color: $muted; font-weight: bold; font-size: 10px; }
 QPushButton[seg="true"] {
     background: transparent; border: 1px solid transparent; border-radius: 6px;
-    padding: 4px 14px; color: $muted; font-weight: bold;
+    padding: 2px 11px; color: $muted; font-weight: bold;
 }
+QPushButton#headerBtn { padding: 3px 8px; font-size: 9px; }
 QPushButton[seg="true"]:hover { color: $text; }
 QPushButton[seg="true"]:checked {
     background: $accent; border-color: $accent; color: $accent_text;
@@ -207,6 +289,28 @@ QLabel#hintLabel, QLabel#diagHint, QLabel#statusHint, QLabel#probeSummary, QLabe
 }
 QLabel#statusHint { padding-right: 8px; }
 QLabel#sectionLabel { color: $muted; font-size: 9px; font-weight: bold; }
+QLabel#sectionTitle { color: $text; font-size: 11px; font-weight: bold; }
+QLabel#cardDesc { color: $muted; font-size: 9px; }
+QFrame#infoCard {
+    background: $surface; border: 1px solid $border; border-radius: 10px;
+}
+QPlainTextEdit {
+    background: $input; border: 1px solid $border; border-radius: 7px;
+    padding: 5px 7px; color: $text;
+}
+QPlainTextEdit#faqBox { color: $muted; }
+
+/* ---- Scrollbars (subtle, theme-matched) ---- */
+QScrollBar:vertical { background: transparent; border: none; width: 8px; margin: 2px; }
+QScrollBar::handle:vertical { background: $border; border-radius: 4px; min-height: 18px; }
+QScrollBar::handle:vertical:hover { background: $muted; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+QScrollBar:horizontal { background: transparent; border: none; height: 8px; margin: 2px; }
+QScrollBar::handle:horizontal { background: $border; border-radius: 4px; min-width: 18px; }
+QScrollBar::handle:horizontal:hover { background: $muted; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
 
 /* ---- Cell backdrops (match delegate-painted channel strip) ---- */
 QWidget#cellWrap { background: $row; }
@@ -222,8 +326,9 @@ QTableView {
 }
 QHeaderView::section {
     background: $header; color: $muted; border: none;
-    border-bottom: 1px solid $border; padding: 6px 8px; font-size: 9px; font-weight: bold;
+    border-bottom: 1px solid $border; padding: 4px 6px; font-size: 9px; font-weight: bold;
 }
+QHeaderView#vHeader::section { padding: 0px; border: none; }
 QTableWidget {
     background: $surface; color: $text; border: 1px solid $border;
     border-radius: 8px; gridline-color: $hairline;
@@ -232,7 +337,7 @@ QTableWidget {
 /* ---- Inputs ---- */
 QLineEdit {
     background: $input; border: 1px solid $border; border-radius: 6px;
-    padding: 4px 9px; color: $text;
+    padding: 1px 6px; color: $text;
     selection-background-color: $accent; selection-color: $accent_text;
 }
 QLineEdit:focus { border: 1px solid $accent; }
@@ -241,7 +346,7 @@ QLineEdit:disabled { background: $disabled_bg; color: $disabled_text; border-col
 /* ---- Buttons ---- */
 QPushButton {
     background: $elevated; border: 1px solid $border; border-radius: 7px;
-    padding: 6px 13px; color: $text;
+    padding: 2px 9px; color: $text;
 }
 QPushButton:hover { background: $hover; }
 QPushButton:pressed { background: $pressed; }
@@ -257,8 +362,8 @@ QPushButton[primary="true"]:disabled {
 QPushButton[modeBtn="true"] {
     background: $mode_soft; color: $mode_text; border: 1px solid $mode_soft; font-weight: bold;
 }
-QPushButton[rowAction="true"] { padding: 4px 10px; font-weight: bold; }
-QPushButton[hotkey="true"] { padding: 4px 7px; color: $muted; }
+QPushButton[rowAction="true"] { padding: 2px 7px; font-weight: bold; }
+QPushButton[hotkey="true"] { padding: 2px 5px; color: $muted; }
 QPushButton[hotkey="true"][assigned="true"] { color: $accent; border-color: $accent; }
 
 QFrame#divider { background: $border; max-width: 1px; min-width: 1px; }
@@ -599,6 +704,42 @@ class ConnectWorker(QThread):
             self.finished_signal.emit(None, str(e))
 
 
+class BulkWorker(QThread):
+    """Run bulk unlock/upgrade off the GUI thread so the window stays responsive."""
+
+    finished_signal = pyqtSignal(str, object, object)  # op, result dict or None, error str or None
+    progress_signal = pyqtSignal(str, int)             # op, count so far
+
+    def __init__(self, core, op: str, candidate_ids=None, limit: int = 1000):
+        super().__init__()
+        self.core = core
+        self.op = op
+        self.candidate_ids = candidate_ids or []
+        self.limit = limit
+        self._stop = False
+
+    def stop(self):
+        self._stop = True
+
+    def run(self):
+        def progress(count):
+            self.progress_signal.emit(self.op, count)
+
+        try:
+            if self.op == "unlock":
+                res = self.core.bulk_unlock(candidate_ids=self.candidate_ids,
+                                            limit=self.limit,
+                                            should_stop=lambda: self._stop,
+                                            on_progress=progress)
+            else:
+                res = self.core.bulk_upgrade(self.candidate_ids, limit=self.limit,
+                                             should_stop=lambda: self._stop,
+                                             on_progress=progress)
+            self.finished_signal.emit(self.op, res, None)
+        except Exception as e:
+            self.finished_signal.emit(self.op, None, str(e))
+
+
 class HotkeyFilter(QAbstractNativeEventFilter):
     WM_HOTKEY = 0x0312
 
@@ -606,7 +747,7 @@ class HotkeyFilter(QAbstractNativeEventFilter):
         super().__init__()
         self.callback = callback
 
-    def nativeEvent(self, event_type, message):
+    def nativeEventFilter(self, event_type, message):
         if event_type == "windows_generic_MSG":
             msg = wintypes.MSG.from_address(int(message))
             if msg.message == self.WM_HOTKEY:
@@ -668,22 +809,38 @@ class AmountEdit(QLineEdit):
 
 
 class RowTableModel(QAbstractTableModel):
-    """Table model for the 12 currency rows (always present, disabled when unavailable)."""
+    """Table model for the currency rows (base rows + dynamic event currency rows)."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.values: dict[str, str] = {}
-        self.inputs = {it.id: it.default for it in ITEMS}
-        self.hotkey_labels = {it.id: tr("未设置", "Not set") for it in ITEMS}
-        self.labels = {it.id: item_label(it.id) for it in ITEMS}
-        self.available = {it.id: True for it in ITEMS}
+        self.items = list(ITEMS)
+        self.inputs = {it.id: it.default for it in self.items}
+        self.hotkey_labels = {it.id: tr("未设置", "Not set") for it in self.items}
+        self.labels = {it.id: item_label(it.id) for it in self.items}
+        self.available = {it.id: True for it in self.items}
         self.connected = False
         self.scene = "unknown"
         self.mode = "add"
         self.flash_item = None
 
     def rowCount(self, parent=QModelIndex()):
-        return 0 if parent.isValid() else len(ITEMS)
+        return 0 if parent.isValid() else len(self.items)
+
+    def set_items(self, items):
+        """切换行集合（活动货币数量变化时由窗口调用）。保留已有行的输入/热键/标签。"""
+        items = list(items)
+        if [it.id for it in items] == [it.id for it in self.items]:
+            return False
+        self.beginResetModel()
+        self.items = items
+        for it in items:
+            self.inputs.setdefault(it.id, it.default)
+            self.hotkey_labels.setdefault(it.id, tr("未设置", "Not set"))
+            self.labels.setdefault(it.id, item_label(it.id))
+            self.available.setdefault(it.id, item_available(it.id, self.scene))
+        self.endResetModel()
+        return True
 
     def columnCount(self, parent=QModelIndex()):
         return 0 if parent.isValid() else len(table_headers())
@@ -703,11 +860,11 @@ class RowTableModel(QAbstractTableModel):
         return None
 
     def _item(self, row):
-        return ITEMS[row] if 0 <= row < len(ITEMS) else None
+        return self.items[row] if 0 <= row < len(self.items) else None
 
     def action_text(self, item_id: str) -> str:
-        item = ITEM_BY_ID[item_id]
-        if self.mode == "set" and item.kind in ("mutagen", "dark"):
+        item = item_by_id(item_id)
+        if self.mode == "set" and item is not None and item.kind in ("mutagen", "dark"):
             return tr("仅增加", "Add only")
         return tr("设为", "Set") if self.mode == "set" else tr("增加", "Add")
 
@@ -779,7 +936,7 @@ class RowTableModel(QAbstractTableModel):
 
     def set_scene(self, scene: str):
         self.scene = scene
-        self.available = {it.id: item_available(it.id, scene) for it in ITEMS}
+        self.available = {it.id: item_available(it.id, scene) for it in self.items}
         self._emit_all()
 
     def set_mode(self, mode: str):
@@ -802,7 +959,7 @@ class RowTableModel(QAbstractTableModel):
     def set_hotkey(self, item_id: str, label: str):
         self.hotkey_labels[item_id] = label
         if self.rowCount():
-            row = next((i for i, it in enumerate(ITEMS) if it.id == item_id), -1)
+            row = next((i for i, it in enumerate(self.items) if it.id == item_id), -1)
             if row >= 0:
                 self.dataChanged.emit(self.index(row, COL_HOTKEY), self.index(row, COL_HOTKEY))
 
@@ -826,6 +983,11 @@ class TrainerWindow(QMainWindow):
         super().__init__()
         self.core = None
         self.worker = None
+        self.bulk_worker = None
+        self._bulk_active_op = None
+        self.auto_unlock = False
+        self._auto_run = False
+        self._auto_last_reason = None
         self.connected = False
         self.mode = "add"
         self.compact = False
@@ -869,6 +1031,9 @@ class TrainerWindow(QMainWindow):
         self.monitor_timer = QTimer(self)
         self.monitor_timer.timeout.connect(self.refresh_monitor)
         self.monitor_timer.start(1500)
+        self._auto_unlock_timer = QTimer(self)
+        self._auto_unlock_timer.setSingleShot(True)
+        self._auto_unlock_timer.timeout.connect(self._auto_unlock_tick)
         QTimer.singleShot(0, self._fit_initial_height)
         QTimer.singleShot(0, self._check_game_version)
         QTimer.singleShot(300, self.connect_game)
@@ -910,15 +1075,15 @@ class TrainerWindow(QMainWindow):
         """切换语言后就地刷新所有界面文案（不重建控件）。"""
         self.setWindowTitle(tr("Cell to Singularity 修改器（独立版）", "Cell to Singularity Trainer (Standalone)"))
         self.app_title.setText(tr("Cell to Singularity 修改器", "Cell to Singularity Trainer"))
-        self.app_sub.setText(tr("进化核心控制台 · 单次安全写入", "Evolution console · single-shot safe writes"))
+        self.app_sub.setText(tr("进化核心控制台", "Evolution console"))
         self._refresh_conn_text()
         self._update_connect_button()
         self._refresh_scene_text()
         self.btn_topmost.setText(tr("置顶", "Top"))
         self.btn_topmost.setToolTip(tr("窗口置顶显示", "Keep window on top"))
         self.btn_compact.setText(tr("紧凑", "Compact"))
-        self.btn_compact.setToolTip(tr("紧凑模式：缩小行高并隐藏诊断页",
-                                       "Compact mode: smaller rows, diagnostics hidden"))
+        self.btn_compact.setToolTip(tr("紧凑模式：缩小行高并隐藏高级页与诊断页",
+                                       "Compact mode: smaller rows, advanced & diagnostics hidden"))
         self.btn_hide.setText(tr("隐藏", "Hide"))
         self.btn_hide.setToolTip(tr("隐藏到系统托盘（Ctrl+Alt+H 可再次显示）",
                                     "Hide to tray (Ctrl+Alt+H to show again)"))
@@ -928,6 +1093,9 @@ class TrainerWindow(QMainWindow):
         main_idx = self.tabs.indexOf(self.main_page)
         if main_idx >= 0:
             self.tabs.setTabText(main_idx, tr("修改器", "Trainer"))
+        adv_idx = self.tabs.indexOf(self.advanced_page)
+        if adv_idx >= 0:
+            self.tabs.setTabText(adv_idx, tr("高级", "Advanced"))
         diag_idx = self.tabs.indexOf(self.diag_page)
         if diag_idx >= 0:
             self.tabs.setTabText(diag_idx, tr("诊断", "Diagnostics"))
@@ -938,8 +1106,8 @@ class TrainerWindow(QMainWindow):
         self.btn_set.setText(tr("设为", "Set"))
         self.btn_set.setToolTip(tr("把数值直接覆盖为输入值",
                                    "Overwrite the value with the input value"))
-        self.hint_label.setText(tr("诱变剂 / 暗物质仅可增加；灰色行仅当前场景可用",
-                                   "Mutagen / Dark Matter are add-only; greyed rows are unavailable here"))
+        self.hint_label.setText(tr("仅显示当前场景可用货币；诱变剂 / 暗物质仅可增加",
+                                   "Only currencies usable in the current scene are shown; Mutagen / Dark Matter are add-only"))
         for edit in self.edits.values():
             edit.setToolTip(tr("输入数值后按回车执行；右键可快捷填充",
                                "Enter a value and press Enter; right-click for quick fill"))
@@ -953,6 +1121,19 @@ class TrainerWindow(QMainWindow):
                                       "Run SaveDeepBackup before making changes"))
         self.btn_clear_hotkeys.setText(tr("清除热键", "Clear Hotkeys"))
         self.btn_clear_hotkeys.setToolTip(tr("清除全部已设置的热键", "Clear all configured hotkeys"))
+        self.btn_reset_inputs.setText(tr("重置输入", "Reset Inputs"))
+        self.btn_reset_inputs.setToolTip(tr("把所有输入框恢复为默认值", "Restore all input boxes to their defaults"))
+        self.adv_hint.setText(tr("以下操作走游戏原生购买流程，仅代替逐个点击；买不起即停，不会凭空产出货币。",
+                                 "These use the game's own purchase flow to replace repetitive clicking; "
+                                 "they stop when unaffordable and never create currency."))
+        self.adv_unlock_title.setText(tr("自动解锁研究", "Auto Unlock Research"))
+        self.adv_unlock_desc.setText(unlock_desc())
+        self.adv_upgrade_title.setText(tr("一键升级卡片", "Bulk Upgrade Cards"))
+        self.adv_upgrade_desc.setText(upgrade_desc())
+        self._sync_bulk_buttons(self._bulk_active_op)
+        self.diag_save_label.setText(tr("保存与备份", "Save & Backup"))
+        self.diag_faq_label.setText(tr("常见疑问", "Common Questions"))
+        self.faq_box.setPlainText(faq_text())
         self.diag_hint.setText(tr("只读诊断：探测 Cry 的 8 个槽位，不会写入内存。",
                                   "Read-only diagnostics: inspect the 8 Cry slots without writing memory."))
         self.btn_probe.setText(tr("探测一次", "Probe Now"))
@@ -974,7 +1155,9 @@ class TrainerWindow(QMainWindow):
             self.tray_act_quit.setText(tr("退出", "Quit"))
         self.model.headerDataChanged.emit(Qt.Horizontal, 0, len(table_headers()) - 1)
         self.apply_scene(self.current_scene)
-        for item in ITEMS:
+        for item in self.model.items:
+            label = self.core.label_for(item, self.current_scene) if self.core else item_label(item.id)
+            self.model.set_label(item.id, label)
             self._update_hotkey_button(item.id)
         self._apply_theme(self.theme_mode, persist=False)
         self._update_enabled_states()
@@ -1006,13 +1189,13 @@ class TrainerWindow(QMainWindow):
             self.hotkeys[200] = "hide"
 
     def _hotkey_hid(self, item_id):
-        for i, item in enumerate(ITEMS):
-            if item.id == item_id:
-                return 100 + i
-        return 0
+        try:
+            return 100 + ALL_ITEM_IDS.index(item_id)
+        except ValueError:
+            return 0
 
     def _item(self, item_id):
-        return ITEM_BY_ID.get(item_id)
+        return item_by_id(item_id)
 
     def _item_label(self, item_id):
         item = self._item(item_id)
@@ -1035,11 +1218,11 @@ class TrainerWindow(QMainWindow):
         return mods, vk
 
     def _load_saved_hotkeys(self):
-        for item in ITEMS:
-            raw = self._settings.value(f"hotkey/{item.id}", "", type=str)
+        for item_id in ALL_ITEM_IDS:
+            raw = self._settings.value(f"hotkey/{item_id}", "", type=str)
             spec = self._parse_hotkey_spec(raw)
             if spec:
-                if not self._register_hotkey(item.id, spec[0], spec[1], persist=False):
+                if not self._register_hotkey(item_id, spec[0], spec[1], persist=False):
                     self.add_status(tr("热键 {combo} 注册失败（可能被其他程序占用）。",
                                        "Failed to register hotkey {combo} (it may be in use by another program).",
                                        combo=combo_label(*spec)), "err")
@@ -1191,9 +1374,8 @@ class TrainerWindow(QMainWindow):
         if self._capture_id:
             self._cancel_capture(quiet=True)
         had = bool(self.hotkey_specs)
-        for item in ITEMS:
-            if item.id in self.hotkey_specs:
-                self.clear_hotkey(item.id, announce=False)
+        for item_id in list(self.hotkey_specs):
+            self.clear_hotkey(item_id, announce=False)
         self.add_status(tr("已清除全部热键。", "All hotkeys cleared.") if had
                         else tr("当前没有已设置的热键。", "No hotkeys are set."),
                         "ok" if had else "info")
@@ -1206,6 +1388,8 @@ class TrainerWindow(QMainWindow):
             item = self._item(target)
             if not item:
                 return
+            if target not in self.edits:
+                return  # 当前活动未启用该货币行（例如 2 货币活动下的 event3/event4）
             if not self.connected or not self.core or not self.core.ready:
                 self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
                 return
@@ -1224,6 +1408,13 @@ class TrainerWindow(QMainWindow):
             self._capture_timer.stop()
         if hasattr(self, "monitor_timer"):
             self.monitor_timer.stop()
+        if hasattr(self, "_auto_unlock_timer"):
+            self._auto_unlock_timer.stop()
+        self.auto_unlock = False
+        if self.bulk_worker is not None and self.bulk_worker.isRunning():
+            self.bulk_worker.stop()
+            self.bulk_worker.wait(2000)
+        self._bulk_active_op = None
         for hid in list(self.hotkeys):
             self.u32.UnregisterHotKey(None, hid)
         self.hotkeys.clear()
@@ -1331,8 +1522,8 @@ class TrainerWindow(QMainWindow):
             self.model._emit_all()
         if hasattr(self, "core_emblem") and hasattr(self, "header_emblem"):
             pal = theme_palette(dark)
-            self.header_emblem.setPixmap(make_core_emblem(22, pal))
-            self.core_emblem.setPixmap(make_core_emblem(13, pal))
+            self.header_emblem.setPixmap(make_core_emblem(18, pal))
+            self.core_emblem.setPixmap(make_core_emblem(11, pal))
         if hasattr(self, "cell_wraps"):
             for iid in self.cell_wraps:
                 self._sync_cell_wrap(iid)
@@ -1359,48 +1550,86 @@ class TrainerWindow(QMainWindow):
 
     def set_compact(self, on, persist=True):
         on = bool(on)
+        if on and not getattr(self, "compact", False):
+            self._pre_compact_size = (self.width(), self.height())
         self.compact = on
         self.btn_compact.blockSignals(True)
         self.btn_compact.setChecked(on)
         self.btn_compact.blockSignals(False)
-        row_h = COMPACT_ROW_HEIGHT if on else ROW_HEIGHT
-        self.table.verticalHeader().setDefaultSectionSize(row_h)
-        for r in range(len(ITEMS)):
-            self.table.setRowHeight(r, row_h)
-        self.table.setMinimumHeight(HEADER_HEIGHT + len(ITEMS) * row_h + 4)
+        self._apply_row_metrics()
         self.hint_label.setVisible(not on)
         self._status_hint.setVisible(not on)
-        diag_idx = self.tabs.indexOf(self.diag_page)
         if on:
-            if diag_idx != -1:
-                self.tabs.removeTab(diag_idx)
+            for page in (self.diag_page, self.advanced_page):
+                idx = self.tabs.indexOf(page)
+                if idx != -1:
+                    self.tabs.removeTab(idx)
         else:
-            if diag_idx == -1:
+            if self.tabs.indexOf(self.advanced_page) == -1:
+                self.tabs.insertTab(1, self.advanced_page, tr("高级", "Advanced"))
+            if self.tabs.indexOf(self.diag_page) == -1:
                 self.tabs.addTab(self.diag_page, tr("诊断", "Diagnostics"))
         if persist:
             self._settings.setValue("compact", on)
             self._activate_layouts()
             QTimer.singleShot(0, self._fit_window_height)
 
+    @staticmethod
+    def _available_screen_size():
+        """当前主屏可用区域（逻辑像素），用于限制窗口不要超出屏幕。"""
+        app = QApplication.instance()
+        screen = app.primaryScreen() if app is not None else None
+        if screen is None:
+            return (1280, 720)
+        geo = screen.availableGeometry()
+        return (max(320, geo.width()), max(240, geo.height()))
+
+    def _clamp_to_screen(self):
+        sw, sh = self._available_screen_size()
+        w = min(self.width(), sw - 16)
+        h = min(self.height(), sh - 16)
+        if w != self.width() or h != self.height():
+            self.resize(w, h)
+
+    def _center_on_screen(self):
+        app = QApplication.instance()
+        screen = app.primaryScreen() if app is not None else None
+        if screen is None:
+            return
+        geo = screen.availableGeometry()
+        x = geo.x() + max(0, (geo.width() - self.width()) // 2)
+        y = geo.y() + max(0, (geo.height() - self.height()) // 2)
+        self.move(x, y)
+
     def _fit_window_height(self):
         self._activate_layouts()
-        need = self.minimumSizeHint().height()
+        sw, sh = self._available_screen_size()
         if self.compact:
-            self.resize(self.width(), need)
-        else:
-            self.resize(self.width(), max(self.height(), need))
+            need = min(self.minimumSizeHint().height(), sh - 16)
+            self.resize(min(self.width(), sw - 16), need)
+            return
+        saved = getattr(self, "_pre_compact_size", None)
+        if saved:
+            w = min(max(saved[0], self.minimumSizeHint().width()), sw - 16)
+            h = min(max(saved[1], self.minimumSizeHint().height()), sh - 16)
+            self.resize(w, h)
+        self._pre_compact_size = None
 
     def _fit_initial_height(self):
         if getattr(self, "_had_geometry", False):
             return
         self._activate_layouts()
-        need = self.minimumSizeHint().height()
-        if self.height() < need:
-            self.resize(self.width(), need)
+        sw, sh = self._available_screen_size()
+        need_w = self.minimumSizeHint().width()
+        w = min(max(DEFAULT_SIZE[0], need_w), sw - 16)
+        h = min(DEFAULT_SIZE[1], sh - 16)
+        self.resize(w, h)
+        self._center_on_screen()
 
     def _activate_layouts(self):
         for lay in (self.root_layout,
                     self.main_page.layout() if hasattr(self, "main_page") else None,
+                    self.advanced_page.layout() if hasattr(self, "advanced_page") else None,
                     self.diag_page.layout() if hasattr(self, "diag_page") else None):
             if lay is not None:
                 lay.activate()
@@ -1422,10 +1651,10 @@ class TrainerWindow(QMainWindow):
 
     def _save_settings(self):
         s = self._settings
-        for item in ITEMS:
-            edit = self.edits.get(item.id)
+        for item_id in ALL_ITEM_IDS:
+            edit = self.edits.get(item_id)
             if edit is not None:
-                s.setValue(f"input/{item.id}", edit.text())
+                s.setValue(f"input/{item_id}", edit.text())
         s.setValue("mode", self.mode)
         s.setValue("topmost", self.btn_topmost.isChecked())
         s.setValue("compact", self.compact)
@@ -1435,6 +1664,7 @@ class TrainerWindow(QMainWindow):
             idx = 0
         s.setValue("tab", idx)
         s.setValue("geometry", self.saveGeometry())
+        s.setValue("ui_layout_version", LAYOUT_VERSION)
         s.sync()
 
     def _restore_settings(self):
@@ -1445,17 +1675,22 @@ class TrainerWindow(QMainWindow):
         mode = s.value("mode", "add", type=str)
         self.set_mode(mode if mode in ("add", "set") else "add", persist=False)
         geo = s.value("geometry")
-        self._had_geometry = bool(geo)
-        if geo:
+        layout_ver = s.value("ui_layout_version", 0, type=int)
+        # 旧版本保存的窗口几何可能远大于屏幕（旧默认 963x898），升级后丢弃一次。
+        self._had_geometry = bool(geo) and layout_ver == LAYOUT_VERSION
+        if self._had_geometry:
             self.restoreGeometry(geo)
+            self._clamp_to_screen()
         else:
             self._activate_layouts()
-            self.resize(DEFAULT_SIZE[0], max(600, self.minimumSizeHint().height()))
-        for item in ITEMS:
-            raw = s.value(f"input/{item.id}", "", type=str)
-            if raw:
-                self.edits[item.id].setText(raw)
-                self.model.set_input(item.id, raw)
+            sw, sh = self._available_screen_size()
+            w = min(max(DEFAULT_SIZE[0], self.minimumSizeHint().width()), sw - 16)
+            self.resize(w, min(DEFAULT_SIZE[1], sh - 16))
+        for item_id in ALL_ITEM_IDS:
+            raw = s.value(f"input/{item_id}", "", type=str)
+            if raw and item_id in self.edits:
+                self.edits[item_id].setText(raw)
+                self.model.set_input(item_id, raw)
         tab = s.value("tab", 0, type=int)
         if 0 <= tab < self.tabs.count() and self.tabs.isTabVisible(tab):
             self.tabs.setCurrentIndex(tab)
@@ -1465,21 +1700,21 @@ class TrainerWindow(QMainWindow):
         root = QWidget()
         self.setCentralWidget(root)
         self.root_layout = QVBoxLayout(root)
-        self.root_layout.setContentsMargins(14, 12, 14, 10)
-        self.root_layout.setSpacing(10)
+        self.root_layout.setContentsMargins(10, 8, 10, 8)
+        self.root_layout.setSpacing(6)
 
         # ---- Header band: identity + core connection module + utilities ----
         pal = theme_palette(self.dark_theme)
         header = QWidget()
         header.setObjectName("headerBand")
         hl = QHBoxLayout(header)
-        hl.setContentsMargins(12, 9, 10, 9)
-        hl.setSpacing(10)
+        hl.setContentsMargins(10, 6, 8, 6)
+        hl.setSpacing(8)
 
         self.header_emblem = QLabel()
         self.header_emblem.setObjectName("headerEmblem")
-        self.header_emblem.setFixedSize(28, 28)
-        self.header_emblem.setPixmap(make_core_emblem(22, pal))
+        self.header_emblem.setFixedSize(24, 24)
+        self.header_emblem.setPixmap(make_core_emblem(18, pal))
         hl.addWidget(self.header_emblem)
 
         brand = QVBoxLayout()
@@ -1494,7 +1729,7 @@ class TrainerWindow(QMainWindow):
         title_row.addWidget(self.version_chip)
         title_row.addStretch(1)
         brand.addLayout(title_row)
-        self.app_sub = QLabel(tr("进化核心控制台 · 单次安全写入", "Evolution console · single-shot safe writes"))
+        self.app_sub = QLabel(tr("进化核心控制台", "Evolution console"))
         self.app_sub.setObjectName("appSub")
         brand.addWidget(self.app_sub)
         hl.addLayout(brand, 1)
@@ -1514,8 +1749,8 @@ class TrainerWindow(QMainWindow):
         self.scene_text.setObjectName("sceneText")
         self.core_emblem = QLabel()
         self.core_emblem.setObjectName("coreEmblem")
-        self.core_emblem.setFixedSize(18, 18)
-        self.core_emblem.setPixmap(make_core_emblem(13, pal))
+        self.core_emblem.setFixedSize(16, 16)
+        self.core_emblem.setPixmap(make_core_emblem(11, pal))
         cl.addWidget(self.connDot)
         cl.addWidget(self.connText)
         cl.addWidget(self.scene_text)
@@ -1523,41 +1758,49 @@ class TrainerWindow(QMainWindow):
         hl.addWidget(core_box)
 
         self.btn_topmost = QPushButton(tr("置顶", "Top"))
+        self.btn_topmost.setObjectName("headerBtn")
         self.btn_topmost.setCheckable(True)
         self.btn_topmost.setToolTip(tr("窗口置顶显示", "Keep window on top"))
         self.btn_topmost.toggled.connect(self._on_topmost_toggled)
         self.btn_compact = QPushButton(tr("紧凑", "Compact"))
+        self.btn_compact.setObjectName("headerBtn")
         self.btn_compact.setCheckable(True)
-        self.btn_compact.setToolTip(tr("紧凑模式：缩小行高并隐藏诊断页",
-                                       "Compact mode: smaller rows, diagnostics hidden"))
+        self.btn_compact.setToolTip(tr("紧凑模式：缩小行高并隐藏高级页与诊断页",
+                                       "Compact mode: smaller rows, advanced & diagnostics hidden"))
         self.btn_compact.toggled.connect(self._on_compact_toggled)
         self.btn_theme = QPushButton(tr("浅色", "Light"))
+        self.btn_theme.setObjectName("headerBtn")
         self.btn_theme.setCheckable(True)
         self.btn_theme.toggled.connect(self._on_theme_toggled)
         self.btn_lang = QPushButton(i18n.language_name())
+        self.btn_lang.setObjectName("headerBtn")
         self.btn_lang.setToolTip(tr("当前语言：简体中文，点击切换为 English",
                                     "Current language: English, click to switch to 简体中文"))
         self.btn_lang.clicked.connect(self.toggle_language)
         self.btn_hide = QPushButton(tr("隐藏", "Hide"))
+        self.btn_hide.setObjectName("headerBtn")
         self.btn_hide.setToolTip(tr("隐藏到系统托盘（Ctrl+Alt+H 可再次显示）",
                                     "Hide to tray (Ctrl+Alt+H to show again)"))
         self.btn_hide.clicked.connect(self.hide_panel)
-        for b in (self.btn_topmost, self.btn_compact, self.btn_theme, self.btn_lang, self.btn_hide):
-            hl.addWidget(b)
         self.root_layout.addWidget(header)
 
         # ---- Tabs ----
         self.tabs = QTabWidget()
         self.main_page = QWidget()
-        self.diag_page = QWidget()
+        self.advanced_page = QWidget()
+        self.diag_page = QScrollArea()
+        self.diag_page.setWidgetResizable(True)
+        self.diag_page.setFrameShape(QFrame.NoFrame)
+        self.diag_page.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.tabs.addTab(self.main_page, tr("修改器", "Trainer"))
+        self.tabs.addTab(self.advanced_page, tr("高级", "Advanced"))
         self.tabs.addTab(self.diag_page, tr("诊断", "Diagnostics"))
         self.root_layout.addWidget(self.tabs, 1)
 
         # ---- Main page ----
         main_lay = QVBoxLayout(self.main_page)
-        main_lay.setContentsMargins(12, 12, 12, 10)
-        main_lay.setSpacing(10)
+        main_lay.setContentsMargins(8, 8, 8, 6)
+        main_lay.setSpacing(6)
 
         mode_row = QHBoxLayout()
         mode_row.setSpacing(10)
@@ -1585,8 +1828,8 @@ class TrainerWindow(QMainWindow):
         mg.addWidget(self.btn_add)
         mg.addWidget(self.btn_set)
         mode_row.addWidget(mode_group)
-        self.hint_label = QLabel(tr("诱变剂 / 暗物质仅可增加；灰色行仅当前场景可用",
-                                    "Mutagen / Dark Matter are add-only; greyed rows are unavailable here"))
+        self.hint_label = QLabel(tr("仅显示当前场景可用货币；诱变剂 / 暗物质仅可增加",
+                                    "Only currencies usable in the current scene are shown; Mutagen / Dark Matter are add-only"))
         self.hint_label.setObjectName("hintLabel")
         mode_row.addWidget(self.hint_label)
         mode_row.addStretch(1)
@@ -1602,11 +1845,13 @@ class TrainerWindow(QMainWindow):
         self.table.setFocusPolicy(Qt.NoFocus)
         self.table.setShowGrid(False)
         self.table.setAlternatingRowColors(False)
-        self.table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.table.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.table.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.table.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.table.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         vh = self.table.verticalHeader()
+        vh.setObjectName("vHeader")
         vh.setVisible(False)
+        vh.setMinimumSectionSize(20)
         vh.setDefaultSectionSize(ROW_HEIGHT)
         vh.setSectionResizeMode(QHeaderView.Fixed)
         hh = self.table.horizontalHeader()
@@ -1616,38 +1861,14 @@ class TrainerWindow(QMainWindow):
         hh.setSectionResizeMode(COL_INPUT, QHeaderView.Fixed)
         hh.setSectionResizeMode(COL_ACTION, QHeaderView.Fixed)
         hh.setSectionResizeMode(COL_HOTKEY, QHeaderView.Fixed)
-        self.table.setColumnWidth(COL_NAME, 196)
-        self.table.setColumnWidth(COL_INPUT, 118)
-        self.table.setColumnWidth(COL_ACTION, 88)
-        self.table.setColumnWidth(COL_HOTKEY, 132)
-        self.table.setMinimumHeight(HEADER_HEIGHT + len(ITEMS) * ROW_HEIGHT + 4)
-
+        self.table.setColumnWidth(COL_NAME, 176)
+        self.table.setColumnWidth(COL_INPUT, 96)
+        self.table.setColumnWidth(COL_ACTION, 72)
+        self.table.setColumnWidth(COL_HOTKEY, 108)
+        self.table.setMinimumHeight(HEADER_HEIGHT + MIN_TABLE_ROWS * ROW_HEIGHT + 4)
         self.cell_wraps: dict[str, list] = {}
-        for row, item in enumerate(ITEMS):
-            self.table.setRowHeight(row, ROW_HEIGHT)
-            edit = AmountEdit(item.default)
-            edit.textChanged.connect(lambda text, iid=item.id: self.model.set_input(iid, text))
-            edit.returnPressed.connect(lambda iid=item.id: self.run_action(iid))
-            edit.editingFinished.connect(lambda iid=item.id: self._on_input_edited(iid))
-            btn = QPushButton(tr("增加", "Add"))
-            btn.setProperty("rowAction", True)
-            btn.clicked.connect(lambda _checked=False, iid=item.id: self.run_action(iid))
-            hbtn = QPushButton(tr("未设置", "Not set"))
-            hbtn.setProperty("hotkey", True)
-            hbtn.setProperty("assigned", False)
-            hbtn.setContextMenuPolicy(Qt.CustomContextMenu)
-            hbtn.customContextMenuRequested.connect(
-                lambda pos, iid=item.id, b=hbtn: self._show_hotkey_menu(iid, b.mapToGlobal(pos)))
-            hbtn.clicked.connect(lambda _checked=False, iid=item.id: self.start_hotkey_capture(iid))
-            wraps = [self._wrap_cell(edit), self._wrap_cell(btn), self._wrap_cell(hbtn)]
-            self.table.setIndexWidget(self.model.index(row, COL_INPUT), wraps[0])
-            self.table.setIndexWidget(self.model.index(row, COL_ACTION), wraps[1])
-            self.table.setIndexWidget(self.model.index(row, COL_HOTKEY), wraps[2])
-            self.cell_wraps[item.id] = wraps
-            self.edits[item.id] = edit
-            self.action_buttons[item.id] = btn
-            self.hotkey_buttons[item.id] = hbtn
-        main_lay.addWidget(self.table)
+        self._populate_rows()
+        main_lay.addWidget(self.table, 1)
 
         bottom = QHBoxLayout()
         bottom.setSpacing(8)
@@ -1660,6 +1881,71 @@ class TrainerWindow(QMainWindow):
         sep = QFrame()
         sep.setObjectName("divider")
         bottom.addWidget(sep)
+        self.main_save_hint = QLabel(tr("修改后可到「诊断」页立即保存或深度备份。",
+                                        "Use the Diagnostics tab to save or make a deep backup after changes."))
+        self.main_save_hint.setObjectName("hintLabel")
+        bottom.addWidget(self.main_save_hint)
+        bottom.addStretch(1)
+        main_lay.addLayout(bottom)
+        main_lay.addStretch(0)
+
+        # ---- Advanced page: one-click helpers (lightweight, no technical门槛) ----
+        adv_lay = QVBoxLayout(self.advanced_page)
+        adv_lay.setContentsMargins(8, 8, 8, 6)
+        adv_lay.setSpacing(8)
+        self.adv_hint = QLabel(tr("以下操作走游戏原生购买流程，仅代替逐个点击；买不起即停，不会凭空产出货币。",
+                                  "These use the game's own purchase flow to replace repetitive clicking; "
+                                  "they stop when unaffordable and never create currency."))
+        self.adv_hint.setObjectName("hintLabel")
+        self.adv_hint.setWordWrap(True)
+        adv_lay.addWidget(self.adv_hint)
+
+        def _action_card(title, desc, button, on_click):
+            card = QFrame()
+            card.setObjectName("infoCard")
+            row = QHBoxLayout(card)
+            row.setContentsMargins(14, 10, 14, 10)
+            row.setSpacing(10)
+            texts = QVBoxLayout()
+            texts.setSpacing(4)
+            t = QLabel(title)
+            t.setObjectName("sectionTitle")
+            d = QLabel(desc)
+            d.setObjectName("cardDesc")
+            d.setWordWrap(True)
+            texts.addWidget(t)
+            texts.addWidget(d)
+            row.addLayout(texts, 1)
+            button.clicked.connect(on_click)
+            row.addWidget(button, 0, Qt.AlignVCenter)
+            adv_lay.addWidget(card)
+            return t, d
+
+        self.btn_bulk_unlock = QPushButton(tr("自动解锁", "Auto Unlock"))
+        self.btn_bulk_unlock.setProperty("primary", True)
+        self.adv_unlock_title, self.adv_unlock_desc = _action_card(
+            tr("自动解锁研究", "Auto Unlock Research"), unlock_desc(),
+            self.btn_bulk_unlock, self.bulk_unlock)
+
+        self.btn_bulk_upgrade = QPushButton(tr("一键升级", "Upgrade Now"))
+        self.btn_bulk_upgrade.setProperty("primary", True)
+        self.adv_upgrade_title, self.adv_upgrade_desc = _action_card(
+            tr("一键升级卡片", "Bulk Upgrade Cards"), upgrade_desc(),
+            self.btn_bulk_upgrade, self.bulk_upgrade)
+        adv_lay.addStretch(1)
+
+        # ---- Diagnostics page: save/backup, log, probe, FAQ, reset ----
+        diag_inner = QWidget()
+        diag_lay = QVBoxLayout(diag_inner)
+        diag_lay.setContentsMargins(8, 8, 8, 6)
+        diag_lay.setSpacing(6)
+
+        # 1/2. 保存与备份 + 重置工具入口
+        self.diag_save_label = QLabel(tr("保存与备份", "Save & Backup"))
+        self.diag_save_label.setObjectName("sectionLabel")
+        diag_lay.addWidget(self.diag_save_label)
+        save_row = QHBoxLayout()
+        save_row.setSpacing(8)
         self.btn_save = QPushButton(tr("立即保存", "Save Now"))
         self.btn_save.setToolTip(tr("请求游戏立即写入存档（WriteSaveFile）",
                                     "Ask the game to write the save file now (WriteSaveFile)"))
@@ -1669,20 +1955,15 @@ class TrainerWindow(QMainWindow):
         self.btn_backup.setToolTip(tr("执行 SaveDeepBackup，修改前先备份",
                                       "Run SaveDeepBackup before making changes"))
         self.btn_backup.clicked.connect(lambda: self.save_game(True))
-        self.btn_clear_hotkeys = QPushButton(tr("清除热键", "Clear Hotkeys"))
-        self.btn_clear_hotkeys.setToolTip(tr("清除全部已设置的热键", "Clear all configured hotkeys"))
-        self.btn_clear_hotkeys.clicked.connect(self.clear_all_hotkeys)
-        bottom.addWidget(self.btn_save)
-        bottom.addWidget(self.btn_backup)
-        bottom.addWidget(self.btn_clear_hotkeys)
-        bottom.addStretch(1)
-        main_lay.addLayout(bottom)
-        main_lay.addStretch(1)
+        save_row.addWidget(self.btn_save)
+        save_row.addWidget(self.btn_backup)
+        save_row.addStretch(1)
+        diag_lay.addLayout(save_row)
+        sep = QFrame()
+        sep.setObjectName("sep")
+        diag_lay.addWidget(sep)
 
-        # ---- Diagnostics page ----
-        diag_lay = QVBoxLayout(self.diag_page)
-        diag_lay.setContentsMargins(12, 12, 12, 10)
-        diag_lay.setSpacing(9)
+        # 只读探针（诊断）
         self.diag_hint = QLabel(tr("只读诊断：探测 Cry 的 8 个槽位，不会写入内存。",
                                     "Read-only diagnostics: inspect the 8 Cry slots without writing memory."))
         self.diag_hint.setObjectName("hintLabel")
@@ -1713,34 +1994,71 @@ class TrainerWindow(QMainWindow):
         self.probe_table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.probe_table.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         pvh = self.probe_table.verticalHeader()
+        pvh.setObjectName("vHeader")
         pvh.setVisible(False)
-        pvh.setMinimumSectionSize(20)
-        pvh.setDefaultSectionSize(28)
+        pvh.setMinimumSectionSize(18)
+        pvh.setDefaultSectionSize(24)
         pvh.setSectionResizeMode(QHeaderView.Fixed)
         ph = self.probe_table.horizontalHeader()
-        ph.setFixedHeight(30)
+        ph.setFixedHeight(26)
         ph.setSectionResizeMode(0, QHeaderView.Fixed)
         ph.setSectionResizeMode(1, QHeaderView.Fixed)
         ph.setSectionResizeMode(2, QHeaderView.ResizeToContents)
         ph.setSectionResizeMode(3, QHeaderView.Stretch)
-        self.probe_table.setColumnWidth(0, 52)
-        self.probe_table.setColumnWidth(1, 96)
-        self.probe_table.setFixedHeight(30 + 8 * 28 + 12)
+        self.probe_table.setColumnWidth(0, 46)
+        self.probe_table.setColumnWidth(1, 88)
+        self.probe_table.setFixedHeight(26 + 8 * 24 + 8)
         diag_lay.addWidget(self.probe_table)
+
+        # 1. 操作日志
         self.log_label = QLabel(tr("操作日志", "Operation Log"))
         self.log_label.setObjectName("logLabel")
         diag_lay.addWidget(self.log_label)
         self.status = QPlainTextEdit()
         self.status.setReadOnly(True)
         self.status.setMaximumBlockCount(500)
+        self.status.setFixedHeight(72)
         self.status.setFont(self._font(9))
         self.status.setPlaceholderText(tr("操作记录会显示在这里。", "Operation records appear here."))
-        diag_lay.addWidget(self.status, 1)
+        diag_lay.addWidget(self.status)
+
+        # 3. 常见疑问说明（玩家语言，不暴露底层字段）
+        self.diag_faq_label = QLabel(tr("常见疑问", "Common Questions"))
+        self.diag_faq_label.setObjectName("sectionLabel")
+        diag_lay.addWidget(self.diag_faq_label)
+        self.faq_box = QPlainTextEdit()
+        self.faq_box.setObjectName("faqBox")
+        self.faq_box.setReadOnly(True)
+        self.faq_box.setFixedHeight(84)
+        self.faq_box.setFont(self._font(9))
+        self.faq_box.setPlainText(faq_text())
+        diag_lay.addWidget(self.faq_box)
+
+        # 4. 重置工具
+        reset_label = QLabel(tr("重置工具", "Reset Tools"))
+        reset_label.setObjectName("sectionLabel")
+        diag_lay.addWidget(reset_label)
+        reset_row = QHBoxLayout()
+        reset_row.setSpacing(8)
+        self.btn_clear_hotkeys = QPushButton(tr("清除热键", "Clear Hotkeys"))
+        self.btn_clear_hotkeys.setToolTip(tr("清除全部已设置的热键", "Clear all configured hotkeys"))
+        self.btn_clear_hotkeys.clicked.connect(self.clear_all_hotkeys)
+        self.btn_reset_inputs = QPushButton(tr("重置输入", "Reset Inputs"))
+        self.btn_reset_inputs.setToolTip(tr("把所有输入框恢复为默认值", "Restore all input boxes to their defaults"))
+        self.btn_reset_inputs.clicked.connect(self.reset_inputs)
+        reset_row.addWidget(self.btn_clear_hotkeys)
+        reset_row.addWidget(self.btn_reset_inputs)
+        reset_row.addStretch(1)
+        diag_lay.addLayout(reset_row)
+        diag_lay.addStretch(0)
+        self.diag_page.setWidget(diag_inner)
 
         # ---- Status bar ----
         self.status_label = StatusLabel(tr("就绪", "Ready"))
         self.status_label.setObjectName("statusLabel")
         self.status_label.setProperty("level", "info")
+        self.status_label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.status_label.setMinimumWidth(60)
         self.status_label.clicked.connect(self.show_log)
         sb = self.statusBar()
         sb.setSizeGripEnabled(False)
@@ -1748,21 +2066,138 @@ class TrainerWindow(QMainWindow):
         self._status_hint = QLabel(tr("点击查看日志", "Click to view log"))
         self._status_hint.setObjectName("statusHint")
         sb.addPermanentWidget(self._status_hint)
+        # 窗口工具按钮收纳到状态栏，避免头部过宽把窗口撑大
+        for b in (self.btn_topmost, self.btn_compact, self.btn_theme, self.btn_lang, self.btn_hide):
+            sb.addPermanentWidget(b)
 
         # ---- Keyboard Tab order ----
+        self._rebuild_tab_order()
+
+    def _rebuild_tab_order(self):
         chain = [self.btn_connect, self.btn_add, self.btn_set]
-        for item in ITEMS:
+        for item in self.model.items:
             chain += [self.edits[item.id], self.action_buttons[item.id], self.hotkey_buttons[item.id]]
-        chain += [self.btn_save, self.btn_backup, self.btn_clear_hotkeys,
+        chain += [self.btn_bulk_unlock, self.btn_bulk_upgrade,
+                  self.btn_save, self.btn_backup,
+                  self.btn_probe, self.btn_export,
+                  self.btn_clear_hotkeys, self.btn_reset_inputs,
                   self.btn_topmost, self.btn_compact, self.btn_theme, self.btn_lang, self.btn_hide]
         for a, b in zip(chain, chain[1:]):
             self.setTabOrder(a, b)
+
+    def _row_height(self):
+        return COMPACT_ROW_HEIGHT if self.compact else ROW_HEIGHT
+
+    def _apply_row_metrics(self):
+        """按当前行数与紧凑状态同步行高、最小/最大表高。"""
+        row_h = self._row_height()
+        self.table.verticalHeader().setDefaultSectionSize(row_h)
+        for r in range(self.model.rowCount()):
+            self.table.setRowHeight(r, row_h)
+        self.table.setMinimumHeight(HEADER_HEIGHT + min(MIN_TABLE_ROWS, self.model.rowCount()) * row_h + 4)
+        self.table.setMaximumHeight(HEADER_HEIGHT + self.model.rowCount() * row_h + 4)
+
+    def _populate_rows(self):
+        """为 self.model.items 的每一行创建输入框 / 操作按钮 / 热键按钮。"""
+        self.cell_wraps = {}
+        self.edits = {}
+        self.action_buttons = {}
+        self.hotkey_buttons = {}
+        row_h = self._row_height()
+        for row, item in enumerate(self.model.items):
+            self.table.setRowHeight(row, row_h)
+            edit = AmountEdit(self.model.inputs.get(item.id, item.default))
+            edit.setToolTip(tr("输入数值后按回车执行；右键可快捷填充",
+                               "Enter a value and press Enter; right-click for quick fill"))
+            edit.textChanged.connect(lambda text, iid=item.id: self.model.set_input(iid, text))
+            edit.returnPressed.connect(lambda iid=item.id: self.run_action(iid))
+            edit.editingFinished.connect(lambda iid=item.id: self._on_input_edited(iid))
+            btn = QPushButton(tr("增加", "Add"))
+            btn.setProperty("rowAction", True)
+            btn.clicked.connect(lambda _checked=False, iid=item.id: self.run_action(iid))
+            hbtn = QPushButton(tr("未设置", "Not set"))
+            hbtn.setProperty("hotkey", True)
+            hbtn.setProperty("assigned", False)
+            hbtn.setContextMenuPolicy(Qt.CustomContextMenu)
+            hbtn.customContextMenuRequested.connect(
+                lambda pos, iid=item.id, b=hbtn: self._show_hotkey_menu(iid, b.mapToGlobal(pos)))
+            hbtn.clicked.connect(lambda _checked=False, iid=item.id: self.start_hotkey_capture(iid))
+            wraps = [self._wrap_cell(edit), self._wrap_cell(btn), self._wrap_cell(hbtn)]
+            self.table.setIndexWidget(self.model.index(row, COL_INPUT), wraps[0])
+            self.table.setIndexWidget(self.model.index(row, COL_ACTION), wraps[1])
+            self.table.setIndexWidget(self.model.index(row, COL_HOTKEY), wraps[2])
+            self.cell_wraps[item.id] = wraps
+            self.edits[item.id] = edit
+            self.action_buttons[item.id] = btn
+            self.hotkey_buttons[item.id] = hbtn
+            self._update_hotkey_button(item.id)
+        self._apply_row_metrics()
+
+    def _clear_row_widgets(self):
+        for row in range(self.model.rowCount()):
+            for col in (COL_INPUT, COL_ACTION, COL_HOTKEY):
+                self.table.setIndexWidget(self.model.index(row, col), None)
+
+    def _rebuild_rows(self, items):
+        """行集合变化（场景切换 / 活动货币数量变化）时重建表格行，保留已有输入 / 热键 / 标签。"""
+        self._clear_row_widgets()
+        self.model.set_items(items)
+        self._populate_rows()
+        self._refresh_row_labels()
+        self.model.set_scene(self.current_scene)
+        self._rebuild_tab_order()
+        self._update_enabled_states()
+        if getattr(self, "compact", False):
+            QTimer.singleShot(0, self._fit_window_height)
+
+    def _ensure_rows(self, items):
+        """若行集合与 items 不同则重建表格；返回是否重建。"""
+        if [it.id for it in items] != [it.id for it in self.model.items]:
+            self._rebuild_rows(items)
+            return True
+        return False
+
+    def _display_items(self):
+        """当前应显示的货币行：仅显示当前场景可用货币；未连接 / 未知场景显示全部。"""
+        if self.core and self.core.ready:
+            if self.current_scene not in ("unknown", "other"):
+                return self.core.visible_items(self.current_scene)
+            return self.core.active_items()
+        return list(ITEMS)
+
+    def _refresh_row_labels(self, update_hotkeys=True):
+        """按当前活动配置刷新动态行名称；标签变化时返回 True。"""
+        changed = False
+        for item in self.model.items:
+            label = self.core.label_for(item, self.current_scene) if self.core else item_label(item.id)
+            if self.model.labels.get(item.id) != label:
+                self.model.set_label(item.id, label)
+                changed = True
+            if update_hotkeys:
+                self._update_hotkey_button(item.id)
+        if changed and hasattr(self, "table"):
+            self.model._emit_all()
+        return changed
+
+    def _sync_rows_with_core(self):
+        """读取活动配置（带节流），按当前场景同步应显示的行；行集合变化时重建表格。"""
+        if not self.core or not self.core.ready:
+            return False
+        try:
+            self.core.refresh_event_config()
+            items = self._display_items()
+        except Exception:
+            return False
+        if self._ensure_rows(items):
+            return True
+        self._refresh_row_labels(update_hotkeys=False)
+        return False
 
     @staticmethod
     def _wrap_cell(widget):
         box = QWidget()
         lay = QHBoxLayout(box)
-        lay.setContentsMargins(4, 2, 4, 2)
+        lay.setContentsMargins(3, 0, 3, 0)
         lay.setSpacing(0)
         lay.addWidget(widget)
         return box
@@ -1770,7 +2205,7 @@ class TrainerWindow(QMainWindow):
     def _sync_cell_wrap(self, item_id: str):
         """Match the widget-cell backdrop to the delegate-painted channel strip."""
         wraps = self.cell_wraps.get(item_id, ())
-        row = next((i for i, it in enumerate(ITEMS) if it.id == item_id), 0)
+        row = next((i for i, it in enumerate(self.model.items) if it.id == item_id), 0)
         active = self.connected and self.model.available.get(item_id, True)
         if self.model.flash_item == item_id:
             tone = "flash"
@@ -1828,10 +2263,11 @@ class TrainerWindow(QMainWindow):
         self.model.set_connected(connected)
         self.btn_save.setEnabled(connected)
         self.btn_backup.setEnabled(connected)
-        self.btn_probe.setEnabled(connected)
+        self._sync_bulk_buttons(self._bulk_active_op)
+        self.btn_probe.setEnabled(not self._bulk_busy() and connected)
         self.btn_export.setEnabled(bool(self._last_probe_text))
         self.btn_clear_hotkeys.setEnabled(bool(self.hotkey_specs))
-        for item in ITEMS:
+        for item in self.model.items:
             iid = item.id
             avail = item_available(iid, self.current_scene)
             set_ok = not (self.mode == "set" and item.kind in ("mutagen", "dark"))
@@ -1865,9 +2301,11 @@ class TrainerWindow(QMainWindow):
         old = self.current_scene
         self.current_scene = kind
         self._refresh_scene_text()
-        for item in ITEMS:
-            label = self.core.label_for(item, kind) if self.core else item_label(item.id)
-            self.model.set_label(item.id, label)
+        if self.core and self.core.ready:
+            self._sync_rows_with_core()
+        else:
+            self._ensure_rows(list(ITEMS))
+        self._refresh_row_labels()
         self.model.set_scene(kind)
         self._update_enabled_states()
         if kind != old and kind not in ("unknown", "other"):
@@ -1903,6 +2341,11 @@ class TrainerWindow(QMainWindow):
     def connect_game(self):
         if self.worker is not None and self.worker.isRunning():
             return
+        if self.auto_unlock:
+            self._stop_auto_unlock(quiet=True)
+        if self._bulk_busy():
+            self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
+            return
         if self.core:
             try:
                 self.core.disconnect()
@@ -1912,6 +2355,7 @@ class TrainerWindow(QMainWindow):
         self.connected = False
         self.current_scene = "unknown"
         self._last_monitor_error = None
+        self._ensure_rows(list(ITEMS))
         self.btn_connect.setEnabled(False)
         self._connect_label_state = "busy"
         self._update_connect_button()
@@ -1935,6 +2379,7 @@ class TrainerWindow(QMainWindow):
             self._set_conn_state("off")
             self.scene_text.setText("")
             self.model.set_values({})
+            self._ensure_rows(list(ITEMS))
             self._update_enabled_states()
             self.add_status(tr("连接失败：{err}", "Connection failed: {err}", err=err), "err")
             return
@@ -1948,6 +2393,8 @@ class TrainerWindow(QMainWindow):
         self._update_enabled_states()
 
     def refresh_monitor(self, force=False):
+        if self._bulk_busy():
+            return  # 后台一键操作独占桥接管道，避免命令交错串包
         if not self.core or not self.core.ready or not self.connected:
             if force:
                 self.model.set_values({})
@@ -1959,6 +2406,8 @@ class TrainerWindow(QMainWindow):
             kind = self.core.scene_kind()
             if kind != self.current_scene:
                 self.apply_scene(kind)
+            else:
+                self._sync_rows_with_core()
             self.model.set_values(self.core.row_values())
             self._last_monitor_error = None
         except Exception as e:
@@ -1969,12 +2418,16 @@ class TrainerWindow(QMainWindow):
 
     # ---------- 操作 ----------
     def run_action(self, item_id):
+        if self._bulk_busy():
+            self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
+            return
         if not self.core or not self.core.ready or not self.connected:
             self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
             return
         item = self._item(item_id)
-        if not item:
-            self.add_status(tr("失败：未知项目。", "Failed: unknown item."), "err")
+        if not item or item_id not in self.edits:
+            self.add_status(tr("失败：当前场景未启用该项目。",
+                               "Failed: this item is not enabled in the current scene."), "err")
             return
         if not item_available(item_id, self.current_scene):
             self.add_status(tr("失败：{hint}。", "Failed: {hint}.", hint=row_hint(item_id)), "err")
@@ -2006,6 +2459,9 @@ class TrainerWindow(QMainWindow):
             self._sync_cell_wrap(item_id)
 
     def save_game(self, deep: bool):
+        if self._bulk_busy():
+            self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
+            return
         if not self.core or not self.core.ready or not self.connected:
             self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
             return
@@ -2014,7 +2470,267 @@ class TrainerWindow(QMainWindow):
         except Exception as e:
             self.add_status(tr("失败：{err}", "Failed: {err}", err=e), "err")
 
+    def _bulk_busy(self):
+        return self._bulk_active_op is not None
+
+    def _sync_bulk_buttons(self, active_op=None):
+        """同步自动解锁开关与一键升级按钮的文案、样式和可用状态。"""
+        busy = self._bulk_busy()
+        op = active_op if active_op is not None else self._bulk_active_op
+        connected = bool(self.core and self.core.ready and self.connected)
+        btn = self.btn_bulk_unlock
+        if busy and op == "unlock":
+            btn.setText(tr("停止自动解锁", "Stop Auto Unlock") if self.auto_unlock
+                        else tr("正在停止…", "Stopping…"))
+            btn.setProperty("primary", False)
+            btn.setProperty("modeBtn", True)
+            btn.setEnabled(bool(self.auto_unlock))
+        elif self.auto_unlock:
+            btn.setText(tr("停止自动解锁", "Stop Auto Unlock"))
+            btn.setProperty("primary", False)
+            btn.setProperty("modeBtn", True)
+            btn.setEnabled(connected)
+        else:
+            btn.setText(tr("自动解锁", "Auto Unlock"))
+            btn.setProperty("modeBtn", False)
+            btn.setProperty("primary", True)
+            btn.setEnabled(connected and not busy)
+        self._repolish(btn)
+        btn.setToolTip(unlock_desc())
+
+        up = self.btn_bulk_upgrade
+        if busy and op == "upgrade":
+            up.setText(tr("停止", "Stop"))
+            up.setProperty("primary", False)
+            up.setProperty("modeBtn", True)
+            up.setEnabled(True)
+        else:
+            up.setText(tr("一键升级", "Upgrade Now"))
+            up.setProperty("modeBtn", False)
+            up.setProperty("primary", True)
+            up.setEnabled(connected and not busy and not self.auto_unlock)
+        self._repolish(up)
+        up.setToolTip(upgrade_desc())
+
+    def _start_bulk(self, op, candidates=None, auto=False):
+        # 再次点击运行中的同一按钮即停止
+        if self._bulk_busy():
+            if (not auto and self.bulk_worker is not None
+                    and self.bulk_worker.op == op):
+                self.bulk_worker.stop()
+                self.add_status(tr("正在停止…", "Stopping…"), "info")
+            else:
+                self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
+            return
+        if not self.core or not self.core.ready or not self.connected:
+            self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
+            if auto:
+                self.auto_unlock = False
+                self._sync_bulk_buttons()
+            return
+        self._auto_run = bool(auto and op == "unlock")
+        self.bulk_worker = BulkWorker(self.core, op, candidate_ids=candidates, limit=1000)
+        self.bulk_worker.progress_signal.connect(self._on_bulk_progress)
+        self.bulk_worker.finished_signal.connect(self._on_bulk_finished)
+        self._bulk_active_op = op
+        self._sync_bulk_buttons(op)
+        if not auto:
+            self.add_status(tr("正在解锁研究…（再次点击可停止）",
+                               "Unlocking research… (click again to stop)")
+                           if op == "unlock" else
+                           tr("正在一键升级卡片…（再次点击可停止）",
+                              "Bulk upgrading cards… (click again to stop)"), "info")
+        self.bulk_worker.start()
+
+    def _on_bulk_progress(self, op, count):
+        if count % 5 == 1 or count == 1:
+            if op == "unlock":
+                text = (tr("已自动解锁 {count} 个研究节点…", "Auto-unlocked {count} research node(s)…", count=count)
+                        if self._auto_run else
+                        tr("已解锁 {count} 个研究节点…", "Unlocked {count} research node(s)…", count=count))
+            else:
+                text = tr("已升级 {count} 张卡片…", "Upgraded {count} card(s)…", count=count)
+            self.status_label.setText(text)
+            self.status_label.setProperty("level", "info")
+            self._repolish(self.status_label)
+
+    def _auto_idle_status(self, reason):
+        """自动解锁待命提示：同一原因只记一次日志，避免每 2 秒刷屏。"""
+        if reason == self._auto_last_reason:
+            return
+        self._auto_last_reason = reason
+        if reason == "cannot_afford":
+            text = tr("自动解锁待命中：货币不足，获得货币后自动继续。",
+                      "Auto Unlock standing by: not enough currency; it resumes when currency grows.")
+        elif reason == "no_display":
+            text = tr("自动解锁待命中：未找到研究面板显示列表，请先打开研究面板。",
+                      "Auto Unlock standing by: research panel list not found; open the research panel.")
+        elif reason == "wrong_scene":
+            text = tr("自动解锁待命中：仅主模拟研究面板可用，切回后自动继续。",
+                      "Auto Unlock standing by: only available in the Main Simulation; it resumes when you return.")
+        else:
+            text = tr("自动解锁待命中：当前没有可购买节点，解锁新节点或获得货币后自动继续。",
+                      "Auto Unlock standing by: nothing to buy right now; it resumes when new nodes or currency appear.")
+        self.add_status(text, "info")
+
+    def _on_bulk_finished(self, op, res, err):
+        was_auto = bool(self._auto_run and op == "unlock")
+        self._auto_run = False
+        self._bulk_active_op = None
+        self.bulk_worker = None
+        if was_auto:
+            if not self.auto_unlock:
+                if err:
+                    self.add_status(tr("自动解锁已停止：{err}", "Auto Unlock stopped: {err}", err=err), "err")
+                elif res and res.get("count"):
+                    self.add_status(
+                        tr("已停止自动解锁（本轮已解锁 {count} 个研究节点）。",
+                           "Auto Unlock stopped ({count} research node(s) unlocked this run).",
+                           count=res["count"]), "ok")
+                else:
+                    self.add_status(tr("已关闭自动解锁。", "Auto Unlock turned off."), "info")
+                self._sync_bulk_buttons()
+                self.refresh_monitor(force=True)
+                return
+            if err:
+                self.auto_unlock = False
+                self._sync_bulk_buttons()
+                self.add_status(tr("自动解锁失败：{err}", "Auto Unlock failed: {err}", err=err), "err")
+                self.refresh_monitor(force=True)
+                return
+            res = res or {}
+            count = int(res.get("count") or 0)
+            reason = res.get("reason", "")
+            if count:
+                self._auto_last_reason = None
+                self.add_status(
+                    tr("已自动解锁 {count} 个研究节点（{why}）。",
+                       "Auto-unlocked {count} research node(s) ({why}).",
+                       count=count, why=bulk_reason_text(reason)), "ok")
+            elif reason in ("cannot_afford", "done", "no_display", "wrong_scene"):
+                self._auto_idle_status(reason)
+            else:
+                self.add_status(tr("自动解锁：{why}。", "Auto Unlock: {why}.",
+                                   why=bulk_reason_text(reason)), "info")
+            self._sync_bulk_buttons()
+            self.refresh_monitor(force=True)
+            if self.auto_unlock:
+                self._auto_unlock_timer.start(1200 if count else 2000)
+            return
+        self._sync_bulk_buttons()
+        if err:
+            self.add_status(tr("失败：{err}", "Failed: {err}", err=err), "err")
+        elif res is not None:
+            why = bulk_reason_text(res.get("reason", ""))
+            if res.get("count"):
+                self.add_status(
+                    tr("已解锁 {count} 个研究节点（{why}）。",
+                       "Unlocked {count} research node(s) ({why}).",
+                       count=res["count"], why=why)
+                    if op == "unlock" else
+                    tr("已升级 {count} 张卡片（{why}）。",
+                       "Upgraded {count} card(s) ({why}).",
+                       count=res["count"], why=why), "ok")
+            else:
+                self.add_status(
+                    tr("没有可解锁节点：{why}。", "Nothing to unlock: {why}.", why=why)
+                    if op == "unlock" else
+                    tr("没有可升级卡片：{why}。", "No cards ready to upgrade: {why}.", why=why), "info")
+        self.refresh_monitor(force=True)
+
+    def _start_auto_unlock(self):
+        if not self.core or not self.core.ready or not self.connected:
+            self.auto_unlock = False
+            self._sync_bulk_buttons()
+            self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
+            return
+        self.auto_unlock = True
+        self._auto_last_reason = None
+        self.add_status(tr("已开启自动解锁：将自动购买买得起的节点，新节点解锁或货币增加后继续（再次点击可停止）。",
+                           "Auto Unlock is on: affordable nodes are bought automatically and it keeps going "
+                           "as new nodes unlock or currency grows (click again to stop)."), "ok")
+        self._sync_bulk_buttons()
+        self._auto_unlock_tick()
+
+    def _stop_auto_unlock(self, quiet=False):
+        was = self.auto_unlock
+        self.auto_unlock = False
+        if hasattr(self, "_auto_unlock_timer"):
+            self._auto_unlock_timer.stop()
+        if (self._bulk_busy() and self.bulk_worker is not None
+                and self.bulk_worker.op == "unlock" and self._auto_run):
+            self.bulk_worker.stop()
+            if not quiet:
+                self.add_status(tr("正在停止自动解锁…", "Stopping Auto Unlock…"), "info")
+        elif was and not quiet:
+            self.add_status(tr("已关闭自动解锁。", "Auto Unlock turned off."), "info")
+        self._sync_bulk_buttons()
+
+    def _auto_unlock_tick(self):
+        if not self.auto_unlock:
+            return
+        if not self.core or not self.core.ready or not self.connected:
+            self._stop_auto_unlock(quiet=True)
+            return
+        if self._bulk_busy():
+            return
+        if self.current_scene not in ("main", "unknown"):
+            self._auto_idle_status("wrong_scene")
+            self._auto_unlock_timer.start(2000)
+            return
+        cnt = None
+        try:
+            cnt = self.core.research_unlockable_count()
+        except Exception:
+            cnt = None
+        if cnt == 0:
+            self._auto_idle_status("idle")
+            self._auto_unlock_timer.start(2000)
+            return
+        self._start_bulk("unlock", auto=True)
+
+    def bulk_unlock(self):
+        """自动解锁开关：开启后持续自动购买买得起的节点，再次点击关闭。"""
+        if self._bulk_busy():
+            if (self.bulk_worker is not None and self.bulk_worker.op == "unlock"
+                    and self._auto_run):
+                self._stop_auto_unlock()
+            else:
+                self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
+            return
+        if self.auto_unlock:
+            self._stop_auto_unlock()
+            return
+        self._start_auto_unlock()
+
+    def bulk_upgrade(self):
+        """一键升级卡片：只自动化点升级，不改收集进度、不模拟抽卡。"""
+        if self.auto_unlock:
+            self.add_status(tr("请先关闭自动解锁。", "Turn off Auto Unlock first."), "info")
+            return
+        if self._bulk_busy():
+            self._start_bulk("upgrade")
+            return
+        candidates = save_item_ids()
+        if not candidates:
+            self.add_status(tr("未找到卡片候选，请先在游戏内保存一次进度。",
+                               "No card candidates found; save your game progress once first."), "info")
+            return
+        self._start_bulk("upgrade", candidates=candidates)
+
+    def reset_inputs(self):
+        """把所有输入框恢复为默认值（不影响游戏或热键）。"""
+        for item in self.model.items:
+            edit = self.edits.get(item.id)
+            if edit is not None:
+                edit.setText(item.default)
+                self._settings.remove(f"input/{item.id}")
+        self.add_status(tr("已重置全部输入值为默认值。", "All inputs reset to defaults."), "ok")
+
     def probe_once(self):
+        if self._bulk_busy():
+            self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
+            return
         if not self.core or not self.core.ready or not self.connected:
             self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
             return
@@ -2037,7 +2753,7 @@ class TrainerWindow(QMainWindow):
         slots = data["slots"]
         self.probe_table.setRowCount(len(slots))
         for r, row in enumerate(slots):
-            self.probe_table.setRowHeight(r, 28)
+            self.probe_table.setRowHeight(r, 24)
             for c, key in enumerate(("slot", "name", "value", "note")):
                 cell = QTableWidgetItem(str(row[key]))
                 cell.setFlags(cell.flags() & ~Qt.ItemIsEditable)

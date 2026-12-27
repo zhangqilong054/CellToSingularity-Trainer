@@ -36,10 +36,16 @@ bridge.write_int64(addr + 16, -9876543210)
 assert bridge.read_int64(addr + 16) == -9876543210
 bridge.write_byte(addr + 24, 7)
 assert bridge.read(addr + 24, 1) == b"\x07"
-print("READ/WRITE OK")
+vals = bridge.read_many([(addr, 8), (addr + 16, 8), (addr + 24, 1), (addr + 8, 8)])
+assert vals[0] == struct.pack("<d", 12345.625)
+assert vals[1] == struct.pack("<q", -9876543210)
+assert vals[2] == b"\x07"
+assert len(vals[3]) == 8
+print("READ/WRITE/READS OK")
 
 # Error handling
-for bad in ["FOOBAR", "READ zz 8", "WRITE 0 X 1", "INVOKE 0 0 1 X:1"]:
+for bad in ["FOOBAR", "READ zz 8", "WRITE 0 X 1", "INVOKE 0 0 1 X:1",
+            "MINVOKE 0 0 1 X:1", "OBJCLASS 0"]:
     try:
         bridge.cmd(bad)
         raise AssertionError(f"expected ERR for {bad}")

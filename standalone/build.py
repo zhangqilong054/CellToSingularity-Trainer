@@ -81,8 +81,14 @@ def main():
     gxx = shutil.which("g++")
     if not gxx:
         raise SystemExit("找不到 MinGW-w64 g++，请先安装并加入 PATH。")
-    run([gxx, "-shared", "-Os", "-s", "-Wall", "-Wextra",
-         "-o", HERE / "mono_bridge.dll", HERE / "mono_bridge.c"])
+    try:
+        run([gxx, "-shared", "-Os", "-s", "-Wall", "-Wextra",
+             "-o", HERE / "mono_bridge.dll", HERE / "mono_bridge.c"])
+    except subprocess.CalledProcessError as e:
+        raise SystemExit(
+            "编译 mono_bridge.dll 失败：若提示 Permission denied，说明游戏进程仍占用该 DLL，"
+            "请先关闭游戏再重新运行 build.py。"
+        ) from e
 
     BUILD.mkdir(parents=True, exist_ok=True)
     spec = BUILD / "CellToSingularity_Trainer.spec"

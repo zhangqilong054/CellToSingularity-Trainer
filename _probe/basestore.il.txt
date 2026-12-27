@@ -1,0 +1,726 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// BaseStore::GetNavFilteredItems  0x60016f9  0x0000006d<class 0x0000202c> (this)
+//   maxstack=3 locals=0x110002ad codesize=98
+  IL_0000  newobj TypeSpec<15126d0112ac40>::.ctor
+  IL_0005  stloc.0 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld BaseStore::allItems
+  IL_000C  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_0011  stloc.1 
+  IL_0012  br.s IL_0034
+  IL_0014  ldloca.s 1
+  IL_0016  call TypeSpec<151181010112ac40>::get_Current
+  IL_001B  stloc.2 
+  IL_001C  ldloc.2 
+  IL_001D  ldnull 
+  IL_001E  call UnityEngine.Object::op_Inequality
+  IL_0023  brfalse.s IL_0034
+  IL_0025  ldloc.2 
+  IL_0026  callvirt UnityEngine.Behaviour::get_isActiveAndEnabled
+  IL_002B  brfalse.s IL_0034
+  IL_002D  ldloc.0 
+  IL_002E  ldloc.2 
+  IL_002F  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_0034  ldloca.s 1
+  IL_0036  call TypeSpec<151181010112ac40>::MoveNext
+  IL_003B  brtrue.s IL_0014
+  IL_003D  leave.s IL_004D
+  IL_003F  ldloca.s 1
+  IL_0041  constrained. TypeSpec<151181010112ac40>
+  IL_0047  callvirt System.IDisposable::Dispose
+  IL_004C  endfinally 
+  IL_004D  ldloc.0 
+  IL_004E  ldnull 
+  IL_004F  ldftn Lunch.Cells.NavigationUtil::CalcSiblingIndexSortWeighter
+  IL_0055  newobj CalcSortValue::.ctor
+  IL_005A  call Lunch.Cells.NavigationUtil::SortEntries
+  IL_005F  stloc.0 
+  IL_0060  ldloc.0 
+  IL_0061  ret 
+
+// BaseStore::SyncData  0x60016fa  void (this)
+//   maxstack=4 locals=0x110002ae codesize=98
+  IL_0000  ldarg.0 
+  IL_0001  callvirt BaseStore::GetNavFilteredItems
+  IL_0006  stloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldfld Lunch.Cells.CustomNavigableContainer::model
+  IL_000D  brfalse.s IL_0017
+  IL_000F  ldarg.0 
+  IL_0010  ldfld BaseStore::navModelGroup
+  IL_0015  brtrue.s IL_0037
+  IL_0017  ldarg.0 
+  IL_0018  ldc.i4.0 
+  IL_0019  newobj Lunch.Cells.CustomNavModel::.ctor
+  IL_001E  stfld Lunch.Cells.CustomNavigableContainer::model
+  IL_0023  ldarg.0 
+  IL_0024  ldarg.0 
+  IL_0025  ldfld Lunch.Cells.CustomNavigableContainer::model
+  IL_002A  ldc.i4.0 
+  IL_002B  ldloc.0 
+  IL_002C  callvirt Lunch.Cells.CustomNavModel::AddLinearGroup
+  IL_0031  stfld BaseStore::navModelGroup
+  IL_0036  ret 
+  IL_0037  ldarg.0 
+  IL_0038  ldfld BaseStore::navModelGroup
+  IL_003D  callvirt Lunch.Cells.INavGroup::get_Selection
+  IL_0042  stloc.1 
+  IL_0043  ldarg.0 
+  IL_0044  ldfld BaseStore::navModelGroup
+  IL_0049  ldloc.0 
+  IL_004A  call Lunch.Cells.NavigationUtil::WrapItems
+  IL_004F  callvirt Lunch.Cells.INavGroup::ReplaceItems
+  IL_0054  ldarg.0 
+  IL_0055  ldfld BaseStore::navModelGroup
+  IL_005A  ldloc.1 
+  IL_005B  callvirt Lunch.Cells.INavGroup::TrySelect
+  IL_0060  pop 
+  IL_0061  ret 
+
+// BaseStore::OnSelectionChanged  0x60016fb  void (this)
+//   maxstack=2 locals=0x110002af codesize=20
+  IL_0000  ldarg.0 
+  IL_0001  call Lunch.Cells.CustomNavigableContainer::get_Selection
+  IL_0006  stloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldloc.0 
+  IL_0009  isinst UIItem
+  IL_000E  stfld BaseStore::focusItem
+  IL_0013  ret 
+
+// BaseStore::Refresh  0x60016fc  void (this)
+//   maxstack=2 locals=0x110002b0 codesize=77
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldarg.0 
+  IL_0003  ldfld BaseStore::allItems
+  IL_0008  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_000D  stloc.1 
+  IL_000E  br.s IL_002D
+  IL_0010  ldloca.s 1
+  IL_0012  call TypeSpec<151181010112ac40>::get_Current
+  IL_0017  dup 
+  IL_0018  callvirt UIItem::UpdateView
+  IL_001D  callvirt UnityEngine.Component::get_gameObject
+  IL_0022  callvirt UnityEngine.GameObject::get_activeInHierarchy
+  IL_0027  brfalse.s IL_002D
+  IL_0029  ldloc.0 
+  IL_002A  ldc.i4.1 
+  IL_002B  add 
+  IL_002C  stloc.0 
+  IL_002D  ldloca.s 1
+  IL_002F  call TypeSpec<151181010112ac40>::MoveNext
+  IL_0034  brtrue.s IL_0010
+  IL_0036  leave.s IL_0046
+  IL_0038  ldloca.s 1
+  IL_003A  constrained. TypeSpec<151181010112ac40>
+  IL_0040  callvirt System.IDisposable::Dispose
+  IL_0045  endfinally 
+  IL_0046  ldarg.0 
+  IL_0047  call Lunch.Cells.CustomNavigableContainer::RaiseDataDesyncFlag
+  IL_004C  ret 
+
+// BaseStore::GetCount  0x60016fd  int (this)
+//   maxstack=3 locals=0x110002b1 codesize=718
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  call GameScene::IsEventScene
+  IL_0007  stloc.1 
+  IL_0008  ldarg.0 
+  IL_0009  ldfld BaseStore::isResearchStore
+  IL_000E  brtrue.s IL_0018
+  IL_0010  ldarg.0 
+  IL_0011  callvirt BaseStore::GetStorePurchaseOrder
+  IL_0016  br.s IL_0019
+  IL_0018  ldc.i4.1 
+  IL_0019  stloc.2 
+  IL_001A  ldarg.0 
+  IL_001B  ldfld BaseStore::allItems
+  IL_0020  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_0025  stloc.3 
+  IL_0026  br IL_02B0
+  IL_002B  ldloca.s 3
+  IL_002D  call TypeSpec<151181010112ac40>::get_Current
+  IL_0032  stloc.s 4
+  IL_0034  ldloc.s 4
+  IL_0036  ldfld UIItem::itemInfo
+  IL_003B  callvirt ItemInfo::get_locked
+  IL_0040  brtrue IL_02B0
+  IL_0045  ldarg.0 
+  IL_0046  ldfld BaseStore::isResearchStore
+  IL_004B  brfalse.s IL_0068
+  IL_004D  ldloc.s 4
+  IL_004F  ldfld UIItem::itemInfo
+  IL_0054  ldfld ItemInfo::type
+  IL_0059  ldstr "item_exploration_hub"
+  IL_005E  call System.String::op_Equality
+  IL_0063  brtrue IL_02B0
+  IL_0068  ldloc.s 4
+  IL_006A  ldfld UIItem::hideIfOwned
+  IL_006F  brfalse.s IL_0082
+  IL_0071  ldloc.s 4
+  IL_0073  ldfld UIItem::itemInfo
+  IL_0078  callvirt ItemInfo::get_purchased
+  IL_007D  brtrue IL_02B0
+  IL_0082  ldloc.s 4
+  IL_0084  ldfld UIItem::itemInfo
+  IL_0089  callvirt ItemInfo::get_OwnsAnyAmountOf
+  IL_008E  brfalse.s IL_00A3
+  IL_0090  ldloc.s 4
+  IL_0092  ldfld UIItem::itemInfo
+  IL_0097  ldfld ItemInfo::category
+  IL_009C  ldc.i4.s 0x0b (11)
+  IL_009E  beq IL_02B0
+  IL_00A3  ldloc.1 
+  IL_00A4  brfalse IL_015B
+  IL_00A9  ldloc.s 4
+  IL_00AB  ldfld UIItem::itemInfo
+  IL_00B0  ldfld ItemInfo::nodeType
+  IL_00B5  ldc.i4.3 
+  IL_00B6  beq IL_015B
+  IL_00BB  ldloc.s 4
+  IL_00BD  ldfld UIItem::itemInfo
+  IL_00C2  callvirt ItemInfo::get_OwnsAnyAmountOf
+  IL_00C7  brfalse IL_015B
+  IL_00CC  ldloc.s 4
+  IL_00CE  ldfld UIItem::itemInfo
+  IL_00D3  callvirt ItemInfo::get_readIncomeRate
+  IL_00D8  stloc.s 5
+  IL_00DA  ldloca.s 5
+  IL_00DC  call Cry::get_a
+  IL_00E1  stloc.s 6
+  IL_00E3  ldloca.s 6
+  IL_00E5  ldc.i4.0 
+  IL_00E6  call BreakInfinity.BigDouble::op_Implicit
+  IL_00EB  stloc.s 7
+  IL_00ED  ldloca.s 7
+  IL_00EF  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_00F4  brfalse.s IL_015B
+  IL_00F6  ldloc.s 4
+  IL_00F8  ldfld UIItem::itemInfo
+  IL_00FD  callvirt ItemInfo::get_readIncomeRate
+  IL_0102  stloc.s 5
+  IL_0104  ldloca.s 5
+  IL_0106  call Cry::get_b
+  IL_010B  stloc.s 8
+  IL_010D  ldloca.s 8
+  IL_010F  ldc.i4.0 
+  IL_0110  call BreakInfinity.BigDouble::op_Implicit
+  IL_0115  stloc.s 9
+  IL_0117  ldloca.s 9
+  IL_0119  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_011E  brfalse.s IL_015B
+  IL_0120  ldloc.s 4
+  IL_0122  ldfld UIItem::itemInfo
+  IL_0127  callvirt ItemInfo::get_readIncomeRate
+  IL_012C  ldfld Cry::e
+  IL_0131  ldc.r8 0.0
+  IL_013A  bgt.un.s IL_015B
+  IL_013C  ldloc.s 4
+  IL_013E  ldfld UIItem::itemInfo
+  IL_0143  callvirt ItemInfo::get_readIncomeRate
+  IL_0148  ldfld Cry::f
+  IL_014D  ldc.r8 0.0
+  IL_0156  ble IL_02B0
+  IL_015B  ldloc.s 4
+  IL_015D  ldfld UIItem::itemInfo
+  IL_0162  callvirt ItemInfo::NeedsMissionUnlock
+  IL_0167  brtrue IL_02B0
+  IL_016C  ldloc.s 4
+  IL_016E  ldfld UIItem::itemInfo
+  IL_0173  callvirt ItemInfo::MetDinoRankRequirement
+  IL_0178  brfalse IL_02B0
+  IL_017D  ldloc.s 4
+  IL_017F  ldfld UIItem::itemInfo
+  IL_0184  callvirt ItemInfo::MetBeyondRankRequirement
+  IL_0189  brfalse IL_02B0
+  IL_018E  ldloc.s 4
+  IL_0190  ldfld UIItem::itemInfo
+  IL_0195  callvirt ItemInfo::MetSimScoreRequirement
+  IL_019A  brfalse IL_02B0
+  IL_019F  ldsfld LteBeyond::instance
+  IL_01A4  call UnityEngine.Object::op_Implicit
+  IL_01A9  brfalse.s IL_01EC
+  IL_01AB  ldloc.s 4
+  IL_01AD  ldfld UIItem::itemInfo
+  IL_01B2  ldfld ItemInfo::category
+  IL_01B7  ldc.i4.s 0x09 (9)
+  IL_01B9  bne.un.s IL_01EC
+  IL_01BB  ldloc.s 4
+  IL_01BD  ldfld UIItem::itemInfo
+  IL_01C2  callvirt ItemInfo::get_purchased
+  IL_01C7  brtrue IL_02B0
+  IL_01CC  call TypeSpec<15129e18011294a8>::get_instance
+  IL_01D1  ldloc.s 4
+  IL_01D3  ldfld UIItem::itemInfo
+  IL_01D8  ldc.i4.1 
+  IL_01D9  callvirt Calculator::CanPlayerAffordItem
+  IL_01DE  brfalse IL_02B0
+  IL_01E3  ldloc.0 
+  IL_01E4  ldc.i4.1 
+  IL_01E5  add 
+  IL_01E6  stloc.0 
+  IL_01E7  br IL_02B0
+  IL_01EC  ldloc.2 
+  IL_01ED  ldc.i4.s 0xfe (-2)
+  IL_01EF  sub 
+  IL_01F0  switch [IL_026C, IL_0256, IL_020F, IL_020F]
+  IL_0205  ldloc.2 
+  IL_0206  ldc.i4.s 0x0a (10)
+  IL_0208  beq.s IL_0228
+  IL_020A  ldloc.2 
+  IL_020B  ldc.i4.s 0x64 (100)
+  IL_020D  beq.s IL_023F
+  IL_020F  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0214  ldloc.s 4
+  IL_0216  ldfld UIItem::itemInfo
+  IL_021B  ldc.i4.1 
+  IL_021C  callvirt Calculator::CanPlayerAffordItem
+  IL_0221  brtrue.s IL_0286
+  IL_0223  br IL_02B0
+  IL_0228  call TypeSpec<15129e18011294a8>::get_instance
+  IL_022D  ldloc.s 4
+  IL_022F  ldfld UIItem::itemInfo
+  IL_0234  ldc.i4.s 0x0a (10)
+  IL_0236  callvirt Calculator::CanPlayerAffordItem
+  IL_023B  brtrue.s IL_0286
+  IL_023D  br.s IL_02B0
+  IL_023F  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0244  ldloc.s 4
+  IL_0246  ldfld UIItem::itemInfo
+  IL_024B  ldc.i4.s 0x64 (100)
+  IL_024D  callvirt Calculator::CanPlayerAffordItem
+  IL_0252  brtrue.s IL_0286
+  IL_0254  br.s IL_02B0
+  IL_0256  call TypeSpec<15129e18011294a8>::get_instance
+  IL_025B  ldloc.s 4
+  IL_025D  ldfld UIItem::itemInfo
+  IL_0262  ldc.i4.1 
+  IL_0263  callvirt Calculator::CanPlayerAffordItem
+  IL_0268  brtrue.s IL_0286
+  IL_026A  br.s IL_02B0
+  IL_026C  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0271  ldloc.s 4
+  IL_0273  ldfld UIItem::itemInfo
+  IL_0278  ldloc.s 4
+  IL_027A  callvirt UIItem::GetBuyRound
+  IL_027F  callvirt Calculator::CanPlayerAffordItem
+  IL_0284  brfalse.s IL_02B0
+  IL_0286  call GameScene::IsBeyond
+  IL_028B  brtrue.s IL_0294
+  IL_028D  call GameScene::IsDinosaurSim
+  IL_0292  brfalse.s IL_02AC
+  IL_0294  ldloc.s 4
+  IL_0296  ldfld UIItem::itemInfo
+  IL_029B  ldfld ItemInfo::nodeType
+  IL_02A0  ldc.i4.4 
+  IL_02A1  bne.un.s IL_02AC
+  IL_02A3  ldloc.s 4
+  IL_02A5  ldfld UIItem::canAfford
+  IL_02AA  brfalse.s IL_02B0
+  IL_02AC  ldloc.0 
+  IL_02AD  ldc.i4.1 
+  IL_02AE  add 
+  IL_02AF  stloc.0 
+  IL_02B0  ldloca.s 3
+  IL_02B2  call TypeSpec<151181010112ac40>::MoveNext
+  IL_02B7  brtrue IL_002B
+  IL_02BC  leave.s IL_02CC
+  IL_02BE  ldloca.s 3
+  IL_02C0  constrained. TypeSpec<151181010112ac40>
+  IL_02C6  callvirt System.IDisposable::Dispose
+  IL_02CB  endfinally 
+  IL_02CC  ldloc.0 
+  IL_02CD  ret 
+
+// BaseStore::GetActiveItems  0x60016fe  int (this)
+//   maxstack=2 locals=0x11000158 codesize=54
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  ldc.i4.0 
+  IL_0003  stloc.1 
+  IL_0004  br.s IL_0026
+  IL_0006  ldarg.0 
+  IL_0007  ldfld BaseStore::allItems
+  IL_000C  ldloc.1 
+  IL_000D  callvirt TypeSpec<15126d0112ac40>::get_Item
+  IL_0012  callvirt UnityEngine.Component::get_gameObject
+  IL_0017  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_001C  brfalse.s IL_0022
+  IL_001E  ldloc.0 
+  IL_001F  ldc.i4.1 
+  IL_0020  add 
+  IL_0021  stloc.0 
+  IL_0022  ldloc.1 
+  IL_0023  ldc.i4.1 
+  IL_0024  add 
+  IL_0025  stloc.1 
+  IL_0026  ldloc.1 
+  IL_0027  ldarg.0 
+  IL_0028  ldfld BaseStore::allItems
+  IL_002D  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0032  blt.s IL_0006
+  IL_0034  ldloc.0 
+  IL_0035  ret 
+
+// BaseStore::S_UpdateCanAffordVisitor  0x60016ff  void (int, ref 0x00000682<class 0x00055013, class 0x0000006d>)
+//   maxstack=3 locals=0x110002b2 codesize=82
+  IL_0000  ldarg.1 
+  IL_0001  ldfld TypeSpec<1511820d021293a015126d0112ac40>::Item2
+  IL_0006  ldarg.0 
+  IL_0007  callvirt TypeSpec<15126d0112ac40>::get_Item
+  IL_000C  stloc.0 
+  IL_000D  ldloc.0 
+  IL_000E  ldnull 
+  IL_000F  call UnityEngine.Object::op_Inequality
+  IL_0014  brfalse.s IL_0051
+  IL_0016  ldloc.0 
+  IL_0017  callvirt UnityEngine.Component::get_gameObject
+  IL_001C  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0021  brfalse.s IL_0051
+  IL_0023  ldsfld BaseStore::storeMarkers
+  IL_0028  ldloc.0 
+  IL_0029  callvirt System.Object::GetType
+  IL_002E  ldnull 
+  IL_002F  callvirt TypeSpec<1512afac011280bd>::AutoMarker
+  IL_0034  stloc.1 
+  IL_0035  ldloc.0 
+  IL_0036  callvirt UIItem::UpdateCanAfford
+  IL_003B  ldloc.0 
+  IL_003C  callvirt UIItem::SyncButtonVisualState
+  IL_0041  leave.s IL_0051
+  IL_0043  ldloca.s 1
+  IL_0045  constrained. AutoScope
+  IL_004B  callvirt System.IDisposable::Dispose
+  IL_0050  endfinally 
+  IL_0051  ret 
+
+// BaseStore::SetAllowFixedUpdateTimeslicesOnUpdate  0x6001700  void (this, bool)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld BaseStore::continueCanAffordTimeslicesInUpdate
+  IL_0007  ret 
+
+// BaseStore::TryUpdateCanAfford_FromUpdate  0x6001701  void (this)
+//   maxstack=8 locals=0x00000000 codesize=22
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::triggered_updateCanAfford
+  IL_0006  brfalse.s IL_0015
+  IL_0008  ldarg.0 
+  IL_0009  ldc.i4.1 
+  IL_000A  ldarg.0 
+  IL_000B  ldfld BaseStore::canAffordList
+  IL_0010  call BaseStore::UpdateCanAffordTimeSliceImpl
+  IL_0015  ret 
+
+// BaseStore::UpdateCanAfford  0x6001702  void (this)
+//   maxstack=3 locals=0x1100009e codesize=173
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Behaviour::get_isActiveAndEnabled
+  IL_0006  brtrue.s IL_0009
+  IL_0008  ret 
+  IL_0009  ldarg.0 
+  IL_000A  ldfld BaseStore::continueCanAffordTimeslicesInUpdate
+  IL_000F  brfalse IL_009D
+  IL_0014  ldarg.0 
+  IL_0015  ldc.i4.1 
+  IL_0016  stfld BaseStore::triggered_updateCanAfford
+  IL_001B  ldarg.0 
+  IL_001C  ldc.i4.0 
+  IL_001D  stfld BaseStore::UCA_WorkTracked
+  IL_0022  ldarg.0 
+  IL_0023  ldarg.0 
+  IL_0024  ldfld BaseStore::updateCanAffordLoop
+  IL_0029  callvirt TimedBoxedForLoop::GetNextIndex
+  IL_002E  stfld BaseStore::updateCanAfford_stopIndex
+  IL_0033  ldarg.0 
+  IL_0034  ldfld BaseStore::canAffordList
+  IL_0039  callvirt TypeSpec<15126d0112ac40>::Clear
+  IL_003E  ldarg.0 
+  IL_003F  ldfld BaseStore::allItems
+  IL_0044  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_0049  stloc.0 
+  IL_004A  br.s IL_0076
+  IL_004C  ldloca.s 0
+  IL_004E  call TypeSpec<151181010112ac40>::get_Current
+  IL_0053  stloc.1 
+  IL_0054  ldloc.1 
+  IL_0055  ldnull 
+  IL_0056  call UnityEngine.Object::op_Inequality
+  IL_005B  brfalse.s IL_0076
+  IL_005D  ldloc.1 
+  IL_005E  callvirt UnityEngine.Component::get_gameObject
+  IL_0063  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_0068  brfalse.s IL_0076
+  IL_006A  ldarg.0 
+  IL_006B  ldfld BaseStore::canAffordList
+  IL_0070  ldloc.1 
+  IL_0071  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_0076  ldloca.s 0
+  IL_0078  call TypeSpec<151181010112ac40>::MoveNext
+  IL_007D  brtrue.s IL_004C
+  IL_007F  leave.s IL_008F
+  IL_0081  ldloca.s 0
+  IL_0083  constrained. TypeSpec<151181010112ac40>
+  IL_0089  callvirt System.IDisposable::Dispose
+  IL_008E  endfinally 
+  IL_008F  ldarg.0 
+  IL_0090  ldc.i4.0 
+  IL_0091  ldarg.0 
+  IL_0092  ldfld BaseStore::canAffordList
+  IL_0097  call BaseStore::UpdateCanAffordTimeSliceImpl
+  IL_009C  ret 
+  IL_009D  ldarg.0 
+  IL_009E  ldc.i4.0 
+  IL_009F  stfld BaseStore::UCA_WorkTracked
+  IL_00A4  ldarg.0 
+  IL_00A5  ldc.i4.1 
+  IL_00A6  ldnull 
+  IL_00A7  call BaseStore::UpdateCanAffordTimeSliceImpl
+  IL_00AC  ret 
+
+// BaseStore::UpdateCanAffordTimeSliceImpl  0x6001703  void (this, bool, 0x0000006d<class 0x0000202c>)
+//   maxstack=5 locals=0x110002b3 codesize=349
+  IL_0000  ldarg.2 
+  IL_0001  dup 
+  IL_0002  brtrue.s IL_000B
+  IL_0004  pop 
+  IL_0005  ldarg.0 
+  IL_0006  ldfld BaseStore::allItems
+  IL_000B  stloc.0 
+  IL_000C  ldloc.0 
+  IL_000D  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0012  ldc.i4.0 
+  IL_0013  ble IL_015C
+  IL_0018  ldarg.0 
+  IL_0019  call BaseStore::GetActiveItems
+  IL_001E  pop 
+  IL_001F  ldarg.1 
+  IL_0020  brtrue.s IL_0025
+  IL_0022  ldc.i4.m1 
+  IL_0023  br.s IL_002B
+  IL_0025  ldarg.0 
+  IL_0026  ldfld BaseStore::updateCanAfford_stopIndex
+  IL_002B  stloc.1 
+  IL_002C  ldarg.1 
+  IL_002D  brtrue.s IL_0032
+  IL_002F  ldloc.1 
+  IL_0030  br.s IL_003D
+  IL_0032  ldarg.0 
+  IL_0033  ldfld BaseStore::updateCanAffordLoop
+  IL_0038  callvirt TimedBoxedForLoop::GetNextIndex
+  IL_003D  stloc.2 
+  IL_003E  ldloc.0 
+  IL_003F  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0044  stloc.3 
+  IL_0045  ldarg.0 
+  IL_0046  ldfld BaseStore::updateCanAffordLoop
+  IL_004B  ldloc.3 
+  IL_004C  ldarg.0 
+  IL_004D  ldloc.0 
+  IL_004E  newobj TypeSpec<1511820d021293a015126d0112ac40>::.ctor
+  IL_0053  stloc.s 5
+  IL_0055  ldloca.s 5
+  IL_0057  ldsfld BaseStore::s_updateVisitor
+  IL_005C  ldloc.1 
+  IL_005D  callvirt TimedBoxedForLoop::ForWithAdvanced
+  IL_0062  dup 
+  IL_0063  ldfld TypeSpec<1511820d020802>::Item1
+  IL_0068  stloc.s 4
+  IL_006A  ldfld TypeSpec<1511820d020802>::Item2
+  IL_006F  ldarg.0 
+  IL_0070  ldarg.0 
+  IL_0071  ldfld BaseStore::UCA_WorkTracked
+  IL_0076  ldloc.s 4
+  IL_0078  add 
+  IL_0079  stfld BaseStore::UCA_WorkTracked
+  IL_007E  brfalse IL_0141
+  IL_0083  ldarg.0 
+  IL_0084  ldfld BaseStore::UCA_WorkTracked
+  IL_0089  ldloc.3 
+  IL_008A  beq IL_013A
+  IL_008F  ldc.i4.s 0x0e (14)
+  IL_0091  newarr System.String
+  IL_0096  dup 
+  IL_0097  ldc.i4.0 
+  IL_0098  ldstr "completed iteration; num="
+  IL_009D  stelem.ref 
+  IL_009E  dup 
+  IL_009F  ldc.i4.1 
+  IL_00A0  ldloca.s 4
+  IL_00A2  call System.Int32::ToString
+  IL_00A7  stelem.ref 
+  IL_00A8  dup 
+  IL_00A9  ldc.i4.2 
+  IL_00AA  ldstr "; store="
+  IL_00AF  stelem.ref 
+  IL_00B0  dup 
+  IL_00B1  ldc.i4.3 
+  IL_00B2  ldarg.0 
+  IL_00B3  call UnityEngine.Object::get_name
+  IL_00B8  stelem.ref 
+  IL_00B9  dup 
+  IL_00BA  ldc.i4.4 
+  IL_00BB  ldstr "; stop="
+  IL_00C0  stelem.ref 
+  IL_00C1  dup 
+  IL_00C2  ldc.i4.5 
+  IL_00C3  ldloca.s 2
+  IL_00C5  call System.Int32::ToString
+  IL_00CA  stelem.ref 
+  IL_00CB  dup 
+  IL_00CC  ldc.i4.6 
+  IL_00CD  ldstr ", endedAt: "
+  IL_00D2  stelem.ref 
+  IL_00D3  dup 
+  IL_00D4  ldc.i4.7 
+  IL_00D5  ldarg.0 
+  IL_00D6  ldfld BaseStore::updateCanAffordLoop
+  IL_00DB  callvirt TimedBoxedForLoop::GetNextIndex
+  IL_00E0  stloc.s 6
+  IL_00E2  ldloca.s 6
+  IL_00E4  call System.Int32::ToString
+  IL_00E9  stelem.ref 
+  IL_00EA  dup 
+  IL_00EB  ldc.i4.8 
+  IL_00EC  ldstr ", count="
+  IL_00F1  stelem.ref 
+  IL_00F2  dup 
+  IL_00F3  ldc.i4.s 0x09 (9)
+  IL_00F5  ldloc.0 
+  IL_00F6  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_00FB  stloc.s 6
+  IL_00FD  ldloca.s 6
+  IL_00FF  call System.Int32::ToString
+  IL_0104  stelem.ref 
+  IL_0105  dup 
+  IL_0106  ldc.i4.s 0x0a (10)
+  IL_0108  ldstr ", totalWork="
+  IL_010D  stelem.ref 
+  IL_010E  dup 
+  IL_010F  ldc.i4.s 0x0b (11)
+  IL_0111  ldarg.0 
+  IL_0112  ldflda BaseStore::UCA_WorkTracked
+  IL_0117  call System.Int32::ToString
+  IL_011C  stelem.ref 
+  IL_011D  dup 
+  IL_011E  ldc.i4.s 0x0c (12)
+  IL_0120  ldstr ", store="
+  IL_0125  stelem.ref 
+  IL_0126  dup 
+  IL_0127  ldc.i4.s 0x0d (13)
+  IL_0129  ldarg.0 
+  IL_012A  call UnityEngine.Object::get_name
+  IL_012F  stelem.ref 
+  IL_0130  call System.String::Concat
+  IL_0135  call UnityEngine.Debug::LogError
+  IL_013A  ldarg.0 
+  IL_013B  ldc.i4.0 
+  IL_013C  stfld BaseStore::triggered_updateCanAfford
+  IL_0141  ldloc.s 4
+  IL_0143  ldc.i4.1 
+  IL_0144  bge.s IL_015C
+  IL_0146  ldstr "ERR: numIterated < 1: "
+  IL_014B  ldloca.s 4
+  IL_014D  call System.Int32::ToString
+  IL_0152  call System.String::Concat
+  IL_0157  call UnityEngine.Debug::LogError
+  IL_015C  ret 
+
+// BaseStore::UpdateCanAffordUI  0x6001704  void (this)
+//   maxstack=2 locals=0x1100000f codesize=40
+  IL_0000  ldc.i4.0 
+  IL_0001  stloc.0 
+  IL_0002  br.s IL_0019
+  IL_0004  ldarg.0 
+  IL_0005  ldfld BaseStore::allItems
+  IL_000A  ldloc.0 
+  IL_000B  callvirt TypeSpec<15126d0112ac40>::get_Item
+  IL_0010  callvirt UIItem::UpdateView
+  IL_0015  ldloc.0 
+  IL_0016  ldc.i4.1 
+  IL_0017  add 
+  IL_0018  stloc.0 
+  IL_0019  ldloc.0 
+  IL_001A  ldarg.0 
+  IL_001B  ldfld BaseStore::allItems
+  IL_0020  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_0025  blt.s IL_0004
+  IL_0027  ret 
+
+// BaseStore::GetItem  0x6001705  class 0x0000202c (this, string)
+//   maxstack=2 locals=0x110002b4 codesize=74
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::allItems
+  IL_0006  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_000B  stloc.0 
+  IL_000C  br.s IL_002D
+  IL_000E  ldloca.s 0
+  IL_0010  call TypeSpec<151181010112ac40>::get_Current
+  IL_0015  stloc.1 
+  IL_0016  ldloc.1 
+  IL_0017  ldfld UIItem::itemInfo
+  IL_001C  ldfld ItemInfo::type
+  IL_0021  ldarg.1 
+  IL_0022  call System.String::op_Equality
+  IL_0027  brfalse.s IL_002D
+  IL_0029  ldloc.1 
+  IL_002A  stloc.2 
+  IL_002B  leave.s IL_0048
+  IL_002D  ldloca.s 0
+  IL_002F  call TypeSpec<151181010112ac40>::MoveNext
+  IL_0034  brtrue.s IL_000E
+  IL_0036  leave.s IL_0046
+  IL_0038  ldloca.s 0
+  IL_003A  constrained. TypeSpec<151181010112ac40>
+  IL_0040  callvirt System.IDisposable::Dispose
+  IL_0045  endfinally 
+  IL_0046  ldnull 
+  IL_0047  ret 
+  IL_0048  ldloc.2 
+  IL_0049  ret 
+
+// BaseStore::GetStorePurchaseOrder  0x6001706  int (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  call Calculator::get_purchaseOrder
+  IL_0005  ret 
+
+// BaseStore::SetStoreTimeSliceBudget  0x6001707  void (this, float)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::updateCanAffordLoop
+  IL_0006  ldarg.1 
+  IL_0007  conv.r8 
+  IL_0008  callvirt TimedBoxedForLoop::SetMaxMS
+  IL_000D  ret 
+
+// BaseStore::.ctor  0x6001708  void (this)
+//   maxstack=8 locals=0x00000000 codesize=56
+  IL_0000  ldarg.0 
+  IL_0001  newobj TypeSpec<15126d0112ac40>::.ctor
+  IL_0006  stfld BaseStore::allItems
+  IL_000B  ldarg.0 
+  IL_000C  ldc.i4.m1 
+  IL_000D  stfld BaseStore::updateCanAfford_stopIndex
+  IL_0012  ldarg.0 
+  IL_0013  newobj TypeSpec<15126d0112ac40>::.ctor
+  IL_0018  stfld BaseStore::canAffordList
+  IL_001D  ldarg.0 
+  IL_001E  ldc.r8 0.5
+  IL_0027  newobj TimedBoxedForLoop::.ctor
+  IL_002C  stfld BaseStore::updateCanAffordLoop
+  IL_0031  ldarg.0 
+  IL_0032  call Lunch.Cells.CustomNavigableContainer::.ctor
+  IL_0037  ret 
+
+// BaseStore::.cctor  0x6001709  void ()
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  newobj TypeSpec<1512afac011280bd>::.ctor
+  IL_0005  stsfld BaseStore::storeMarkers
+  IL_000A  ldnull 
+  IL_000B  ldftn BaseStore::S_UpdateCanAffordVisitor
+  IL_0011  newobj TypeSpec<1512affc011511820d021293a015126d0112ac40>::.ctor
+  IL_0016  stsfld BaseStore::s_updateVisitor
+  IL_001B  ret 

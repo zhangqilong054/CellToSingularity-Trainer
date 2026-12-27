@@ -6,6 +6,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import sys
 import tempfile
+import threading
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -27,7 +28,7 @@ win = trainer_app.TrainerWindow()
 
 
 def row_of(item_id):
-    return next(i for i, it in enumerate(ITEMS) if it.id == item_id)
+    return next(i for i, it in enumerate(win.model.items) if it.id == item_id)
 
 
 # 表格模型：12 行常驻 × 5 列
@@ -68,6 +69,7 @@ assert not win.connected
 assert win.connText.text() == "未连接"
 assert win.connDot.property("state") == "off"
 assert not win.btn_save.isEnabled() and not win.btn_backup.isEnabled()
+assert not win.btn_bulk_unlock.isEnabled() and not win.btn_bulk_upgrade.isEnabled()
 assert not win.btn_probe.isEnabled()
 for item in ITEMS:
     assert not win.action_buttons[item.id].isEnabled(), item.id
@@ -92,33 +94,108 @@ win._on_connected(core, None)
 assert win.connected and win.connText.text() == f"已连接 · PID {bridge.pid}"
 assert win.connDot.property("state") == "on"
 assert win.btn_save.isEnabled() and win.btn_backup.isEnabled() and win.btn_probe.isEnabled()
+assert win.btn_bulk_unlock.isEnabled() and win.btn_bulk_upgrade.isEnabled()
 assert win.model.data(win.model.index(row_of("logits"), 1)) == format_number(bridge.logits)
 assert win.model.data(win.model.index(row_of("entropy"), 1)) != "—"
 
-# 场景切换：12 行常驻，不可用行置灰并显示提示
+# 全局热键消息分发：注册真实 WM_HOTKEY 并投递到 Qt 主线程事件循环
+# 回归：HotkeyFilter 必须覆盖 QAbstractNativeEventFilter.nativeEventFilter 而非 nativeEvent
+if sys.platform == "win32":
+    import ctypes
+    from ctypes import wintypes
+    u32 = ctypes.WinDLL("user32", use_last_error=True)
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    u32.PostThreadMessageW.argtypes = [wintypes.DWORD, wintypes.UINT,
+                                       wintypes.WPARAM, wintypes.LPARAM]
+    main_tid = k32.GetCurrentThreadId()
+    assert win._register_hotkey("knowledge", trainer_app.MOD_CONTROL | trainer_app.MOD_ALT, 0x7B)
+    hid = next(h for h, target in win.hotkeys.items() if target == "knowledge")
+    hotkey_calls = []
+    orig_run_action = win.run_action
+    win.run_action = lambda iid: (hotkey_calls.append(iid), orig_run_action(iid))[1]
+    assert u32.PostThreadMessageW(main_tid, trainer_app.HotkeyFilter.WM_HOTKEY, hid, 0)
+    for _ in range(10):
+        app.processEvents()
+    win.run_action = orig_run_action
+    assert hotkey_calls == ["knowledge"], f"WM_HOTKEY 未触发热键动作: {hotkey_calls}"
+    win.clear_hotkey("knowledge")
+    bridge.set_mem(bridge.bank + 0x50, 1e6)  # 还原热键动作对模拟值的副作用
+
+# 场景切换：只显示当前场景可用货币（未连接 / 未知场景显示全部）
 expected = {
-    "main":   {"logits", "darwinium", "entropy", "ideas", "metabits", "knowledge"},
-    "dino":   {"logits", "darwinium", "mutagen", "fossils"},
-    "beyond": {"logits", "darwinium", "stardust", "dark"},
-    "event":  {"logits", "darwinium", "event1", "event2"},
+    "main":   ["logits", "darwinium", "entropy", "ideas", "metabits", "knowledge"],
+    "dino":   ["logits", "darwinium", "mutagen", "fossils"],
+    "beyond": ["logits", "darwinium", "stardust", "dark"],
+    "event":  ["logits", "darwinium", "event1", "event2"],
 }
 for scene, want in expected.items():
     bridge.scene = scene
     win.refresh_monitor(force=True)
     assert win.scene_text.text() == f"场景：{core.scene_text()}"
+    assert [it.id for it in win.model.items] == want, f"{scene}: {[it.id for it in win.model.items]}"
+    assert win.model.rowCount() == len(want)
+    assert len(win.edits) == len(win.action_buttons) == len(win.hotkey_buttons) == len(want)
+    for iid in want:
+        assert win.model.available[iid] is True, f"{scene}/{iid}"
+        val = win.model.data(win.model.index(row_of(iid), 1))
+        assert val not in ("—", ROW_HINTS.get(iid)), f"{scene}/{iid} value {val}"
+        assert win.action_buttons[iid].isEnabled(), f"{scene}/{iid} action"
+        assert win.edits[iid].isEnabled(), f"{scene}/{iid} edit"
+        assert win.hotkey_buttons[iid].isEnabled(), f"{scene}/{iid} hotkey"
     for item in ITEMS:
-        avail = item.id in want
-        assert win.model.available[item.id] == avail, f"{scene}/{item.id}"
-        val = win.model.data(win.model.index(row_of(item.id), 1))
-        if avail:
-            assert val not in ("—", ROW_HINTS.get(item.id)), f"{scene}/{item.id} value {val}"
-        else:
-            assert val == ROW_HINTS[item.id], f"{scene}/{item.id} hint {val}"
-        assert win.action_buttons[item.id].isEnabled() == avail, f"{scene}/{item.id} action"
-        assert win.edits[item.id].isEnabled() == avail, f"{scene}/{item.id} edit"
+        if item.id not in want:
+            assert item.id not in win.edits and item.id not in win.action_buttons, f"{scene}/{item.id} hidden"
     if scene == "beyond":
         assert win.model.labels["stardust"] == "星尘"
-        assert win.model.labels["entropy"] == "熵"
+
+# 探索活动 4 货币：活动场景动态显示 4 个活动行（共 6 行），名称取自活动图标；切回 2 货币后收缩
+b = bridge
+b.set_event_data("money", 4, ["EmojiTwo_4", "EmojiTwo_5", "EmojiTwo_13", "EmojiTwo_14"])
+core.resolve_symbols()
+core.refresh_event_config(force=True)
+bridge.scene = "event"
+win.refresh_monitor(force=True)
+assert win.model.rowCount() == 6
+assert [it.id for it in win.model.items] == ["logits", "darwinium", "event1", "event2", "event3", "event4"]
+assert win.model.labels["event1"] == "探索活动货币①（EmojiTwo_4）"
+assert win.model.labels["event4"] == "探索活动货币④（EmojiTwo_14）"
+assert len(win.edits) == len(win.action_buttons) == len(win.hotkey_buttons) == 6
+assert win.model.available["event3"] and win.model.available["event4"]
+assert win.action_buttons["event3"].isEnabled() and win.edits["event4"].isEnabled()
+assert win.model.data(win.model.index(row_of("event3"), 1)) not in ("—", "")
+win.edits["event3"].setText("4321")
+assert win.model.inputs["event3"] == "4321"
+# 写入 event4 → Cry.f（double）
+bridge.set_mem(bridge.bank + 0x48, 50.0)
+win.edits["event4"].setText("5")
+win.run_action("event4")
+assert abs(bridge.read_double(bridge.bank + 0x48) - 55.0) < 1e-9
+assert "探索活动货币④" in win.status_label.text()
+# 切回 2 货币活动：活动行收缩为 2 个（共 4 行），输入保留在模型
+b.set_event_data("import", 2, ["IconA", "IconB"])
+core.resolve_symbols()
+core.refresh_event_config(force=True)
+win.refresh_monitor(force=True)
+assert win.model.rowCount() == 4
+assert [it.id for it in win.model.items] == ["logits", "darwinium", "event1", "event2"]
+assert "event3" not in win.edits and "event4" not in win.action_buttons
+assert win.model.inputs["event3"] == "4321"
+# 再次进入 4 货币活动：输入与热键保留
+b.set_event_data("money", 4, ["EmojiTwo_4", "EmojiTwo_5", "EmojiTwo_13", "EmojiTwo_14"])
+core.resolve_symbols()
+core.refresh_event_config(force=True)
+win.refresh_monitor(force=True)
+assert win.model.rowCount() == 6
+assert win.edits["event3"].text() == "4321"
+assert win.model.labels["event3"] == "探索活动货币③（EmojiTwo_13）"
+# 恢复默认 2 货币配置并回到主模拟：只显示主模拟 6 行
+b.set_event_data("money", 2, ["EmojiTwo_4", "EmojiTwo_5"])
+core.resolve_symbols()
+core.refresh_event_config(force=True)
+bridge.scene = "main"
+win.refresh_monitor(force=True)
+assert win.model.rowCount() == 6
+assert [it.id for it in win.model.items] == ["logits", "darwinium", "entropy", "ideas", "metabits", "knowledge"]
 
 # 回车执行「增加」
 bridge.scene = "main"
@@ -143,6 +220,8 @@ assert win.model.data(win.model.index(row_of("logits"), 0)) == "Logits"
 assert win.model.data(win.model.index(row_of("entropy"), 0)) == "Entropy"
 assert win.btn_backup.text() == "Deep Backup" and win.btn_hide.text() == "Hide"
 assert win.mode_label.text() == "Mode" and win.tabs.tabText(0) == "Trainer"
+assert win.tabs.tabText(1) == "Advanced" and win.tabs.tabText(2) == "Diagnostics"
+assert "Entropy" in win.faq_box.toPlainText() and "Auto Unlock" in win.faq_box.toPlainText()
 assert win.connText.text() == f"Connected · PID {bridge.pid}"
 assert win.scene_text.text() == "Scene: Main Simulation"
 win.edits["knowledge"].setText("1")
@@ -167,9 +246,10 @@ win.run_action("knowledge")
 assert abs(bridge.read_double(bridge.bank + 0x50) - 77.0) < 1e-9
 assert "已设为" in win.status.toPlainText()
 assert win.model.action_text("mutagen") == "仅增加"
-assert win.action_buttons["mutagen"].text() == "仅增加"
+assert "mutagen" not in win.edits  # 主模拟场景不显示诱变剂行
 bridge.scene = "dino"
 win.refresh_monitor(force=True)
+assert [it.id for it in win.model.items] == ["logits", "darwinium", "mutagen", "fossils"]
 assert not win.action_buttons["mutagen"].isEnabled()
 assert win.action_buttons["fossils"].isEnabled()
 assert win.action_buttons["mutagen"].text() == "仅增加"
@@ -209,13 +289,122 @@ trainer_app.PROBE_LOG = old_probe_log
 win.save_game(True)
 assert "backup" in bridge.saved
 
-# 紧凑模式：隐藏诊断页但 12 行仍在
+# 紧凑模式：隐藏高级页与诊断页，当前场景（主模拟 6 行）仍在
 win.set_compact(True)
 assert win.tabs.indexOf(win.diag_page) == -1
+assert win.tabs.indexOf(win.advanced_page) == -1
 assert win.tabs.currentIndex() == 0
-assert win.model.rowCount() == 12
+assert win.model.rowCount() == 6
 win.set_compact(False)
-assert win.tabs.indexOf(win.diag_page) >= 0
+assert win.tabs.indexOf(win.advanced_page) == 1
+assert win.tabs.indexOf(win.diag_page) == 2
+
+# 三页信息架构：修改器 / 高级 / 诊断
+assert win.tabs.count() == 3
+assert [win.tabs.tabText(i) for i in range(3)] == ["修改器", "高级", "诊断"]
+assert win.tabs.widget(0) is win.main_page
+assert win.tabs.widget(1) is win.advanced_page
+assert win.tabs.widget(2) is win.diag_page
+assert "自动解锁" in win.btn_bulk_unlock.text()
+assert "一键升级" in win.btn_bulk_upgrade.text()
+assert win.btn_bulk_unlock.isEnabled() and win.btn_bulk_upgrade.isEnabled()
+
+# 高级页：自动解锁 / 一键升级（不弹二次确认、不拦备份）
+orig_warning = trainer_app.QMessageBox.warning
+orig_question = trainer_app.QMessageBox.question
+dialogs = []
+trainer_app.QMessageBox.warning = lambda *a, **k: dialogs.append("warning") or trainer_app.QMessageBox.Ok
+trainer_app.QMessageBox.question = lambda *a, **k: dialogs.append("question") or trainer_app.QMessageBox.Yes
+def wait_bulk():
+    w = win.bulk_worker
+    if w is not None:
+        w.wait(5000)
+    app.processEvents()
+
+
+orig_ids = trainer_app.save_item_ids
+# 自动解锁直接读运行时显示列表，不依赖存档候选；包含非 a_ 前缀节点（item_caridea）
+trainer_app.save_item_ids = lambda path=None: []
+bridge.bulk_nodes = ["item_caridea", "a_node_a", "a_node_b", "a_node_c"]
+bridge.bulk_unlock_map = {}
+bridge.bulk_bought = []
+bridge.bulk_refreshes = []
+bridge.bulk_budget = 2
+bridge.display_nodes = None
+bridge.set_display()
+win.bulk_unlock()
+wait_bulk()
+assert win.auto_unlock and "停止自动解锁" in win.btn_bulk_unlock.text()
+assert bridge.bulk_bought == ["item_caridea", "a_node_a"]
+assert bridge.bulk_refreshes == [0, 0], "购买不应在桥接线程触发 UI 刷新"
+assert "已自动解锁 2 个研究节点" in win.status_label.text()
+assert "货币不足" in win.status_label.text()
+assert win._auto_unlock_timer.isActive(), "自动解锁应待命并定时重试"
+assert not win.btn_bulk_upgrade.isEnabled(), "自动解锁开启时不应同时一键升级"
+assert not win._bulk_busy()
+# 货币增加后无需再次点击：自动解锁下一轮自动继续
+bridge.bulk_budget = 10
+win._auto_unlock_timer.stop()
+win._auto_unlock_tick()
+wait_bulk()
+assert bridge.bulk_bought == ["item_caridea", "a_node_a", "a_node_b", "a_node_c"]
+assert "已自动解锁 2 个研究节点" in win.status_label.text()
+assert win.auto_unlock and win._auto_unlock_timer.isActive()
+# 再次点击 = 关闭自动解锁
+win.bulk_unlock()
+assert not win.auto_unlock and not win._auto_unlock_timer.isActive()
+assert win.btn_bulk_unlock.text() == "自动解锁"
+assert win.btn_bulk_upgrade.isEnabled()
+assert "已关闭自动解锁" in win.status_label.text()
+
+bridge.bulk_budget = 10  # 解锁已耗尽预算，单独验证升级链路
+trainer_app.save_item_ids = lambda path=None: ["item_caridea", "a_node_a", "a_node_b", "a_node_c", "card_x", "card_y"]
+bridge.bulk_ready = {"card_x", "card_y"}
+bridge.bulk_upgraded = []
+win.bulk_upgrade()
+wait_bulk()
+assert bridge.bulk_upgraded == ["card_x", "card_y"]
+assert "已升级 2 张卡片" in win.status_label.text()
+assert not dialogs, "一键功能不应弹二次确认或警告"
+
+# 后台执行期间窗口保持可交互，再次点击自动解锁按钮可关闭并停止当前轮
+gate = threading.Event()
+orig_bulk_unlock = core.bulk_unlock
+def _slow_unlock(candidate_ids=None, limit=200, should_stop=None, on_progress=None):
+    gate.wait(3.0)
+    return {"count": 0, "names": [], "reason": "stopped"}
+core.bulk_unlock = _slow_unlock
+bridge.bulk_bought = []
+bridge.bulk_budget = 10
+bridge.display_nodes = None
+bridge.set_display()
+win.bulk_unlock()
+app.processEvents()
+assert win.auto_unlock and win._bulk_busy() and win.btn_bulk_unlock.text() == "停止自动解锁"
+assert not win.btn_bulk_upgrade.isEnabled()
+win.bulk_unlock()  # 第二次点击 = 关闭自动解锁并停止当前轮
+app.processEvents()
+assert not win.auto_unlock
+gate.set()
+wait_bulk()
+assert not win._bulk_busy()
+assert win.btn_bulk_unlock.text() == "自动解锁"
+assert win.btn_bulk_upgrade.isEnabled()
+core.bulk_unlock = orig_bulk_unlock
+trainer_app.save_item_ids = orig_ids
+trainer_app.QMessageBox.warning = orig_warning
+trainer_app.QMessageBox.question = orig_question
+
+# 诊断页：保存与备份 / 操作日志 / 常见疑问 / 重置工具
+assert win.diag_save_label.text() == "保存与备份"
+assert win.log_label.text() == "操作日志"
+assert win.diag_faq_label.text() == "常见疑问"
+faq = win.faq_box.toPlainText()
+assert "熵和星尘" in faq and "自动解锁" in faq and "一键升级" in faq
+assert "backingA" not in faq and "mantissa" not in faq
+win.edits["ideas"].setText("9.9e99")
+win.reset_inputs()
+assert win.edits["ideas"].text() == ITEMS[row_of("ideas")].default
 
 # 置顶
 win.set_topmost(True, persist=False)

@@ -58,9 +58,20 @@ k32.IsWow64Process.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.BOOL)]
 k32.IsWow64Process.restype = wintypes.BOOL
 k32.LoadLibraryW.argtypes = [wintypes.LPCWSTR]
 k32.LoadLibraryW.restype = wintypes.HMODULE
+k32.PeekNamedPipe.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD,
+                              ctypes.POINTER(wintypes.DWORD), ctypes.POINTER(wintypes.DWORD),
+                              ctypes.POINTER(wintypes.DWORD)]
+k32.PeekNamedPipe.restype = wintypes.BOOL
+
+DEFAULT_CMD_TIMEOUT = 8.0
+
 
 class BridgeError(RuntimeError):
     pass
+
+
+class BridgeTimeoutError(BridgeError):
+    """A bridge command produced no reply within the allotted time."""
 
 
 def find_process_id(exe_name: str) -> int | None:
@@ -92,6 +103,7 @@ class MonoBridge:
         self.pipe = None
         self.injected = False
         self._rbuf = b""
+        self.timeout = DEFAULT_CMD_TIMEOUT
 
     @property
     def pipe_name(self) -> str:
@@ -162,19 +174,34 @@ class MonoBridge:
             raise BridgeError(f"Mono 初始化失败：{value}")
         return value
 
-    def read_line(self):
-        """Read one response line, return (status, rest). Raises BridgeError on ERR."""
+    def read_line(self, timeout=None):
+        """Read one response line, return (status, rest). Raises BridgeError on ERR.
+
+        Uses PeekNamedPipe polling with a deadline instead of a blocking ReadFile,
+        so a hung in-game reflection call can never freeze the caller forever.
+        """
         if not self.pipe:
             raise BridgeError("尚未连接到桥接管道。")
-        # 管道以字节流方式读取，可能一次读到多行或半行，按换行符重新分帧。
+        limit = self.timeout if timeout is None else timeout
+        deadline = time.monotonic() + limit
+        # 管道以消息/字节流方式读取，可能一次读到多行或半行，按换行符重新分帧。
         while b"\n" not in self._rbuf:
-            buf = ctypes.create_string_buffer(65536)
-            got = wintypes.DWORD()
-            if not k32.ReadFile(self.pipe, buf, len(buf), ctypes.byref(got), None):
-                raise BridgeError("管道读取失败。")
-            if got.value == 0:
+            avail = wintypes.DWORD()
+            if not k32.PeekNamedPipe(self.pipe, None, 0, None, ctypes.byref(avail), None):
                 raise BridgeError("管道连接已断开。")
-            self._rbuf += buf.raw[:got.value]
+            if avail.value > 0:
+                buf = ctypes.create_string_buffer(65536)
+                got = wintypes.DWORD()
+                if not k32.ReadFile(self.pipe, buf, len(buf), ctypes.byref(got), None):
+                    raise BridgeError("管道读取失败。")
+                if got.value == 0:
+                    raise BridgeError("管道连接已断开。")
+                self._rbuf += buf.raw[:got.value]
+            else:
+                if time.monotonic() >= deadline:
+                    raise BridgeTimeoutError(
+                        f"桥接命令超时（{limit:.0f}s 无响应，游戏可能正忙）")
+                time.sleep(0.001)
         raw, self._rbuf = self._rbuf.split(b"\n", 1)
         line = raw.decode("utf-8", errors="replace").strip()
         parts = line.split(" ", 1)
@@ -210,6 +237,16 @@ class MonoBridge:
         status, rest = self.cmd(f"CLASSPARENT {cls:x}")
         return int(rest, 16) if status == "PTR" else 0
 
+    def type_object(self, cls: int) -> int:
+        """Return System.Type (MonoReflectionType*) for a MonoClass pointer."""
+        status, rest = self.cmd(f"TYPEOBJ {cls:x}")
+        return int(rest, 16) if status == "PTR" else 0
+
+    def object_class(self, obj: int) -> int:
+        """Return MonoClass pointer for a MonoObject pointer."""
+        status, rest = self.cmd(f"OBJCLASS {obj:x}")
+        return int(rest, 16) if status == "PTR" else 0
+
     def find_method(self, cls: int, name: str, param_count: int) -> int:
         try:
             status, rest = self.cmd(f"FINDMETHOD {cls:x} {name} {param_count}")
@@ -239,10 +276,10 @@ class MonoBridge:
             })
         return fields
 
-    def invoke(self, method: int, obj: int = 0, args=None):
+    def _invoke_command(self, command: str, method: int, obj: int = 0, args=None):
         """args: list of ('D'|'B'|'I'|'P'|'S', value). Returns (code, value)."""
         args = args or []
-        parts = [f"INVOKE {method:x} {obj:x} {len(args)}"]
+        parts = [f"{command} {method:x} {obj:x} {len(args)}"]
         for tag, val in args:
             if tag == "D":
                 parts.append(f"D:{float(val):.17g}")
@@ -274,9 +311,58 @@ class MonoBridge:
             return "V", None
         return "P", int(raw, 16)
 
+    def invoke(self, method: int, obj: int = 0, args=None):
+        """Invoke on the bridge thread (fast; not safe for Unity UI APIs)."""
+        return self._invoke_command("INVOKE", method, obj, args)
+
+    def invoke_main(self, method: int, obj: int = 0, args=None):
+        """Invoke on Unity's main thread (safe for UI/refresh APIs).
+
+        Falls back to plain invoke() when running against an older DLL that
+        does not support MINVOKE.
+        """
+        try:
+            return self._invoke_command("MINVOKE", method, obj, args)
+        except BridgeError as e:
+            if "unknown command" in str(e):
+                return self.invoke(method, obj, args)
+            raise
+
     def read(self, addr: int, size: int) -> bytes:
         status, rest = self.cmd(f"READ {addr:x} {size}")
         return bytes.fromhex(rest.strip())
+
+    def read_many(self, items):
+        """Batch-read [(addr, size), ...] in as few pipe round-trips as possible.
+
+        Returns a list of bytes objects in the same order as items.
+        """
+        if not items:
+            return []
+        chunks, cur, total = [], [], 0
+        for addr, size in items:
+            if size <= 0 or size > 4096:
+                raise BridgeError(f"invalid READS size: {size}")
+            if cur and (len(cur) >= 512 or total + size > 12000):
+                chunks.append(cur)
+                cur, total = [], 0
+            cur.append((addr, size))
+            total += size
+        if cur:
+            chunks.append(cur)
+        out = []
+        for chunk in chunks:
+            parts = [f"READS {len(chunk)}"]
+            parts.extend(f"{addr:x} {size}" for addr, size in chunk)
+            status, rest = self.cmd(" ".join(parts))
+            if status != "HEX":
+                raise BridgeError(rest)
+            raw = bytes.fromhex(rest.strip())
+            pos = 0
+            for _, size in chunk:
+                out.append(raw[pos:pos + size])
+                pos += size
+        return out
 
     def read_double(self, addr: int) -> float:
         import struct

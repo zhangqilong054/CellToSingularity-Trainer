@@ -10,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n
 from trainer_core import (TrainerCore, TrainerError, ITEMS, ITEM_INDEX,
                           parse_amount, big_add, format_number, format_big,
-                          item_label, scene_name, row_hint)
+                          item_label, scene_name, row_hint, save_item_ids,
+                          rank_bulk_candidates)
 
 
 class MockBridge:
@@ -22,6 +23,7 @@ class MockBridge:
         self.darwinium = 100.0
         self.write_calls = []
         self.invoke_calls = []
+        self.main_invokes = []
         self.calls = []
         self.classes = {
             "DooberAndLogitsDebugMenuController": 0x1001,
@@ -31,6 +33,14 @@ class MockBridge:
             "SaveSystem": 0x1005,
             "ItemInfo": 0x1006,
             "Calculator": 0x1007,
+            "GameController": 0x1008,
+            "UIManager": 0x1009,
+            "HudBase": 0x100A,
+            "DashboardUI": 0x100B,
+            "ResearchStore": 0x100C,
+            "BaseStore": 0x100D,
+            "UIItem": 0x100E,
+            "OnItemBoughtDelegate": 0x100F,
         }
         self.methods = {
             (0x1001, "ModifyLogits", 2): 0x2001,
@@ -49,9 +59,47 @@ class MockBridge:
             (0x1006, "get_ownedDouble", 0): 0x200E,
             (0x1006, "set_ownedDouble", 1): 0x200F,
             (0x1007, "get_instance", 0): 0x2010,
+            (0x1006, "FindLeastExpensiveNewRelativeNode", 0): 0x2011,
+            (0x1006, "GetId", 0): 0x2012,
+            (0x1006, "get_purchased", 0): 0x2013,
+            (0x1006, "get_locked", 0): 0x2014,
+            (0x1006, "IsReadyToRankUp", 0): 0x2015,
+            (0x1007, "CanPlayerAffordItem", 2): 0x2016,
+            (0x1007, "BuyItemWithoutCacheRefresh", 2): 0x2017,
+            (0x1007, "UpgradeCard", 1): 0x2018,
+            (0x1007, "BuyItemBackground", 3): 0x2019,
+            (0x1006, "get_items", 0): 0x201A,
+            (0x1006, "get_OwnsAnyAmountOf", 0): 0x201B,
+            (0x1006, "NeedsMissionUnlock", 0): 0x201C,
+            (0x1006, "MetDinoRankRequirement", 0): 0x201D,
+            (0x1006, "MetBeyondRankRequirement", 0): 0x201E,
+            (0x1006, "MetSimScoreRequirement", 0): 0x201F,
+            (0x100E, "PreventFutureGateUnlock", 0): 0x2020,
+            (0x100C, "GetCount", 0): 0x2021,
+            (0x1005, "QueueSave", 0): 0x2022,
+            (0x100F, "Invoke", 1): 0x2023,
+            (0x1007, "AfterBuy", 0): 0x2024,
+            (0x100B, "RefreshStore", 0): 0x2025,
         }
+        # Bulk-action simulation state
+        self.bulk_nodes = ["node_a", "node_b", "node_c"]  # ascending price
+        self.bulk_budget = 2  # can afford 2 research nodes
+        self.bulk_bought = []
+        self.bulk_refreshes = []
+        self.bulk_upgraded = []
+        self.bulk_ready = {"card_x", "card_y"}
+        self.bulk_purchased = set()  # ItemInfo.get_purchased == True
+        self.bulk_locked = set()     # ItemInfo.get_locked == True
+        self.bulk_mission = set()    # ItemInfo.NeedsMissionUnlock == True
+        self.bulk_categories = {}  # sid -> ItemInfo.category (default 2 = evolution)
+        self.bulk_unlock_map = {}  # sid -> [newly unlocked sids] after buying it
+        self.item_all_ptr = 0
+        self.display_enabled = True
+        self.display_nodes = None   # None -> 跟随 bulk_nodes
+        self.hidden_nodes = []      # 存档/全量字典里存在、但不在 ResearchStore.allItems 中的节点
         self.calc_fields = [
             {"name": "_instance", "offset": 0, "static_addr": 0x9000, "type_code": 0x12, "type_class": 0x1007},
+            {"name": "OnItemBought", "offset": 0x180, "static_addr": 0x10A020, "type_code": 0x12, "type_class": 0x100F},
             {"name": "_bank", "offset": 0x40, "static_addr": 0, "type_code": 0x12, "type_class": 0x3000},
         ]
         # Matches the verified CT layout (base = Cry._a.offset == 0)
@@ -70,6 +118,35 @@ class MockBridge:
         self.bd_fields = [
             {"name": "mantissa", "offset": 0x00, "static_addr": 0, "type_code": 0x0d, "type_class": 0},
             {"name": "exponent", "offset": 0x08, "static_addr": 0, "type_code": 0x0a, "type_class": 0},
+        ]
+        self.item_fields = [
+            {"name": "category", "offset": 0x90, "static_addr": 0, "type_code": 0x0a, "type_class": 0},
+            {"name": "unlocked_cached", "offset": 0x543, "static_addr": 0, "type_code": 0x02, "type_class": 0},
+        ]
+        self.gc_static_fields = [
+            {"name": "instance", "offset": 0x100, "static_addr": 0x10A000, "type_code": 0x12, "type_class": 0x1008},
+            {"name": "UI", "offset": 0x20, "static_addr": 0x10A010, "type_code": 0x12, "type_class": 0x1009},
+        ]
+        self.gc_fields = [
+            {"name": "_researchStore", "offset": 0x150, "static_addr": 0, "type_code": 0x12, "type_class": 0x100C},
+        ]
+        self.ui_manager_fields = [
+            {"name": "hud", "offset": 0x20, "static_addr": 0, "type_code": 0x12, "type_class": 0x100A},
+        ]
+        self.hud_base_fields = [
+            {"name": "<Dashboard>k__BackingField", "offset": 0x30, "static_addr": 0, "type_code": 0x12, "type_class": 0x100B},
+        ]
+        self.dashboard_ui_fields = [
+            {"name": "<ResearchStore>k__BackingField", "offset": 0x98, "static_addr": 0, "type_code": 0x12, "type_class": 0x100C},
+        ]
+        self.base_store_fields = [
+            {"name": "allItems", "offset": 0x50, "static_addr": 0, "type_code": 0x15, "type_class": 0},
+        ]
+        self.ui_item_fields = [
+            {"name": "itemInfo", "offset": 0x20, "static_addr": 0, "type_code": 0x12, "type_class": 0x1006},
+            {"name": "canAfford", "offset": 0x29, "static_addr": 0, "type_code": 0x02, "type_class": 0},
+            {"name": "hideIfOwned", "offset": 0x2a, "static_addr": 0, "type_code": 0x02, "type_class": 0},
+            {"name": "inMissionTab", "offset": 0x2b, "static_addr": 0, "type_code": 0x02, "type_class": 0},
         ]
         self.bank = 0x50000
         self.saved = []
@@ -94,8 +171,91 @@ class MockBridge:
         else:
             self.mem[addr] = int(value).to_bytes(size, "little", signed=True)
 
+    def set_display(self):
+        """Build a mock ResearchStore.allItems UI display list."""
+        sids = self.display_nodes if self.display_nodes is not None else self.bulk_nodes
+        self.display_item_sids = {}
+        self.set_mem(0x10A000, 0x10A100, 8)   # GameController.instance
+        self.set_mem(0x10A010, 0x10A200, 8)   # GameController.UI
+        self.set_mem(0x10A020, 0x10A800, 8)   # Calculator.OnItemBought delegate
+        self.set_mem(0x10A100 + 0x150, 0x10A300, 8)
+        self.set_mem(0x10A200 + 0x20, 0x10A400, 8)
+        self.set_mem(0x10A400 + 0x30, 0x10A500, 8)
+        self.set_mem(0x10A500 + 0x98, 0x10A300, 8)
+        self.set_mem(0x10A300 + 0x50, 0x10A600, 8)  # BaseStore.allItems -> List<UIItem>
+        self.set_mem(0x10A600 + 0x10, 0x10A700, 8)
+        self.set_mem(0x10A600 + 0x18, len(sids), 4)
+        self.set_mem(0x10A700 + 0x18, max(1, len(sids)), 4)
+        self.mem[0x10A700 + 0x20] = b"".join(
+            struct.pack("<Q", 0x10B000 + i * 0x40) for i in range(len(sids)))
+        for i, sid in enumerate(sids):
+            ui = 0x10B000 + i * 0x40
+            item = (0x108000 + self.bulk_nodes.index(sid)
+                    if sid in self.bulk_nodes
+                    else 0x109000 + i * 0x100)
+            self.display_item_sids[item] = sid
+            self.set_mem(ui + 0x20, item, 8)
+            self.mem[ui + 0x29] = bytes([0, 1, 0])
+            self.set_mem(item + 0x543, 0 if sid in self.bulk_locked else 1, 1)
+
     def read(self, addr, size):
+        # ItemInfo.category (offset 0x90) for bulk node objects, served read-only
+        obj = addr - 0x90
+        if 0x108000 <= obj < 0x108000 + len(self.bulk_nodes):
+            sid = self.bulk_nodes[obj - 0x108000]
+            return self.bulk_categories.get(sid, 2).to_bytes(4, "little", signed=True)
         return self.mem.get(addr, b"\x00" * size)
+
+    def set_event_data(self, name="money", count=4,
+                       icons=("EmojiTwo_4", "EmojiTwo_5", "EmojiTwo_13", "EmojiTwo_14")):
+        """模拟 LteServer._instance -> loadedData (LTEData) 的活动货币配置。"""
+        self.classes.update({"LteServer": 0x1010, "LTEData": 0x1011, "Sprite": 0x1012})
+        self.methods[(0x1012, "get_name", 0)] = 0x2100
+        self.lte_static_fields = [
+            {"name": "_instance", "offset": 0x10, "static_addr": 0x120000,
+             "type_code": 0x12, "type_class": 0x1010},
+        ]
+        self.lte_fields = [
+            {"name": "loadedData", "offset": 0x38, "static_addr": 0,
+             "type_code": 0x12, "type_class": 0x1011},
+        ]
+        fields = [
+            {"name": "LTE_Name", "offset": 0x18, "static_addr": 0,
+             "type_code": 0x12, "type_class": 0},
+            {"name": "currencyCount", "offset": 0xD4, "static_addr": 0,
+             "type_code": 0x0a, "type_class": 0},
+        ]
+        for i, suffix in enumerate(("One", "Two", "Three", "Four")):
+            fields.append({"name": "currency" + suffix, "offset": 0x80 + i * 0x10,
+                           "static_addr": 0, "type_code": 0x12, "type_class": 0x1012})
+            fields.append({"name": "currency" + suffix + "Key", "offset": 0x88 + i * 0x10,
+                           "static_addr": 0, "type_code": 0x12, "type_class": 0})
+        self.ltd_fields = fields
+        lte, ltd = 0x121000, 0x122000
+        self.set_mem(0x120000, lte, 8)
+        self.set_mem(lte + 0x38, ltd, 8)
+        self.set_mem(ltd + 0xD4, count, 4)
+        self._put_mono_string(ltd + 0x18, 0x123000, name)
+        self.sprite_names = {}
+        for i in range(4):
+            self.set_mem(ltd + 0x88 + i * 0x10, 0, 8)  # Key（游戏内为空/无效）
+            if i < count and i < len(icons):
+                saddr = 0x124000 + i * 0x40
+                self.set_mem(ltd + 0x80 + i * 0x10, saddr, 8)
+                sptr = 0x125000 + i * 0x40
+                self._put_mono_string(0, sptr, icons[i])
+                self.sprite_names[saddr] = sptr
+            else:
+                self.set_mem(ltd + 0x80 + i * 0x10, 0, 8)
+
+    def _put_mono_string(self, field_addr, sptr, text):
+        if field_addr:
+            self.set_mem(field_addr, sptr, 8)
+        self.set_mem(sptr + 16, len(text), 4)
+        self.mem[sptr + 20] = text.encode("utf-16-le")
+
+    def read_many(self, items):
+        return [self.read(addr, size) for addr, size in items]
 
     def read_double(self, addr):
         return struct.unpack("<d", self.read(addr, 8))[0]
@@ -130,14 +290,50 @@ class MockBridge:
     def find_method(self, cls, name, pcount):
         return self.methods.get((cls, name, pcount), 0)
 
+    def object_class(self, obj):
+        return 0x100F if obj == 0x10A800 else 0
+
+    def invoke_main(self, method, obj=0, args=None):
+        args = args or []
+        self.main_invokes.append((method, obj, args))
+        return ("V", None)
+
     def enum_fields(self, cls, static=False, inherited=False):
         if cls == 0x1007:
             return [f for f in self.calc_fields if bool(f["static_addr"]) == static]
+        if cls == 0x1010:
+            return self.lte_static_fields if static else self.lte_fields
+        if cls == 0x1011:
+            return getattr(self, "ltd_fields", [])
+        if cls == 0x1006:
+            return self.item_fields
+        if cls in (0x1008, 0x1009, 0x100A, 0x100B, 0x100D, 0x100E) and not self.display_enabled:
+            return []
+        if cls == 0x1008:
+            return self.gc_static_fields if static else self.gc_fields
+        if cls == 0x1009:
+            return self.ui_manager_fields
+        if cls == 0x100A:
+            return self.hud_base_fields
+        if cls == 0x100B:
+            return self.dashboard_ui_fields
+        if cls == 0x100D:
+            return self.base_store_fields
+        if cls == 0x100E:
+            return self.ui_item_fields
         if cls == 0x3000:
             return self.cry_fields
         if cls == 0x4000:
             return self.bd_fields
         return []
+
+    def _sid_of(self, obj):
+        if hasattr(self, "display_item_sids") and obj in self.display_item_sids:
+            return self.display_item_sids[obj]
+        idx = obj - 0x108000
+        if 0 <= idx < len(self.bulk_nodes):
+            return self.bulk_nodes[idx]
+        return getattr(self, "_last_find_id", None)
 
     def invoke(self, method, obj=0, args=None):
         args = args or []
@@ -174,7 +370,15 @@ class MockBridge:
             self.saved.append("backup")
             return ("V", None)
         if method == 0x200D:
-            return ("P", 0x7777 if args[0][1] == "stat_science" else 0)
+            sid = args[0][1]
+            if sid == "stat_science":
+                return ("P", 0x7777)
+            self._last_find_id = sid
+            if sid in self.bulk_ready:
+                return ("P", 0x7800)
+            if sid in self.bulk_nodes:
+                return ("P", 0x108000 + self.bulk_nodes.index(sid))
+            return ("P", 0)
         if method == 0x200E:
             return ("D", self.item_science)
         if method == 0x200F:
@@ -182,6 +386,64 @@ class MockBridge:
             return ("V", None)
         if method == 0x2010:
             return ("P", self.bank - 0x40)
+        if method == 0x2011:  # FindLeastExpensiveNewRelativeNode
+            remaining = [n for n in self.bulk_nodes if n not in self.bulk_bought]
+            return ("P", 0x108000 + self.bulk_nodes.index(remaining[0])) if remaining else ("P", 0)
+        if method == 0x2012:  # GetId
+            name = self._sid_of(obj) or "unknown"
+            enc = name.encode("utf-16-le")
+            self.mem[0x9100] = b"\x00" * 16 + struct.pack("<i", len(name)) + enc + b"\x00" * 440
+            return ("P", 0x9100)
+        if method in (0x2013, 0x201B):  # get_purchased / get_OwnsAnyAmountOf
+            sid = self._sid_of(obj)
+            return ("B", sid in self.bulk_purchased)
+        if method == 0x2014:  # get_locked
+            return ("B", self._sid_of(obj) in self.bulk_locked)
+        if method == 0x2015:  # IsReadyToRankUp
+            return ("B", obj == 0x7800)
+        if method == 0x2016:  # CanPlayerAffordItem (also respects purchased cap)
+            sid = self._sid_of(args[0][1])
+            return ("B", sid not in self.bulk_bought and sid not in self.bulk_purchased
+                    and len(self.bulk_bought) < self.bulk_budget)
+        if method in (0x2017, 0x2019):  # BuyItemWithoutCacheRefresh / BuyItemBackground
+            name = self._sid_of(args[0][1]) or "?"
+            self.bulk_bought.append(name)
+            self.bulk_refreshes.append(args[2][1] if method == 0x2019 else 0)
+            newly = self.bulk_unlock_map.get(name)
+            if newly:
+                cur = list(self.display_nodes if self.display_nodes is not None else self.bulk_nodes)
+                for sid in newly:
+                    if sid not in cur:
+                        cur.append(sid)
+                self.display_nodes = cur
+                self.set_display()
+            return ("V", None)
+        if method == 0x2018:  # UpgradeCard
+            self.bulk_upgraded.append(getattr(self, "_last_find_id", "?"))
+            return ("V", None)
+        if method == 0x201A:  # ItemInfo.get_items
+            return ("P", self.item_all_ptr)
+        if method == 0x201C:  # NeedsMissionUnlock
+            return ("B", self._sid_of(obj) in self.bulk_mission)
+        if method in (0x201D, 0x201E, 0x201F):  # Met*Requirement
+            return ("B", True)
+        if method == 0x2020:  # UIItem.PreventFutureGateUnlock
+            return ("B", False)
+        if method == 0x2021:  # ResearchStore.GetCount
+            sids = self.display_nodes if self.display_nodes is not None else self.bulk_nodes
+            cnt = 0
+            for sid in sids:
+                if (sid in self.bulk_locked or sid in self.bulk_purchased
+                        or sid in self.bulk_mission or sid in self.bulk_bought):
+                    continue
+                if len(self.bulk_bought) < self.bulk_budget:
+                    cnt += 1
+            return ("I", cnt)
+        if method == 0x2022:  # SaveSystem.QueueSave
+            self.saved.append("queue")
+            return ("V", None)
+        if method == 0x2100:  # Sprite.get_name
+            return ("P", getattr(self, "sprite_names", {}).get(obj, 0))
         raise AssertionError(f"unexpected method {method:x}")
 
 
@@ -289,7 +551,8 @@ check(item_available("stardust", "beyond") and not item_available("stardust", "m
 check(not item_available("entropy", "dino") and not item_available("ideas", "event"), "scene rejection")
 check(item_available("logits", "dino") and item_available("logits", "unknown"), "all/unknown scenes")
 check(set(ROW_HINTS) == {"entropy", "ideas", "metabits", "knowledge", "mutagen",
-                         "fossils", "stardust", "dark", "event1", "event2"}, "row hints keys")
+                         "fossils", "stardust", "dark", "event1", "event2",
+                         "event3", "event4"}, "row hints keys")
 
 b.scene = "main"
 vals = t.row_values()
@@ -327,6 +590,54 @@ check([row["slot"] for row in data["slots"]] == [str(i) for i in range(8)], "pro
 check(all(set(row) == {"slot", "name", "value", "note"} for row in data["slots"]), "probe row keys")
 check(t.probe_lines()[0].startswith("[") and len(t.probe_lines()) == 11, "probe_lines compat")
 print("STRUCTURED API OK")
+
+# --- 探索活动货币动态配置（LTEData.currencyCount / 图标名） ---
+check(t.symbols["event_cfg"] is None and t.event_count() == 2,
+      "default event config should fall back to 2")
+b.set_event_data("money", 4, ["EmojiTwo_4", "EmojiTwo_5", "EmojiTwo_13", "EmojiTwo_14"])
+t.resolve_symbols()
+check(t.symbols["event_cfg"] is not None, "event_cfg should resolve")
+info = t.refresh_event_config(force=True)
+check(info["source"] == "LTEData" and info["count"] == 4 and info["name"] == "money",
+      f"event info: {info}")
+check(info["labels"]["event1"] == "探索活动货币①（EmojiTwo_4）", info["labels"])
+check(info["labels"]["event3"] == "探索活动货币③（EmojiTwo_13）", info["labels"])
+check(info["labels"]["event4"] == "探索活动货币④（EmojiTwo_14）", info["labels"])
+check([it.id for it in t.active_items()] == [it.id for it in ITEMS] + ["event3", "event4"],
+      "active_items should include event3/event4")
+b.scene = "event"
+vals = t.row_values()
+for iid in ("event1", "event2", "event3", "event4"):
+    check(vals.get(iid) not in (None, "—", ""), f"event value missing for {iid}: {vals.get(iid)}")
+b.set_mem(b.bank + 0x40, 100.0)
+b.set_mem(b.bank + 0x48, 200.0)
+msg = t.execute("event3", "10")
+check("探索活动货币③" in msg and abs(b.read_double(b.bank + 0x40) - 110.0) < 1e-9,
+      f"event3 -> Cry.e failed: {msg}")
+t.execute("event4", "10", True)
+check(abs(b.read_double(b.bank + 0x48) - 10.0) < 1e-9, "event4 -> Cry.f set failed")
+data = t.probe_data()
+e_row, f_row = data["slots"][4], data["slots"][5]
+check("EmojiTwo_13" in e_row["note"] and "EmojiTwo_14" in f_row["note"],
+      f"probe event notes: {e_row['note']} / {f_row['note']}")
+mon = t.monitor_text()
+check("EmojiTwo_13" in mon and "EmojiTwo_14" in mon, f"monitor 4 events: {mon}")
+# 切换为 2 货币活动：行集合收缩，event3/event4 被拒绝
+b.set_event_data("import", 2, ["IconA", "IconB"])
+info = t.refresh_event_config(force=True)
+check(info["count"] == 2 and info["name"] == "import", f"event 2 config: {info}")
+check([it.id for it in t.active_items()] == [it.id for it in ITEMS], "active_items 2")
+try:
+    t.execute("event3", "1")
+    raise AssertionError("event3 should reject when currencyCount=2")
+except TrainerError:
+    pass
+# 活动链路缺失时回退默认 2 种
+del b.classes["LteServer"]
+t.resolve_symbols()
+check(t.symbols["event_cfg"] is None and t.event_count() == 2, "missing LteServer fallback")
+b.scene = "main"
+print("EVENT CONFIG OK")
 
 
 # --- 上限保护 ---
@@ -389,4 +700,154 @@ i18n.set_language("zh")
 check(i18n.language_name() == "简体中文", "zh button label")
 check(t.label_for(ITEMS[ITEM_INDEX["stardust"]], "beyond") == "星尘", "zh stardust label restored")
 print("I18N OK")
+
+# --- 一键解锁 / 一键升级（只买当前 ResearchStore.allItems 显示列表，游戏原生门控） ---
+b.scene = "main"
+b.bulk_nodes = ["node_a", "node_b", "node_c"]
+b.bulk_budget = 2
+b.bulk_bought = []
+b.bulk_refreshes = []
+b.set_display()
+res = t.bulk_unlock(["node_a", "node_b", "node_c"], limit=50)
+check(res["count"] == 2 and res["names"] == ["node_a", "node_b"], f"bulk_unlock: {res}")
+check(res["reason"] == "cannot_afford", f"bulk_unlock reason: {res}")
+check(b.bulk_bought == ["node_a", "node_b"], "bulk_unlock bought affordable")
+check(b.bulk_refreshes == [0, 0],
+      f"bulk_unlock must not trigger UI refresh from bridge thread: {b.bulk_refreshes}")
+check([m for m, o, a in b.main_invokes if m == 0x2023] == [0x2023, 0x2023],
+      f"bulk_unlock must replay OnItemBought on main thread: {b.main_invokes}")
+check([m for m, o, a in b.main_invokes if m == 0x2024] == [0x2024],
+      f"bulk_unlock must replay AfterBuy on main thread: {b.main_invokes}")
+
+# 自动连锁解锁：买下节点后新解锁出的显示节点在下一轮自动继续购买，无需再次调用
+b.bulk_nodes = ["node_a", "node_b", "node_c"]
+b.bulk_budget = 10
+b.bulk_bought = []
+b.bulk_refreshes = []
+b.main_invokes = []
+b.bulk_unlock_map = {"node_a": ["node_b", "node_c"]}
+b.display_nodes = ["node_a"]
+b.set_display()
+res = t.bulk_unlock(limit=50)
+check(res["count"] == 3 and res["names"] == ["node_a", "node_b", "node_c"],
+      f"cascade bulk_unlock: {res}")
+check(res["reason"] == "done", f"cascade reason: {res}")
+check(b.bulk_bought == ["node_a", "node_b", "node_c"],
+      f"cascade bought: {b.bulk_bought}")
+check([m for m, o, a in b.main_invokes if m == 0x2024] == [0x2024, 0x2024],
+      f"cascade refreshes each purchase round: {b.main_invokes}")
+b.bulk_unlock_map = {}
+b.display_nodes = None
+b.bulk_bought = []
+b.main_invokes = []
+b.bulk_budget = 2
+b.set_display()
+
+# 只买研究面板显示列表中的节点；存档/全量字典里的隐藏节点一律不碰
+b.bulk_bought = []
+b.bulk_refreshes = []
+b.bulk_budget = 10
+b.bulk_nodes = ["node_a", "node_b", "hidden_x", "hidden_y"]
+b.display_nodes = ["node_a", "node_b"]
+b.set_display()
+res = t.bulk_unlock(["node_a", "node_b", "hidden_x", "hidden_y"], limit=50)
+check(res["count"] == 2 and res["names"] == ["node_a", "node_b"],
+      f"display-only bulk_unlock: {res}")
+check(b.bulk_bought == ["node_a", "node_b"], f"hidden nodes bought: {b.bulk_bought}")
+b.display_nodes = None
+b.bulk_budget = 2
+
+# 非主模拟场景不执行一键解锁
+b.scene = "dino"
+res = t.bulk_unlock(["node_a"], limit=50)
+check(res["count"] == 0 and res["reason"] == "wrong_scene", f"bulk_unlock scene gate: {res}")
+b.scene = "main"
+
+# 显示列表不可用时不回退到存档/全量字典
+b.bulk_bought = []
+b.display_enabled = False
+t.resolve_symbols()
+res = t.bulk_unlock(["node_a", "node_b"], limit=50)
+check(res["count"] == 0 and res["reason"] == "no_display", f"no_display gate: {res}")
+b.display_enabled = True
+t.resolve_symbols()
+b.set_display()
+
+b.bulk_bought = []
+b.bulk_ready = {"card_x", "card_y"}
+b.bulk_upgraded = []
+res = t.bulk_upgrade(["card_x", "other", "card_y"], limit=50)
+check(res["count"] == 2 and res["names"] == ["card_x", "card_y"], f"bulk_upgrade: {res}")
+check(b.bulk_upgraded == ["card_x", "card_y"], "bulk_upgrade only ready cards")
+
+# 协作式停止 / 进度回调（供界面后台线程使用）
+b.bulk_bought = []
+b.bulk_budget = 10
+progress = []
+res = t.bulk_unlock(limit=50,
+                    should_stop=lambda: len(progress) >= 1,
+                    on_progress=lambda n: progress.append(n))
+check(res["count"] == 1 and res["reason"] == "stopped", f"bulk_unlock stop: {res}")
+check(progress == [1], f"bulk_unlock progress: {progress}")
+
+# 候选排序：研究节点前缀优先，成就/无关字符串靠后（保留给诊断工具）
+ranked = rank_bulk_candidates(["ach_foo", "zzz", "i_bio", "d_dino", "item_x", "a_ability"])
+check(ranked[:3] == ["d_dino", "i_bio", "item_x"] and ranked[-1] == "ach_foo",
+      f"rank_bulk_candidates: {ranked}")
+
+# 已拥有/锁定/任务门槛节点不重复购买，且不调用 FindItem
+b.bulk_nodes = ["node_a", "node_b", "node_c", "node_p"]
+b.bulk_purchased = {"node_a"}
+b.bulk_locked = {"node_c"}
+b.bulk_mission = {"node_p"}
+b.bulk_budget = 10
+b.bulk_bought = []
+b.invoke_calls = []
+b.set_display()
+res = t.bulk_unlock(limit=50)
+check(res["names"] == ["node_b"], f"purchased/locked/mission gate: {res}")
+check(not [a for m, o, a in b.invoke_calls if m == 0x200D],
+      "display path must not call FindItem")
+b.bulk_purchased = set()
+b.bulk_locked = set()
+b.bulk_mission = set()
+b.display_nodes = None
+b.bulk_nodes = ["node_a", "node_b", "node_c"]
+b.bulk_budget = 2
+b.set_display()
+
+# 直接读运行时 ItemInfo._items（get_items）诊断接口
+b.methods[(0x1006, "get_items", 0)] = 0x201A
+t.resolve_symbols()
+b.bulk_nodes = ["node_a", "node_b", "ach_ignore"]
+b.bulk_categories = {"node_a": 2, "node_b": 5, "ach_ignore": 7}
+b.set_display()
+dict_ptr, entries = 0x100000, 0x101000
+b.set_mem(dict_ptr + 0x18, entries, 8)
+b.set_mem(entries + 0x18, 3, 4)
+b.mem[entries + 0x20] = b"".join(
+    struct.pack("<iiQQ", 0, -1, 0x102000 + i * 0x100, 0x108000 + i)
+    for i in range(len(b.bulk_nodes)))
+for i, sid in enumerate(b.bulk_nodes):
+    kp = 0x102000 + i * 0x100
+    enc = sid.encode("utf-16-le")
+    b.mem[kp + 16] = struct.pack("<i", len(sid))
+    b.mem[kp + 20] = enc
+b.item_all_ptr = dict_ptr
+live = t._enumerate_item_objects()
+check(live == {"node_a": 0x108000, "node_b": 0x108001},
+      f"_enumerate_item_objects: {live}")
+b.methods.pop((0x1006, "get_items", 0))
+t.resolve_symbols()
+b.item_all_ptr = 0
+b.bulk_categories = {}
+b.bulk_nodes = ["node_a", "node_b", "node_c"]
+b.bulk_budget = 2
+b.set_display()
+
+tmp.write_bytes(b"\x01\x0ba_stat_science\x06\x15\x07\x00\x00\x05a_node_1rest")
+check(len(save_item_ids(tmp / "missing.gd")) == 0, "save_item_ids missing file")
+ids = save_item_ids(tmp)
+check("a_stat_science" in ids and "a_node_1rest" in ids, f"save_item_ids parses tokens: {ids}")
+print("BULK OK")
 print("ALL_CORE_TESTS_PASSED")

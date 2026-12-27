@@ -76,9 +76,9 @@ Deep-field neutrals tinted toward indigo in dark mode and cool porcelain in ligh
 - **Growth / Fault** (#4ade80 / #15803d; #f87171 / #dc2626): success and error status text only.
 ### Neutral
 - **Window Ground** (#1e1f22 dark / #f4f5f7 light): outer frame anchor.
-- **Header Band** (#191d29 / #e9eef7), **Surface** (#202533 / #ffffff), **Channel Row** (#222838 / #ffffff alternating), **Locked Row** (#1c202b / #fafbfd), **Input Recess** (#171b26 / #f2f5fa), **Border** (#31394e / #d6dfec), **Text** (#edf1fa / #172033), **Muted** (#98a3bc / #5d6982).
+- **Header Band** (#191d29 / #e9eef7), **Surface** (#202533 / #ffffff), **Channel Row** (#222838 / #ffffff alternating), **Input Recess** (#171b26 / #f2f5fa), **Border** (#31394e / #d6dfec), **Text** (#edf1fa / #172033), **Muted** (#98a3bc / #5d6982).
 
-**The Single Live Accent Rule.** Teal marks what is connected, available, and actionable; out-of-scene channels recede to muted neutrals and never borrow the accent. Violet and amber never appear decoratively — only as the scene chip and the backup/busy signal.
+**The Single Live Accent Rule.** Teal marks what is connected, available, and actionable; rows not usable in the current scene are hidden rather than dimmed, so the accent is never spent on dead channels. Violet and amber never appear decoratively — only as the scene chip and the backup/busy signal.
 
 ## Typography
 **Microsoft YaHei UI** (fallback Microsoft YaHei) throughout, matching the Windows host and both zh/en scripts; one family, hierarchy by size and weight rather than face mixing.
@@ -92,7 +92,7 @@ Deep-field neutrals tinted toward indigo in dark mode and cool porcelain in ligh
 - **Body / Controls** (10px): inputs, buttons, hotkey chips, status line.
 
 ## Layout
-Single-window desktop console with a stable 12-row × 5-column channel table that never changes height across scenes. Outer margins 14px/12px; section spacing 10px. Header band carries identity at left, a framed connection/scene core module in the centre-right, and five utility buttons at right. The mode row pairs a segmented Add/Set switch with a contextual hint. The table fixes Name (196px), Input (118px), Action (88px), Hotkey (132px) and stretches the live Value column. Footer groups the primary Connect action, a hairline divider, then Save / Deep Backup / Clear Hotkeys. Compact mode reduces row height from 46px to 34px and hides the diagnostics tab.
+Single-window desktop console with a stable 5-column channel table: 10 base currency rows plus 1–4 event-currency rows discovered from the loaded exploration event (12–14 rows when everything is shown). When connected with a known scene, only rows usable in that scene are listed (Main Simulation 6, Dinosaur 4, Beyond 4, Exploration Event 2–6 depending on the active event's currency count), packed contiguously; the table sizes between a 5-row minimum height and the visible row count while the window height stays fixed (excess rows scroll), and hidden rows keep their inputs and hotkeys. Outer margins 14px/12px; section spacing 10px. Header band carries identity at left and a framed connection/scene core module in the centre-right; five utility buttons (Top, Compact, Theme, Language, Hide) sit at the right end of the status bar. Three tabs organize the workspace: **修改器 / Trainer** (currency writes), **高级 / Advanced** (lightweight one-click helpers), **诊断 / Diagnostics** (safety & support). The trainer tab pairs a segmented Add/Set switch with a contextual hint above the table, which fixes Name (176px), Input (96px), Action (72px), Hotkey (108px) and stretches the live Value column; its footer holds the primary Connect action. Compact mode reduces row height from 30px to 26px and hides the Advanced and Diagnostics tabs.
 
 ## Elevation & Depth
 No drop shadows — depth comes from layered tonal surfaces (band → surface → elevated → recessed input) and 1px hairline borders, native to a Qt desktop instrument.
@@ -102,16 +102,17 @@ Soft, consistent radii: header band and tab pane 10px, core module and buttons 8
 
 ## Components
 - **Header Core Module**: framed readout with a drawn circular LED (`off` / `busy` / `on`), bold connection text, violet scene chip, and a drawn core sigil.
-- **Channel Row**: authored vector glyph + label, right-aligned live value, right-click quick-fill amount input, row action button, and hotkey chip; unavailable rows dim with their scene hint; a recently written channel holds a teal-tinted "lit until noticed" flash (~3.6s) — the signature move.
+- **Channel Row**: authored vector glyph + label, right-aligned live value, right-click quick-fill amount input, row action button, and hotkey chip; rows not usable in the current scene are removed from the table (table height follows, window height fixed) rather than dimmed; a recently written channel holds a teal-tinted "lit until noticed" flash (~3.6s) — the signature move.
 - **Segmented Mode Switch**: Add / Set as a joined two-segment control; active segment fills teal.
-- **Primary / Secondary Buttons**: Connect fills teal with dark ink; Save and utilities use elevated neutral; Deep Backup uses amber emphasis.
-- **Diagnostics Table & Log**: 8-slot read-only Cry probe table plus a timestamped, color-coded operation log.
+- **Primary / Secondary Buttons**: Connect and the Advanced one-click actions fill teal with dark ink; Save and utilities use elevated neutral; Deep Backup uses amber emphasis.
+- **Advanced Action Cards**: two bordered cards pairing a bold title, a short plain-language description of the native purchase behavior, and a teal action; Auto Unlock is a toggle that becomes an amber-toned "Stop Auto Unlock" while on; no confirmation dialogs or technical fields.
+- **Diagnostics Sections**: Save & Backup (Save Now / Deep Backup), 8-slot read-only Cry probe table + summary + Export Log, timestamped color-coded operation log, plain-language Common Questions, and Reset Tools (Clear Hotkeys / Reset Inputs). Scrollbars are subtle theme-matched hairlines.
 
 ## Do's and Don'ts
 ### Do:
 - **Do** keep teal as the only live/primary accent and reserve violet for the scene chip and amber for backup/busy.
 - **Do** draw icons as authored vector glyphs in one consistent stroke weight; never substitute unicode symbols or emoji.
-- **Do** keep all 12 channel rows present and stable in height across scenes, dimming unavailable rows with their scene hint.
+- **Do** show only the rows usable in the current scene, packed contiguously, with the table height following the visible row count (window height fixed); keep hidden rows' inputs and hotkeys intact for when the scene returns.
 - **Do** pair every write with an immediate timestamped status line and a brief held highlight on the changed channel.
 
 ### Don't:

@@ -1,0 +1,812 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// UIEvolutionItem::UpdateView  0x60042f7  void (this)
+//   maxstack=9 locals=0x110009b0 codesize=2703
+  IL_0000  ldarg.0 
+  IL_0001  ldfld UIItem::itemInfo
+  IL_0006  callvirt ItemInfo::NeedsMissionUnlock
+  IL_000B  brfalse.s IL_001A
+  IL_000D  ldarg.0 
+  IL_000E  call UnityEngine.Component::get_gameObject
+  IL_0013  ldc.i4.0 
+  IL_0014  callvirt UnityEngine.GameObject::SetActive
+  IL_0019  ret 
+  IL_001A  ldarg.0 
+  IL_001B  ldfld UIItem::itemInfo
+  IL_0020  ldfld ItemInfo::type
+  IL_0025  ldstr "tech_singularity"
+  IL_002A  call System.String::op_Equality
+  IL_002F  brfalse.s IL_006A
+  IL_0031  ldarg.0 
+  IL_0032  ldfld UIItem::itemInfo
+  IL_0037  callvirt ItemInfo::get_progress
+  IL_003C  ldc.r8 0.0
+  IL_0045  bgt.s IL_005D
+  IL_0047  ldarg.0 
+  IL_0048  ldfld UIItem::itemInfo
+  IL_004D  callvirt ItemInfo::get_dVar4
+  IL_0052  ldc.r8 0.0
+  IL_005B  ble.un.s IL_006A
+  IL_005D  ldarg.0 
+  IL_005E  call UnityEngine.Component::get_gameObject
+  IL_0063  ldc.i4.0 
+  IL_0064  call ExtensionMethods::ConditionalSetActive
+  IL_0069  ret 
+  IL_006A  ldarg.0 
+  IL_006B  ldfld UIItem::itemInfo
+  IL_0070  callvirt ItemInfo::IsSimScoreLocked
+  IL_0075  brfalse IL_015C
+  IL_007A  ldarg.0 
+  IL_007B  ldc.i4.1 
+  IL_007C  stfld UIEvolutionItem::isLocked
+  IL_0081  ldarg.0 
+  IL_0082  ldfld UIEvolutionItem::btnBuy
+  IL_0087  callvirt UnityEngine.Component::get_gameObject
+  IL_008C  ldc.i4.0 
+  IL_008D  callvirt UnityEngine.GameObject::SetActive
+  IL_0092  ldarg.0 
+  IL_0093  ldfld UIEvolutionItem::lockMarker
+  IL_0098  ldnull 
+  IL_0099  call UnityEngine.Object::op_Inequality
+  IL_009E  brfalse IL_038B
+  IL_00A3  ldarg.0 
+  IL_00A4  ldfld UIEvolutionItem::btnView
+  IL_00A9  dup 
+  IL_00AA  brtrue.s IL_00AF
+  IL_00AC  pop 
+  IL_00AD  br.s IL_00BA
+  IL_00AF  call UnityEngine.Component::get_gameObject
+  IL_00B4  ldc.i4.1 
+  IL_00B5  callvirt UnityEngine.GameObject::SetActive
+  IL_00BA  ldarg.0 
+  IL_00BB  ldfld UIEvolutionItem::lockMarker
+  IL_00C0  callvirt UnityEngine.Component::get_gameObject
+  IL_00C5  ldc.i4.1 
+  IL_00C6  call ExtensionMethods::ConditionalSetActive
+  IL_00CB  ldarg.0 
+  IL_00CC  ldfld UIItem::itemInfo
+  IL_00D1  callvirt ItemInfo::MetSimScoreRequirement
+  IL_00D6  brfalse.s IL_0107
+  IL_00D8  ldarg.0 
+  IL_00D9  ldfld UIEvolutionItem::lockMarker
+  IL_00DE  ldfld LockMarkerUI::bg
+  IL_00E3  ldsfld Constants::COLOR_COMPLEXITY_BRIGHT
+  IL_00E8  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00ED  ldarg.0 
+  IL_00EE  ldfld UIEvolutionItem::lockMarker
+  IL_00F3  ldfld LockMarkerUI::tm
+  IL_00F8  ldsfld Constants::COLOR_COMPLEXITY_BRIGHT_TEXT
+  IL_00FD  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0102  br IL_038B
+  IL_0107  ldarg.0 
+  IL_0108  ldfld UIItem::itemInfo
+  IL_010D  ldfld ItemInfo::category
+  IL_0112  ldc.i4.s 0x0b (11)
+  IL_0114  bne.un.s IL_012D
+  IL_0116  ldarg.0 
+  IL_0117  ldfld UIEvolutionItem::lockMarker
+  IL_011C  ldfld LockMarkerUI::bg
+  IL_0121  ldsfld Constants::COLOR_COMPLEXITY_BRIGHT
+  IL_0126  callvirt UnityEngine.UI.Graphic::set_color
+  IL_012B  br.s IL_0142
+  IL_012D  ldarg.0 
+  IL_012E  ldfld UIEvolutionItem::lockMarker
+  IL_0133  ldfld LockMarkerUI::bg
+  IL_0138  ldsfld Constants::COLOR_GREY32
+  IL_013D  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0142  ldarg.0 
+  IL_0143  ldfld UIEvolutionItem::lockMarker
+  IL_0148  ldfld LockMarkerUI::tm
+  IL_014D  ldsfld Constants::COLOR_GREY50
+  IL_0152  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0157  br IL_038B
+  IL_015C  ldarg.0 
+  IL_015D  ldfld UIItem::itemInfo
+  IL_0162  callvirt ItemInfo::HasDinoRankRequirement
+  IL_0167  brfalse IL_0252
+  IL_016C  ldarg.0 
+  IL_016D  ldc.i4.1 
+  IL_016E  stfld UIEvolutionItem::isLocked
+  IL_0173  ldarg.0 
+  IL_0174  ldfld UIEvolutionItem::btnBuy
+  IL_0179  callvirt UnityEngine.Component::get_gameObject
+  IL_017E  ldc.i4.0 
+  IL_017F  callvirt UnityEngine.GameObject::SetActive
+  IL_0184  ldarg.0 
+  IL_0185  ldfld UIEvolutionItem::lockMarker
+  IL_018A  ldnull 
+  IL_018B  call UnityEngine.Object::op_Inequality
+  IL_0190  brfalse IL_038B
+  IL_0195  ldarg.0 
+  IL_0196  ldfld UIEvolutionItem::btnView
+  IL_019B  dup 
+  IL_019C  brtrue.s IL_01A1
+  IL_019E  pop 
+  IL_019F  br.s IL_01AC
+  IL_01A1  call UnityEngine.Component::get_gameObject
+  IL_01A6  ldc.i4.1 
+  IL_01A7  callvirt UnityEngine.GameObject::SetActive
+  IL_01AC  ldarg.0 
+  IL_01AD  ldfld UIEvolutionItem::lockMarker
+  IL_01B2  callvirt UnityEngine.Component::get_gameObject
+  IL_01B7  ldc.i4.1 
+  IL_01B8  call ExtensionMethods::ConditionalSetActive
+  IL_01BD  ldarg.0 
+  IL_01BE  ldfld UIItem::itemInfo
+  IL_01C3  callvirt ItemInfo::MetDinoRankRequirement
+  IL_01C8  brfalse.s IL_020E
+  IL_01CA  ldarg.0 
+  IL_01CB  ldfld UIEvolutionItem::lockMarker
+  IL_01D0  ldfld LockMarkerUI::icon
+  IL_01D5  ldsfld Constants::COLOR_DINO_BRIGHT
+  IL_01DA  callvirt UnityEngine.UI.Graphic::set_color
+  IL_01DF  ldarg.0 
+  IL_01E0  ldfld UIEvolutionItem::lockMarker
+  IL_01E5  ldfld LockMarkerUI::bg
+  IL_01EA  ldsfld Constants::COLOR_DINO_BRIGHT
+  IL_01EF  callvirt UnityEngine.UI.Graphic::set_color
+  IL_01F4  ldarg.0 
+  IL_01F5  ldfld UIEvolutionItem::lockMarker
+  IL_01FA  ldfld LockMarkerUI::tm
+  IL_01FF  ldsfld Constants::COLOR_DINO_BRIGHT_TEXT
+  IL_0204  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0209  br IL_038B
+  IL_020E  ldarg.0 
+  IL_020F  ldfld UIEvolutionItem::lockMarker
+  IL_0214  ldfld LockMarkerUI::icon
+  IL_0219  ldsfld Constants::COLOR_GREY32
+  IL_021E  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0223  ldarg.0 
+  IL_0224  ldfld UIEvolutionItem::lockMarker
+  IL_0229  ldfld LockMarkerUI::bg
+  IL_022E  ldsfld Constants::COLOR_GREY32
+  IL_0233  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0238  ldarg.0 
+  IL_0239  ldfld UIEvolutionItem::lockMarker
+  IL_023E  ldfld LockMarkerUI::tm
+  IL_0243  ldsfld Constants::COLOR_GREY50
+  IL_0248  callvirt UnityEngine.UI.Graphic::set_color
+  IL_024D  br IL_038B
+  IL_0252  ldarg.0 
+  IL_0253  ldfld UIItem::itemInfo
+  IL_0258  callvirt ItemInfo::HasBeyondRankRequirement
+  IL_025D  brfalse IL_0345
+  IL_0262  ldarg.0 
+  IL_0263  ldc.i4.1 
+  IL_0264  stfld UIEvolutionItem::isLocked
+  IL_0269  ldarg.0 
+  IL_026A  ldfld UIEvolutionItem::btnBuy
+  IL_026F  callvirt UnityEngine.Component::get_gameObject
+  IL_0274  ldc.i4.0 
+  IL_0275  callvirt UnityEngine.GameObject::SetActive
+  IL_027A  ldarg.0 
+  IL_027B  ldfld UIEvolutionItem::lockMarker
+  IL_0280  ldnull 
+  IL_0281  call UnityEngine.Object::op_Inequality
+  IL_0286  brfalse IL_038B
+  IL_028B  ldarg.0 
+  IL_028C  ldfld UIEvolutionItem::btnView
+  IL_0291  dup 
+  IL_0292  brtrue.s IL_0297
+  IL_0294  pop 
+  IL_0295  br.s IL_02A2
+  IL_0297  call UnityEngine.Component::get_gameObject
+  IL_029C  ldc.i4.1 
+  IL_029D  callvirt UnityEngine.GameObject::SetActive
+  IL_02A2  ldarg.0 
+  IL_02A3  ldfld UIEvolutionItem::lockMarker
+  IL_02A8  callvirt UnityEngine.Component::get_gameObject
+  IL_02AD  ldc.i4.1 
+  IL_02AE  call ExtensionMethods::ConditionalSetActive
+  IL_02B3  ldarg.0 
+  IL_02B4  ldfld UIItem::itemInfo
+  IL_02B9  callvirt ItemInfo::MetBeyondRankRequirement
+  IL_02BE  brfalse.s IL_0304
+  IL_02C0  ldarg.0 
+  IL_02C1  ldfld UIEvolutionItem::lockMarker
+  IL_02C6  ldfld LockMarkerUI::icon
+  IL_02CB  ldsfld Constants::COLOR_BEYOND_BRIGHT
+  IL_02D0  callvirt UnityEngine.UI.Graphic::set_color
+  IL_02D5  ldarg.0 
+  IL_02D6  ldfld UIEvolutionItem::lockMarker
+  IL_02DB  ldfld LockMarkerUI::bg
+  IL_02E0  ldsfld Constants::COLOR_BEYOND_BRIGHT
+  IL_02E5  callvirt UnityEngine.UI.Graphic::set_color
+  IL_02EA  ldarg.0 
+  IL_02EB  ldfld UIEvolutionItem::lockMarker
+  IL_02F0  ldfld LockMarkerUI::tm
+  IL_02F5  ldsfld Constants::COLOR_BEYOND_BRIGHT_TEXT
+  IL_02FA  callvirt UnityEngine.UI.Graphic::set_color
+  IL_02FF  br IL_038B
+  IL_0304  ldarg.0 
+  IL_0305  ldfld UIEvolutionItem::lockMarker
+  IL_030A  ldfld LockMarkerUI::icon
+  IL_030F  ldsfld Constants::COLOR_GREY32
+  IL_0314  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0319  ldarg.0 
+  IL_031A  ldfld UIEvolutionItem::lockMarker
+  IL_031F  ldfld LockMarkerUI::bg
+  IL_0324  ldsfld Constants::COLOR_GREY32
+  IL_0329  callvirt UnityEngine.UI.Graphic::set_color
+  IL_032E  ldarg.0 
+  IL_032F  ldfld UIEvolutionItem::lockMarker
+  IL_0334  ldfld LockMarkerUI::tm
+  IL_0339  ldsfld Constants::COLOR_GREY50
+  IL_033E  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0343  br.s IL_038B
+  IL_0345  ldarg.0 
+  IL_0346  ldc.i4.0 
+  IL_0347  stfld UIEvolutionItem::isLocked
+  IL_034C  ldarg.0 
+  IL_034D  ldfld UIEvolutionItem::btnBuy
+  IL_0352  callvirt UnityEngine.Component::get_gameObject
+  IL_0357  ldc.i4.1 
+  IL_0358  callvirt UnityEngine.GameObject::SetActive
+  IL_035D  ldarg.0 
+  IL_035E  ldfld UIEvolutionItem::btnView
+  IL_0363  dup 
+  IL_0364  brtrue.s IL_0369
+  IL_0366  pop 
+  IL_0367  br.s IL_0374
+  IL_0369  call UnityEngine.Component::get_gameObject
+  IL_036E  ldc.i4.0 
+  IL_036F  callvirt UnityEngine.GameObject::SetActive
+  IL_0374  ldarg.0 
+  IL_0375  ldfld UIEvolutionItem::lockMarker
+  IL_037A  dup 
+  IL_037B  brtrue.s IL_0380
+  IL_037D  pop 
+  IL_037E  br.s IL_038B
+  IL_0380  call UnityEngine.Component::get_gameObject
+  IL_0385  ldc.i4.0 
+  IL_0386  call ExtensionMethods::ConditionalSetActive
+  IL_038B  ldarg.0 
+  IL_038C  ldfld UIItem::itemInfo
+  IL_0391  callvirt ItemInfo::get_locked
+  IL_0396  brtrue IL_043C
+  IL_039B  ldarg.0 
+  IL_039C  ldfld UIItem::hideIfOwned
+  IL_03A1  brfalse.s IL_03C1
+  IL_03A3  ldarg.0 
+  IL_03A4  ldfld UIItem::itemInfo
+  IL_03A9  callvirt ItemInfo::get_purchased
+  IL_03AE  brfalse.s IL_03C1
+  IL_03B0  ldarg.0 
+  IL_03B1  call UnityEngine.Component::get_gameObject
+  IL_03B6  ldc.i4.0 
+  IL_03B7  call ExtensionMethods::ConditionalSetActive
+  IL_03BC  br IL_04BF
+  IL_03C1  ldarg.0 
+  IL_03C2  call UnityEngine.Component::get_gameObject
+  IL_03C7  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_03CC  brtrue.s IL_03F8
+  IL_03CE  ldarg.0 
+  IL_03CF  ldfld UIItem::itemInfo
+  IL_03D4  ldfld ItemInfo::category
+  IL_03D9  ldc.i4.6 
+  IL_03DA  bne.un.s IL_03E7
+  IL_03DC  ldarg.0 
+  IL_03DD  call UnityEngine.Component::get_transform
+  IL_03E2  callvirt UnityEngine.Transform::SetAsLastSibling
+  IL_03E7  ldarg.0 
+  IL_03E8  call UnityEngine.Component::get_gameObject
+  IL_03ED  ldc.i4.1 
+  IL_03EE  callvirt UnityEngine.GameObject::SetActive
+  IL_03F3  br IL_04BF
+  IL_03F8  ldarg.0 
+  IL_03F9  ldfld UIItem::itemInfo
+  IL_03FE  ldfld ItemInfo::type
+  IL_0403  ldstr "tech_singularity"
+  IL_0408  call System.String::op_Equality
+  IL_040D  brfalse IL_04BF
+  IL_0412  ldarg.0 
+  IL_0413  ldfld UIItem::itemInfo
+  IL_0418  callvirt ItemInfo::get_progress
+  IL_041D  ldc.r8 0.0
+  IL_0426  ble.un IL_04BF
+  IL_042B  ldarg.0 
+  IL_042C  call UnityEngine.Component::get_gameObject
+  IL_0431  ldc.i4.0 
+  IL_0432  call ExtensionMethods::ConditionalSetActive
+  IL_0437  br IL_04BF
+  IL_043C  ldarg.0 
+  IL_043D  ldfld UIItem::inMissionTab
+  IL_0442  brtrue.s IL_0451
+  IL_0444  ldarg.0 
+  IL_0445  call UnityEngine.Component::get_gameObject
+  IL_044A  ldc.i4.0 
+  IL_044B  call ExtensionMethods::ConditionalSetActive
+  IL_0450  ret 
+  IL_0451  ldarg.0 
+  IL_0452  ldfld UIEvolutionItem::canvasGroup
+  IL_0457  ldc.r4 0.6000000238418579
+  IL_045C  callvirt UnityEngine.CanvasGroup::set_alpha
+  IL_0461  ldarg.0 
+  IL_0462  ldfld UIEvolutionItem::btnView
+  IL_0467  ldsfld Constants::COLOR_GREY12
+  IL_046C  callvirt UIButtonBase::SetTint
+  IL_0471  ldarg.0 
+  IL_0472  ldfld UIEvolutionItem::btnViewText
+  IL_0477  ldsfld Constants::COLOR_GREY32
+  IL_047C  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0481  ldarg.0 
+  IL_0482  ldfld UIEvolutionItem::icon
+  IL_0487  ldarg.0 
+  IL_0488  ldfld UIEvolutionItem::matLocked
+  IL_048D  callvirt UnityEngine.UI.Graphic::set_material
+  IL_0492  ldarg.0 
+  IL_0493  ldfld UIEvolutionItem::icon
+  IL_0498  ldsfld Constants::COLOR_GREY8
+  IL_049D  callvirt UnityEngine.UI.Graphic::set_color
+  IL_04A2  ldarg.0 
+  IL_04A3  ldfld UIEvolutionItem::frame
+  IL_04A8  call UnityEngine.Object::op_Implicit
+  IL_04AD  brfalse.s IL_04BF
+  IL_04AF  ldarg.0 
+  IL_04B0  ldfld UIEvolutionItem::frame
+  IL_04B5  call UnityEngine.Color::get_white
+  IL_04BA  callvirt UnityEngine.UI.Graphic::set_color
+  IL_04BF  ldarg.0 
+  IL_04C0  call UnityEngine.Component::get_gameObject
+  IL_04C5  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_04CA  brtrue.s IL_04CD
+  IL_04CC  ret 
+  IL_04CD  call GameScene::IsMainSim
+  IL_04D2  brfalse.s IL_0516
+  IL_04D4  ldsfld ItemDefs::SpecialBorderItemIDs
+  IL_04D9  ldarg.0 
+  IL_04DA  ldfld UIItem::itemInfo
+  IL_04DF  ldfld ItemInfo::type
+  IL_04E4  callvirt TypeSpec<15128215010e>::Contains
+  IL_04E9  brfalse.s IL_0516
+  IL_04EB  ldarg.0 
+  IL_04EC  call UIItem::PreventFutureGateUnlock
+  IL_04F1  brtrue.s IL_0516
+  IL_04F3  ldarg.0 
+  IL_04F4  ldfld UIEvolutionItem::textCost
+  IL_04F9  callvirt TMPro.TMP_Text::get_text
+  IL_04FE  call System.String::IsNullOrEmpty
+  IL_0503  brfalse.s IL_0516
+  IL_0505  ldarg.0 
+  IL_0506  ldfld UIEvolutionItem::textCostCacher
+  IL_050B  callvirt StringBuilderCacher::Reset
+  IL_0510  ldarg.0 
+  IL_0511  callvirt UIEvolutionItem::UpdateBuyButton
+  IL_0516  ldarg.0 
+  IL_0517  ldfld UIEvolutionItem::textDisplayName
+  IL_051C  call UnityEngine.Object::op_Implicit
+  IL_0521  brfalse IL_05C4
+  IL_0526  ldarg.0 
+  IL_0527  ldfld UIEvolutionItem::textDisplayName
+  IL_052C  ldarg.0 
+  IL_052D  ldfld UIItem::itemInfo
+  IL_0532  callvirt ItemInfo::get_DisplayName
+  IL_0537  callvirt TMPro.TMP_Text::set_text
+  IL_053C  ldarg.0 
+  IL_053D  ldfld UIItem::itemInfo
+  IL_0542  ldfld ItemInfo::category
+  IL_0547  ldc.i4.s 0x0b (11)
+  IL_0549  bne.un.s IL_0569
+  IL_054B  ldarg.0 
+  IL_054C  ldfld UIEvolutionItem::textDisplayName
+  IL_0551  ldstr "w_major_glitch"
+  IL_0556  ldc.i4.1 
+  IL_0557  ldc.i4.0 
+  IL_0558  ldc.i4.1 
+  IL_0559  ldc.i4.0 
+  IL_055A  ldnull 
+  IL_055B  ldnull 
+  IL_055C  ldc.i4.1 
+  IL_055D  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0562  callvirt TMPro.TMP_Text::set_text
+  IL_0567  br.s IL_05C4
+  IL_0569  ldarg.0 
+  IL_056A  ldfld UIItem::itemInfo
+  IL_056F  callvirt ItemInfo::IsSimScoreLocked
+  IL_0574  brtrue.s IL_0590
+  IL_0576  ldarg.0 
+  IL_0577  ldfld UIItem::itemInfo
+  IL_057C  callvirt ItemInfo::IsDinoRankLocked
+  IL_0581  brtrue.s IL_0590
+  IL_0583  ldarg.0 
+  IL_0584  ldfld UIItem::itemInfo
+  IL_0589  callvirt ItemInfo::IsBeyondRankLocked
+  IL_058E  brfalse.s IL_05AE
+  IL_0590  ldarg.0 
+  IL_0591  ldfld UIEvolutionItem::textDisplayName
+  IL_0596  ldstr "w_glitch"
+  IL_059B  ldc.i4.1 
+  IL_059C  ldc.i4.0 
+  IL_059D  ldc.i4.1 
+  IL_059E  ldc.i4.0 
+  IL_059F  ldnull 
+  IL_05A0  ldnull 
+  IL_05A1  ldc.i4.1 
+  IL_05A2  call I2.Loc.LocalizationManager::GetTranslation
+  IL_05A7  callvirt TMPro.TMP_Text::set_text
+  IL_05AC  br.s IL_05C4
+  IL_05AE  ldarg.0 
+  IL_05AF  ldfld UIEvolutionItem::textDisplayName
+  IL_05B4  ldarg.0 
+  IL_05B5  ldfld UIItem::itemInfo
+  IL_05BA  callvirt ItemInfo::get_DisplayName
+  IL_05BF  callvirt TMPro.TMP_Text::set_text
+  IL_05C4  ldarg.0 
+  IL_05C5  ldfld UIEvolutionItem::textDisc
+  IL_05CA  call UnityEngine.Object::op_Implicit
+  IL_05CF  brfalse IL_06AF
+  IL_05D4  ldarg.0 
+  IL_05D5  ldfld UIItem::itemInfo
+  IL_05DA  callvirt ItemInfo::get_dVar3
+  IL_05DF  ldc.r8 0.0
+  IL_05E8  ble.un.s IL_05F6
+  IL_05EA  ldarg.0 
+  IL_05EB  ldfld UIItem::itemInfo
+  IL_05F0  callvirt ItemInfo::get_dVar3
+  IL_05F5  pop 
+  IL_05F6  ldarg.0 
+  IL_05F7  ldfld UIItem::itemInfo
+  IL_05FC  callvirt ItemInfo::get_Description
+  IL_0601  ldstr ""
+  IL_0606  call System.String::op_Equality
+  IL_060B  brfalse.s IL_0637
+  IL_060D  ldarg.0 
+  IL_060E  ldfld UIEvolutionItem::textDisc
+  IL_0613  ldarg.0 
+  IL_0614  ldfld UIItem::itemInfo
+  IL_0619  callvirt ItemInfo::get_Description
+  IL_061E  ldarg.0 
+  IL_061F  ldfld UIItem::itemInfo
+  IL_0624  ldc.i4.0 
+  IL_0625  ldc.i4.1 
+  IL_0626  call ItemInfo::GetEffectText
+  IL_062B  call System.String::Concat
+  IL_0630  callvirt TMPro.TMP_Text::set_text
+  IL_0635  br.s IL_0664
+  IL_0637  ldarg.0 
+  IL_0638  ldfld UIEvolutionItem::textDisc
+  IL_063D  ldarg.0 
+  IL_063E  ldfld UIItem::itemInfo
+  IL_0643  callvirt ItemInfo::get_Description
+  IL_0648  ldstr "
+"
+  IL_064D  ldarg.0 
+  IL_064E  ldfld UIItem::itemInfo
+  IL_0653  ldc.i4.0 
+  IL_0654  ldc.i4.1 
+  IL_0655  call ItemInfo::GetEffectText
+  IL_065A  call System.String::Concat
+  IL_065F  callvirt TMPro.TMP_Text::set_text
+  IL_0664  ldarg.0 
+  IL_0665  ldfld UIItem::itemInfo
+  IL_066A  ldfld ItemInfo::type
+  IL_066F  ldstr "a_ideabit_compiler"
+  IL_0674  call System.String::op_Equality
+  IL_0679  brfalse.s IL_0697
+  IL_067B  ldarg.0 
+  IL_067C  ldfld UIEvolutionItem::textDisc
+  IL_0681  ldstr "sam_requested_this"
+  IL_0686  ldc.i4.1 
+  IL_0687  ldc.i4.0 
+  IL_0688  ldc.i4.1 
+  IL_0689  ldc.i4.0 
+  IL_068A  ldnull 
+  IL_068B  ldnull 
+  IL_068C  ldc.i4.1 
+  IL_068D  call I2.Loc.LocalizationManager::GetTranslation
+  IL_0692  callvirt TMPro.TMP_Text::set_text
+  IL_0697  ldarg.0 
+  IL_0698  ldfld UIEvolutionItem::isLocked
+  IL_069D  brfalse.s IL_06AF
+  IL_069F  ldarg.0 
+  IL_06A0  ldfld UIEvolutionItem::textDisc
+  IL_06A5  ldsfld System.String::Empty
+  IL_06AA  callvirt TMPro.TMP_Text::set_text
+  IL_06AF  ldarg.0 
+  IL_06B0  ldfld UIEvolutionItem::textIncomeRate
+  IL_06B5  call UnityEngine.Object::op_Implicit
+  IL_06BA  brfalse IL_0A14
+  IL_06BF  ldarg.0 
+  IL_06C0  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_06C5  callvirt StringBuilderCacher::StartBuilding
+  IL_06CA  ldarg.0 
+  IL_06CB  ldfld UIEvolutionItem::showEffectText
+  IL_06D0  brfalse.s IL_06F0
+  IL_06D2  ldarg.0 
+  IL_06D3  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_06D8  ldarg.0 
+  IL_06D9  ldfld UIItem::itemInfo
+  IL_06DE  ldc.i4.0 
+  IL_06DF  ldc.i4.1 
+  IL_06E0  call ItemInfo::GetEffectText
+  IL_06E5  callvirt StringBuilderCacher::AddString
+  IL_06EA  pop 
+  IL_06EB  br IL_077B
+  IL_06F0  ldarg.0 
+  IL_06F1  ldfld UIItem::itemInfo
+  IL_06F6  callvirt ItemInfo::get_readIncomeRate
+  IL_06FB  stloc.0 
+  IL_06FC  ldloca.s 0
+  IL_06FE  call Cry::IsZero
+  IL_0703  brfalse.s IL_0718
+  IL_0705  ldarg.0 
+  IL_0706  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_070B  ldsfld System.String::Empty
+  IL_0710  callvirt StringBuilderCacher::AddString
+  IL_0715  pop 
+  IL_0716  br.s IL_077B
+  IL_0718  call LangUtil::IsChinese
+  IL_071D  brtrue.s IL_0727
+  IL_071F  ldarg.0 
+  IL_0720  call UIEvolutionItem::get_perSec
+  IL_0725  br.s IL_072D
+  IL_0727  ldarg.0 
+  IL_0728  call UIEvolutionItem::get_chinesePerSec
+  IL_072D  stloc.1 
+  IL_072E  ldarg.0 
+  IL_072F  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_0734  ldarg.0 
+  IL_0735  ldfld UIEvolutionItem::plus
+  IL_073A  callvirt StringBuilderCacher::AddString
+  IL_073F  pop 
+  IL_0740  ldarg.0 
+  IL_0741  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_0746  ldarg.0 
+  IL_0747  ldfld UIItem::itemInfo
+  IL_074C  callvirt ItemInfo::get_readIncomeRate
+  IL_0751  ldc.i4.1 
+  IL_0752  ldc.i4.1 
+  IL_0753  ldc.i4.0 
+  IL_0754  ldc.i4.0 
+  IL_0755  ldc.i4.0 
+  IL_0756  callvirt StringBuilderCacher::AddReadableCry
+  IL_075B  pop 
+  IL_075C  ldarg.0 
+  IL_075D  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_0762  ldloc.1 
+  IL_0763  callvirt StringBuilderCacher::AddString
+  IL_0768  pop 
+  IL_0769  ldarg.0 
+  IL_076A  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_076F  ldc.i4.0 
+  IL_0770  call TextDef::getBoostStatus
+  IL_0775  callvirt StringBuilderCacher::AddString
+  IL_077A  pop 
+  IL_077B  ldarg.0 
+  IL_077C  ldfld UIEvolutionItem::incomeRateCryTextCacher
+  IL_0781  ldarg.0 
+  IL_0782  ldfld UIEvolutionItem::textIncomeRate
+  IL_0787  callvirt StringBuilderCacher::UpdateText
+  IL_078C  ldarg.0 
+  IL_078D  ldfld UIEvolutionItem::textOwned
+  IL_0792  call UnityEngine.Object::op_Implicit
+  IL_0797  brfalse IL_09FE
+  IL_079C  ldarg.0 
+  IL_079D  ldfld UIEvolutionItem::textOwnedCacher
+  IL_07A2  callvirt StringBuilderCacher::StartBuilding
+  IL_07A7  ldarg.0 
+  IL_07A8  ldfld UIItem::itemInfo
+  IL_07AD  ldfld ItemInfo::category
+  IL_07B2  ldc.i4.s 0x0b (11)
+  IL_07B4  bne.un.s IL_07CC
+  IL_07B6  ldarg.0 
+  IL_07B7  ldfld UIEvolutionItem::textOwnedCacher
+  IL_07BC  ldsfld System.String::Empty
+  IL_07C1  callvirt StringBuilderCacher::AddString
+  IL_07C6  pop 
+  IL_07C7  br IL_09ED
+  IL_07CC  ldarg.0 
+  IL_07CD  ldfld UIEvolutionItem::slider
+  IL_07D2  ldnull 
+  IL_07D3  call UnityEngine.Object::op_Inequality
+  IL_07D8  brfalse IL_09B4
+  IL_07DD  ldarg.0 
+  IL_07DE  ldfld UIItem::itemInfo
+  IL_07E3  callvirt ItemInfo::get_OwnedInt
+  IL_07E8  stloc.2 
+  IL_07E9  ldarg.0 
+  IL_07EA  ldfld UIItem::itemInfo
+  IL_07EF  callvirt ItemInfo::get_dVar3
+  IL_07F4  ldc.r8 0.0
+  IL_07FD  bgt.s IL_0802
+  IL_07FF  ldc.i4.1 
+  IL_0800  br.s IL_080E
+  IL_0802  ldarg.0 
+  IL_0803  ldfld UIItem::itemInfo
+  IL_0808  callvirt ItemInfo::get_dVar3
+  IL_080D  conv.i4 
+  IL_080E  stloc.3 
+  IL_080F  ldloc.2 
+  IL_0810  ldc.i4.0 
+  IL_0811  ldloc.3 
+  IL_0812  call UnityEngine.Mathf::Clamp
+  IL_0817  stloc.2 
+  IL_0818  ldloc.2 
+  IL_0819  ldloc.3 
+  IL_081A  clt 
+  IL_081C  ldc.i4.0 
+  IL_081D  ceq 
+  IL_081F  stloc.s 4
+  IL_0821  ldarg.0 
+  IL_0822  ldfld UIEvolutionItem::textMax
+  IL_0827  callvirt UnityEngine.Component::get_gameObject
+  IL_082C  ldloc.s 4
+  IL_082E  callvirt UnityEngine.GameObject::SetActive
+  IL_0833  ldloc.s 4
+  IL_0835  brfalse.s IL_0848
+  IL_0837  ldarg.0 
+  IL_0838  ldfld UIEvolutionItem::btnBuy
+  IL_083D  callvirt UIButtonBase::get_Button
+  IL_0842  ldc.i4.0 
+  IL_0843  callvirt UnityEngine.UI.Selectable::set_interactable
+  IL_0848  ldarg.0 
+  IL_0849  ldfld UIEvolutionItem::textCost
+  IL_084E  callvirt UnityEngine.Component::get_gameObject
+  IL_0853  ldloc.s 4
+  IL_0855  ldc.i4.0 
+  IL_0856  ceq 
+  IL_0858  callvirt UnityEngine.GameObject::SetActive
+  IL_085D  ldarg.0 
+  IL_085E  ldfld UIEvolutionItem::slider
+  IL_0863  ldloc.2 
+  IL_0864  conv.r4 
+  IL_0865  callvirt UnityEngine.UI.Slider::set_value
+  IL_086A  ldarg.0 
+  IL_086B  ldfld UIEvolutionItem::slider
+  IL_0870  ldloc.3 
+  IL_0871  conv.r4 
+  IL_0872  callvirt UnityEngine.UI.Slider::set_maxValue
+  IL_0877  ldloc.3 
+  IL_0878  ldc.i4.1 
+  IL_0879  bne.un.s IL_0899
+  IL_087B  ldarg.0 
+  IL_087C  ldfld UIEvolutionItem::textOwnedCacher
+  IL_0881  callvirt StringBuilderCacher::Reset
+  IL_0886  ldarg.0 
+  IL_0887  ldfld UIEvolutionItem::slider
+  IL_088C  callvirt UnityEngine.Component::get_gameObject
+  IL_0891  ldc.i4.0 
+  IL_0892  callvirt UnityEngine.GameObject::SetActive
+  IL_0897  br.s IL_08AE
+  IL_0899  ldarg.0 
+  IL_089A  ldfld UIEvolutionItem::textOwnedCacher
+  IL_089F  ldstr "/"
+  IL_08A4  ldloc.2 
+  IL_08A5  conv.r8 
+  IL_08A6  ldloc.3 
+  IL_08A7  conv.r8 
+  IL_08A8  callvirt StringBuilderCacher::AddReadableFraction
+  IL_08AD  pop 
+  IL_08AE  ldarg.0 
+  IL_08AF  ldfld UIEvolutionItem::bg
+  IL_08B4  call UnityEngine.Object::op_Implicit
+  IL_08B9  brfalse IL_09ED
+  IL_08BE  ldloc.2 
+  IL_08BF  ldc.i4.0 
+  IL_08C0  ble IL_096A
+  IL_08C5  ldarg.0 
+  IL_08C6  ldfld UIItem::itemInfo
+  IL_08CB  callvirt ItemInfo::get_cost
+  IL_08D0  ldfld Cry::d
+  IL_08D5  ldc.r8 0.0
+  IL_08DE  ble.un.s IL_0925
+  IL_08E0  ldarg.0 
+  IL_08E1  ldfld UIEvolutionItem::icon
+  IL_08E6  call UnityEngine.Color::get_white
+  IL_08EB  callvirt UnityEngine.UI.Graphic::set_color
+  IL_08F0  ldarg.0 
+  IL_08F1  ldfld UIEvolutionItem::bg
+  IL_08F6  ldsfld LifeTile::entrobitBaseColor
+  IL_08FB  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0900  ldarg.0 
+  IL_0901  ldfld UIEvolutionItem::sliderFill
+  IL_0906  ldsfld LifeTile::entrobitFillColor
+  IL_090B  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0910  ldarg.0 
+  IL_0911  ldfld UIEvolutionItem::sliderBg
+  IL_0916  ldsfld LifeTile::entrobitDarkColor
+  IL_091B  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0920  br IL_09ED
+  IL_0925  ldarg.0 
+  IL_0926  ldfld UIEvolutionItem::icon
+  IL_092B  call UnityEngine.Color::get_white
+  IL_0930  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0935  ldarg.0 
+  IL_0936  ldfld UIEvolutionItem::bg
+  IL_093B  ldsfld LifeTile::ideabitBaseColor
+  IL_0940  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0945  ldarg.0 
+  IL_0946  ldfld UIEvolutionItem::sliderFill
+  IL_094B  ldsfld LifeTile::ideabitFillColor
+  IL_0950  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0955  ldarg.0 
+  IL_0956  ldfld UIEvolutionItem::sliderBg
+  IL_095B  ldsfld LifeTile::ideabitDarkColor
+  IL_0960  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0965  br IL_09ED
+  IL_096A  ldarg.0 
+  IL_096B  ldfld UIEvolutionItem::icon
+  IL_0970  ldc.r4 0.75
+  IL_0975  ldc.r4 0.75
+  IL_097A  ldc.r4 0.75
+  IL_097F  ldc.r4 1.0
+  IL_0984  newobj UnityEngine.Color::.ctor
+  IL_0989  callvirt UnityEngine.UI.Graphic::set_color
+  IL_098E  ldarg.0 
+  IL_098F  ldfld UIEvolutionItem::bg
+  IL_0994  ldc.r4 0.5
+  IL_0999  ldc.r4 0.5
+  IL_099E  ldc.r4 0.5
+  IL_09A3  ldc.r4 1.0
+  IL_09A8  newobj UnityEngine.Color::.ctor
+  IL_09AD  callvirt UnityEngine.UI.Graphic::set_color
+  IL_09B2  br.s IL_09ED
+  IL_09B4  ldarg.0 
+  IL_09B5  ldfld UIEvolutionItem::textOwnedCacher
+  IL_09BA  ldarg.0 
+  IL_09BB  ldfld UIEvolutionItem::bigX
+  IL_09C0  callvirt StringBuilderCacher::AddString
+  IL_09C5  pop 
+  IL_09C6  ldarg.0 
+  IL_09C7  ldfld UIEvolutionItem::textOwnedCacher
+  IL_09CC  ldarg.0 
+  IL_09CD  ldfld UIItem::itemInfo
+  IL_09D2  callvirt ItemInfo::get_BigOwned
+  IL_09D7  stloc.s 5
+  IL_09D9  ldloca.s 5
+  IL_09DB  ldnull 
+  IL_09DC  ldftn BigDoubleCacher::FormatBigDoubleToString
+  IL_09E2  newobj FormatFunc::.ctor
+  IL_09E7  callvirt StringBuilderCacher::AddBigDouble
+  IL_09EC  pop 
+  IL_09ED  ldarg.0 
+  IL_09EE  ldfld UIEvolutionItem::textOwnedCacher
+  IL_09F3  ldarg.0 
+  IL_09F4  ldfld UIEvolutionItem::textOwned
+  IL_09F9  callvirt StringBuilderCacher::UpdateText
+  IL_09FE  ldarg.0 
+  IL_09FF  ldfld UIItem::itemInfo
+  IL_0A04  ldfld ItemInfo::type
+  IL_0A09  ldstr "tech_singularity"
+  IL_0A0E  call System.String::op_Equality
+  IL_0A13  pop 
+  IL_0A14  ldarg.0 
+  IL_0A15  ldfld UIItem::itemInfo
+  IL_0A1A  callvirt ItemInfo::get_SpriteIndex
+  IL_0A1F  ldarg.0 
+  IL_0A20  ldfld UIEvolutionItem::lastSpriteIndex
+  IL_0A25  bne.un.s IL_0A3F
+  IL_0A27  ldarg.0 
+  IL_0A28  ldflda UIEvolutionItem::lastSpriteReference
+  IL_0A2D  ldarg.0 
+  IL_0A2E  ldfld UIItem::itemInfo
+  IL_0A33  callvirt ItemInfo::get_SpriteReference
+  IL_0A38  call ItemSpriteReference::Equals
+  IL_0A3D  brtrue.s IL_0A77
+  IL_0A3F  ldarg.0 
+  IL_0A40  ldarg.0 
+  IL_0A41  ldfld UIItem::itemInfo
+  IL_0A46  callvirt ItemInfo::get_SpriteIndex
+  IL_0A4B  stfld UIEvolutionItem::lastSpriteIndex
+  IL_0A50  ldarg.0 
+  IL_0A51  ldarg.0 
+  IL_0A52  ldfld UIItem::itemInfo
+  IL_0A57  callvirt ItemInfo::get_SpriteReference
+  IL_0A5C  stfld UIEvolutionItem::lastSpriteReference
+  IL_0A61  ldarg.0 
+  IL_0A62  ldfld UIEvolutionItem::icon
+  IL_0A67  ldarg.0 
+  IL_0A68  ldfld UIItem::itemInfo
+  IL_0A6D  callvirt ItemInfo::get_icon
+  IL_0A72  callvirt UnityEngine.UI.Image::set_sprite
+  IL_0A77  ldarg.0 
+  IL_0A78  callvirt UIEvolutionItem::UpdateBuyButton
+  IL_0A7D  ldarg.0 
+  IL_0A7E  ldfld UIEvolutionItem::futurePresentation
+  IL_0A83  dup 
+  IL_0A84  brtrue.s IL_0A88
+  IL_0A86  pop 
+  IL_0A87  ret 
+  IL_0A88  ldarg.0 
+  IL_0A89  call FutureNodePresentation::ApplyRow
+  IL_0A8E  ret 

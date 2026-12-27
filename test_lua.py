@@ -1,7 +1,29 @@
 import ctypes
+import os
+import pathlib
 
-DLL = r"E:\Tools\Security\Cheat Engine\lua53-64.dll"
-TRAINER = r"E:\MOD\CellToSingularity-Trainer\trainer.lua"
+ROOT = pathlib.Path(__file__).resolve().parent
+
+
+def find_lua_dll():
+    env = os.environ.get("CE_LUA_DLL")
+    if env:
+        return env
+    roots = [ROOT, *ROOT.parents]
+    for var in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA", "USERPROFILE"):
+        if os.environ.get(var):
+            roots.append(pathlib.Path(os.environ[var]))
+    for root in roots:
+        for pattern in ("lua53-64.dll", "Cheat Engine*/lua53-64.dll",
+                        "Tools/Security/Cheat Engine*/lua53-64.dll"):
+            hits = sorted(root.glob(pattern))
+            if hits:
+                return str(hits[-1])
+    raise SystemExit("找不到 lua53-64.dll，请设置 CE_LUA_DLL=<Cheat Engine 目录>\\lua53-64.dll")
+
+
+DLL = find_lua_dll()
+TRAINER = str(ROOT / "trainer.lua")
 
 lib = ctypes.WinDLL(DLL)
 lib.luaL_newstate.restype = ctypes.c_void_p

@@ -1,0 +1,1662 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// EventResearchStore::Init  0x6000394  void (this)
+//   maxstack=3 locals=0x110000a4 codesize=365
+  IL_0000  call ItemInfo::get_items
+  IL_0005  call System.Linq.Enumerable::Reverse
+  IL_000A  callvirt TypeSpec<1512819d0115118199020e129c84>::GetEnumerator
+  IL_000F  stloc.0 
+  IL_0010  br IL_0155
+  IL_0015  ldloc.0 
+  IL_0016  callvirt TypeSpec<151280cd0115118199020e129c84>::get_Current
+  IL_001B  stloc.1 
+  IL_001C  ldloca.s 1
+  IL_001E  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0023  ldstr "item_error"
+  IL_0028  call System.String::op_Inequality
+  IL_002D  brfalse IL_0155
+  IL_0032  ldloca.s 1
+  IL_0034  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0039  ldfld ItemInfo::category
+  IL_003E  ldc.i4.7 
+  IL_003F  beq IL_0155
+  IL_0044  ldloca.s 1
+  IL_0046  call TypeSpec<15118199020e129c84>::get_Value
+  IL_004B  ldfld ItemInfo::nodeType
+  IL_0050  ldc.i4.3 
+  IL_0051  bne.un.s IL_00A2
+  IL_0053  ldsfld EventController::instance
+  IL_0058  call UnityEngine.Object::op_Implicit
+  IL_005D  brtrue.s IL_00A2
+  IL_005F  ldstr "ui/UIStoreProgbarItem"
+  IL_0064  call UnityEngine.Resources::Load
+  IL_0069  ldarg.0 
+  IL_006A  ldfld BaseStore::upgradeContainer
+  IL_006F  call UnityEngine.Object::Instantiate
+  IL_0074  isinst UnityEngine.GameObject
+  IL_0079  callvirt UnityEngine.GameObject::GetComponent
+  IL_007E  stloc.2 
+  IL_007F  ldloc.2 
+  IL_0080  ldloca.s 1
+  IL_0082  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0087  ldfld ItemInfo::type
+  IL_008C  callvirt UIProgbarItem::Init
+  IL_0091  ldarg.0 
+  IL_0092  ldfld BaseStore::allItems
+  IL_0097  ldloc.2 
+  IL_0098  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_009D  br IL_0155
+  IL_00A2  ldloca.s 1
+  IL_00A4  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00A9  ldfld ItemInfo::nodeType
+  IL_00AE  ldc.i4.1 
+  IL_00AF  bne.un.s IL_00FA
+  IL_00B1  ldloca.s 1
+  IL_00B3  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00B8  ldfld ItemInfo::category
+  IL_00BD  ldc.i4.2 
+  IL_00BE  bne.un.s IL_00FA
+  IL_00C0  ldarg.0 
+  IL_00C1  ldfld EventResearchStore::prefabResearchItem
+  IL_00C6  ldarg.0 
+  IL_00C7  ldfld BaseStore::upgradeContainer
+  IL_00CC  call UnityEngine.Object::Instantiate
+  IL_00D1  callvirt UnityEngine.GameObject::GetComponent
+  IL_00D6  stloc.3 
+  IL_00D7  ldloc.3 
+  IL_00D8  ldarg.0 
+  IL_00D9  ldloca.s 1
+  IL_00DB  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00E0  callvirt UIEvolutionItem::Init
+  IL_00E5  ldloc.3 
+  IL_00E6  ldc.i4.1 
+  IL_00E7  stfld UIItem::hideIfOwned
+  IL_00EC  ldarg.0 
+  IL_00ED  ldfld BaseStore::allItems
+  IL_00F2  ldloc.3 
+  IL_00F3  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_00F8  br.s IL_0155
+  IL_00FA  ldloca.s 1
+  IL_00FC  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0101  ldfld ItemInfo::nodeType
+  IL_0106  ldc.i4.1 
+  IL_0107  bne.un.s IL_0155
+  IL_0109  ldloca.s 1
+  IL_010B  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0110  ldfld ItemInfo::category
+  IL_0115  ldc.i4.s 0x09 (9)
+  IL_0117  bne.un.s IL_0155
+  IL_0119  ldarg.0 
+  IL_011A  ldfld EventResearchStore::prefabResearchItem
+  IL_011F  ldarg.0 
+  IL_0120  ldfld BaseStore::upgradeContainer
+  IL_0125  call UnityEngine.Object::Instantiate
+  IL_012A  callvirt UnityEngine.GameObject::GetComponent
+  IL_012F  stloc.s 4
+  IL_0131  ldloc.s 4
+  IL_0133  ldarg.0 
+  IL_0134  ldloca.s 1
+  IL_0136  call TypeSpec<15118199020e129c84>::get_Value
+  IL_013B  callvirt UIEvolutionItem::Init
+  IL_0140  ldloc.s 4
+  IL_0142  ldc.i4.1 
+  IL_0143  stfld UIItem::hideIfOwned
+  IL_0148  ldarg.0 
+  IL_0149  ldfld BaseStore::allItems
+  IL_014E  ldloc.s 4
+  IL_0150  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_0155  ldloc.0 
+  IL_0156  callvirt System.Collections.IEnumerator::MoveNext
+  IL_015B  brtrue IL_0015
+  IL_0160  leave.s IL_016C
+  IL_0162  ldloc.0 
+  IL_0163  brfalse.s IL_016B
+  IL_0165  ldloc.0 
+  IL_0166  callvirt System.IDisposable::Dispose
+  IL_016B  endfinally 
+  IL_016C  ret 
+
+// EventResearchStore::.ctor  0x6000395  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call BaseStore::.ctor
+  IL_0006  ret 
+
+// <PreloadResearchStore>d__141::.ctor  0x6002026  void (this, int)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  call System.Object::.ctor
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.1 
+  IL_0008  stfld <PreloadResearchStore>d__141::<>1__state
+  IL_000D  ret 
+
+// <PreloadResearchStore>d__141::System.IDisposable.Dispose  0x6002027  void (this)
+//   maxstack=2 locals=0x1100000f codesize=27
+  IL_0000  ldarg.0 
+  IL_0001  ldfld <PreloadResearchStore>d__141::<>1__state
+  IL_0006  stloc.0 
+  IL_0007  ldloc.0 
+  IL_0008  ldc.i4.s 0xfd (-3)
+  IL_000A  beq.s IL_0010
+  IL_000C  ldloc.0 
+  IL_000D  ldc.i4.1 
+  IL_000E  bne.un.s IL_001A
+  IL_0010  nop 
+  IL_0011  leave.s IL_001A
+  IL_0013  ldarg.0 
+  IL_0014  call <PreloadResearchStore>d__141::<>m__Finally1
+  IL_0019  endfinally 
+  IL_001A  ret 
+
+// <PreloadResearchStore>d__141::MoveNext  0x6002028  bool (this)
+//   maxstack=5 locals=0x11000415 codesize=1802
+  IL_0000  ldarg.0 
+  IL_0001  ldfld <PreloadResearchStore>d__141::<>1__state
+  IL_0006  stloc.1 
+  IL_0007  ldarg.0 
+  IL_0008  ldfld <PreloadResearchStore>d__141::<>4__this
+  IL_000D  stloc.2 
+  IL_000E  ldloc.1 
+  IL_000F  brfalse.s IL_001C
+  IL_0011  ldloc.1 
+  IL_0012  ldc.i4.1 
+  IL_0013  beq.s IL_008C
+  IL_0015  ldc.i4.0 
+  IL_0016  stloc.0 
+  IL_0017  leave IL_0708
+  IL_001C  ldarg.0 
+  IL_001D  ldc.i4.m1 
+  IL_001E  stfld <PreloadResearchStore>d__141::<>1__state
+  IL_0023  ldarg.0 
+  IL_0024  ldc.i4.0 
+  IL_0025  stfld <PreloadResearchStore>d__141::<itemsThisFrame>5__2
+  IL_002A  ldarg.0 
+  IL_002B  newobj System.Diagnostics.Stopwatch::.ctor
+  IL_0030  stfld <PreloadResearchStore>d__141::<swPreload>5__3
+  IL_0035  ldarg.0 
+  IL_0036  ldfld <PreloadResearchStore>d__141::<swPreload>5__3
+  IL_003B  callvirt System.Diagnostics.Stopwatch::Start
+  IL_0040  ldarg.0 
+  IL_0041  call ItemInfo::get_items
+  IL_0046  callvirt TypeSpec<15128189020e129c84>::GetEnumerator
+  IL_004B  stfld <PreloadResearchStore>d__141::<>7__wrap3
+  IL_0050  ldarg.0 
+  IL_0051  ldc.i4.s 0xfd (-3)
+  IL_0053  stfld <PreloadResearchStore>d__141::<>1__state
+  IL_0058  br IL_06A1
+  IL_005D  ldarg.0 
+  IL_005E  ldarg.0 
+  IL_005F  ldflda <PreloadResearchStore>d__141::<>7__wrap3
+  IL_0064  call TypeSpec<15118195020e129c84>::get_Current
+  IL_0069  stfld <PreloadResearchStore>d__141::<pair>5__5
+  IL_006E  br.s IL_009F
+  IL_0070  ldarg.0 
+  IL_0071  ldc.i4.0 
+  IL_0072  stfld <PreloadResearchStore>d__141::<itemsThisFrame>5__2
+  IL_0077  ldarg.0 
+  IL_0078  ldnull 
+  IL_0079  stfld <PreloadResearchStore>d__141::<>2__current
+  IL_007E  ldarg.0 
+  IL_007F  ldc.i4.1 
+  IL_0080  stfld <PreloadResearchStore>d__141::<>1__state
+  IL_0085  ldc.i4.1 
+  IL_0086  stloc.0 
+  IL_0087  leave IL_0708
+  IL_008C  ldarg.0 
+  IL_008D  ldc.i4.s 0xfd (-3)
+  IL_008F  stfld <PreloadResearchStore>d__141::<>1__state
+  IL_0094  ldarg.0 
+  IL_0095  ldfld <PreloadResearchStore>d__141::<swPreload>5__3
+  IL_009A  callvirt System.Diagnostics.Stopwatch::Restart
+  IL_009F  ldloc.2 
+  IL_00A0  ldfld GameController::loadingGardenPrefab
+  IL_00A5  brtrue.s IL_0070
+  IL_00A7  ldloc.2 
+  IL_00A8  ldfld GameController::gardenLoadQueue
+  IL_00AD  callvirt TypeSpec<15126d0112a6e8>::get_Count
+  IL_00B2  ldc.i4.0 
+  IL_00B3  bgt.s IL_0070
+  IL_00B5  ldarg.0 
+  IL_00B6  ldfld <PreloadResearchStore>d__141::<swPreload>5__3
+  IL_00BB  callvirt System.Diagnostics.Stopwatch::get_Elapsed
+  IL_00C0  stloc.s 4
+  IL_00C2  ldloca.s 4
+  IL_00C4  call System.TimeSpan::get_TotalMilliseconds
+  IL_00C9  ldc.r8 12.0
+  IL_00D2  bge.s IL_0070
+  IL_00D4  call LoadingFrameBudget::get_HasTimeLeft
+  IL_00D9  brfalse.s IL_0070
+  IL_00DB  ldc.i4.0 
+  IL_00DC  stloc.3 
+  IL_00DD  ldarg.0 
+  IL_00DE  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_00E3  call TypeSpec<15118199020e129c84>::get_Value
+  IL_00E8  ldfld ItemInfo::type
+  IL_00ED  ldstr "tech_singularity"
+  IL_00F2  call System.String::op_Equality
+  IL_00F7  brfalse.s IL_00FB
+  IL_00F9  ldc.i4.1 
+  IL_00FA  stloc.3 
+  IL_00FB  ldarg.0 
+  IL_00FC  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0101  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0106  callvirt ItemInfo::get_OwnsAnyAmountOf
+  IL_010B  brfalse.s IL_0113
+  IL_010D  ldloc.3 
+  IL_010E  brfalse IL_06A1
+  IL_0113  ldsfld GameController::FutureHumansIgnoreList
+  IL_0118  ldarg.0 
+  IL_0119  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_011E  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0123  ldfld ItemInfo::type
+  IL_0128  callvirt TypeSpec<15128215010e>::Contains
+  IL_012D  brtrue IL_06A1
+  IL_0132  ldarg.0 
+  IL_0133  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0138  call TypeSpec<15118199020e129c84>::get_Key
+  IL_013D  ldstr "item_error"
+  IL_0142  call System.String::op_Inequality
+  IL_0147  brfalse IL_0695
+  IL_014C  ldarg.0 
+  IL_014D  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0152  call TypeSpec<15118199020e129c84>::get_Key
+  IL_0157  ldstr "item_raw_text"
+  IL_015C  call System.String::op_Inequality
+  IL_0161  brfalse IL_0695
+  IL_0166  ldarg.0 
+  IL_0167  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_016C  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0171  ldfld ItemInfo::type
+  IL_0176  ldstr "tech_singularity"
+  IL_017B  call System.String::op_Equality
+  IL_0180  brfalse.s IL_01DB
+  IL_0182  ldloc.2 
+  IL_0183  ldfld GameController::_researchStore
+  IL_0188  ldfld BaseStore::upgradePrefab
+  IL_018D  ldloc.2 
+  IL_018E  ldfld GameController::_researchStore
+  IL_0193  ldfld ResearchStore::ideasUpgradeContainer
+  IL_0198  call UnityEngine.Object::Instantiate
+  IL_019D  callvirt UnityEngine.GameObject::GetComponent
+  IL_01A2  stloc.s 5
+  IL_01A4  ldloc.s 5
+  IL_01A6  ldc.i4.1 
+  IL_01A7  stfld UIItem::hideIfOwned
+  IL_01AC  ldloc.s 5
+  IL_01AE  ldloc.2 
+  IL_01AF  ldfld GameController::_researchStore
+  IL_01B4  ldarg.0 
+  IL_01B5  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_01BA  call TypeSpec<15118199020e129c84>::get_Value
+  IL_01BF  callvirt UIEvolutionItem::Init
+  IL_01C4  ldloc.2 
+  IL_01C5  ldfld GameController::_researchStore
+  IL_01CA  ldfld BaseStore::allItems
+  IL_01CF  ldloc.s 5
+  IL_01D1  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_01D6  br IL_0683
+  IL_01DB  ldarg.0 
+  IL_01DC  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_01E1  call TypeSpec<15118199020e129c84>::get_Value
+  IL_01E6  ldfld ItemInfo::category
+  IL_01EB  ldc.i4.2 
+  IL_01EC  bne.un.s IL_025D
+  IL_01EE  ldarg.0 
+  IL_01EF  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_01F4  call TypeSpec<15118199020e129c84>::get_Value
+  IL_01F9  ldfld ItemInfo::origin
+  IL_01FE  ldc.i4.1 
+  IL_01FF  bne.un IL_06A1
+  IL_0204  ldloc.2 
+  IL_0205  ldfld GameController::_researchStore
+  IL_020A  ldfld BaseStore::upgradePrefab
+  IL_020F  ldloc.2 
+  IL_0210  ldfld GameController::_researchStore
+  IL_0215  ldfld BaseStore::upgradeContainer
+  IL_021A  call UnityEngine.Object::Instantiate
+  IL_021F  callvirt UnityEngine.GameObject::GetComponent
+  IL_0224  stloc.s 6
+  IL_0226  ldloc.s 6
+  IL_0228  ldc.i4.1 
+  IL_0229  stfld UIItem::hideIfOwned
+  IL_022E  ldloc.s 6
+  IL_0230  ldloc.2 
+  IL_0231  ldfld GameController::_researchStore
+  IL_0236  ldarg.0 
+  IL_0237  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_023C  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0241  callvirt UIEvolutionItem::Init
+  IL_0246  ldloc.2 
+  IL_0247  ldfld GameController::_researchStore
+  IL_024C  ldfld BaseStore::allItems
+  IL_0251  ldloc.s 6
+  IL_0253  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_0258  br IL_0683
+  IL_025D  ldarg.0 
+  IL_025E  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0263  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0268  ldfld ItemInfo::category
+  IL_026D  ldc.i4.5 
+  IL_026E  bne.un.s IL_02DF
+  IL_0270  ldarg.0 
+  IL_0271  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0276  call TypeSpec<15118199020e129c84>::get_Value
+  IL_027B  ldfld ItemInfo::origin
+  IL_0280  ldc.i4.1 
+  IL_0281  bne.un IL_06A1
+  IL_0286  ldloc.2 
+  IL_0287  ldfld GameController::_researchStore
+  IL_028C  ldfld BaseStore::upgradePrefab
+  IL_0291  ldloc.2 
+  IL_0292  ldfld GameController::_researchStore
+  IL_0297  ldfld ResearchStore::ideasUpgradeContainer
+  IL_029C  call UnityEngine.Object::Instantiate
+  IL_02A1  callvirt UnityEngine.GameObject::GetComponent
+  IL_02A6  stloc.s 7
+  IL_02A8  ldloc.s 7
+  IL_02AA  ldc.i4.1 
+  IL_02AB  stfld UIItem::hideIfOwned
+  IL_02B0  ldloc.s 7
+  IL_02B2  ldloc.2 
+  IL_02B3  ldfld GameController::_researchStore
+  IL_02B8  ldarg.0 
+  IL_02B9  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_02BE  call TypeSpec<15118199020e129c84>::get_Value
+  IL_02C3  callvirt UIEvolutionItem::Init
+  IL_02C8  ldloc.2 
+  IL_02C9  ldfld GameController::_researchStore
+  IL_02CE  ldfld BaseStore::allItems
+  IL_02D3  ldloc.s 7
+  IL_02D5  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_02DA  br IL_0683
+  IL_02DF  ldarg.0 
+  IL_02E0  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_02E5  call TypeSpec<15118199020e129c84>::get_Value
+  IL_02EA  ldfld ItemInfo::category
+  IL_02EF  ldc.i4.s 0x09 (9)
+  IL_02F1  bne.un IL_04D1
+  IL_02F6  ldloc.2 
+  IL_02F7  ldfld GameController::_researchStore
+  IL_02FC  ldfld BaseStore::upgradeContainer
+  IL_0301  stloc.s 8
+  IL_0303  ldarg.0 
+  IL_0304  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0309  call TypeSpec<15118199020e129c84>::get_Value
+  IL_030E  callvirt ItemInfo::get_cost
+  IL_0313  stloc.s 10
+  IL_0315  ldloca.s 10
+  IL_0317  call Cry::get_a
+  IL_031C  stloc.s 11
+  IL_031E  ldloca.s 11
+  IL_0320  ldc.i4.0 
+  IL_0321  call BreakInfinity.BigDouble::op_Implicit
+  IL_0326  stloc.s 12
+  IL_0328  ldloca.s 12
+  IL_032A  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_032F  brtrue.s IL_035F
+  IL_0331  ldarg.0 
+  IL_0332  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0337  call TypeSpec<15118199020e129c84>::get_Value
+  IL_033C  callvirt ItemInfo::get_cost
+  IL_0341  stloc.s 10
+  IL_0343  ldloca.s 10
+  IL_0345  call Cry::get_b
+  IL_034A  stloc.s 13
+  IL_034C  ldloca.s 13
+  IL_034E  ldc.i4.0 
+  IL_034F  call BreakInfinity.BigDouble::op_Implicit
+  IL_0354  stloc.s 14
+  IL_0356  ldloca.s 14
+  IL_0358  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_035D  brfalse.s IL_03AC
+  IL_035F  ldarg.0 
+  IL_0360  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0365  call TypeSpec<15118199020e129c84>::get_Value
+  IL_036A  callvirt ItemInfo::get_cost
+  IL_036F  stloc.s 10
+  IL_0371  ldloca.s 10
+  IL_0373  call Cry::get_b
+  IL_0378  stloc.s 11
+  IL_037A  ldloca.s 11
+  IL_037C  ldc.i4.0 
+  IL_037D  call BreakInfinity.BigDouble::op_Implicit
+  IL_0382  stloc.s 12
+  IL_0384  ldloca.s 12
+  IL_0386  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_038B  brtrue.s IL_039A
+  IL_038D  ldloc.2 
+  IL_038E  ldfld GameController::_researchStore
+  IL_0393  ldfld BaseStore::upgradeContainer
+  IL_0398  br.s IL_03A5
+  IL_039A  ldloc.2 
+  IL_039B  ldfld GameController::_researchStore
+  IL_03A0  ldfld ResearchStore::ideasUpgradeContainer
+  IL_03A5  stloc.s 8
+  IL_03A7  br IL_0481
+  IL_03AC  ldarg.0 
+  IL_03AD  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_03B2  call TypeSpec<15118199020e129c84>::get_Value
+  IL_03B7  ldfld ItemInfo::required
+  IL_03BC  stloc.s 16
+  IL_03BE  ldc.i4.0 
+  IL_03BF  stloc.s 17
+  IL_03C1  br IL_0476
+  IL_03C6  ldloc.s 16
+  IL_03C8  ldloc.s 17
+  IL_03CA  ldelem.ref 
+  IL_03CB  ldfld Req::id
+  IL_03D0  call ItemInfo::FindItem
+  IL_03D5  stloc.s 15
+  IL_03D7  ldloc.s 15
+  IL_03D9  ldfld ItemInfo::category
+  IL_03DE  ldc.i4.s 0x0f (15)
+  IL_03E0  beq IL_0470
+  IL_03E5  ldloc.s 15
+  IL_03E7  callvirt ItemInfo::get_cost
+  IL_03EC  stloc.s 10
+  IL_03EE  ldloca.s 10
+  IL_03F0  call Cry::get_a
+  IL_03F5  stloc.s 11
+  IL_03F7  ldloca.s 11
+  IL_03F9  ldc.i4.0 
+  IL_03FA  call BreakInfinity.BigDouble::op_Implicit
+  IL_03FF  stloc.s 12
+  IL_0401  ldloca.s 12
+  IL_0403  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_0408  brfalse.s IL_042F
+  IL_040A  ldloc.s 15
+  IL_040C  callvirt ItemInfo::get_cost
+  IL_0411  stloc.s 10
+  IL_0413  ldloca.s 10
+  IL_0415  call Cry::get_b
+  IL_041A  stloc.s 13
+  IL_041C  ldloca.s 13
+  IL_041E  ldc.i4.0 
+  IL_041F  call BreakInfinity.BigDouble::op_Implicit
+  IL_0424  stloc.s 14
+  IL_0426  ldloca.s 14
+  IL_0428  call BreakInfinity.BigDouble::op_LessThanOrEqual
+  IL_042D  brtrue.s IL_0470
+  IL_042F  ldloc.s 15
+  IL_0431  callvirt ItemInfo::get_cost
+  IL_0436  stloc.s 10
+  IL_0438  ldloca.s 10
+  IL_043A  call Cry::get_b
+  IL_043F  stloc.s 11
+  IL_0441  ldloca.s 11
+  IL_0443  ldc.i4.0 
+  IL_0444  call BreakInfinity.BigDouble::op_Implicit
+  IL_0449  stloc.s 12
+  IL_044B  ldloca.s 12
+  IL_044D  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0452  brtrue.s IL_0461
+  IL_0454  ldloc.2 
+  IL_0455  ldfld GameController::_researchStore
+  IL_045A  ldfld BaseStore::upgradeContainer
+  IL_045F  br.s IL_046C
+  IL_0461  ldloc.2 
+  IL_0462  ldfld GameController::_researchStore
+  IL_0467  ldfld ResearchStore::ideasUpgradeContainer
+  IL_046C  stloc.s 8
+  IL_046E  br.s IL_0481
+  IL_0470  ldloc.s 17
+  IL_0472  ldc.i4.1 
+  IL_0473  add 
+  IL_0474  stloc.s 17
+  IL_0476  ldloc.s 17
+  IL_0478  ldloc.s 16
+  IL_047A  ldlen 
+  IL_047B  conv.i4 
+  IL_047C  blt IL_03C6
+  IL_0481  ldloc.2 
+  IL_0482  ldfld GameController::_researchStore
+  IL_0487  ldfld BaseStore::upgradePrefab
+  IL_048C  ldloc.s 8
+  IL_048E  call UnityEngine.Object::Instantiate
+  IL_0493  callvirt UnityEngine.GameObject::GetComponent
+  IL_0498  stloc.s 9
+  IL_049A  ldloc.s 9
+  IL_049C  ldc.i4.1 
+  IL_049D  stfld UIItem::hideIfOwned
+  IL_04A2  ldloc.s 9
+  IL_04A4  ldloc.2 
+  IL_04A5  ldfld GameController::_researchStore
+  IL_04AA  ldarg.0 
+  IL_04AB  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_04B0  call TypeSpec<15118199020e129c84>::get_Value
+  IL_04B5  callvirt UIEvolutionItem::Init
+  IL_04BA  ldloc.2 
+  IL_04BB  ldfld GameController::_researchStore
+  IL_04C0  ldfld BaseStore::allItems
+  IL_04C5  ldloc.s 9
+  IL_04C7  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_04CC  br IL_0683
+  IL_04D1  ldarg.0 
+  IL_04D2  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_04D7  call TypeSpec<15118199020e129c84>::get_Value
+  IL_04DC  ldfld ItemInfo::category
+  IL_04E1  ldc.i4.s 0x0b (11)
+  IL_04E3  bne.un IL_061C
+  IL_04E8  ldarg.0 
+  IL_04E9  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_04EE  call TypeSpec<15118199020e129c84>::get_Value
+  IL_04F3  ldfld ItemInfo::origin
+  IL_04F8  ldc.i4.1 
+  IL_04F9  bne.un IL_06A1
+  IL_04FE  ldsfld ItemDefs::SingularityGlitchIDs
+  IL_0503  ldarg.0 
+  IL_0504  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0509  call TypeSpec<15118199020e129c84>::get_Value
+  IL_050E  ldfld ItemInfo::type
+  IL_0513  callvirt TypeSpec<15128215010e>::Contains
+  IL_0518  brtrue IL_06A1
+  IL_051D  ldarg.0 
+  IL_051E  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0523  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0528  ldfld ItemInfo::type
+  IL_052D  ldc.i4.8 
+  IL_052E  newarr System.String
+  IL_0533  dup 
+  IL_0534  ldc.i4.0 
+  IL_0535  ldstr "glitch_amino_acid"
+  IL_053A  stelem.ref 
+  IL_053B  dup 
+  IL_053C  ldc.i4.1 
+  IL_053D  ldstr "glitch_human"
+  IL_0542  stelem.ref 
+  IL_0543  dup 
+  IL_0544  ldc.i4.2 
+  IL_0545  ldstr "glitch_fish"
+  IL_054A  stelem.ref 
+  IL_054B  dup 
+  IL_054C  ldc.i4.3 
+  IL_054D  ldstr "glitch_bronze_age"
+  IL_0552  stelem.ref 
+  IL_0553  dup 
+  IL_0554  ldc.i4.4 
+  IL_0555  ldstr "glitch_sci_rev"
+  IL_055A  stelem.ref 
+  IL_055B  dup 
+  IL_055C  ldc.i4.5 
+  IL_055D  ldstr "glitch_emergent_technoligy"
+  IL_0562  stelem.ref 
+  IL_0563  dup 
+  IL_0564  ldc.i4.6 
+  IL_0565  ldstr "glitch_middle_age"
+  IL_056A  stelem.ref 
+  IL_056B  dup 
+  IL_056C  ldc.i4.7 
+  IL_056D  ldstr "glitch_industrial_rev"
+  IL_0572  stelem.ref 
+  IL_0573  call Utility::MatchesValue
+  IL_0578  brtrue IL_06A1
+  IL_057D  ldarg.0 
+  IL_057E  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0583  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0588  ldfld ItemInfo::type
+  IL_058D  call GameViewMapRoom::GetItemFromGlitchID
+  IL_0592  callvirt ItemInfo::get_cost
+  IL_0597  stloc.s 10
+  IL_0599  ldloca.s 10
+  IL_059B  call Cry::get_a
+  IL_05A0  stloc.s 11
+  IL_05A2  ldloca.s 11
+  IL_05A4  ldc.i4.0 
+  IL_05A5  call BreakInfinity.BigDouble::op_Implicit
+  IL_05AA  stloc.s 12
+  IL_05AC  ldloca.s 12
+  IL_05AE  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_05B3  brtrue.s IL_05C2
+  IL_05B5  ldloc.2 
+  IL_05B6  ldfld GameController::_missionTab
+  IL_05BB  ldfld PrimaryMissionTab::civGlitchContainer
+  IL_05C0  br.s IL_05CD
+  IL_05C2  ldloc.2 
+  IL_05C3  ldfld GameController::_missionTab
+  IL_05C8  ldfld PrimaryMissionTab::lifeGlitchContainer
+  IL_05CD  stloc.s 18
+  IL_05CF  ldloc.2 
+  IL_05D0  ldfld GameController::_researchStore
+  IL_05D5  ldfld BaseStore::upgradePrefab
+  IL_05DA  ldloc.s 18
+  IL_05DC  call UnityEngine.Object::Instantiate
+  IL_05E1  callvirt UnityEngine.GameObject::GetComponent
+  IL_05E6  stloc.s 19
+  IL_05E8  ldloc.s 19
+  IL_05EA  ldc.i4.1 
+  IL_05EB  stfld UIItem::hideIfOwned
+  IL_05F0  ldloc.s 19
+  IL_05F2  ldloc.2 
+  IL_05F3  ldfld GameController::_missionTab
+  IL_05F8  ldarg.0 
+  IL_05F9  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_05FE  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0603  callvirt UIEvolutionItem::Init
+  IL_0608  ldloc.2 
+  IL_0609  ldfld GameController::_missionTab
+  IL_060E  ldfld BaseStore::allItems
+  IL_0613  ldloc.s 19
+  IL_0615  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_061A  br.s IL_0683
+  IL_061C  ldarg.0 
+  IL_061D  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0622  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0627  ldfld ItemInfo::category
+  IL_062C  ldc.i4.s 0x0a (10)
+  IL_062E  bne.un.s IL_0683
+  IL_0630  ldloc.2 
+  IL_0631  ldfld GameController::_researchStore
+  IL_0636  ldfld ResearchStore::storyPrefab
+  IL_063B  ldloc.2 
+  IL_063C  ldfld GameController::_researchStore
+  IL_0641  ldfld BaseStore::upgradeContainer
+  IL_0646  call UnityEngine.Object::Instantiate
+  IL_064B  callvirt UnityEngine.GameObject::GetComponent
+  IL_0650  stloc.s 20
+  IL_0652  ldloc.s 20
+  IL_0654  ldc.i4.1 
+  IL_0655  stfld UIItem::hideIfOwned
+  IL_065A  ldloc.s 20
+  IL_065C  ldarg.0 
+  IL_065D  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_0662  call TypeSpec<15118199020e129c84>::get_Value
+  IL_0667  ldfld ItemInfo::type
+  IL_066C  callvirt UIStoryEventItem::Init
+  IL_0671  ldloc.2 
+  IL_0672  ldfld GameController::_researchStore
+  IL_0677  ldfld BaseStore::allItems
+  IL_067C  ldloc.s 20
+  IL_067E  callvirt TypeSpec<15126d0112ac40>::Add
+  IL_0683  ldarg.0 
+  IL_0684  ldfld <PreloadResearchStore>d__141::<itemsThisFrame>5__2
+  IL_0689  stloc.s 17
+  IL_068B  ldarg.0 
+  IL_068C  ldloc.s 17
+  IL_068E  ldc.i4.1 
+  IL_068F  add 
+  IL_0690  stfld <PreloadResearchStore>d__141::<itemsThisFrame>5__2
+  IL_0695  ldarg.0 
+  IL_0696  ldflda <PreloadResearchStore>d__141::<pair>5__5
+  IL_069B  initobj TypeSpec<15118199020e129c84>
+  IL_06A1  ldarg.0 
+  IL_06A2  ldflda <PreloadResearchStore>d__141::<>7__wrap3
+  IL_06A7  call TypeSpec<15118195020e129c84>::MoveNext
+  IL_06AC  brtrue IL_005D
+  IL_06B1  ldarg.0 
+  IL_06B2  call <PreloadResearchStore>d__141::<>m__Finally1
+  IL_06B7  ldarg.0 
+  IL_06B8  ldflda <PreloadResearchStore>d__141::<>7__wrap3
+  IL_06BD  initobj TypeSpec<15118195020e129c84>
+  IL_06C3  ldsfld GameController::UI
+  IL_06C8  ldfld UIManager::hud
+  IL_06CD  callvirt HudBase::get_Dashboard
+  IL_06D2  isinst DashboardUI
+  IL_06D7  ldc.i4.1 
+  IL_06D8  stsfld ResearchStore::loaded
+  IL_06DD  dup 
+  IL_06DE  callvirt DashboardUI::get_ResearchStore
+  IL_06E3  callvirt ResearchStore::SortListMainGame
+  IL_06E8  dup 
+  IL_06E9  callvirt DashboardUI::get_MissionTab
+  IL_06EE  callvirt PrimaryMissionTab::RebuildChapters
+  IL_06F3  callvirt DashboardUI::get_MissionTab
+  IL_06F8  callvirt PrimaryMissionTab::SortAll
+  IL_06FD  ldc.i4.0 
+  IL_06FE  stloc.0 
+  IL_06FF  leave.s IL_0708
+  IL_0701  ldarg.0 
+  IL_0702  call <PreloadResearchStore>d__141::System.IDisposable.Dispose
+  IL_0707  endfinally 
+  IL_0708  ldloc.0 
+  IL_0709  ret 
+
+// <PreloadResearchStore>d__141::<>m__Finally1  0x6002029  void (this)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.m1 
+  IL_0002  stfld <PreloadResearchStore>d__141::<>1__state
+  IL_0007  ldarg.0 
+  IL_0008  ldflda <PreloadResearchStore>d__141::<>7__wrap3
+  IL_000D  constrained. TypeSpec<15118195020e129c84>
+  IL_0013  callvirt System.IDisposable::Dispose
+  IL_0018  ret 
+
+// <PreloadResearchStore>d__141::System.Collections.Generic.IEnumerator<System.Object>.get_Current  0x600202a  object (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld <PreloadResearchStore>d__141::<>2__current
+  IL_0006  ret 
+
+// <PreloadResearchStore>d__141::System.Collections.IEnumerator.Reset  0x600202b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=6
+  IL_0000  newobj System.NotSupportedException::.ctor
+  IL_0005  throw 
+
+// <PreloadResearchStore>d__141::System.Collections.IEnumerator.get_Current  0x600202c  object (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld <PreloadResearchStore>d__141::<>2__current
+  IL_0006  ret 
+
+// ResearchStore::Start  0x600365c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=32
+  IL_0000  ldarg.0 
+  IL_0001  ldfld ResearchStore::megaScroll
+  IL_0006  brfalse.s IL_001F
+  IL_0008  ldc.r4 0.10000000149011612
+  IL_000D  ldarg.0 
+  IL_000E  ldftn ResearchStore::<Start>b__29_0
+  IL_0014  newobj System.Action::.ctor
+  IL_0019  call LeanTween::delayedCall
+  IL_001E  pop 
+  IL_001F  ret 
+
+// ResearchStore::Init  0x600365d  void (this)
+//   maxstack=3 locals=0x00000000 codesize=262
+  IL_0000  ldc.i4.0 
+  IL_0001  stsfld ResearchStore::loaded
+  IL_0006  ldsfld GameController::instance
+  IL_000B  ldarg.0 
+  IL_000C  callvirt GameController::StartPreloadResearchStore
+  IL_0011  ldarg.0 
+  IL_0012  ldc.i4.1 
+  IL_0013  stfld BaseStore::isResearchStore
+  IL_0018  ldarg.0 
+  IL_0019  ldfld ResearchStore::megaScroll
+  IL_001E  brfalse IL_0105
+  IL_0023  ldarg.0 
+  IL_0024  ldfld ResearchStore::lifeTab
+  IL_0029  ldfld SimpleTab::button
+  IL_002E  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0033  ldarg.0 
+  IL_0034  ldftn ResearchStore::ScrollToLife
+  IL_003A  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_003F  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0044  ldarg.0 
+  IL_0045  ldfld ResearchStore::civTab
+  IL_004A  ldfld SimpleTab::button
+  IL_004F  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0054  ldarg.0 
+  IL_0055  ldftn ResearchStore::ScrollToCiv
+  IL_005B  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0060  callvirt UnityEngine.Events.UnityEvent::AddListener
+  IL_0065  ldarg.0 
+  IL_0066  ldfld ResearchStore::basicTabs
+  IL_006B  brfalse IL_0105
+  IL_0070  ldarg.0 
+  IL_0071  ldfld ResearchStore::activeBar
+  IL_0076  callvirt UnityEngine.Component::get_gameObject
+  IL_007B  ldc.i4.0 
+  IL_007C  call ExtensionMethods::ConditionalSetActive
+  IL_0081  ldarg.0 
+  IL_0082  ldfld ResearchStore::lifeTab
+  IL_0087  ldfld SimpleTab::icon
+  IL_008C  ldarg.0 
+  IL_008D  ldfld ResearchStore::iconHighlightInactive
+  IL_0092  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0097  ldarg.0 
+  IL_0098  ldfld ResearchStore::lifeTab
+  IL_009D  ldfld SimpleTab::indicator
+  IL_00A2  ldarg.0 
+  IL_00A3  ldfld ResearchStore::iconHighlightInactive
+  IL_00A8  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00AD  ldarg.0 
+  IL_00AE  ldfld ResearchStore::lifeTab
+  IL_00B3  ldfld SimpleTab::bg
+  IL_00B8  ldarg.0 
+  IL_00B9  ldfld ResearchStore::colTabInactive
+  IL_00BE  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld ResearchStore::civTab
+  IL_00C9  ldfld SimpleTab::icon
+  IL_00CE  ldarg.0 
+  IL_00CF  ldfld ResearchStore::iconHighlightInactive
+  IL_00D4  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00D9  ldarg.0 
+  IL_00DA  ldfld ResearchStore::civTab
+  IL_00DF  ldfld SimpleTab::indicator
+  IL_00E4  ldarg.0 
+  IL_00E5  ldfld ResearchStore::iconHighlightInactive
+  IL_00EA  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00EF  ldarg.0 
+  IL_00F0  ldfld ResearchStore::civTab
+  IL_00F5  ldfld SimpleTab::bg
+  IL_00FA  ldarg.0 
+  IL_00FB  ldfld ResearchStore::colTabInactive
+  IL_0100  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0105  ret 
+
+// ResearchStore::Cleanup  0x600365e  void (this)
+//   maxstack=3 locals=0x00000000 codesize=87
+  IL_0000  ldarg.0 
+  IL_0001  call InitableStore::Cleanup
+  IL_0006  ldc.i4.0 
+  IL_0007  stsfld ResearchStore::loaded
+  IL_000C  ldarg.0 
+  IL_000D  ldfld ResearchStore::megaScroll
+  IL_0012  brfalse.s IL_0056
+  IL_0014  ldarg.0 
+  IL_0015  ldfld ResearchStore::lifeTab
+  IL_001A  ldfld SimpleTab::button
+  IL_001F  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0024  ldarg.0 
+  IL_0025  ldftn ResearchStore::ScrollToLife
+  IL_002B  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0030  callvirt UnityEngine.Events.UnityEvent::RemoveListener
+  IL_0035  ldarg.0 
+  IL_0036  ldfld ResearchStore::civTab
+  IL_003B  ldfld SimpleTab::button
+  IL_0040  callvirt UnityEngine.UI.Button::get_onClick
+  IL_0045  ldarg.0 
+  IL_0046  ldftn ResearchStore::ScrollToCiv
+  IL_004C  newobj UnityEngine.Events.UnityAction::.ctor
+  IL_0051  callvirt UnityEngine.Events.UnityEvent::RemoveListener
+  IL_0056  ret 
+
+// ResearchStore::SortListMainGame  0x600365f  void (this)
+//   maxstack=3 locals=0x11000328 codesize=209
+  IL_0000  ldarg.0 
+  IL_0001  ldfld BaseStore::allItems
+  IL_0006  ldsfld <>c::<>9__32_0
+  IL_000B  dup 
+  IL_000C  brtrue.s IL_0025
+  IL_000E  pop 
+  IL_000F  ldsfld <>c::<>9
+  IL_0014  ldftn <>c::<SortListMainGame>b__32_0
+  IL_001A  newobj TypeSpec<151281e50212ac4002>::.ctor
+  IL_001F  dup 
+  IL_0020  stsfld <>c::<>9__32_0
+  IL_0025  call System.Linq.Enumerable::OrderByDescending
+  IL_002A  ldsfld <>c::<>9__32_1
+  IL_002F  dup 
+  IL_0030  brtrue.s IL_0049
+  IL_0032  pop 
+  IL_0033  ldsfld <>c::<>9
+  IL_0038  ldftn <>c::<SortListMainGame>b__32_1
+  IL_003E  newobj TypeSpec<151281e50212ac4002>::.ctor
+  IL_0043  dup 
+  IL_0044  stsfld <>c::<>9__32_1
+  IL_0049  call System.Linq.Enumerable::ThenByDescending
+  IL_004E  ldsfld <>c::<>9__32_2
+  IL_0053  dup 
+  IL_0054  brtrue.s IL_006D
+  IL_0056  pop 
+  IL_0057  ldsfld <>c::<>9
+  IL_005C  ldftn <>c::<SortListMainGame>b__32_2
+  IL_0062  newobj TypeSpec<151281e50212ac4002>::.ctor
+  IL_0067  dup 
+  IL_0068  stsfld <>c::<>9__32_2
+  IL_006D  call System.Linq.Enumerable::ThenByDescending
+  IL_0072  ldsfld <>c::<>9__32_3
+  IL_0077  dup 
+  IL_0078  brtrue.s IL_0091
+  IL_007A  pop 
+  IL_007B  ldsfld <>c::<>9
+  IL_0080  ldftn <>c::<SortListMainGame>b__32_3
+  IL_0086  newobj TypeSpec<151281e50212ac400d>::.ctor
+  IL_008B  dup 
+  IL_008C  stsfld <>c::<>9__32_3
+  IL_0091  call System.Linq.Enumerable::ThenBy
+  IL_0096  call System.Linq.Enumerable::ToList
+  IL_009B  stloc.0 
+  IL_009C  ldarg.0 
+  IL_009D  ldloc.0 
+  IL_009E  stfld BaseStore::allItems
+  IL_00A3  ldc.i4.0 
+  IL_00A4  stloc.1 
+  IL_00A5  br.s IL_00C2
+  IL_00A7  ldarg.0 
+  IL_00A8  ldfld BaseStore::allItems
+  IL_00AD  ldloc.1 
+  IL_00AE  callvirt TypeSpec<15126d0112ac40>::get_Item
+  IL_00B3  callvirt UnityEngine.Component::get_transform
+  IL_00B8  ldloc.1 
+  IL_00B9  callvirt UnityEngine.Transform::SetSiblingIndex
+  IL_00BE  ldloc.1 
+  IL_00BF  ldc.i4.1 
+  IL_00C0  add 
+  IL_00C1  stloc.1 
+  IL_00C2  ldloc.1 
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld BaseStore::allItems
+  IL_00C9  callvirt TypeSpec<15126d0112ac40>::get_Count
+  IL_00CE  blt.s IL_00A7
+  IL_00D0  ret 
+
+// ResearchStore::OnEnable  0x6003660  void (this)
+//   maxstack=8 locals=0x00000000 codesize=59
+  IL_0000  call GameScene::IsMainSim
+  IL_0005  brfalse.s IL_003A
+  IL_0007  ldarg.0 
+  IL_0008  call ResearchStore::SortListMainGame
+  IL_000D  ldarg.0 
+  IL_000E  ldfld ResearchStore::megaScroll
+  IL_0013  brtrue.s IL_003A
+  IL_0015  ldarg.0 
+  IL_0016  ldfld ResearchStore::hScrollRect
+  IL_001B  ldnull 
+  IL_001C  call UnityEngine.Object::op_Equality
+  IL_0021  brfalse.s IL_002F
+  IL_0023  ldarg.0 
+  IL_0024  ldarg.0 
+  IL_0025  call UnityEngine.Component::GetComponentInChildren
+  IL_002A  stfld ResearchStore::hScrollRect
+  IL_002F  ldarg.0 
+  IL_0030  ldfld ResearchStore::hScrollRect
+  IL_0035  callvirt ParentHScrollRect::UnhideTabs
+  IL_003A  ret 
+
+// ResearchStore::Update  0x6003661  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldarg.0 
+  IL_0001  call Lunch.Cells.CustomNavigableContainer::Update
+  IL_0006  ldarg.0 
+  IL_0007  callvirt BaseStore::Refresh
+  IL_000C  ldarg.0 
+  IL_000D  ldfld ResearchStore::megaScroll
+  IL_0012  brfalse.s IL_001A
+  IL_0014  ldarg.0 
+  IL_0015  call ResearchStore::UpdateTab
+  IL_001A  ret 
+
+// ResearchStore::GetCount  0x6003662  int (this)
+//   maxstack=3 locals=0x11000802 codesize=584
+  IL_0000  call GameScene::IsMainSim
+  IL_0005  brtrue.s IL_000E
+  IL_0007  ldarg.0 
+  IL_0008  call BaseStore::GetCount
+  IL_000D  ret 
+  IL_000E  ldc.i4.0 
+  IL_000F  stloc.0 
+  IL_0010  ldc.i4.0 
+  IL_0011  stloc.1 
+  IL_0012  ldc.i4.0 
+  IL_0013  stloc.2 
+  IL_0014  ldc.i4.0 
+  IL_0015  stloc.3 
+  IL_0016  ldc.i4.0 
+  IL_0017  stloc.s 4
+  IL_0019  ldarg.0 
+  IL_001A  ldfld BaseStore::allItems
+  IL_001F  callvirt TypeSpec<15126d0112ac40>::GetEnumerator
+  IL_0024  stloc.s 5
+  IL_0026  br IL_0179
+  IL_002B  ldloca.s 5
+  IL_002D  call TypeSpec<151181010112ac40>::get_Current
+  IL_0032  stloc.s 6
+  IL_0034  ldloc.s 6
+  IL_0036  ldfld UIItem::itemInfo
+  IL_003B  callvirt ItemInfo::get_locked
+  IL_0040  brtrue IL_0179
+  IL_0045  ldarg.0 
+  IL_0046  ldfld BaseStore::isResearchStore
+  IL_004B  brfalse.s IL_0068
+  IL_004D  ldloc.s 6
+  IL_004F  ldfld UIItem::itemInfo
+  IL_0054  ldfld ItemInfo::type
+  IL_0059  ldstr "item_exploration_hub"
+  IL_005E  call System.String::op_Equality
+  IL_0063  brtrue IL_0179
+  IL_0068  ldloc.s 6
+  IL_006A  ldfld UIItem::hideIfOwned
+  IL_006F  brfalse.s IL_0082
+  IL_0071  ldloc.s 6
+  IL_0073  ldfld UIItem::itemInfo
+  IL_0078  callvirt ItemInfo::get_purchased
+  IL_007D  brtrue IL_0179
+  IL_0082  ldloc.s 6
+  IL_0084  ldfld UIItem::itemInfo
+  IL_0089  callvirt ItemInfo::get_OwnsAnyAmountOf
+  IL_008E  brfalse.s IL_00A3
+  IL_0090  ldloc.s 6
+  IL_0092  ldfld UIItem::itemInfo
+  IL_0097  ldfld ItemInfo::category
+  IL_009C  ldc.i4.s 0x0b (11)
+  IL_009E  beq IL_0179
+  IL_00A3  ldloc.s 6
+  IL_00A5  callvirt UnityEngine.Component::get_transform
+  IL_00AA  callvirt UnityEngine.Transform::get_parent
+  IL_00AF  ldarg.0 
+  IL_00B0  ldfld BaseStore::upgradeContainer
+  IL_00B5  call UnityEngine.Object::op_Equality
+  IL_00BA  brfalse.s IL_00C2
+  IL_00BC  ldloc.2 
+  IL_00BD  ldc.i4.1 
+  IL_00BE  add 
+  IL_00BF  stloc.2 
+  IL_00C0  br.s IL_00DF
+  IL_00C2  ldloc.s 6
+  IL_00C4  callvirt UnityEngine.Component::get_transform
+  IL_00C9  callvirt UnityEngine.Transform::get_parent
+  IL_00CE  ldarg.0 
+  IL_00CF  ldfld ResearchStore::ideasUpgradeContainer
+  IL_00D4  call UnityEngine.Object::op_Equality
+  IL_00D9  brfalse.s IL_00DF
+  IL_00DB  ldloc.3 
+  IL_00DC  ldc.i4.1 
+  IL_00DD  add 
+  IL_00DE  stloc.3 
+  IL_00DF  ldloc.s 6
+  IL_00E1  ldfld UIItem::itemInfo
+  IL_00E6  callvirt ItemInfo::NeedsMissionUnlock
+  IL_00EB  brtrue IL_0179
+  IL_00F0  ldloc.s 6
+  IL_00F2  ldfld UIItem::itemInfo
+  IL_00F7  callvirt ItemInfo::MetDinoRankRequirement
+  IL_00FC  brfalse.s IL_0179
+  IL_00FE  ldloc.s 6
+  IL_0100  ldfld UIItem::itemInfo
+  IL_0105  callvirt ItemInfo::MetBeyondRankRequirement
+  IL_010A  brfalse.s IL_0179
+  IL_010C  ldloc.s 6
+  IL_010E  ldfld UIItem::itemInfo
+  IL_0113  callvirt ItemInfo::MetSimScoreRequirement
+  IL_0118  brfalse.s IL_0179
+  IL_011A  call TypeSpec<15129e18011294a8>::get_instance
+  IL_011F  ldloc.s 6
+  IL_0121  ldfld UIItem::itemInfo
+  IL_0126  ldc.i4.1 
+  IL_0127  callvirt Calculator::CanPlayerAffordItem
+  IL_012C  brfalse.s IL_0179
+  IL_012E  ldloc.s 6
+  IL_0130  callvirt UIItem::PreventFutureGateUnlock
+  IL_0135  brtrue.s IL_0179
+  IL_0137  ldloc.s 6
+  IL_0139  callvirt UnityEngine.Component::get_transform
+  IL_013E  callvirt UnityEngine.Transform::get_parent
+  IL_0143  ldarg.0 
+  IL_0144  ldfld BaseStore::upgradeContainer
+  IL_0149  call UnityEngine.Object::op_Equality
+  IL_014E  brfalse.s IL_0156
+  IL_0150  ldloc.1 
+  IL_0151  ldc.i4.1 
+  IL_0152  add 
+  IL_0153  stloc.1 
+  IL_0154  br.s IL_0175
+  IL_0156  ldloc.s 6
+  IL_0158  callvirt UnityEngine.Component::get_transform
+  IL_015D  callvirt UnityEngine.Transform::get_parent
+  IL_0162  ldarg.0 
+  IL_0163  ldfld ResearchStore::ideasUpgradeContainer
+  IL_0168  call UnityEngine.Object::op_Equality
+  IL_016D  brfalse.s IL_0175
+  IL_016F  ldloc.s 4
+  IL_0171  ldc.i4.1 
+  IL_0172  add 
+  IL_0173  stloc.s 4
+  IL_0175  ldloc.0 
+  IL_0176  ldc.i4.1 
+  IL_0177  add 
+  IL_0178  stloc.0 
+  IL_0179  ldloca.s 5
+  IL_017B  call TypeSpec<151181010112ac40>::MoveNext
+  IL_0180  brtrue IL_002B
+  IL_0185  leave.s IL_0195
+  IL_0187  ldloca.s 5
+  IL_0189  constrained. TypeSpec<151181010112ac40>
+  IL_018F  callvirt System.IDisposable::Dispose
+  IL_0194  endfinally 
+  IL_0195  ldloc.1 
+  IL_0196  ldc.i4.0 
+  IL_0197  ble.s IL_01AD
+  IL_0199  ldarg.0 
+  IL_019A  ldfld ResearchStore::entropyCount
+  IL_019F  ldloca.s 1
+  IL_01A1  call System.Int32::ToString
+  IL_01A6  callvirt TMPro.TMP_Text::set_text
+  IL_01AB  br.s IL_01BD
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld ResearchStore::entropyCount
+  IL_01B3  ldstr ""
+  IL_01B8  callvirt TMPro.TMP_Text::set_text
+  IL_01BD  ldarg.0 
+  IL_01BE  ldfld ResearchStore::megaScroll
+  IL_01C3  brfalse.s IL_01ED
+  IL_01C5  ldloc.2 
+  IL_01C6  ldc.i4.0 
+  IL_01C7  ble.s IL_01DC
+  IL_01C9  ldarg.0 
+  IL_01CA  ldfld ResearchStore::lifeRect
+  IL_01CF  callvirt UnityEngine.Component::get_gameObject
+  IL_01D4  ldc.i4.1 
+  IL_01D5  call ExtensionMethods::ConditionalSetActive
+  IL_01DA  br.s IL_01ED
+  IL_01DC  ldarg.0 
+  IL_01DD  ldfld ResearchStore::lifeRect
+  IL_01E2  callvirt UnityEngine.Component::get_gameObject
+  IL_01E7  ldc.i4.0 
+  IL_01E8  call ExtensionMethods::ConditionalSetActive
+  IL_01ED  ldloc.s 4
+  IL_01EF  ldc.i4.0 
+  IL_01F0  ble.s IL_0206
+  IL_01F2  ldarg.0 
+  IL_01F3  ldfld ResearchStore::ideaCount
+  IL_01F8  ldloca.s 4
+  IL_01FA  call System.Int32::ToString
+  IL_01FF  callvirt TMPro.TMP_Text::set_text
+  IL_0204  br.s IL_0216
+  IL_0206  ldarg.0 
+  IL_0207  ldfld ResearchStore::ideaCount
+  IL_020C  ldstr ""
+  IL_0211  callvirt TMPro.TMP_Text::set_text
+  IL_0216  ldarg.0 
+  IL_0217  ldfld ResearchStore::megaScroll
+  IL_021C  brfalse.s IL_0246
+  IL_021E  ldloc.3 
+  IL_021F  ldc.i4.0 
+  IL_0220  ble.s IL_0235
+  IL_0222  ldarg.0 
+  IL_0223  ldfld ResearchStore::civRect
+  IL_0228  callvirt UnityEngine.Component::get_gameObject
+  IL_022D  ldc.i4.1 
+  IL_022E  call ExtensionMethods::ConditionalSetActive
+  IL_0233  br.s IL_0246
+  IL_0235  ldarg.0 
+  IL_0236  ldfld ResearchStore::civRect
+  IL_023B  callvirt UnityEngine.Component::get_gameObject
+  IL_0240  ldc.i4.0 
+  IL_0241  call ExtensionMethods::ConditionalSetActive
+  IL_0246  ldloc.0 
+  IL_0247  ret 
+
+// ResearchStore::ScrollToResearch  0x6003663  void (this, string)
+//   maxstack=8 locals=0x00000000 codesize=19
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldarg.0 
+  IL_0006  ldarg.1 
+  IL_0007  call ResearchStore::ScrollToResearchCR
+  IL_000C  callvirt UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0011  pop 
+  IL_0012  ret 
+
+// ResearchStore::ScrollToResearchCR  0x6003664  ()
+//   maxstack=8 locals=0x00000000 codesize=21
+  IL_0000  ldc.i4.0 
+  IL_0001  newobj <ScrollToResearchCR>d__37::.ctor
+  IL_0006  dup 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <ScrollToResearchCR>d__37::<>4__this
+  IL_000D  dup 
+  IL_000E  ldarg.1 
+  IL_000F  stfld <ScrollToResearchCR>d__37::itemID
+  IL_0014  ret 
+
+// ResearchStore::ScrollToLife  0x6003665  void (this)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldfld ResearchStore::lifeRect
+  IL_0007  call ResearchStore::ScrollToSection
+  IL_000C  ldarg.0 
+  IL_000D  ldarg.0 
+  IL_000E  ldfld ResearchStore::lifeTab
+  IL_0013  call ResearchStore::ScrollToTab
+  IL_0018  ret 
+
+// ResearchStore::ScrollToCiv  0x6003666  void (this)
+//   maxstack=8 locals=0x00000000 codesize=25
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldfld ResearchStore::civRect
+  IL_0007  call ResearchStore::ScrollToSection
+  IL_000C  ldarg.0 
+  IL_000D  ldarg.0 
+  IL_000E  ldfld ResearchStore::civTab
+  IL_0013  call ResearchStore::ScrollToTab
+  IL_0018  ret 
+
+// ResearchStore::ScrollToSection  0x6003667  void (this, class 0x00000a81)
+//   maxstack=5 locals=0x11000803 codesize=138
+  IL_0000  newobj <>c__DisplayClass40_0::.ctor
+  IL_0005  stloc.0 
+  IL_0006  ldloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <>c__DisplayClass40_0::<>4__this
+  IL_000D  ldarg.0 
+  IL_000E  ldfld ResearchStore::dashboard
+  IL_0013  callvirt Cells.UI.CellsUIScrollRect::KillVelocity
+  IL_0018  ldarg.1 
+  IL_0019  stloc.1 
+  IL_001A  ldloc.0 
+  IL_001B  ldarg.0 
+  IL_001C  ldfld ResearchStore::scrollContent
+  IL_0021  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0026  stfld <>c__DisplayClass40_0::startPos
+  IL_002B  ldloc.0 
+  IL_002C  ldloc.0 
+  IL_002D  ldflda <>c__DisplayClass40_0::startPos
+  IL_0032  ldfld UnityEngine.Vector2::x
+  IL_0037  ldloc.1 
+  IL_0038  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_003D  ldfld UnityEngine.Vector2::y
+  IL_0042  neg 
+  IL_0043  ldloc.1 
+  IL_0044  callvirt UnityEngine.RectTransform::get_rect
+  IL_0049  stloc.2 
+  IL_004A  ldloca.s 2
+  IL_004C  call UnityEngine.Rect::get_height
+  IL_0051  ldc.r4 0.5
+  IL_0056  mul 
+  IL_0057  sub 
+  IL_0058  newobj UnityEngine.Vector3::.ctor
+  IL_005D  stfld <>c__DisplayClass40_0::targetPos
+  IL_0062  ldc.r4 0.0
+  IL_0067  ldc.r4 1.0
+  IL_006C  ldarg.0 
+  IL_006D  ldfld ResearchStore::tabTweenDuration
+  IL_0072  call LeanTween::value
+  IL_0077  ldloc.0 
+  IL_0078  ldftn <>c__DisplayClass40_0::<ScrollToSection>b__0
+  IL_007E  newobj TypeSpec<15128119010c>::.ctor
+  IL_0083  callvirt LTDescr::setOnUpdate
+  IL_0088  pop 
+  IL_0089  ret 
+
+// ResearchStore::ScrollToTab  0x6003668  ()
+//   maxstack=4 locals=0x11000804 codesize=358
+  IL_0000  newobj <>c__DisplayClass41_0::.ctor
+  IL_0005  stloc.0 
+  IL_0006  ldloc.0 
+  IL_0007  ldarg.0 
+  IL_0008  stfld <>c__DisplayClass41_0::<>4__this
+  IL_000D  ldloc.0 
+  IL_000E  ldarg.1 
+  IL_000F  stfld <>c__DisplayClass41_0::tab
+  IL_0014  ldarg.0 
+  IL_0015  ldfld ResearchStore::previousTab
+  IL_001A  ldloc.0 
+  IL_001B  ldfld <>c__DisplayClass41_0::tab
+  IL_0020  call UnityEngine.Object::op_Equality
+  IL_0025  brfalse.s IL_0028
+  IL_0027  ret 
+  IL_0028  ldarg.0 
+  IL_0029  ldfld ResearchStore::tweeningTo
+  IL_002E  ldloc.0 
+  IL_002F  ldfld <>c__DisplayClass41_0::tab
+  IL_0034  call UnityEngine.Object::op_Equality
+  IL_0039  brfalse.s IL_003C
+  IL_003B  ret 
+  IL_003C  ldarg.0 
+  IL_003D  ldfld ResearchStore::basicTabs
+  IL_0042  brtrue.s IL_006C
+  IL_0044  ldarg.0 
+  IL_0045  ldfld ResearchStore::activeBar
+  IL_004A  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_004F  ldfld UnityEngine.Vector2::x
+  IL_0054  ldloc.0 
+  IL_0055  ldfld <>c__DisplayClass41_0::tab
+  IL_005A  callvirt SimpleTab::get_RectTransform
+  IL_005F  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0064  ldfld UnityEngine.Vector2::x
+  IL_0069  bne.un.s IL_006C
+  IL_006B  ret 
+  IL_006C  ldarg.0 
+  IL_006D  call UnityEngine.Component::get_gameObject
+  IL_0072  ldc.i4.1 
+  IL_0073  call LeanTween::cancel
+  IL_0078  ldarg.0 
+  IL_0079  ldloc.0 
+  IL_007A  ldfld <>c__DisplayClass41_0::tab
+  IL_007F  stfld ResearchStore::tweeningTo
+  IL_0084  ldarg.0 
+  IL_0085  ldfld ResearchStore::basicTabs
+  IL_008A  brtrue IL_0127
+  IL_008F  ldarg.0 
+  IL_0090  call UnityEngine.Component::get_gameObject
+  IL_0095  ldarg.0 
+  IL_0096  ldfld ResearchStore::activeBar
+  IL_009B  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_00A0  ldfld UnityEngine.Vector2::x
+  IL_00A5  ldloc.0 
+  IL_00A6  ldfld <>c__DisplayClass41_0::tab
+  IL_00AB  callvirt SimpleTab::get_RectTransform
+  IL_00B0  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_00B5  ldfld UnityEngine.Vector2::x
+  IL_00BA  ldarg.0 
+  IL_00BB  ldfld ResearchStore::tabTweenDuration
+  IL_00C0  call LeanTween::value
+  IL_00C5  ldloc.0 
+  IL_00C6  ldftn <>c__DisplayClass41_0::<ScrollToTab>b__0
+  IL_00CC  newobj TypeSpec<15128119010c>::.ctor
+  IL_00D1  callvirt LTDescr::setOnUpdate
+  IL_00D6  pop 
+  IL_00D7  ldarg.0 
+  IL_00D8  call UnityEngine.Component::get_gameObject
+  IL_00DD  ldarg.0 
+  IL_00DE  ldfld ResearchStore::activeBar
+  IL_00E3  callvirt UnityEngine.RectTransform::get_sizeDelta
+  IL_00E8  ldfld UnityEngine.Vector2::x
+  IL_00ED  ldloc.0 
+  IL_00EE  ldfld <>c__DisplayClass41_0::tab
+  IL_00F3  ldfld SimpleTab::text
+  IL_00F8  callvirt TMPro.TMP_Text::get_rectTransform
+  IL_00FD  callvirt UnityEngine.RectTransform::get_rect
+  IL_0102  stloc.1 
+  IL_0103  ldloca.s 1
+  IL_0105  call UnityEngine.Rect::get_width
+  IL_010A  ldarg.0 
+  IL_010B  ldfld ResearchStore::tabTweenDuration
+  IL_0110  call LeanTween::value
+  IL_0115  ldloc.0 
+  IL_0116  ldftn <>c__DisplayClass41_0::<ScrollToTab>b__1
+  IL_011C  newobj TypeSpec<15128119010c>::.ctor
+  IL_0121  callvirt LTDescr::setOnUpdate
+  IL_0126  pop 
+  IL_0127  ldarg.0 
+  IL_0128  call UnityEngine.Component::get_gameObject
+  IL_012D  ldc.r4 0.0
+  IL_0132  ldc.r4 1.0
+  IL_0137  ldarg.0 
+  IL_0138  ldfld ResearchStore::tabTweenDuration
+  IL_013D  call LeanTween::value
+  IL_0142  ldloc.0 
+  IL_0143  ldftn <>c__DisplayClass41_0::<ScrollToTab>b__2
+  IL_0149  newobj TypeSpec<15128119010c>::.ctor
+  IL_014E  callvirt LTDescr::setOnUpdate
+  IL_0153  ldloc.0 
+  IL_0154  ldftn <>c__DisplayClass41_0::<ScrollToTab>b__3
+  IL_015A  newobj System.Action::.ctor
+  IL_015F  callvirt LTDescr::setOnComplete
+  IL_0164  pop 
+  IL_0165  ret 
+
+// ResearchStore::SnapToTab  0x6003669  ()
+//   maxstack=3 locals=0x11000042 codesize=457
+  IL_0000  ldarg.0 
+  IL_0001  ldfld ResearchStore::previousTab
+  IL_0006  ldarg.1 
+  IL_0007  call UnityEngine.Object::op_Equality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  ldfld ResearchStore::basicTabs
+  IL_0015  brtrue.s IL_003A
+  IL_0017  ldarg.0 
+  IL_0018  ldfld ResearchStore::activeBar
+  IL_001D  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0022  ldfld UnityEngine.Vector2::x
+  IL_0027  ldarg.1 
+  IL_0028  callvirt SimpleTab::get_RectTransform
+  IL_002D  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0032  ldfld UnityEngine.Vector2::x
+  IL_0037  bne.un.s IL_003A
+  IL_0039  ret 
+  IL_003A  ldarg.0 
+  IL_003B  call UnityEngine.Component::get_gameObject
+  IL_0040  ldc.i4.1 
+  IL_0041  call LeanTween::cancel
+  IL_0046  ldarg.0 
+  IL_0047  ldfld ResearchStore::basicTabs
+  IL_004C  brtrue IL_0129
+  IL_0051  ldarg.0 
+  IL_0052  ldfld ResearchStore::activeBar
+  IL_0057  ldarg.1 
+  IL_0058  callvirt SimpleTab::get_RectTransform
+  IL_005D  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0062  ldfld UnityEngine.Vector2::x
+  IL_0067  ldarg.0 
+  IL_0068  ldfld ResearchStore::activeBar
+  IL_006D  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0072  ldfld UnityEngine.Vector2::y
+  IL_0077  newobj UnityEngine.Vector2::.ctor
+  IL_007C  callvirt UnityEngine.RectTransform::set_anchoredPosition
+  IL_0081  ldarg.0 
+  IL_0082  ldfld ResearchStore::activeBar
+  IL_0087  ldarg.1 
+  IL_0088  ldfld SimpleTab::text
+  IL_008D  callvirt TMPro.TMP_Text::get_rectTransform
+  IL_0092  callvirt UnityEngine.RectTransform::get_rect
+  IL_0097  stloc.0 
+  IL_0098  ldloca.s 0
+  IL_009A  call UnityEngine.Rect::get_width
+  IL_009F  ldc.r4 4.0
+  IL_00A4  add 
+  IL_00A5  ldc.r4 5.0
+  IL_00AA  newobj UnityEngine.Vector2::.ctor
+  IL_00AF  callvirt UnityEngine.RectTransform::set_sizeDelta
+  IL_00B4  ldarg.1 
+  IL_00B5  ldfld SimpleTab::text
+  IL_00BA  ldarg.0 
+  IL_00BB  ldfld ResearchStore::activeColor
+  IL_00C0  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00C5  ldarg.1 
+  IL_00C6  ldfld SimpleTab::indicator
+  IL_00CB  ldarg.0 
+  IL_00CC  ldfld ResearchStore::activeColor
+  IL_00D1  callvirt UnityEngine.UI.Graphic::set_color
+  IL_00D6  ldarg.0 
+  IL_00D7  ldfld ResearchStore::previousTab
+  IL_00DC  ldnull 
+  IL_00DD  call UnityEngine.Object::op_Inequality
+  IL_00E2  brfalse IL_01BA
+  IL_00E7  ldarg.1 
+  IL_00E8  ldarg.0 
+  IL_00E9  ldfld ResearchStore::previousTab
+  IL_00EE  call UnityEngine.Object::op_Inequality
+  IL_00F3  brfalse IL_01BA
+  IL_00F8  ldarg.0 
+  IL_00F9  ldfld ResearchStore::previousTab
+  IL_00FE  ldfld SimpleTab::text
+  IL_0103  ldarg.0 
+  IL_0104  ldfld ResearchStore::inactiveColor
+  IL_0109  callvirt UnityEngine.UI.Graphic::set_color
+  IL_010E  ldarg.0 
+  IL_010F  ldfld ResearchStore::previousTab
+  IL_0114  ldfld SimpleTab::indicator
+  IL_0119  ldarg.0 
+  IL_011A  ldfld ResearchStore::inactiveColor
+  IL_011F  callvirt UnityEngine.UI.Graphic::set_color
+  IL_0124  br IL_01BA
+  IL_0129  ldarg.1 
+  IL_012A  ldfld SimpleTab::icon
+  IL_012F  ldarg.0 
+  IL_0130  ldfld ResearchStore::iconHighlightActive
+  IL_0135  callvirt UnityEngine.UI.Graphic::set_color
+  IL_013A  ldarg.1 
+  IL_013B  ldfld SimpleTab::indicator
+  IL_0140  ldarg.0 
+  IL_0141  ldfld ResearchStore::iconHighlightActive
+  IL_0146  callvirt UnityEngine.UI.Graphic::set_color
+  IL_014B  ldarg.1 
+  IL_014C  ldfld SimpleTab::bg
+  IL_0151  ldarg.0 
+  IL_0152  ldfld ResearchStore::colTabActive
+  IL_0157  callvirt UnityEngine.UI.Graphic::set_color
+  IL_015C  ldarg.0 
+  IL_015D  ldfld ResearchStore::previousTab
+  IL_0162  ldnull 
+  IL_0163  call UnityEngine.Object::op_Inequality
+  IL_0168  brfalse.s IL_01BA
+  IL_016A  ldarg.1 
+  IL_016B  ldarg.0 
+  IL_016C  ldfld ResearchStore::previousTab
+  IL_0171  call UnityEngine.Object::op_Inequality
+  IL_0176  brfalse.s IL_01BA
+  IL_0178  ldarg.0 
+  IL_0179  ldfld ResearchStore::previousTab
+  IL_017E  ldfld SimpleTab::icon
+  IL_0183  ldarg.0 
+  IL_0184  ldfld ResearchStore::iconHighlightInactive
+  IL_0189  callvirt UnityEngine.UI.Graphic::set_color
+  IL_018E  ldarg.0 
+  IL_018F  ldfld ResearchStore::previousTab
+  IL_0194  ldfld SimpleTab::indicator
+  IL_0199  ldarg.0 
+  IL_019A  ldfld ResearchStore::iconHighlightInactive
+  IL_019F  callvirt UnityEngine.UI.Graphic::set_color
+  IL_01A4  ldarg.0 
+  IL_01A5  ldfld ResearchStore::previousTab
+  IL_01AA  ldfld SimpleTab::bg
+  IL_01AF  ldarg.0 
+  IL_01B0  ldfld ResearchStore::colTabInactive
+  IL_01B5  callvirt UnityEngine.UI.Graphic::set_color
+  IL_01BA  ldarg.0 
+  IL_01BB  ldarg.1 
+  IL_01BC  stfld ResearchStore::previousTab
+  IL_01C1  ldarg.0 
+  IL_01C2  ldnull 
+  IL_01C3  stfld ResearchStore::tweeningTo
+  IL_01C8  ret 
+
+// ResearchStore::UpdateTab  0x600366a  void (this)
+//   maxstack=4 locals=0x11000042 codesize=314
+  IL_0000  ldarg.0 
+  IL_0001  ldfld ResearchStore::tweeningTo
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Inequality
+  IL_000C  brfalse.s IL_000F
+  IL_000E  ret 
+  IL_000F  ldarg.0 
+  IL_0010  ldc.r4 0.0
+  IL_0015  ldarg.0 
+  IL_0016  ldfld ResearchStore::scrollContent
+  IL_001B  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0020  ldfld UnityEngine.Vector2::y
+  IL_0025  call UnityEngine.Mathf::Max
+  IL_002A  stfld ResearchStore::scrollPos
+  IL_002F  ldarg.0 
+  IL_0030  ldfld ResearchStore::civTab
+  IL_0035  callvirt UnityEngine.Component::get_gameObject
+  IL_003A  callvirt UnityEngine.GameObject::get_activeInHierarchy
+  IL_003F  brfalse.s IL_00B4
+  IL_0041  ldarg.0 
+  IL_0042  ldarg.0 
+  IL_0043  ldfld ResearchStore::civRect
+  IL_0048  stfld ResearchStore::sectionRect
+  IL_004D  ldarg.0 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld ResearchStore::sectionRect
+  IL_0054  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_0059  ldfld UnityEngine.Vector2::y
+  IL_005E  neg 
+  IL_005F  ldarg.0 
+  IL_0060  ldfld ResearchStore::sectionRect
+  IL_0065  callvirt UnityEngine.RectTransform::get_rect
+  IL_006A  stloc.0 
+  IL_006B  ldloca.s 0
+  IL_006D  call UnityEngine.Rect::get_height
+  IL_0072  ldarg.0 
+  IL_0073  ldfld ResearchStore::heightMultiplier
+  IL_0078  mul 
+  IL_0079  sub 
+  IL_007A  stfld ResearchStore::sectionPos
+  IL_007F  ldarg.0 
+  IL_0080  ldfld ResearchStore::scrollPos
+  IL_0085  ldarg.0 
+  IL_0086  ldfld ResearchStore::sectionPos
+  IL_008B  ldarg.0 
+  IL_008C  ldfld ResearchStore::offset
+  IL_0091  add 
+  IL_0092  blt.un.s IL_00B4
+  IL_0094  ldarg.0 
+  IL_0095  ldfld ResearchStore::previousTab
+  IL_009A  ldarg.0 
+  IL_009B  ldfld ResearchStore::civTab
+  IL_00A0  call UnityEngine.Object::op_Inequality
+  IL_00A5  brfalse.s IL_00B3
+  IL_00A7  ldarg.0 
+  IL_00A8  ldarg.0 
+  IL_00A9  ldfld ResearchStore::civTab
+  IL_00AE  call ResearchStore::ScrollToTab
+  IL_00B3  ret 
+  IL_00B4  ldarg.0 
+  IL_00B5  ldfld ResearchStore::lifeTab
+  IL_00BA  callvirt UnityEngine.Component::get_gameObject
+  IL_00BF  callvirt UnityEngine.GameObject::get_activeInHierarchy
+  IL_00C4  brfalse.s IL_0139
+  IL_00C6  ldarg.0 
+  IL_00C7  ldarg.0 
+  IL_00C8  ldfld ResearchStore::lifeRect
+  IL_00CD  stfld ResearchStore::sectionRect
+  IL_00D2  ldarg.0 
+  IL_00D3  ldarg.0 
+  IL_00D4  ldfld ResearchStore::sectionRect
+  IL_00D9  callvirt UnityEngine.RectTransform::get_anchoredPosition
+  IL_00DE  ldfld UnityEngine.Vector2::y
+  IL_00E3  neg 
+  IL_00E4  ldarg.0 
+  IL_00E5  ldfld ResearchStore::sectionRect
+  IL_00EA  callvirt UnityEngine.RectTransform::get_rect
+  IL_00EF  stloc.0 
+  IL_00F0  ldloca.s 0
+  IL_00F2  call UnityEngine.Rect::get_height
+  IL_00F7  ldarg.0 
+  IL_00F8  ldfld ResearchStore::heightMultiplier
+  IL_00FD  mul 
+  IL_00FE  sub 
+  IL_00FF  stfld ResearchStore::sectionPos
+  IL_0104  ldarg.0 
+  IL_0105  ldfld ResearchStore::scrollPos
+  IL_010A  ldarg.0 
+  IL_010B  ldfld ResearchStore::sectionPos
+  IL_0110  ldarg.0 
+  IL_0111  ldfld ResearchStore::offset
+  IL_0116  add 
+  IL_0117  blt.un.s IL_0139
+  IL_0119  ldarg.0 
+  IL_011A  ldfld ResearchStore::previousTab
+  IL_011F  ldarg.0 
+  IL_0120  ldfld ResearchStore::lifeTab
+  IL_0125  call UnityEngine.Object::op_Inequality
+  IL_012A  brfalse.s IL_0138
+  IL_012C  ldarg.0 
+  IL_012D  ldarg.0 
+  IL_012E  ldfld ResearchStore::lifeTab
+  IL_0133  call ResearchStore::ScrollToTab
+  IL_0138  ret 
+  IL_0139  ret 
+
+// ResearchStore::.ctor  0x600366b  void (this)
+//   maxstack=5 locals=0x00000000 codesize=175
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Color::get_white
+  IL_0006  stfld ResearchStore::activeColor
+  IL_000B  ldarg.0 
+  IL_000C  ldc.r4 0.4399999976158142
+  IL_0011  ldc.r4 0.4399999976158142
+  IL_0016  ldc.r4 0.4399999976158142
+  IL_001B  ldc.r4 1.0
+  IL_0020  newobj UnityEngine.Color::.ctor
+  IL_0025  stfld ResearchStore::inactiveColor
+  IL_002A  ldarg.0 
+  IL_002B  ldc.r4 0.699999988079071
+  IL_0030  ldc.r4 0.9200000166893005
+  IL_0035  ldc.r4 1.0
+  IL_003A  ldc.r4 1.0
+  IL_003F  newobj UnityEngine.Color::.ctor
+  IL_0044  stfld ResearchStore::iconHighlightActive
+  IL_0049  ldarg.0 
+  IL_004A  call UnityEngine.Color::get_gray
+  IL_004F  stfld ResearchStore::iconHighlightInactive
+  IL_0054  ldarg.0 
+  IL_0055  ldc.r4 0.20999999344348907
+  IL_005A  ldc.r4 0.23999999463558197
+  IL_005F  ldc.r4 0.25
+  IL_0064  ldc.r4 1.0
+  IL_0069  newobj UnityEngine.Color::.ctor
+  IL_006E  stfld ResearchStore::colTabActive
+  IL_0073  ldarg.0 
+  IL_0074  ldc.r4 0.14000000059604645
+  IL_0079  ldc.r4 0.15000000596046448
+  IL_007E  ldc.r4 0.1599999964237213
+  IL_0083  ldc.r4 1.0
+  IL_0088  newobj UnityEngine.Color::.ctor
+  IL_008D  stfld ResearchStore::colTabInactive
+  IL_0092  ldarg.0 
+  IL_0093  ldc.r4 -20.0
+  IL_0098  stfld ResearchStore::offset
+  IL_009D  ldarg.0 
+  IL_009E  ldc.r4 0.5
+  IL_00A3  stfld ResearchStore::heightMultiplier
+  IL_00A8  ldarg.0 
+  IL_00A9  call InitableStore::.ctor
+  IL_00AE  ret 
+
+// ResearchStore::<Start>b__29_0  0x600366c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldfld ResearchStore::lifeTab
+  IL_0007  call ResearchStore::SnapToTab
+  IL_000C  ret 

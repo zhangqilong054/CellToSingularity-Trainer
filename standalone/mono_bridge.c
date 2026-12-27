@@ -61,12 +61,18 @@ static int   (*p_field_is_static)(void *);
 static unsigned int (*p_field_get_flags)(void *);
 static void *(*p_field_get_data)(void *);
 static void *(*p_field_get_parent)(void *);
+static void *(*p_class_vtable)(void *, void *);
+static void *(*p_vtable_static_data)(void *);
+static void *(*p_unity_vtable_static_data)(void *);
+static void *(*p_class_get_type)(void *);
+static void *(*p_type_get_object)(void *, void *);
 static void *(*p_type_get_class)(void *);
 static int   (*p_type_get_type)(void *);
 static void *(*p_method_get_return_type)(void *);
 static void *(*p_method_signature)(void *);
 static void *(*p_runtime_invoke)(void *, void *, void **, void **);
 static void *(*p_object_unbox)(void *);
+static void *(*p_object_get_class)(void *);
 static void *(*p_string_new)(void *, const char *);
 static void *(*p_object_to_string)(void *, void **);
 static char *(*p_string_to_utf8)(void *);
@@ -129,6 +135,7 @@ got_handle:
   LOAD_SYM(mono_type_get_type, p_type_get_type);
   LOAD_SYM(mono_runtime_invoke, p_runtime_invoke);
   LOAD_SYM(mono_object_unbox, p_object_unbox);
+  LOAD_SYM(mono_object_get_class, p_object_get_class);
   LOAD_SYM(mono_string_new, p_string_new);
   LOAD_SYM(mono_object_to_string, p_object_to_string);
   LOAD_SYM(mono_string_to_utf8, p_string_to_utf8);
@@ -146,6 +153,11 @@ got_handle:
   LOAD_SYM_OPT(mono_field_get_flags, p_field_get_flags);
   LOAD_SYM_OPT(mono_method_get_return_type, p_method_get_return_type);
   LOAD_SYM_OPT(mono_method_signature, p_method_signature);
+  LOAD_SYM_OPT(mono_class_vtable, p_class_vtable);
+  LOAD_SYM_OPT(mono_vtable_get_static_field_data, p_vtable_static_data);
+  LOAD_SYM_OPT(mono_unity_vtable_get_static_field_data, p_unity_vtable_static_data);
+  LOAD_SYM_OPT(mono_class_get_type, p_class_get_type);
+  LOAD_SYM_OPT(mono_type_get_object, p_type_get_object);
 
   if (!p_domain_get_assemblies && !p_domain_assembly_foreach && !p_assembly_foreach) {
     snprintf(err, errsz, "missing mono assembly enumeration export");
@@ -286,6 +298,27 @@ static int method_return_type_code(void *m)
   return rt ? p_type_get_type(rt) : 0;
 }
 
+/* Unity 的 Mono 分支里 mono_field_get_data() 对部分 vtable 静态引用字段
+ * 会返回 NULL。改用 class_vtable -> static_field_data + field_offset 计算，
+ * 并保留 field_get_data 作为回退。 */
+static void *static_field_address(void *f)
+{
+  void *addr = NULL;
+  void *fparent = p_field_get_parent ? p_field_get_parent(f) : NULL;
+  unsigned int off = (unsigned int)(uintptr_t)p_field_get_offset(f);
+  if (fparent && p_class_vtable && (p_vtable_static_data || p_unity_vtable_static_data)) {
+    void *vt = p_class_vtable(g_domain, fparent);
+    if (vt) {
+      void *base = NULL;
+      if (p_vtable_static_data) base = p_vtable_static_data(vt);
+      if (!base && p_unity_vtable_static_data) base = p_unity_vtable_static_data(vt);
+      if (base) addr = (char *)base + off;
+    }
+  }
+  if (!addr && p_field_get_data) addr = p_field_get_data(f);
+  return addr;
+}
+
 static void emit_fields(HANDLE pipe, void *cls, int want_static, int inherited)
 {
   void *cur = cls;
@@ -309,7 +342,7 @@ static void emit_fields(HANDLE pipe, void *cls, int want_static, int inherited)
       send_line(pipe, "FIELD %s %llx %llx %d %llx",
                 fname ? fname : "?",
                 (unsigned long long)(uintptr_t)p_field_get_offset(f),
-                (unsigned long long)(uintptr_t)(is_static ? p_field_get_data(f) : NULL),
+                (unsigned long long)(uintptr_t)(is_static ? static_field_address(f) : NULL),
                 tcode,
                 (unsigned long long)(uintptr_t)tcls);
     }
@@ -332,55 +365,40 @@ static char *next_token(char **cursor)
   return start;
 }
 
-static void handle_invoke(HANDLE pipe, char *line)
+/* Parse "<method_hex> <obj_hex> <argc> [tag:value]..." shared by INVOKE / MINVOKE. */
+static int parse_invoke_head(char *cursor, void **method_out, void **obj_out,
+                             long *argc_out, void ***args_out, void ***arg_objs_out)
 {
-  /* INVOKE <method_hex> <obj_hex> <argc> [D:<val>|B:<0|1>|I:<val>|S:<utf8>|P:<hex>]... */
-  char *tok, *cursor = line;
+  char *tok = next_token(&cursor);
   void *method, *obj;
   long argc, i;
-  void **args = NULL;
-  void **arg_objs = NULL;
-  void *exc = NULL;
-  void *ret = NULL;
-  int rtype;
-  char *msg = NULL;
+  void **args = NULL, **arg_objs = NULL;
 
-  if (!p_runtime_invoke) { send_line(pipe, "ERR mono not initialized"); return; }
-  tok = next_token(&cursor); /* method */
-  if (!tok) { send_line(pipe, "ERR bad INVOKE"); return; }
+  if (!tok) return 0;
   method = (void *)(uintptr_t)strtoull(tok, NULL, 16);
   tok = next_token(&cursor);
-  if (!tok) { send_line(pipe, "ERR bad INVOKE obj"); return; }
+  if (!tok) return 0;
   obj = (void *)(uintptr_t)strtoull(tok, NULL, 16);
   tok = next_token(&cursor);
-  if (!tok) { send_line(pipe, "ERR bad INVOKE argc"); return; }
+  if (!tok) return 0;
   argc = strtol(tok, NULL, 10);
-  if (argc < 0 || argc > 16) { send_line(pipe, "ERR invalid argc"); return; }
+  if (argc < 0 || argc > 16) return 0;
 
   if (argc > 0) {
     args = (void **)calloc((size_t)argc, sizeof(void *));
     arg_objs = (void **)calloc((size_t)argc, sizeof(void *));
     if (!args || !arg_objs) {
       free(args); free(arg_objs);
-      send_line(pipe, "ERR out of memory");
-      return;
+      return 0;
     }
   }
   for (i = 0; i < argc; i++) {
     char *arg = next_token(&cursor);
-    if (!arg || strlen(arg) < 2) {
-      free(args); free(arg_objs);
-      send_line(pipe, "ERR missing argument");
-      return;
-    }
-    if (arg[1] != ':') {
-      free(args); free(arg_objs);
-      send_line(pipe, "ERR argument tag required");
-      return;
-    }
+    if (!arg || strlen(arg) < 2 || arg[1] != ':') goto fail;
     switch (arg[0]) {
       case 'D': {
         double *v = (double *)malloc(sizeof(double));
+        if (!v) goto fail;
         *v = strtod(arg + 2, NULL);
         arg_objs[i] = v;
         args[i] = v;
@@ -388,6 +406,7 @@ static void handle_invoke(HANDLE pipe, char *line)
       }
       case 'B': {
         unsigned char *v = (unsigned char *)malloc(sizeof(unsigned char));
+        if (!v) goto fail;
         *v = (strcmp(arg + 2, "1") == 0 || strcasecmp(arg + 2, "true") == 0) ? 1 : 0;
         arg_objs[i] = v;
         args[i] = v;
@@ -395,65 +414,363 @@ static void handle_invoke(HANDLE pipe, char *line)
       }
       case 'I': {
         int *v = (int *)malloc(sizeof(int));
+        if (!v) goto fail;
         *v = (int)strtol(arg + 2, NULL, 10);
         arg_objs[i] = v;
         args[i] = v;
         break;
       }
-      case 'P': {
+      case 'P':
         /* 引用类型参数：params[i] 直接放对象指针（不是指针的地址）。 */
         args[i] = (void *)(uintptr_t)strtoull(arg + 2, NULL, 16);
         break;
-      }
-      case 'S': {
+      case 'S':
         /* 引用类型参数：同上，直接传 MonoString*。 */
         args[i] = p_string_new(g_domain, arg + 2);
         break;
-      }
       default:
-        free(args); free(arg_objs);
-        send_line(pipe, "ERR unknown argument type");
-        return;
+        goto fail;
     }
   }
+  *method_out = method;
+  *obj_out = obj;
+  *argc_out = argc;
+  *args_out = args;
+  *arg_objs_out = arg_objs;
+  return 1;
 
-  ret = p_runtime_invoke(method, obj, args, &exc);
+fail:
+  for (i = 0; i < argc; i++) {
+    if (arg_objs && arg_objs[i]) free(arg_objs[i]);
+  }
+  free(args);
+  free(arg_objs);
+  return 0;
+}
+
+static void format_invoke_result(void *method, void *ret, void *exc,
+                                 char *out, size_t outsz)
+{
   if (exc) {
+    char *msg = NULL;
     if (p_object_to_string && p_string_to_utf8) {
       void *so = p_object_to_string(exc, NULL);
       if (so) msg = p_string_to_utf8(so);
     }
-    send_line(pipe, "ERR mono exception%s%s", msg ? ": " : "", msg ? msg : "");
+    snprintf(out, outsz, "ERR mono exception%s%s", msg ? ": " : "", msg ? msg : "");
     if (msg && p_mono_free) p_mono_free(msg);
-    goto cleanup;
+    return;
   }
-
-  rtype = method_return_type_code(method);
-  switch (rtype) {
+  switch (method_return_type_code(method)) {
     case MONO_TYPE_VOID:
-      send_line(pipe, "RET V 0");
+      snprintf(out, outsz, "RET V 0");
       break;
     case MONO_TYPE_BOOLEAN:
-      send_line(pipe, "RET B %d", ret && *(unsigned char *)p_object_unbox(ret) ? 1 : 0);
+      snprintf(out, outsz, "RET B %d", ret && *(unsigned char *)p_object_unbox(ret) ? 1 : 0);
       break;
     case MONO_TYPE_R8:
-      send_line(pipe, "RET D %.17g", ret ? *(double *)p_object_unbox(ret) : 0.0);
+      snprintf(out, outsz, "RET D %.17g", ret ? *(double *)p_object_unbox(ret) : 0.0);
       break;
     case MONO_TYPE_I4:
     case MONO_TYPE_U4:
-      send_line(pipe, "RET I %d", ret ? *(int *)p_object_unbox(ret) : 0);
+      snprintf(out, outsz, "RET I %d", ret ? *(int *)p_object_unbox(ret) : 0);
       break;
     default:
-      send_line(pipe, "RET P %llx", (unsigned long long)(uintptr_t)ret);
+      snprintf(out, outsz, "RET P %llx", (unsigned long long)(uintptr_t)ret);
       break;
   }
+}
 
-cleanup:
+static void handle_invoke(HANDLE pipe, char *line)
+{
+  /* INVOKE <method_hex> <obj_hex> <argc> [D:<val>|B:<0|1>|I:<val>|S:<utf8>|P:<hex>]... */
+  void *method = NULL, *obj = NULL, *exc = NULL, *ret = NULL;
+  long argc = 0, i;
+  void **args = NULL, **arg_objs = NULL;
+  char result[512];
+
+  if (!p_runtime_invoke) { send_line(pipe, "ERR mono not initialized"); return; }
+  if (!parse_invoke_head(line, &method, &obj, &argc, &args, &arg_objs)) {
+    send_line(pipe, "ERR bad INVOKE");
+    return;
+  }
+  ret = p_runtime_invoke(method, obj, args, &exc);
+  format_invoke_result(method, ret, exc, result, sizeof(result));
+  send_line(pipe, "%s", result);
   for (i = 0; i < argc; i++) {
     if (arg_objs[i]) free(arg_objs[i]);
   }
   free(args);
   free(arg_objs);
+}
+
+/* ---------- Unity main-thread dispatch ----------
+ * Some game APIs (DashboardUI.RefreshStore / Calculator.OnItemBought) build
+ * UnityEngine.UI/Mesh objects and MUST run on Unity's main thread. Calling
+ * them from the pipe worker thread crashes the game (UnityEngine.Mesh::Internal_Create).
+ * Instead, INVOKE-on-main-thread queues a task and wakes Unity's message pump;
+ * a WH_GETMESSAGE hook (executed in the thread calling GetMessage/PeekMessage)
+ * drains the queue on the main thread.
+ */
+#define WM_BRIDGE_TASK (WM_APP + 0x7431)
+#define MT_WAIT_MS 5000
+
+typedef struct mt_task {
+  void *method;
+  void *obj;
+  int argc;
+  void **args;
+  void **arg_objs;
+  HANDLE done;
+  volatile LONG state;      /* 0=queued, 1=running, 2=completed */
+  volatile LONG abandoned;  /* waiter gave up; main thread frees the task */
+  char result[512];
+  struct mt_task *next;
+} mt_task;
+
+static HMODULE g_module = NULL;
+static HHOOK g_msg_hook = NULL;
+static DWORD g_main_tid = 0;
+static CRITICAL_SECTION g_mt_cs;
+static int g_mt_cs_ready = 0;
+static mt_task *g_mt_head = NULL, *g_mt_tail = NULL;
+
+typedef struct {
+  DWORD pid;
+  HWND best;
+  int best_score;
+} win_ctx;
+
+static BOOL CALLBACK enum_windows_cb(HWND hwnd, LPARAM lparam)
+{
+  win_ctx *ctx = (win_ctx *)lparam;
+  DWORD pid = 0;
+  char cls[128];
+  int score = 0;
+  if (!IsWindow(hwnd)) return TRUE;
+  GetWindowThreadProcessId(hwnd, &pid);
+  if (pid != ctx->pid) return TRUE;
+  if (!GetClassNameA(hwnd, cls, sizeof(cls))) return TRUE;
+  if (strncmp(cls, "Unity", 5) == 0) score += 100;
+  if (IsWindowVisible(hwnd)) score += 50;
+  if (score > ctx->best_score) {
+    ctx->best_score = score;
+    ctx->best = hwnd;
+  }
+  return TRUE;
+}
+
+static DWORD find_unity_thread_id(void)
+{
+  win_ctx ctx;
+  ctx.pid = GetCurrentProcessId();
+  ctx.best = NULL;
+  ctx.best_score = 0;
+  EnumWindows(enum_windows_cb, (LPARAM)&ctx);
+  return ctx.best ? GetWindowThreadProcessId(ctx.best, NULL) : 0;
+}
+
+static int unlink_task_locked(mt_task *t)
+{
+  mt_task *cur = g_mt_head, *prev = NULL;
+  while (cur) {
+    if (cur == t) {
+      if (prev) prev->next = t->next;
+      else g_mt_head = t->next;
+      if (g_mt_tail == t) g_mt_tail = prev;
+      t->next = NULL;
+      return 1;
+    }
+    prev = cur;
+    cur = cur->next;
+  }
+  return 0;
+}
+
+static void free_mt_task(mt_task *t)
+{
+  long i;
+  if (!t) return;
+  if (t->done) CloseHandle(t->done);
+  for (i = 0; i < t->argc; i++) {
+    if (t->arg_objs[i]) free(t->arg_objs[i]);
+  }
+  free(t->args);
+  free(t->arg_objs);
+  free(t);
+}
+
+static void drain_main_thread_tasks(void)
+{
+  mt_task *list, *t;
+  if (!g_mt_cs_ready) return;
+  EnterCriticalSection(&g_mt_cs);
+  list = g_mt_head;
+  g_mt_head = g_mt_tail = NULL;
+  LeaveCriticalSection(&g_mt_cs);
+  if (!list) return;
+  if (g_domain && p_thread_attach) p_thread_attach(g_domain);
+  for (t = list; t; ) {
+    mt_task *next = t->next;
+    void *exc = NULL;
+    void *ret = NULL;
+    int abandoned;
+    InterlockedExchange(&t->state, 1);
+    if (p_runtime_invoke && t->method) {
+      ret = p_runtime_invoke(t->method, t->obj, t->args, &exc);
+      format_invoke_result(t->method, ret, exc, t->result, sizeof(t->result));
+    } else {
+      snprintf(t->result, sizeof(t->result), "ERR mono not initialized");
+    }
+    EnterCriticalSection(&g_mt_cs);
+    InterlockedExchange(&t->state, 2);
+    abandoned = (int)InterlockedCompareExchange(&t->abandoned, 0, 0);
+    LeaveCriticalSection(&g_mt_cs);
+    if (!abandoned) SetEvent(t->done);
+    else free_mt_task(t);
+    t = next;
+  }
+}
+
+static LRESULT CALLBACK get_message_hook(int nCode, WPARAM wParam, LPARAM lParam)
+{
+  if (nCode >= 0) {
+    MSG *m = (MSG *)lParam;
+    if (m && m->message == WM_BRIDGE_TASK) {
+      drain_main_thread_tasks();
+      m->message = WM_NULL;
+    }
+  }
+  return CallNextHookEx(g_msg_hook, nCode, wParam, lParam);
+}
+
+static int ensure_main_hook(void)
+{
+  DWORD tid;
+  if (g_msg_hook) return 1;
+  if (!g_module) return 0;
+  tid = find_unity_thread_id();
+  if (!tid || tid == GetCurrentThreadId()) return 0;
+  g_main_tid = tid;
+  g_msg_hook = SetWindowsHookExA(WH_GETMESSAGE, get_message_hook, g_module, tid);
+  if (!g_msg_hook) {
+    g_main_tid = 0;
+    return 0;
+  }
+  return 1;
+}
+
+static void handle_minvoke(HANDLE pipe, char *line)
+{
+  /* MINVOKE <method_hex> <obj_hex> <argc> [tag:value]...
+   * Same protocol as INVOKE, but executed on Unity's main thread. */
+  void *method = NULL, *obj = NULL;
+  long argc = 0, i;
+  void **args = NULL, **arg_objs = NULL;
+  mt_task *t;
+  DWORD wait;
+  char result[512];
+
+  if (!p_runtime_invoke) { send_line(pipe, "ERR mono not initialized"); return; }
+  if (!ensure_main_hook()) { send_line(pipe, "ERR main thread hook unavailable"); return; }
+  if (!parse_invoke_head(line, &method, &obj, &argc, &args, &arg_objs)) {
+    send_line(pipe, "ERR bad MINVOKE");
+    return;
+  }
+  t = (mt_task *)calloc(1, sizeof(mt_task));
+  if (!t) {
+    for (i = 0; i < argc; i++) if (arg_objs[i]) free(arg_objs[i]);
+    free(args); free(arg_objs);
+    send_line(pipe, "ERR out of memory");
+    return;
+  }
+  t->done = CreateEventA(NULL, TRUE, FALSE, NULL);
+  if (!t->done) {
+    free_mt_task(t);
+    for (i = 0; i < argc; i++) if (arg_objs[i]) free(arg_objs[i]);
+    free(args); free(arg_objs);
+    send_line(pipe, "ERR out of memory");
+    return;
+  }
+  t->method = method;
+  t->obj = obj;
+  t->argc = (int)argc;
+  t->args = args;
+  t->arg_objs = arg_objs;
+  EnterCriticalSection(&g_mt_cs);
+  if (g_mt_tail) g_mt_tail->next = t;
+  else g_mt_head = t;
+  g_mt_tail = t;
+  LeaveCriticalSection(&g_mt_cs);
+
+  if (!PostThreadMessageA(g_main_tid, WM_BRIDGE_TASK, 0, 0)) {
+    DWORD err = GetLastError();
+    int removed;
+    EnterCriticalSection(&g_mt_cs);
+    removed = unlink_task_locked(t);
+    LeaveCriticalSection(&g_mt_cs);
+    if (removed) free_mt_task(t);
+    else {
+      InterlockedExchange(&t->abandoned, 1);
+    }
+    send_line(pipe, "ERR PostThreadMessage failed %lu", err);
+    return;
+  }
+
+  wait = WaitForSingleObject(t->done, MT_WAIT_MS);
+  if (wait == WAIT_OBJECT_0) {
+    snprintf(result, sizeof(result), "%s", t->result);
+    free_mt_task(t);
+    send_line(pipe, "%s", result);
+    return;
+  }
+  /* Timed out (e.g. game still loading / main thread stalled). */
+  result[0] = '\0';
+  EnterCriticalSection(&g_mt_cs);
+  if (t->state == 0 && unlink_task_locked(t)) {
+    free_mt_task(t);
+    t = NULL;
+  } else if (t->state == 2) {
+    snprintf(result, sizeof(result), "%s", t->result);
+    t->abandoned = 1;
+  } else {
+    t->abandoned = 1;
+  }
+  LeaveCriticalSection(&g_mt_cs);
+  if (t && result[0]) {
+    free_mt_task(t);
+    send_line(pipe, "%s", result);
+  } else {
+    send_line(pipe, "ERR main thread invoke timeout");
+  }
+}
+
+/* Guard raw READ/WRITE against unmapped or protected addresses: a bad pointer
+ * must return an error line, never crash the host game process via an AV. */
+static int range_accessible(unsigned long long addr, long size, int write)
+{
+  unsigned long long cur = addr;
+  unsigned long long end = addr + (unsigned long long)size;
+  while (cur < end) {
+    MEMORY_BASIC_INFORMATION mbi;
+    SIZE_T got = VirtualQuery((LPCVOID)(uintptr_t)cur, &mbi, sizeof(mbi));
+    DWORD prot;
+    unsigned long long base, region_end;
+    if (got == 0 || mbi.State != MEM_COMMIT) return 0;
+    if (mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD)) return 0;
+    prot = mbi.Protect & 0xFF;
+    if (write) {
+      if (prot != PAGE_READWRITE && prot != PAGE_EXECUTE_READWRITE &&
+          prot != PAGE_WRITECOPY && prot != PAGE_EXECUTE_WRITECOPY) return 0;
+    } else {
+      if (prot == PAGE_EXECUTE) return 0;
+    }
+    base = (unsigned long long)(uintptr_t)mbi.BaseAddress;
+    region_end = base + (unsigned long long)mbi.RegionSize;
+    if (region_end <= cur) return 0;
+    cur = region_end;
+  }
+  return 1;
 }
 
 static void handle_read(HANDLE pipe, const char *line)
@@ -464,6 +781,10 @@ static void handle_read(HANDLE pipe, const char *line)
   long i;
   if (sscanf(line, "READ %llx %ld", &addr, &size) != 2 || size <= 0 || size > 4096) {
     send_line(pipe, "ERR bad READ");
+    return;
+  }
+  if (!range_accessible(addr, size, 0)) {
+    send_line(pipe, "ERR bad READ address");
     return;
   }
   buf = (unsigned char *)(uintptr_t)addr;
@@ -477,13 +798,74 @@ static void handle_read(HANDLE pipe, const char *line)
   }
 }
 
+/* Batch raw reads: READS <count> <addr1> <size1> [<addrN> <sizeN>]...
+ * Returns HEX with all chunks concatenated in order. Avoids thousands of
+ * pipe round-trips when scanning large UI display lists. */
+#define READS_MAX_CHUNKS 512
+#define READS_MAX_BYTES 12000
+
+static void handle_reads(HANDLE pipe, char *line)
+{
+  char *cur = line + 6; /* skip "READS " */
+  char *tok = next_token(&cur);
+  unsigned long long addrs[READS_MAX_CHUNKS];
+  long sizes[READS_MAX_CHUNKS];
+  long count, i, total = 0;
+  char *out;
+  int pos = 0;
+
+  if (!tok) { send_line(pipe, "ERR bad READS"); return; }
+  count = strtol(tok, NULL, 10);
+  if (count <= 0 || count > READS_MAX_CHUNKS) {
+    send_line(pipe, "ERR bad READS count");
+    return;
+  }
+  for (i = 0; i < count; i++) {
+    long s;
+    tok = next_token(&cur);
+    if (!tok) { send_line(pipe, "ERR bad READS args"); return; }
+    addrs[i] = strtoull(tok, NULL, 16);
+    tok = next_token(&cur);
+    if (!tok) { send_line(pipe, "ERR bad READS args"); return; }
+    s = strtol(tok, NULL, 10);
+    if (s <= 0 || s > 4096 || total + s > READS_MAX_BYTES) {
+      send_line(pipe, "ERR bad READS size");
+      return;
+    }
+    if (!range_accessible(addrs[i], s, 0)) {
+      send_line(pipe, "ERR bad READS address");
+      return;
+    }
+    sizes[i] = s;
+    total += s;
+  }
+  out = (char *)malloc((size_t)total * 2 + 16);
+  if (!out) { send_line(pipe, "ERR out of memory"); return; }
+  for (i = 0; i < count; i++) {
+    unsigned char *buf = (unsigned char *)(uintptr_t)addrs[i];
+    long j;
+    for (j = 0; j < sizes[i]; j++) {
+      pos += snprintf(out + pos, (size_t)total * 2 + 16 - (size_t)pos, "%02x", buf[j]);
+    }
+  }
+  send_line(pipe, "HEX %s", out);
+  free(out);
+}
+
 static void handle_write(HANDLE pipe, const char *line)
 {
   unsigned long long addr;
   char type;
   char value[128];
+  long wsize;
   if (sscanf(line, "WRITE %llx %c %127s", &addr, &type, value) != 3) {
     send_line(pipe, "ERR bad WRITE");
+    return;
+  }
+  wsize = (type == 'D') ? 8 : (type == 'I') ? 8 : (type == 'B') ? 1 : -1;
+  if (wsize < 0) { send_line(pipe, "ERR bad WRITE type"); return; }
+  if (!range_accessible(addr, wsize, 1)) {
+    send_line(pipe, "ERR bad WRITE address");
     return;
   }
   switch (type) {
@@ -530,6 +912,7 @@ static DWORD WINAPI pipe_thread(LPVOID param)
         if (!g_domain && !load_mono(err, sizeof(err))) {
           send_line(pipe, "ERR %s", err);
         } else {
+          ensure_main_hook(); /* best effort; retried on first MINVOKE */
           send_line(pipe, "OK %llx", (unsigned long long)(uintptr_t)g_domain);
         }
       } else if (strncmp(line, "FINDCLASS ", 10) == 0) {
@@ -540,6 +923,15 @@ static DWORD WINAPI pipe_thread(LPVOID param)
         void *cls = (void *)(uintptr_t)strtoull(line + 12, NULL, 16);
         void *parent = cls ? p_class_get_parent(cls) : NULL;
         send_line(pipe, "PTR %llx", (unsigned long long)(uintptr_t)parent);
+      } else if (strncmp(line, "TYPEOBJ ", 8) == 0) {
+        /* 返回 MonoClass 对应的 System.Type (MonoReflectionType*) */
+        void *cls = (void *)(uintptr_t)strtoull(line + 8, NULL, 16);
+        void *tobj = NULL;
+        if (cls && p_class_get_type && p_type_get_object) {
+          void *type = p_class_get_type(cls);
+          if (type) tobj = p_type_get_object(g_domain, type);
+        }
+        send_line(pipe, "PTR %llx", (unsigned long long)(uintptr_t)tobj);
       } else if (strncmp(line, "FINDMETHOD ", 11) == 0) {
         char *cur = line + 11;
         char *cstr = next_token(&cur);
@@ -565,8 +957,21 @@ static DWORD WINAPI pipe_thread(LPVOID param)
         }
       } else if (strncmp(line, "INVOKE ", 7) == 0) {
         handle_invoke(pipe, line + 7);
+      } else if (strncmp(line, "MINVOKE ", 8) == 0) {
+        handle_minvoke(pipe, line + 8);
+      } else if (strncmp(line, "OBJCLASS ", 9) == 0) {
+        void *obj = (void *)(uintptr_t)strtoull(line + 9, NULL, 16);
+        void *cls = (obj && p_object_get_class) ? p_object_get_class(obj) : NULL;
+        send_line(pipe, cls ? "PTR %llx" : "ERR object class not found",
+                  (unsigned long long)(uintptr_t)cls);
+      } else if (strncmp(line, "HOOKSTAT", 8) == 0) {
+        int installed = ensure_main_hook();
+        send_line(pipe, "OK hook=%d tid=%lu", installed ? 1 : 0,
+                  (unsigned long)g_main_tid);
       } else if (strncmp(line, "READ ", 5) == 0) {
         handle_read(pipe, line);
+      } else if (strncmp(line, "READS ", 6) == 0) {
+        handle_reads(pipe, line);
       } else if (strncmp(line, "WRITE ", 6) == 0) {
         handle_write(pipe, line);
       } else if (strncmp(line, "QUIT", 4) == 0) {
@@ -587,6 +992,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID reserved)
   (void)reserved;
   if (reason == DLL_PROCESS_ATTACH) {
     HANDLE th;
+    g_module = hModule;
+    InitializeCriticalSection(&g_mt_cs);
+    g_mt_cs_ready = 1;
     DisableThreadLibraryCalls(hModule);
     th = CreateThread(NULL, 0, pipe_thread, NULL, 0, NULL);
     if (th) CloseHandle(th);

@@ -19,12 +19,16 @@ standalone/*.lib
 probe_log.txt
 *.log
 *.tmp
+_probe/live_probe*.py
+_probe/safety_check.py
+_probe/full.il.txt
 
 # 打包后的独立 exe（体积大，随 GitHub Release 分发）
 dist/*.exe
 
 # 本地 AI 工作区记忆
 .workbuddy-ai/
+.workbuddy/
 
 # 设计参考素材（从 Wiki 下载的第三方游戏截图/图标，仅本地参考）
 .impeccable/reference/

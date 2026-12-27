@@ -1,0 +1,3278 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// DashboardUIAscension::get_Stats  0x6001b95  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::<Stats>k__BackingField
+  IL_0006  ret 
+
+// DashboardUIAscension::set_Stats  0x6001b96  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUIAscension::<Stats>k__BackingField
+  IL_0007  ret 
+
+// DashboardUIAscension::get_Toolbox  0x6001b97  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::<Toolbox>k__BackingField
+  IL_0006  ret 
+
+// DashboardUIAscension::set_Toolbox  0x6001b98  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUIAscension::<Toolbox>k__BackingField
+  IL_0007  ret 
+
+// DashboardUIAscension::get_Leaderboard  0x6001b99  class 0x00003004 (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::<Leaderboard>k__BackingField
+  IL_0006  ret 
+
+// DashboardUIAscension::set_Leaderboard  0x6001b9a  void (this, class 0x00003004)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUIAscension::<Leaderboard>k__BackingField
+  IL_0007  ret 
+
+// DashboardUIAscension::Init  0x6001b9b  void (this)
+//   maxstack=3 locals=0x00000000 codesize=216
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Init
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldc.i4.1 
+  IL_0009  call UnityEngine.Component::GetComponentInChildren
+  IL_000E  stfld DashboardUIAscension::simLevelStore
+  IL_0013  ldarg.0 
+  IL_0014  ldfld DashboardUIAscension::simLevelStore
+  IL_0019  callvirt SimScore_Upgrade_Manager::Init
+  IL_001E  ldarg.0 
+  IL_001F  ldarg.0 
+  IL_0020  ldc.i4.1 
+  IL_0021  call UnityEngine.Component::GetComponentInChildren
+  IL_0026  call DashboardUIAscension::set_Stats
+  IL_002B  ldarg.0 
+  IL_002C  call DashboardUIAscension::get_Stats
+  IL_0031  callvirt UIPrestiageStats::Init
+  IL_0036  ldarg.0 
+  IL_0037  ldarg.0 
+  IL_0038  ldc.i4.1 
+  IL_0039  call UnityEngine.Component::GetComponentInChildren
+  IL_003E  call DashboardUIAscension::set_Toolbox
+  IL_0043  ldarg.0 
+  IL_0044  call DashboardUIAscension::get_Toolbox
+  IL_0049  callvirt ToolboxStore::Init
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUIAscension::moduleStore
+  IL_0054  callvirt ModuleStore::Init
+  IL_0059  ldarg.0 
+  IL_005A  ldfld AbstractDashboard::initTracker
+  IL_005F  ldarg.0 
+  IL_0060  ldfld DashboardUIAscension::entrobitStore
+  IL_0065  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_006A  ldarg.0 
+  IL_006B  ldfld AbstractDashboard::initTracker
+  IL_0070  ldarg.0 
+  IL_0071  ldfld DashboardUIAscension::ideabitStore
+  IL_0076  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_007B  ldarg.0 
+  IL_007C  ldfld DashboardUIAscension::chronosStore
+  IL_0081  callvirt ChronosStore::Init
+  IL_0086  ldarg.0 
+  IL_0087  ldfld DashboardUIAscension::predictionMatrix
+  IL_008C  callvirt PredictionMatrix::Init
+  IL_0091  ldarg.0 
+  IL_0092  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0097  callvirt UnityEngine.Component::get_gameObject
+  IL_009C  ldc.i4.0 
+  IL_009D  callvirt UnityEngine.GameObject::SetActive
+  IL_00A2  ldstr "stat_total_player_level"
+  IL_00A7  call ItemInfo::FindItem
+  IL_00AC  callvirt ItemInfo::get_owned
+  IL_00B1  ldc.r8 2.0
+  IL_00BA  blt.un.s IL_00C7
+  IL_00BC  ldarg.0 
+  IL_00BD  ldc.i4.s 0x16 (22)
+  IL_00BF  ldc.i4.0 
+  IL_00C0  callvirt AbstractDashboard::SetPanelState
+  IL_00C5  br.s IL_00D0
+  IL_00C7  ldarg.0 
+  IL_00C8  ldc.i4.s 0x13 (19)
+  IL_00CA  ldc.i4.0 
+  IL_00CB  callvirt AbstractDashboard::SetPanelState
+  IL_00D0  ldarg.0 
+  IL_00D1  ldnull 
+  IL_00D2  callvirt AbstractDashboard::RefreshStore
+  IL_00D7  ret 
+
+// DashboardUIAscension::Cleanup  0x6001b9c  void (this)
+//   maxstack=2 locals=0x00000000 codesize=82
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::chronosStore
+  IL_0006  ldnull 
+  IL_0007  call UnityEngine.Object::op_Inequality
+  IL_000C  brfalse.s IL_0019
+  IL_000E  ldarg.0 
+  IL_000F  ldfld DashboardUIAscension::chronosStore
+  IL_0014  callvirt ChronosStore::Cleanup
+  IL_0019  ldarg.0 
+  IL_001A  ldfld DashboardUIAscension::predictionMatrix
+  IL_001F  ldnull 
+  IL_0020  call UnityEngine.Object::op_Inequality
+  IL_0025  brfalse.s IL_0032
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUIAscension::predictionMatrix
+  IL_002D  callvirt PredictionMatrix::Cleanup
+  IL_0032  ldarg.0 
+  IL_0033  ldfld DashboardUIAscension::simLevelStore
+  IL_0038  ldnull 
+  IL_0039  call UnityEngine.Object::op_Inequality
+  IL_003E  brfalse.s IL_004B
+  IL_0040  ldarg.0 
+  IL_0041  ldfld DashboardUIAscension::simLevelStore
+  IL_0046  callvirt SimScore_Upgrade_Manager::Cleanup
+  IL_004B  ldarg.0 
+  IL_004C  call AbstractDashboard::Cleanup
+  IL_0051  ret 
+
+// DashboardUIAscension::GetStoreButtons  0x6001b9d  ()
+//   maxstack=3 locals=0x00000000 codesize=114
+  IL_0000  newobj TypeSpec<15126d0112acf0>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardUIAscension::btnMenuTerminus
+  IL_000C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0011  dup 
+  IL_0012  ldarg.0 
+  IL_0013  ldfld DashboardUIAscension::btnMenuEvoMetabit
+  IL_0018  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_001D  dup 
+  IL_001E  ldarg.0 
+  IL_001F  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_0024  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardUIAscension::btnMenuChronos
+  IL_0030  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0035  dup 
+  IL_0036  ldarg.0 
+  IL_0037  ldfld DashboardUIAscension::btnResearchChips
+  IL_003C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0041  dup 
+  IL_0042  ldarg.0 
+  IL_0043  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_0048  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_004D  dup 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0054  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0059  dup 
+  IL_005A  ldarg.0 
+  IL_005B  ldfld DashboardUIAscension::btnSimStats
+  IL_0060  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0065  dup 
+  IL_0066  ldarg.0 
+  IL_0067  ldfld DashboardUIAscension::btnMenuPredictionMatrix
+  IL_006C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0071  ret 
+
+// DashboardUIAscension::GetStoreMap  0x6001b9e  ()
+//   maxstack=8 locals=0x00000000 codesize=60
+  IL_0000  newobj TypeSpec<151281890212acf01235>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardUIAscension::btnResearchChips
+  IL_000C  ldarg.0 
+  IL_000D  call DashboardUIAscension::get_Stats
+  IL_0012  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0017  dup 
+  IL_0018  ldarg.0 
+  IL_0019  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_001E  ldarg.0 
+  IL_001F  call DashboardUIAscension::get_Toolbox
+  IL_0024  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0030  ldarg.0 
+  IL_0031  call DashboardUIAscension::get_Leaderboard
+  IL_0036  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_003B  ret 
+
+// DashboardUIAscension::Load  0x6001b9f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.1 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardUIAscension::Unload  0x6001ba0  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardUIAscension::RestoreActiveTab  0x6001ba1  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldsfld DashboardUIAscension::lastPanelState
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt AbstractDashboard::SetPanelState
+  IL_000C  ret 
+
+// DashboardUIAscension::SetPanelState  0x6001ba2  void (this, struct 0x0000302d, bool)
+//   maxstack=7 locals=0x00000000 codesize=950
+  IL_0000  ldarg.1 
+  IL_0001  ldc.i4.s 0x19 (25)
+  IL_0003  bne.un.s IL_0016
+  IL_0005  ldarg.0 
+  IL_0006  ldfld DashboardUIAscension::predictionMatrix
+  IL_000B  callvirt PredictionMatrix::IsTabUnlocked
+  IL_0010  brtrue.s IL_0016
+  IL_0012  ldc.i4.s 0x13 (19)
+  IL_0014  starg.s 1
+  IL_0016  ldsfld GameController::UI
+  IL_001B  ldfld UIManager::ascension
+  IL_0020  ldfld HudBase::state
+  IL_0025  ldc.i4.1 
+  IL_0026  bne.un.s IL_003E
+  IL_0028  ldsfld GameController::UI
+  IL_002D  ldfld UIManager::ascension
+  IL_0032  ldc.i4.2 
+  IL_0033  ldc.r4 -1.0
+  IL_0038  ldc.i4.1 
+  IL_0039  callvirt HudBase::SetState
+  IL_003E  ldarg.0 
+  IL_003F  ldfld DashboardUIAscension::moduleStore
+  IL_0044  callvirt UnityEngine.Component::get_gameObject
+  IL_0049  ldc.i4.0 
+  IL_004A  callvirt UnityEngine.GameObject::SetActive
+  IL_004F  ldarg.0 
+  IL_0050  ldfld DashboardUIAscension::entrobitStore
+  IL_0055  callvirt UnityEngine.Component::get_gameObject
+  IL_005A  ldc.i4.0 
+  IL_005B  callvirt UnityEngine.GameObject::SetActive
+  IL_0060  call TypeSpec<15129e1801129198>::get_instance
+  IL_0065  ldc.i4.1 
+  IL_0066  stfld AscensionCanisters::entropyControlFillCheck
+  IL_006B  ldarg.0 
+  IL_006C  ldfld DashboardUIAscension::ideabitStore
+  IL_0071  callvirt UnityEngine.Component::get_gameObject
+  IL_0076  ldc.i4.0 
+  IL_0077  callvirt UnityEngine.GameObject::SetActive
+  IL_007C  call TypeSpec<15129e1801129198>::get_instance
+  IL_0081  ldc.i4.1 
+  IL_0082  stfld AscensionCanisters::ideaControlFillCheck
+  IL_0087  ldarg.0 
+  IL_0088  ldfld DashboardUIAscension::chronosStore
+  IL_008D  callvirt UnityEngine.Component::get_gameObject
+  IL_0092  ldc.i4.0 
+  IL_0093  callvirt UnityEngine.GameObject::SetActive
+  IL_0098  ldarg.0 
+  IL_0099  ldfld DashboardUIAscension::predictionMatrix
+  IL_009E  callvirt UnityEngine.Component::get_gameObject
+  IL_00A3  ldc.i4.0 
+  IL_00A4  callvirt UnityEngine.GameObject::SetActive
+  IL_00A9  ldarg.0 
+  IL_00AA  ldfld DashboardUIAscension::semcoStore
+  IL_00AF  callvirt UnityEngine.GameObject::get_gameObject
+  IL_00B4  ldc.i4.0 
+  IL_00B5  callvirt UnityEngine.GameObject::SetActive
+  IL_00BA  ldarg.0 
+  IL_00BB  call DashboardUIAscension::get_Stats
+  IL_00C0  callvirt UnityEngine.Component::get_gameObject
+  IL_00C5  ldc.i4.0 
+  IL_00C6  callvirt UnityEngine.GameObject::SetActive
+  IL_00CB  ldarg.0 
+  IL_00CC  call DashboardUIAscension::get_Toolbox
+  IL_00D1  callvirt UnityEngine.Component::get_gameObject
+  IL_00D6  ldc.i4.0 
+  IL_00D7  callvirt UnityEngine.GameObject::SetActive
+  IL_00DC  ldarg.0 
+  IL_00DD  ldfld DashboardUIAscension::researchChips
+  IL_00E2  callvirt UnityEngine.GameObject::get_gameObject
+  IL_00E7  ldc.i4.0 
+  IL_00E8  callvirt UnityEngine.GameObject::SetActive
+  IL_00ED  ldarg.0 
+  IL_00EE  call DashboardUIAscension::get_Leaderboard
+  IL_00F3  call UnityEngine.Object::op_Implicit
+  IL_00F8  brfalse.s IL_010B
+  IL_00FA  ldarg.0 
+  IL_00FB  call DashboardUIAscension::get_Leaderboard
+  IL_0100  callvirt UnityEngine.Component::get_gameObject
+  IL_0105  ldc.i4.0 
+  IL_0106  callvirt UnityEngine.GameObject::SetActive
+  IL_010B  ldarg.0 
+  IL_010C  ldfld DashboardUIAscension::btnMenuTerminus
+  IL_0111  ldc.i4.0 
+  IL_0112  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0117  ldarg.0 
+  IL_0118  ldfld DashboardUIAscension::btnMenuEvoMetabit
+  IL_011D  ldc.i4.0 
+  IL_011E  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0123  ldarg.0 
+  IL_0124  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_0129  ldc.i4.0 
+  IL_012A  callvirt UIToggleButton::SetActiveMenuItem
+  IL_012F  ldarg.0 
+  IL_0130  ldfld DashboardUIAscension::btnMenuChronos
+  IL_0135  ldc.i4.0 
+  IL_0136  callvirt UIToggleButton::SetActiveMenuItem
+  IL_013B  ldarg.0 
+  IL_013C  ldfld DashboardUIAscension::btnMenuPredictionMatrix
+  IL_0141  ldc.i4.0 
+  IL_0142  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0147  ldarg.0 
+  IL_0148  ldfld DashboardUIAscension::btnMenuSemco
+  IL_014D  ldc.i4.0 
+  IL_014E  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0153  ldarg.0 
+  IL_0154  ldfld DashboardUIAscension::btnResearchChips
+  IL_0159  ldc.i4.0 
+  IL_015A  callvirt UIToggleButton::SetActiveMenuItem
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0165  ldc.i4.0 
+  IL_0166  callvirt UIToggleButton::SetActiveMenuItem
+  IL_016B  ldarg.0 
+  IL_016C  ldfld DashboardUIAscension::btnSimStats
+  IL_0171  ldc.i4.0 
+  IL_0172  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0177  ldarg.0 
+  IL_0178  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_017D  call UnityEngine.Object::op_Implicit
+  IL_0182  brfalse.s IL_0190
+  IL_0184  ldarg.0 
+  IL_0185  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_018A  ldc.i4.0 
+  IL_018B  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0190  ldarg.1 
+  IL_0191  ldc.i4.7 
+  IL_0192  sub 
+  IL_0193  switch [IL_0310, IL_02F1, IL_0358, IL_0358, IL_0358, IL_0358, IL_0358, IL_0358, IL_0358, IL_0358, IL_032F, IL_01ED, IL_020F, IL_023C, IL_02AD, IL_02CF, IL_028B, IL_0358, IL_0269, IL_034E]
+  IL_01E8  br IL_0358
+  IL_01ED  ldarg.0 
+  IL_01EE  ldfld DashboardUIAscension::moduleStore
+  IL_01F3  callvirt UnityEngine.Component::get_gameObject
+  IL_01F8  ldc.i4.1 
+  IL_01F9  callvirt UnityEngine.GameObject::SetActive
+  IL_01FE  ldarg.0 
+  IL_01FF  ldfld DashboardUIAscension::btnMenuTerminus
+  IL_0204  ldc.i4.1 
+  IL_0205  callvirt UIToggleButton::SetActiveMenuItem
+  IL_020A  br IL_0374
+  IL_020F  ldarg.0 
+  IL_0210  ldfld DashboardUIAscension::entrobitStore
+  IL_0215  callvirt UnityEngine.Component::get_gameObject
+  IL_021A  ldc.i4.1 
+  IL_021B  callvirt UnityEngine.GameObject::SetActive
+  IL_0220  ldarg.0 
+  IL_0221  ldfld DashboardUIAscension::btnMenuEvoMetabit
+  IL_0226  ldc.i4.1 
+  IL_0227  callvirt UIToggleButton::SetActiveMenuItem
+  IL_022C  call TypeSpec<15129e1801129198>::get_instance
+  IL_0231  ldc.i4.0 
+  IL_0232  stfld AscensionCanisters::entropyControlFillCheck
+  IL_0237  br IL_0374
+  IL_023C  ldarg.0 
+  IL_023D  ldfld DashboardUIAscension::ideabitStore
+  IL_0242  callvirt UnityEngine.Component::get_gameObject
+  IL_0247  ldc.i4.1 
+  IL_0248  callvirt UnityEngine.GameObject::SetActive
+  IL_024D  ldarg.0 
+  IL_024E  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_0253  ldc.i4.1 
+  IL_0254  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0259  call TypeSpec<15129e1801129198>::get_instance
+  IL_025E  ldc.i4.0 
+  IL_025F  stfld AscensionCanisters::ideaControlFillCheck
+  IL_0264  br IL_0374
+  IL_0269  ldarg.0 
+  IL_026A  ldfld DashboardUIAscension::predictionMatrix
+  IL_026F  callvirt UnityEngine.Component::get_gameObject
+  IL_0274  ldc.i4.1 
+  IL_0275  callvirt UnityEngine.GameObject::SetActive
+  IL_027A  ldarg.0 
+  IL_027B  ldfld DashboardUIAscension::btnMenuPredictionMatrix
+  IL_0280  ldc.i4.1 
+  IL_0281  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0286  br IL_0374
+  IL_028B  ldarg.0 
+  IL_028C  ldfld DashboardUIAscension::chronosStore
+  IL_0291  callvirt UnityEngine.Component::get_gameObject
+  IL_0296  ldc.i4.1 
+  IL_0297  callvirt UnityEngine.GameObject::SetActive
+  IL_029C  ldarg.0 
+  IL_029D  ldfld DashboardUIAscension::btnMenuChronos
+  IL_02A2  ldc.i4.1 
+  IL_02A3  callvirt UIToggleButton::SetActiveMenuItem
+  IL_02A8  br IL_0374
+  IL_02AD  ldarg.0 
+  IL_02AE  ldfld DashboardUIAscension::semcoStore
+  IL_02B3  callvirt UnityEngine.GameObject::get_gameObject
+  IL_02B8  ldc.i4.1 
+  IL_02B9  callvirt UnityEngine.GameObject::SetActive
+  IL_02BE  ldarg.0 
+  IL_02BF  ldfld DashboardUIAscension::btnMenuSemco
+  IL_02C4  ldc.i4.1 
+  IL_02C5  callvirt UIToggleButton::SetActiveMenuItem
+  IL_02CA  br IL_0374
+  IL_02CF  ldarg.0 
+  IL_02D0  ldfld DashboardUIAscension::researchChips
+  IL_02D5  callvirt UnityEngine.GameObject::get_gameObject
+  IL_02DA  ldc.i4.1 
+  IL_02DB  callvirt UnityEngine.GameObject::SetActive
+  IL_02E0  ldarg.0 
+  IL_02E1  ldfld DashboardUIAscension::btnResearchChips
+  IL_02E6  ldc.i4.1 
+  IL_02E7  callvirt UIToggleButton::SetActiveMenuItem
+  IL_02EC  br IL_0374
+  IL_02F1  ldarg.0 
+  IL_02F2  call DashboardUIAscension::get_Stats
+  IL_02F7  callvirt UnityEngine.Component::get_gameObject
+  IL_02FC  ldc.i4.1 
+  IL_02FD  callvirt UnityEngine.GameObject::SetActive
+  IL_0302  ldarg.0 
+  IL_0303  ldfld DashboardUIAscension::btnSimStats
+  IL_0308  ldc.i4.1 
+  IL_0309  callvirt UIToggleButton::SetActiveMenuItem
+  IL_030E  br.s IL_0374
+  IL_0310  ldarg.0 
+  IL_0311  call DashboardUIAscension::get_Toolbox
+  IL_0316  callvirt UnityEngine.Component::get_gameObject
+  IL_031B  ldc.i4.1 
+  IL_031C  callvirt UnityEngine.GameObject::SetActive
+  IL_0321  ldarg.0 
+  IL_0322  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_0327  ldc.i4.1 
+  IL_0328  callvirt UIToggleButton::SetActiveMenuItem
+  IL_032D  br.s IL_0374
+  IL_032F  ldarg.0 
+  IL_0330  call DashboardUIAscension::get_Leaderboard
+  IL_0335  callvirt UnityEngine.Component::get_gameObject
+  IL_033A  ldc.i4.1 
+  IL_033B  callvirt UnityEngine.GameObject::SetActive
+  IL_0340  ldarg.0 
+  IL_0341  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0346  ldc.i4.1 
+  IL_0347  callvirt UIToggleButton::SetActiveMenuItem
+  IL_034C  br.s IL_0374
+  IL_034E  ldstr "MegaReset state deprecated."
+  IL_0353  call UnityEngine.Debug::LogError
+  IL_0358  ldstr "SetPanelState: unhandledState "
+  IL_035D  ldarga.s 1
+  IL_035F  constrained. PanelState
+  IL_0365  callvirt System.Object::ToString
+  IL_036A  call System.String::Concat
+  IL_036F  call UnityEngine.Debug::LogError
+  IL_0374  ldarg.2 
+  IL_0375  brfalse.s IL_0398
+  IL_0377  call AudioController::getSingleton
+  IL_037C  ldstr "changeTab"
+  IL_0381  ldc.r4 1.0
+  IL_0386  ldc.r4 1.0
+  IL_038B  ldc.r4 0.0
+  IL_0390  ldc.i4.0 
+  IL_0391  ldnull 
+  IL_0392  callvirt AudioController::PlaySfx
+  IL_0397  pop 
+  IL_0398  call Calculator::CallOnUpdate
+  IL_039D  ldarg.1 
+  IL_039E  stsfld DashboardUIAscension::lastPanelState
+  IL_03A3  ldsfld DashboardUIAscension::OnPanelStateChanged
+  IL_03A8  brfalse.s IL_03B5
+  IL_03AA  ldsfld DashboardUIAscension::OnPanelStateChanged
+  IL_03AF  ldarg.1 
+  IL_03B0  callvirt TypeSpec<151281190111ad60>::Invoke
+  IL_03B5  ret 
+
+// DashboardUIAscension::OnTerminusPressedUp  0x6001ba3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=36
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x12 (18)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  ldarg.0 
+  IL_000A  ldfld DashboardUIAscension::moduleStore
+  IL_000F  callvirt ModuleStore::IsLocked
+  IL_0014  brtrue.s IL_0023
+  IL_0016  ldsfld GameController::instance
+  IL_001B  ldc.i4.s 0x11 (17)
+  IL_001D  ldnull 
+  IL_001E  callvirt GameController::LoadView
+  IL_0023  ret 
+
+// DashboardUIAscension::OnEvoMetabitPressedUp  0x6001ba4  void (this)
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x13 (19)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  ret 
+
+// DashboardUIAscension::OnIdeaMetabitPressedUp  0x6001ba5  void (this)
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x14 (20)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  ret 
+
+// DashboardUIAscension::OnChronosPressedUp  0x6001ba6  void (this)
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x17 (23)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  ret 
+
+// DashboardUIAscension::OnSemcoPressedUp  0x6001ba7  void (this)
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x15 (21)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  ret 
+
+// DashboardUIAscension::OnResearchChipsPressedUp  0x6001ba8  void (this)
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x16 (22)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  ret 
+
+// DashboardUIAscension::OnStatsPressedUp  0x6001ba9  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.8 
+  IL_0002  ldc.i4.1 
+  IL_0003  callvirt AbstractDashboard::SetPanelState
+  IL_0008  ret 
+
+// DashboardUIAscension::OnToolboxPressedUp  0x6001baa  void (this)
+//   maxstack=8 locals=0x00000000 codesize=9
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.7 
+  IL_0002  ldc.i4.1 
+  IL_0003  callvirt AbstractDashboard::SetPanelState
+  IL_0008  ret 
+
+// DashboardUIAscension::OnLeaderBoardPressedUp  0x6001bab  void (this)
+//   maxstack=8 locals=0x00000000 codesize=26
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x11 (17)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  call PlayFabWrapper::UpdateLastActiveTime
+  IL_000E  ldarg.0 
+  IL_000F  call DashboardUIAscension::get_Leaderboard
+  IL_0014  callvirt LeaderBoardManager::RefreshCurrentLeaderBoard
+  IL_0019  ret 
+
+// DashboardUIAscension::OnPredictionMatrixPressedUp  0x6001bac  void (this)
+//   maxstack=8 locals=0x00000000 codesize=15
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.s 0x19 (25)
+  IL_0003  ldc.i4.1 
+  IL_0004  callvirt AbstractDashboard::SetPanelState
+  IL_0009  call PredictionMatrix::CenterCameraOnWorldObject
+  IL_000E  ret 
+
+// DashboardUIAscension::SetDisableRefreshStore  0x6001bad  void (bool)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  stsfld DashboardUIAscension::disableRefreshStore
+  IL_0006  ret 
+
+// DashboardUIAscension::MaybeDoSkippedRefresh  0x6001bae  void ()
+//   maxstack=3 locals=0x11000355 codesize=93
+  IL_0000  ldsfld DashboardUIAscension::numRefreshSkipped
+  IL_0005  ldc.i4.0 
+  IL_0006  ble.s IL_005C
+  IL_0008  ldstr "DashboardUIAscension::MabyeDoSkippedRefresh Skipped "
+  IL_000D  ldsflda DashboardUIAscension::numRefreshSkipped
+  IL_0012  call System.Int32::ToString
+  IL_0017  ldstr ", doing once..."
+  IL_001C  call System.String::Concat
+  IL_0021  call UnityEngine.Debug::LogError
+  IL_0026  ldc.i4.0 
+  IL_0027  stsfld DashboardUIAscension::numRefreshSkipped
+  IL_002C  ldsfld GameController::UI
+  IL_0031  ldfld UIManager::ascension
+  IL_0036  callvirt HudBase::get_Dashboard
+  IL_003B  callvirt UnityEngine.Component::GetComponent
+  IL_0040  stloc.0 
+  IL_0041  ldloc.0 
+  IL_0042  ldnull 
+  IL_0043  call UnityEngine.Object::op_Inequality
+  IL_0048  brfalse.s IL_0052
+  IL_004A  ldloc.0 
+  IL_004B  ldnull 
+  IL_004C  callvirt AbstractDashboard::RefreshStore
+  IL_0051  ret 
+  IL_0052  ldstr "dashuiascension not found!"
+  IL_0057  call UnityEngine.Debug::LogError
+  IL_005C  ret 
+
+// DashboardUIAscension::RefreshStore  0x6001baf  ()
+//   maxstack=2 locals=0x110002f7 codesize=89
+  IL_0000  ldsfld DashboardUIAscension::disableRefreshStore
+  IL_0005  brfalse.s IL_0014
+  IL_0007  ldsfld DashboardUIAscension::numRefreshSkipped
+  IL_000C  ldc.i4.1 
+  IL_000D  add 
+  IL_000E  stsfld DashboardUIAscension::numRefreshSkipped
+  IL_0013  ret 
+  IL_0014  call TypeSpec<15129e18011294a8>::TryGetInstanceIfExists
+  IL_0019  stloc.0 
+  IL_001A  ldloc.0 
+  IL_001B  call UnityEngine.Object::op_Implicit
+  IL_0020  brfalse.s IL_0028
+  IL_0022  ldloc.0 
+  IL_0023  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_0028  ldarg.0 
+  IL_0029  ldfld DashboardUIAscension::entrobitStore
+  IL_002E  call UnityEngine.Object::op_Implicit
+  IL_0033  brfalse.s IL_0040
+  IL_0035  ldarg.0 
+  IL_0036  ldfld DashboardUIAscension::entrobitStore
+  IL_003B  callvirt BaseStore::Refresh
+  IL_0040  ldarg.0 
+  IL_0041  ldfld DashboardUIAscension::ideabitStore
+  IL_0046  call UnityEngine.Object::op_Implicit
+  IL_004B  brfalse.s IL_0058
+  IL_004D  ldarg.0 
+  IL_004E  ldfld DashboardUIAscension::ideabitStore
+  IL_0053  callvirt BaseStore::Refresh
+  IL_0058  ret 
+
+// DashboardUIAscension::OnEnable  0x6001bb0  void (this)
+//   maxstack=4 locals=0x00000000 codesize=397
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::btnMenuTerminus
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonUp
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardUIAscension::OnTerminusPressedUp
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonUp
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUIAscension::btnMenuEvoMetabit
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonUp
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardUIAscension::OnEvoMetabitPressedUp
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonUp
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonUp
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardUIAscension::OnIdeaMetabitPressedUp
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonUp
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUIAscension::btnMenuChronos
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonUp
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardUIAscension::OnChronosPressedUp
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonUp
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardUIAscension::btnMenuSemco
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonUp
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardUIAscension::OnSemcoPressedUp
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Combine
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonUp
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUIAscension::btnResearchChips
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonUp
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardUIAscension::OnResearchChipsPressedUp
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Combine
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonUp
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonUp
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardUIAscension::OnToolboxPressedUp
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Combine
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonUp
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonUp
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardUIAscension::OnLeaderBoardPressedUp
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Combine
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonUp
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardUIAscension::btnSimStats
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonUp
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardUIAscension::OnStatsPressedUp
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Combine
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonUp
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUIAscension::btnMenuPredictionMatrix
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardUIAscension::OnPredictionMatrixPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Combine
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  call DashboardUIAscension::UpdateLockedContent
+  IL_018C  ret 
+
+// DashboardUIAscension::UpdateLockedContent  0x6001bb1  void (this)
+//   maxstack=8 locals=0x00000000 codesize=34
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::ideabitStore
+  IL_0006  callvirt IdeabitStore::UpdateLockedContent
+  IL_000B  ldarg.0 
+  IL_000C  ldfld DashboardUIAscension::chronosStore
+  IL_0011  callvirt ChronosStore::UpdateLockedContent
+  IL_0016  ldarg.0 
+  IL_0017  ldfld DashboardUIAscension::predictionMatrix
+  IL_001C  callvirt PredictionMatrix::UpdateLockedContent
+  IL_0021  ret 
+
+// DashboardUIAscension::OnDisable  0x6001bb2  void (this)
+//   maxstack=4 locals=0x00000000 codesize=391
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::btnMenuTerminus
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonUp
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardUIAscension::OnTerminusPressedUp
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonUp
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUIAscension::btnMenuEvoMetabit
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonUp
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardUIAscension::OnEvoMetabitPressedUp
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonUp
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonUp
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardUIAscension::OnIdeaMetabitPressedUp
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonUp
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUIAscension::btnMenuChronos
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonUp
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardUIAscension::OnChronosPressedUp
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonUp
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardUIAscension::btnMenuSemco
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonUp
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardUIAscension::OnSemcoPressedUp
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonUp
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUIAscension::btnResearchChips
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonUp
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardUIAscension::OnResearchChipsPressedUp
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Remove
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonUp
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardUIAscension::btnMenuToolbox
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonUp
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardUIAscension::OnToolboxPressedUp
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Remove
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonUp
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardUIAscension::btnMenuLeaderboard
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonUp
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardUIAscension::OnLeaderBoardPressedUp
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Remove
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonUp
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardUIAscension::btnSimStats
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonUp
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardUIAscension::OnStatsPressedUp
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Remove
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonUp
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUIAscension::btnMenuPredictionMatrix
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardUIAscension::OnPredictionMatrixPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Remove
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ret 
+
+// DashboardUIAscension::Update  0x6001bb3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=23
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::entrobitStore
+  IL_0006  callvirt BaseStore::TryUpdateCanAfford_FromUpdate
+  IL_000B  ldarg.0 
+  IL_000C  ldfld DashboardUIAscension::ideabitStore
+  IL_0011  callvirt BaseStore::TryUpdateCanAfford_FromUpdate
+  IL_0016  ret 
+
+// DashboardUIAscension::FixedUpdate  0x6001bb4  void (this)
+//   maxstack=3 locals=0x00000000 codesize=276
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::moduleStore
+  IL_0006  callvirt ModuleStore::UpdateCanAfford
+  IL_000B  ldarg.0 
+  IL_000C  ldfld DashboardUIAscension::entrobitStore
+  IL_0011  callvirt BaseStore::UpdateCanAfford
+  IL_0016  ldarg.0 
+  IL_0017  ldfld DashboardUIAscension::ideabitStore
+  IL_001C  callvirt BaseStore::UpdateCanAfford
+  IL_0021  ldarg.0 
+  IL_0022  ldfld DashboardUIAscension::btnResearchChips
+  IL_0027  ldnull 
+  IL_0028  call UnityEngine.Object::op_Inequality
+  IL_002D  brfalse.s IL_0067
+  IL_002F  ldarg.0 
+  IL_0030  ldfld DashboardUIAscension::btnResearchChips
+  IL_0035  callvirt UnityEngine.Component::get_gameObject
+  IL_003A  ldnull 
+  IL_003B  call UnityEngine.Object::op_Inequality
+  IL_0040  brfalse.s IL_0067
+  IL_0042  ldarg.0 
+  IL_0043  ldfld DashboardUIAscension::btnResearchChips
+  IL_0048  callvirt UnityEngine.Component::get_gameObject
+  IL_004D  call TypeSpec<15129e180112a05c>::get_instance
+  IL_0052  callvirt PlayerLevel::get_currentLevel
+  IL_0057  ldc.r8 1.0
+  IL_0060  cgt 
+  IL_0062  callvirt UnityEngine.GameObject::SetActive
+  IL_0067  ldarg.0 
+  IL_0068  ldfld DashboardUIAscension::btnSimStats
+  IL_006D  ldnull 
+  IL_006E  call UnityEngine.Object::op_Inequality
+  IL_0073  brfalse.s IL_00B0
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUIAscension::btnSimStats
+  IL_007B  callvirt UnityEngine.Component::get_gameObject
+  IL_0080  ldnull 
+  IL_0081  call UnityEngine.Object::op_Inequality
+  IL_0086  brfalse.s IL_00B0
+  IL_0088  ldarg.0 
+  IL_0089  ldfld DashboardUIAscension::btnSimStats
+  IL_008E  callvirt UnityEngine.Component::get_gameObject
+  IL_0093  call TypeSpec<15129e180112a05c>::get_instance
+  IL_0098  callvirt PlayerLevel::get_currentLevel
+  IL_009D  ldc.r8 4.0
+  IL_00A6  clt.un 
+  IL_00A8  ldc.i4.0 
+  IL_00A9  ceq 
+  IL_00AB  callvirt UnityEngine.GameObject::SetActive
+  IL_00B0  ldarg.0 
+  IL_00B1  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_00B6  ldnull 
+  IL_00B7  call UnityEngine.Object::op_Inequality
+  IL_00BC  brfalse.s IL_0113
+  IL_00BE  ldarg.0 
+  IL_00BF  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_00C4  callvirt UnityEngine.Component::get_gameObject
+  IL_00C9  ldnull 
+  IL_00CA  call UnityEngine.Object::op_Inequality
+  IL_00CF  brfalse.s IL_0113
+  IL_00D1  ldarg.0 
+  IL_00D2  ldfld DashboardUIAscension::btnMenuIdeaMetabit
+  IL_00D7  callvirt UnityEngine.Component::get_gameObject
+  IL_00DC  call TypeSpec<15129e180112a05c>::get_instance
+  IL_00E1  callvirt PlayerLevel::get_currentLevel
+  IL_00E6  ldc.r8 4.0
+  IL_00EF  bge.s IL_010D
+  IL_00F1  call TypeSpec<15129e1801129198>::get_instance
+  IL_00F6  ldnull 
+  IL_00F7  call UnityEngine.Object::op_Inequality
+  IL_00FC  brfalse.s IL_010A
+  IL_00FE  call TypeSpec<15129e1801129198>::get_instance
+  IL_0103  callvirt AscensionCanisters::IsIdeaBitsUnlocked
+  IL_0108  br.s IL_010E
+  IL_010A  ldc.i4.0 
+  IL_010B  br.s IL_010E
+  IL_010D  ldc.i4.1 
+  IL_010E  callvirt UnityEngine.GameObject::SetActive
+  IL_0113  ret 
+
+// DashboardUIAscension::ShowContents  0x6001bb5  void (this)
+//   maxstack=2 locals=0x1100006b codesize=270
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_000B  brtrue.s IL_0019
+  IL_000D  ldarg.0 
+  IL_000E  call UnityEngine.Component::get_gameObject
+  IL_0013  ldc.i4.1 
+  IL_0014  callvirt UnityEngine.GameObject::SetActive
+  IL_0019  ldsfld DashboardUIAscension::lastPanelState
+  IL_001E  stloc.0 
+  IL_001F  ldloc.0 
+  IL_0020  ldc.i4.7 
+  IL_0021  sub 
+  IL_0022  switch [IL_00EA, IL_00D8, IL_010D, IL_010D, IL_010D, IL_010D, IL_010D, IL_010D, IL_010D, IL_010D, IL_00FC, IL_006C, IL_007E, IL_0090, IL_00B4, IL_00C6, IL_00A2]
+  IL_006B  ret 
+  IL_006C  ldarg.0 
+  IL_006D  ldfld DashboardUIAscension::moduleStore
+  IL_0072  callvirt UnityEngine.Component::get_gameObject
+  IL_0077  ldc.i4.1 
+  IL_0078  callvirt UnityEngine.GameObject::SetActive
+  IL_007D  ret 
+  IL_007E  ldarg.0 
+  IL_007F  ldfld DashboardUIAscension::entrobitStore
+  IL_0084  callvirt UnityEngine.Component::get_gameObject
+  IL_0089  ldc.i4.1 
+  IL_008A  callvirt UnityEngine.GameObject::SetActive
+  IL_008F  ret 
+  IL_0090  ldarg.0 
+  IL_0091  ldfld DashboardUIAscension::ideabitStore
+  IL_0096  callvirt UnityEngine.Component::get_gameObject
+  IL_009B  ldc.i4.1 
+  IL_009C  callvirt UnityEngine.GameObject::SetActive
+  IL_00A1  ret 
+  IL_00A2  ldarg.0 
+  IL_00A3  ldfld DashboardUIAscension::chronosStore
+  IL_00A8  callvirt UnityEngine.Component::get_gameObject
+  IL_00AD  ldc.i4.1 
+  IL_00AE  callvirt UnityEngine.GameObject::SetActive
+  IL_00B3  ret 
+  IL_00B4  ldarg.0 
+  IL_00B5  ldfld DashboardUIAscension::semcoStore
+  IL_00BA  callvirt UnityEngine.GameObject::get_gameObject
+  IL_00BF  ldc.i4.1 
+  IL_00C0  callvirt UnityEngine.GameObject::SetActive
+  IL_00C5  ret 
+  IL_00C6  ldarg.0 
+  IL_00C7  ldfld DashboardUIAscension::researchChips
+  IL_00CC  callvirt UnityEngine.GameObject::get_gameObject
+  IL_00D1  ldc.i4.1 
+  IL_00D2  callvirt UnityEngine.GameObject::SetActive
+  IL_00D7  ret 
+  IL_00D8  ldarg.0 
+  IL_00D9  call DashboardUIAscension::get_Stats
+  IL_00DE  callvirt UnityEngine.Component::get_gameObject
+  IL_00E3  ldc.i4.1 
+  IL_00E4  callvirt UnityEngine.GameObject::SetActive
+  IL_00E9  ret 
+  IL_00EA  ldarg.0 
+  IL_00EB  call DashboardUIAscension::get_Toolbox
+  IL_00F0  callvirt UnityEngine.Component::get_gameObject
+  IL_00F5  ldc.i4.1 
+  IL_00F6  callvirt UnityEngine.GameObject::SetActive
+  IL_00FB  ret 
+  IL_00FC  ldarg.0 
+  IL_00FD  call DashboardUIAscension::get_Leaderboard
+  IL_0102  callvirt UnityEngine.Component::get_gameObject
+  IL_0107  ldc.i4.1 
+  IL_0108  callvirt UnityEngine.GameObject::SetActive
+  IL_010D  ret 
+
+// DashboardUIAscension::HideContents  0x6001bb6  void (this)
+//   maxstack=2 locals=0x00000000 codesize=119
+  IL_0000  call UIManager::get_Orientation
+  IL_0005  ldc.i4.1 
+  IL_0006  bne.un.s IL_0015
+  IL_0008  ldarg.0 
+  IL_0009  call UnityEngine.Component::get_gameObject
+  IL_000E  ldc.i4.0 
+  IL_000F  callvirt UnityEngine.GameObject::SetActive
+  IL_0014  ret 
+  IL_0015  ldarg.0 
+  IL_0016  call UnityEngine.Component::get_gameObject
+  IL_001B  ldc.i4.1 
+  IL_001C  callvirt UnityEngine.GameObject::SetActive
+  IL_0021  ldarg.0 
+  IL_0022  call DashboardUIAscension::get_Toolbox
+  IL_0027  callvirt UnityEngine.Component::get_gameObject
+  IL_002C  ldc.i4.0 
+  IL_002D  callvirt UnityEngine.GameObject::SetActive
+  IL_0032  ldarg.0 
+  IL_0033  ldfld DashboardUIAscension::researchChips
+  IL_0038  callvirt UnityEngine.GameObject::get_gameObject
+  IL_003D  ldc.i4.0 
+  IL_003E  callvirt UnityEngine.GameObject::SetActive
+  IL_0043  ldarg.0 
+  IL_0044  ldfld DashboardUIAscension::entrobitStore
+  IL_0049  callvirt UnityEngine.Component::get_gameObject
+  IL_004E  ldc.i4.0 
+  IL_004F  callvirt UnityEngine.GameObject::SetActive
+  IL_0054  ldarg.0 
+  IL_0055  ldfld DashboardUIAscension::ideabitStore
+  IL_005A  callvirt UnityEngine.Component::get_gameObject
+  IL_005F  ldc.i4.0 
+  IL_0060  callvirt UnityEngine.GameObject::SetActive
+  IL_0065  ldarg.0 
+  IL_0066  call DashboardUIAscension::get_Stats
+  IL_006B  callvirt UnityEngine.Component::get_gameObject
+  IL_0070  ldc.i4.0 
+  IL_0071  callvirt UnityEngine.GameObject::SetActive
+  IL_0076  ret 
+
+// DashboardUIAscension::GetCount  0x6001bb7  int (this)
+//   maxstack=8 locals=0x00000000 codesize=51
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUIAscension::simLevelStore
+  IL_0006  call UnityEngine.Object::op_Implicit
+  IL_000B  brfalse.s IL_0031
+  IL_000D  ldarg.0 
+  IL_000E  ldfld DashboardUIAscension::simLevelStore
+  IL_0013  callvirt SimScore_Upgrade_Manager::GetCount
+  IL_0018  ldarg.0 
+  IL_0019  ldfld DashboardUIAscension::entrobitStore
+  IL_001E  callvirt BaseStore::GetCount
+  IL_0023  add 
+  IL_0024  ldarg.0 
+  IL_0025  ldfld DashboardUIAscension::ideabitStore
+  IL_002A  callvirt BaseStore::GetCount
+  IL_002F  add 
+  IL_0030  ret 
+  IL_0031  ldc.i4.0 
+  IL_0032  ret 
+
+// DashboardUIAscension::StatsPageActive  0x6001bb8  bool (this)
+//   maxstack=8 locals=0x00000000 codesize=12
+  IL_0000  ldarg.0 
+  IL_0001  call DashboardUIAscension::get_Stats
+  IL_0006  callvirt UnityEngine.Behaviour::get_isActiveAndEnabled
+  IL_000B  ret 
+
+// DashboardUIAscension::.ctor  0x6001bb9  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::.ctor
+  IL_0006  ret 
+
+// DashboardUI::get_MissionTab  0x600456f  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::<MissionTab>k__BackingField
+  IL_0006  ret 
+
+// DashboardUI::set_MissionTab  0x6004570  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUI::<MissionTab>k__BackingField
+  IL_0007  ret 
+
+// DashboardUI::get_ResearchStore  0x6004571  class 0x00003c24 (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::<ResearchStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUI::set_ResearchStore  0x6004572  void (this, class 0x00003c24)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUI::<ResearchStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUI::get_GeneratorStore  0x6004573  class 0x0000021a (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::<GeneratorStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUI::set_GeneratorStore  0x6004574  void (this, class 0x0000021a)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUI::<GeneratorStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUI::get_LifeStore  0x6004575  class 0x00000a1d (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::<LifeStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUI::set_LifeStore  0x6004576  void (this, class 0x00000a1d)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUI::<LifeStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUI::get_CivStore  0x6004577  class 0x00001615 (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::<CivStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUI::set_CivStore  0x6004578  void (this, class 0x00001615)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUI::<CivStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUI::get_ToolboxStore  0x6004579  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::<ToolboxStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUI::set_ToolboxStore  0x600457a  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUI::<ToolboxStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUI::Init  0x600457b  void (this)
+//   maxstack=3 locals=0x00000000 codesize=187
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Init
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldc.i4.1 
+  IL_0009  call UnityEngine.Component::GetComponentInChildren
+  IL_000E  call DashboardUI::set_MissionTab
+  IL_0013  ldarg.0 
+  IL_0014  ldarg.0 
+  IL_0015  ldc.i4.1 
+  IL_0016  call UnityEngine.Component::GetComponentInChildren
+  IL_001B  call DashboardUI::set_GeneratorStore
+  IL_0020  ldarg.0 
+  IL_0021  ldarg.0 
+  IL_0022  ldc.i4.1 
+  IL_0023  call UnityEngine.Component::GetComponentInChildren
+  IL_0028  call DashboardUI::set_LifeStore
+  IL_002D  ldarg.0 
+  IL_002E  ldarg.0 
+  IL_002F  ldc.i4.1 
+  IL_0030  call UnityEngine.Component::GetComponentInChildren
+  IL_0035  call DashboardUI::set_CivStore
+  IL_003A  ldarg.0 
+  IL_003B  ldarg.0 
+  IL_003C  ldc.i4.1 
+  IL_003D  call UnityEngine.Component::GetComponentInChildren
+  IL_0042  call AbstractDashboard::set_BoostStore
+  IL_0047  ldarg.0 
+  IL_0048  call AbstractDashboard::get_BoostStore
+  IL_004D  callvirt BoostStore::Init
+  IL_0052  ldarg.0 
+  IL_0053  ldarg.0 
+  IL_0054  ldc.i4.1 
+  IL_0055  call UnityEngine.Component::GetComponentInChildren
+  IL_005A  call DashboardUI::set_ResearchStore
+  IL_005F  ldarg.0 
+  IL_0060  ldarg.0 
+  IL_0061  ldc.i4.1 
+  IL_0062  call UnityEngine.Component::GetComponentInChildren
+  IL_0067  stfld AbstractDashboard::AchievementStore
+  IL_006C  ldarg.0 
+  IL_006D  ldarg.0 
+  IL_006E  ldc.i4.1 
+  IL_006F  call UnityEngine.Component::GetComponentInChildren
+  IL_0074  call DashboardUI::set_ToolboxStore
+  IL_0079  ldarg.0 
+  IL_007A  call DashboardUI::get_ToolboxStore
+  IL_007F  callvirt ToolboxStore::Init
+  IL_0084  ldarg.0 
+  IL_0085  ldarg.0 
+  IL_0086  ldc.i4.1 
+  IL_0087  call UnityEngine.Component::GetComponentInChildren
+  IL_008C  stfld AbstractDashboard::ExplorationTab
+  IL_0091  ldarg.0 
+  IL_0092  ldfld AbstractDashboard::ExplorationTab
+  IL_0097  callvirt ExplorationTabUI::Init
+  IL_009C  ldarg.0 
+  IL_009D  ldarg.0 
+  IL_009E  ldfld DashboardUI::startingState
+  IL_00A3  ldc.i4.0 
+  IL_00A4  callvirt AbstractDashboard::SetPanelState
+  IL_00A9  ldarg.0 
+  IL_00AA  ldftn DashboardUI::OnAutomationBuyModeChanged
+  IL_00B0  newobj TypeSpec<151281190102>::.ctor
+  IL_00B5  call AutomationManager::add_OnAutomationBuyModeChanged
+  IL_00BA  ret 
+
+// DashboardUI::Cleanup  0x600457c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=24
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Cleanup
+  IL_0006  ldarg.0 
+  IL_0007  ldftn DashboardUI::OnAutomationBuyModeChanged
+  IL_000D  newobj TypeSpec<151281190102>::.ctor
+  IL_0012  call AutomationManager::remove_OnAutomationBuyModeChanged
+  IL_0017  ret 
+
+// DashboardUI::GetStoreButtons  0x600457d  ()
+//   maxstack=3 locals=0x00000000 codesize=102
+  IL_0000  newobj TypeSpec<15126d0112acf0>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardUI::btnMenuMission
+  IL_000C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0011  dup 
+  IL_0012  ldarg.0 
+  IL_0013  ldfld DashboardUI::btnMenuResearch
+  IL_0018  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_001D  dup 
+  IL_001E  ldarg.0 
+  IL_001F  ldfld DashboardUI::btnMenuLife
+  IL_0024  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardUI::btnMenuCiv
+  IL_0030  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0035  dup 
+  IL_0036  ldarg.0 
+  IL_0037  ldfld DashboardUI::btnMenuBoost
+  IL_003C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0041  dup 
+  IL_0042  ldarg.0 
+  IL_0043  ldfld DashboardUI::btnMenuToolbox
+  IL_0048  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_004D  dup 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUI::btnMenuExplorations
+  IL_0054  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0059  dup 
+  IL_005A  ldarg.0 
+  IL_005B  ldfld DashboardUI::btnMenuAchievement
+  IL_0060  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0065  ret 
+
+// DashboardUI::GetStoreMap  0x600457e  ()
+//   maxstack=4 locals=0x00000000 codesize=132
+  IL_0000  newobj TypeSpec<151281890212acf01235>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardUI::btnMenuMission
+  IL_000C  ldarg.0 
+  IL_000D  call DashboardUI::get_MissionTab
+  IL_0012  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0017  dup 
+  IL_0018  ldarg.0 
+  IL_0019  ldfld DashboardUI::btnMenuResearch
+  IL_001E  ldarg.0 
+  IL_001F  call DashboardUI::get_ResearchStore
+  IL_0024  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardUI::btnMenuLife
+  IL_0030  ldarg.0 
+  IL_0031  call DashboardUI::get_GeneratorStore
+  IL_0036  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_003B  dup 
+  IL_003C  ldarg.0 
+  IL_003D  ldfld DashboardUI::btnMenuBoost
+  IL_0042  ldarg.0 
+  IL_0043  call AbstractDashboard::get_BoostStore
+  IL_0048  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_004D  dup 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUI::btnMenuToolbox
+  IL_0054  ldarg.0 
+  IL_0055  call DashboardUI::get_ToolboxStore
+  IL_005A  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_005F  dup 
+  IL_0060  ldarg.0 
+  IL_0061  ldfld DashboardUI::btnMenuAchievement
+  IL_0066  ldarg.0 
+  IL_0067  ldfld AbstractDashboard::AchievementStore
+  IL_006C  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0071  dup 
+  IL_0072  ldarg.0 
+  IL_0073  ldfld DashboardUI::btnMenuExplorations
+  IL_0078  ldarg.0 
+  IL_0079  ldfld AbstractDashboard::ExplorationTab
+  IL_007E  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0083  ret 
+
+// DashboardUI::Load  0x600457f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.1 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardUI::Unload  0x6004580  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardUI::RestoreActiveTab  0x6004581  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldsfld DashboardUI::lastPanelState
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt AbstractDashboard::SetPanelState
+  IL_000C  ret 
+
+// DashboardUI::SetPanelState  0x6004582  void (this, struct 0x0000302d, bool)
+//   maxstack=7 locals=0x00000000 codesize=689
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_0028
+  IL_0012  ldsfld GameController::UI
+  IL_0017  ldfld UIManager::hud
+  IL_001C  ldc.i4.2 
+  IL_001D  ldc.r4 -1.0
+  IL_0022  ldc.i4.1 
+  IL_0023  callvirt HudBase::SetState
+  IL_0028  ldarg.0 
+  IL_0029  call DashboardUI::get_MissionTab
+  IL_002E  callvirt UnityEngine.Component::get_gameObject
+  IL_0033  ldc.i4.0 
+  IL_0034  callvirt UnityEngine.GameObject::SetActive
+  IL_0039  ldarg.0 
+  IL_003A  call DashboardUI::get_GeneratorStore
+  IL_003F  callvirt UnityEngine.Component::get_gameObject
+  IL_0044  ldc.i4.0 
+  IL_0045  callvirt UnityEngine.GameObject::SetActive
+  IL_004A  ldarg.0 
+  IL_004B  call AbstractDashboard::get_BoostStore
+  IL_0050  callvirt UnityEngine.Component::get_gameObject
+  IL_0055  ldc.i4.0 
+  IL_0056  callvirt UnityEngine.GameObject::SetActive
+  IL_005B  ldarg.0 
+  IL_005C  call DashboardUI::get_ResearchStore
+  IL_0061  callvirt UnityEngine.Component::get_gameObject
+  IL_0066  ldc.i4.0 
+  IL_0067  callvirt UnityEngine.GameObject::SetActive
+  IL_006C  ldarg.0 
+  IL_006D  ldfld AbstractDashboard::AchievementStore
+  IL_0072  callvirt UnityEngine.Component::get_gameObject
+  IL_0077  ldc.i4.0 
+  IL_0078  callvirt UnityEngine.GameObject::SetActive
+  IL_007D  ldarg.0 
+  IL_007E  call DashboardUI::get_ToolboxStore
+  IL_0083  callvirt UnityEngine.Component::get_gameObject
+  IL_0088  ldc.i4.0 
+  IL_0089  callvirt UnityEngine.GameObject::SetActive
+  IL_008E  ldarg.0 
+  IL_008F  ldfld AbstractDashboard::ExplorationTab
+  IL_0094  callvirt UnityEngine.Component::get_gameObject
+  IL_0099  ldc.i4.0 
+  IL_009A  callvirt UnityEngine.GameObject::SetActive
+  IL_009F  ldarg.0 
+  IL_00A0  ldfld DashboardUI::btnMenuMission
+  IL_00A5  ldc.i4.0 
+  IL_00A6  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00AB  ldarg.0 
+  IL_00AC  ldfld DashboardUI::btnMenuLife
+  IL_00B1  ldc.i4.0 
+  IL_00B2  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00B7  ldarg.0 
+  IL_00B8  ldfld DashboardUI::btnMenuCiv
+  IL_00BD  ldc.i4.0 
+  IL_00BE  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUI::btnMenuBoost
+  IL_00C9  ldc.i4.0 
+  IL_00CA  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00CF  ldarg.0 
+  IL_00D0  ldfld DashboardUI::btnMenuResearch
+  IL_00D5  ldc.i4.0 
+  IL_00D6  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00DB  ldarg.0 
+  IL_00DC  ldfld DashboardUI::btnMenuAchievement
+  IL_00E1  ldc.i4.0 
+  IL_00E2  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00E7  ldarg.0 
+  IL_00E8  ldfld DashboardUI::btnMenuToolbox
+  IL_00ED  ldc.i4.0 
+  IL_00EE  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00F3  ldarg.0 
+  IL_00F4  ldfld DashboardUI::btnMenuExplorations
+  IL_00F9  ldc.i4.0 
+  IL_00FA  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00FF  ldarg.1 
+  IL_0100  switch [IL_017E, IL_013A, IL_015C, IL_01A0, IL_01C2, IL_0252, IL_0252, IL_01F5]
+  IL_0125  ldarg.1 
+  IL_0126  ldc.i4.s 0x0d (13)
+  IL_0128  beq IL_0233
+  IL_012D  ldarg.1 
+  IL_012E  ldc.i4.s 0x10 (16)
+  IL_0130  beq IL_0214
+  IL_0135  br IL_0252
+  IL_013A  ldarg.0 
+  IL_013B  call DashboardUI::get_CivStore
+  IL_0140  callvirt UnityEngine.Component::get_gameObject
+  IL_0145  ldc.i4.1 
+  IL_0146  callvirt UnityEngine.GameObject::SetActive
+  IL_014B  ldarg.0 
+  IL_014C  ldfld DashboardUI::btnMenuCiv
+  IL_0151  ldc.i4.1 
+  IL_0152  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0157  br IL_026F
+  IL_015C  ldarg.0 
+  IL_015D  call AbstractDashboard::get_BoostStore
+  IL_0162  callvirt UnityEngine.Component::get_gameObject
+  IL_0167  ldc.i4.1 
+  IL_0168  callvirt UnityEngine.GameObject::SetActive
+  IL_016D  ldarg.0 
+  IL_016E  ldfld DashboardUI::btnMenuBoost
+  IL_0173  ldc.i4.1 
+  IL_0174  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0179  br IL_026F
+  IL_017E  ldarg.0 
+  IL_017F  call DashboardUI::get_GeneratorStore
+  IL_0184  callvirt UnityEngine.Component::get_gameObject
+  IL_0189  ldc.i4.1 
+  IL_018A  callvirt UnityEngine.GameObject::SetActive
+  IL_018F  ldarg.0 
+  IL_0190  ldfld DashboardUI::btnMenuLife
+  IL_0195  ldc.i4.1 
+  IL_0196  callvirt UIToggleButton::SetActiveMenuItem
+  IL_019B  br IL_026F
+  IL_01A0  ldarg.0 
+  IL_01A1  call DashboardUI::get_ResearchStore
+  IL_01A6  callvirt UnityEngine.Component::get_gameObject
+  IL_01AB  ldc.i4.1 
+  IL_01AC  callvirt UnityEngine.GameObject::SetActive
+  IL_01B1  ldarg.0 
+  IL_01B2  ldfld DashboardUI::btnMenuResearch
+  IL_01B7  ldc.i4.1 
+  IL_01B8  callvirt UIToggleButton::SetActiveMenuItem
+  IL_01BD  br IL_026F
+  IL_01C2  ldarg.0 
+  IL_01C3  ldfld AbstractDashboard::AchievementStore
+  IL_01C8  callvirt GridToolTip::Load
+  IL_01CD  ldarg.0 
+  IL_01CE  ldfld DashboardUI::btnMenuAchievement
+  IL_01D3  ldc.i4.1 
+  IL_01D4  callvirt UIToggleButton::SetActiveMenuItem
+  IL_01D9  ldsfld DashboardUI::lastPanelState
+  IL_01DE  ldc.i4.4 
+  IL_01DF  ceq 
+  IL_01E1  ldarg.2 
+  IL_01E2  and 
+  IL_01E3  brfalse IL_026F
+  IL_01E8  ldarg.0 
+  IL_01E9  ldfld AbstractDashboard::AchievementStore
+  IL_01EE  callvirt GridToolTip::TryToScrollToUnclaimedAchievement
+  IL_01F3  br.s IL_026F
+  IL_01F5  ldarg.0 
+  IL_01F6  call DashboardUI::get_ToolboxStore
+  IL_01FB  callvirt UnityEngine.Component::get_gameObject
+  IL_0200  ldc.i4.1 
+  IL_0201  callvirt UnityEngine.GameObject::SetActive
+  IL_0206  ldarg.0 
+  IL_0207  ldfld DashboardUI::btnMenuToolbox
+  IL_020C  ldc.i4.1 
+  IL_020D  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0212  br.s IL_026F
+  IL_0214  ldarg.0 
+  IL_0215  ldfld AbstractDashboard::ExplorationTab
+  IL_021A  callvirt UnityEngine.Component::get_gameObject
+  IL_021F  ldc.i4.1 
+  IL_0220  callvirt UnityEngine.GameObject::SetActive
+  IL_0225  ldarg.0 
+  IL_0226  ldfld DashboardUI::btnMenuExplorations
+  IL_022B  ldc.i4.1 
+  IL_022C  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0231  br.s IL_026F
+  IL_0233  ldarg.0 
+  IL_0234  call DashboardUI::get_MissionTab
+  IL_0239  callvirt UnityEngine.Component::get_gameObject
+  IL_023E  ldc.i4.1 
+  IL_023F  callvirt UnityEngine.GameObject::SetActive
+  IL_0244  ldarg.0 
+  IL_0245  ldfld DashboardUI::btnMenuMission
+  IL_024A  ldc.i4.1 
+  IL_024B  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0250  br.s IL_026F
+  IL_0252  ldarg.0 
+  IL_0253  call DashboardUI::get_ResearchStore
+  IL_0258  callvirt UnityEngine.Component::get_gameObject
+  IL_025D  ldc.i4.1 
+  IL_025E  callvirt UnityEngine.GameObject::SetActive
+  IL_0263  ldarg.0 
+  IL_0264  ldfld DashboardUI::btnMenuResearch
+  IL_0269  ldc.i4.1 
+  IL_026A  callvirt UIToggleButton::SetActiveMenuItem
+  IL_026F  ldarg.2 
+  IL_0270  brfalse.s IL_0293
+  IL_0272  call AudioController::getSingleton
+  IL_0277  ldstr "changeTab"
+  IL_027C  ldc.r4 1.0
+  IL_0281  ldc.r4 1.0
+  IL_0286  ldc.r4 0.0
+  IL_028B  ldc.i4.0 
+  IL_028C  ldnull 
+  IL_028D  callvirt AudioController::PlaySfx
+  IL_0292  pop 
+  IL_0293  call Calculator::CallOnUpdate
+  IL_0298  ldarg.1 
+  IL_0299  stsfld DashboardUI::lastPanelState
+  IL_029E  ldsfld DashboardUI::OnPanelStateChanged
+  IL_02A3  brfalse.s IL_02B0
+  IL_02A5  ldsfld DashboardUI::OnPanelStateChanged
+  IL_02AA  ldarg.1 
+  IL_02AB  callvirt TypeSpec<151281190111ad60>::Invoke
+  IL_02B0  ret 
+
+// DashboardUI::OnMissionPressedDown  0x6004583  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0d (13)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardUI::OnLifePressedDown  0x6004584  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.0 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnCivPressedDown  0x6004585  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.1 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnBoostPressedDown  0x6004586  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.2 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnResearchPressedDown  0x6004587  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.3 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnAchievementPressedDown  0x6004588  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.4 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnToolboxPressedDown  0x6004589  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.7 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnMissionPressedUp  0x600458a  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x0d (13)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardUI::OnLifePressedUp  0x600458b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.0 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnCivPressedUp  0x600458c  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.1 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnBoostPressedUp  0x600458d  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.2 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnResearchPressedUp  0x600458e  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.3 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnAchievementPressedUp  0x600458f  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.4 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnToolboxPressedUp  0x6004590  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.7 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUI::OnExplorationTabPressedDown  0x6004591  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x10 (16)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardUI::OnExplorationTabPressedUp  0x6004592  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x10 (16)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardUI::RefreshStore  0x6004593  ()
+//   maxstack=1 locals=0x00000000 codesize=66
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_000A  ldarg.0 
+  IL_000B  call DashboardUI::get_LifeStore
+  IL_0010  callvirt BaseStore::Refresh
+  IL_0015  ldarg.0 
+  IL_0016  call DashboardUI::get_CivStore
+  IL_001B  callvirt BaseStore::Refresh
+  IL_0020  ldarg.0 
+  IL_0021  call AbstractDashboard::get_BoostStore
+  IL_0026  callvirt BoostStore::Refresh
+  IL_002B  ldarg.0 
+  IL_002C  call DashboardUI::get_ResearchStore
+  IL_0031  callvirt BaseStore::Refresh
+  IL_0036  ldarg.0 
+  IL_0037  call DashboardUI::get_ToolboxStore
+  IL_003C  callvirt BaseStore::Refresh
+  IL_0041  ret 
+
+// DashboardUI::OnEnable  0x6004594  void (this)
+//   maxstack=4 locals=0x00000000 codesize=625
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::btnMenuMission
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardUI::OnMissionPressedDown
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUI::btnMenuCiv
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardUI::OnCivPressedDown
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUI::btnMenuLife
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardUI::OnLifePressedDown
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUI::btnMenuBoost
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardUI::OnBoostPressedDown
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardUI::btnMenuResearch
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardUI::OnResearchPressedDown
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Combine
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUI::btnMenuAchievement
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardUI::OnAchievementPressedDown
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Combine
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardUI::btnMenuToolbox
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardUI::OnToolboxPressedDown
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Combine
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardUI::btnMenuExplorations
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonDown
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardUI::OnExplorationTabPressedDown
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Combine
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonDown
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardUI::btnMenuMission
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonUp
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardUI::OnMissionPressedUp
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Combine
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonUp
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUI::btnMenuCiv
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardUI::OnCivPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Combine
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DashboardUI::btnMenuLife
+  IL_018C  dup 
+  IL_018D  ldfld UIToggleButton::onButtonUp
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DashboardUI::OnLifePressedUp
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Combine
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIToggleButton::onButtonUp
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DashboardUI::btnMenuBoost
+  IL_01B3  dup 
+  IL_01B4  ldfld UIToggleButton::onButtonUp
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DashboardUI::OnBoostPressedUp
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Combine
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIToggleButton::onButtonUp
+  IL_01D4  ldarg.0 
+  IL_01D5  ldfld DashboardUI::btnMenuResearch
+  IL_01DA  dup 
+  IL_01DB  ldfld UIToggleButton::onButtonUp
+  IL_01E0  ldarg.0 
+  IL_01E1  ldftn DashboardUI::OnResearchPressedUp
+  IL_01E7  newobj System.Action::.ctor
+  IL_01EC  call System.Delegate::Combine
+  IL_01F1  castclass System.Action
+  IL_01F6  stfld UIToggleButton::onButtonUp
+  IL_01FB  ldarg.0 
+  IL_01FC  ldfld DashboardUI::btnMenuAchievement
+  IL_0201  dup 
+  IL_0202  ldfld UIToggleButton::onButtonUp
+  IL_0207  ldarg.0 
+  IL_0208  ldftn DashboardUI::OnAchievementPressedUp
+  IL_020E  newobj System.Action::.ctor
+  IL_0213  call System.Delegate::Combine
+  IL_0218  castclass System.Action
+  IL_021D  stfld UIToggleButton::onButtonUp
+  IL_0222  ldarg.0 
+  IL_0223  ldfld DashboardUI::btnMenuToolbox
+  IL_0228  dup 
+  IL_0229  ldfld UIToggleButton::onButtonUp
+  IL_022E  ldarg.0 
+  IL_022F  ldftn DashboardUI::OnToolboxPressedUp
+  IL_0235  newobj System.Action::.ctor
+  IL_023A  call System.Delegate::Combine
+  IL_023F  castclass System.Action
+  IL_0244  stfld UIToggleButton::onButtonUp
+  IL_0249  ldarg.0 
+  IL_024A  ldfld DashboardUI::btnMenuExplorations
+  IL_024F  dup 
+  IL_0250  ldfld UIToggleButton::onButtonUp
+  IL_0255  ldarg.0 
+  IL_0256  ldftn DashboardUI::OnExplorationTabPressedUp
+  IL_025C  newobj System.Action::.ctor
+  IL_0261  call System.Delegate::Combine
+  IL_0266  castclass System.Action
+  IL_026B  stfld UIToggleButton::onButtonUp
+  IL_0270  ret 
+
+// DashboardUI::OnDisable  0x6004595  void (this)
+//   maxstack=4 locals=0x00000000 codesize=625
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUI::btnMenuMission
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardUI::OnMissionPressedDown
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUI::btnMenuCiv
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardUI::OnCivPressedDown
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUI::btnMenuLife
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardUI::OnLifePressedDown
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUI::btnMenuBoost
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardUI::OnBoostPressedDown
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardUI::btnMenuResearch
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardUI::OnResearchPressedDown
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUI::btnMenuAchievement
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardUI::OnAchievementPressedDown
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Remove
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardUI::btnMenuToolbox
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonDown
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardUI::OnToolboxPressedDown
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Remove
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonDown
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardUI::btnMenuExplorations
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonDown
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardUI::OnExplorationTabPressedDown
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Remove
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonDown
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardUI::btnMenuMission
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonUp
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardUI::OnMissionPressedUp
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Remove
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonUp
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUI::btnMenuCiv
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardUI::OnCivPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Remove
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DashboardUI::btnMenuLife
+  IL_018C  dup 
+  IL_018D  ldfld UIToggleButton::onButtonUp
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DashboardUI::OnLifePressedUp
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Remove
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIToggleButton::onButtonUp
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DashboardUI::btnMenuBoost
+  IL_01B3  dup 
+  IL_01B4  ldfld UIToggleButton::onButtonUp
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DashboardUI::OnBoostPressedUp
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Remove
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIToggleButton::onButtonUp
+  IL_01D4  ldarg.0 
+  IL_01D5  ldfld DashboardUI::btnMenuResearch
+  IL_01DA  dup 
+  IL_01DB  ldfld UIToggleButton::onButtonUp
+  IL_01E0  ldarg.0 
+  IL_01E1  ldftn DashboardUI::OnResearchPressedUp
+  IL_01E7  newobj System.Action::.ctor
+  IL_01EC  call System.Delegate::Remove
+  IL_01F1  castclass System.Action
+  IL_01F6  stfld UIToggleButton::onButtonUp
+  IL_01FB  ldarg.0 
+  IL_01FC  ldfld DashboardUI::btnMenuAchievement
+  IL_0201  dup 
+  IL_0202  ldfld UIToggleButton::onButtonUp
+  IL_0207  ldarg.0 
+  IL_0208  ldftn DashboardUI::OnAchievementPressedUp
+  IL_020E  newobj System.Action::.ctor
+  IL_0213  call System.Delegate::Remove
+  IL_0218  castclass System.Action
+  IL_021D  stfld UIToggleButton::onButtonUp
+  IL_0222  ldarg.0 
+  IL_0223  ldfld DashboardUI::btnMenuToolbox
+  IL_0228  dup 
+  IL_0229  ldfld UIToggleButton::onButtonUp
+  IL_022E  ldarg.0 
+  IL_022F  ldftn DashboardUI::OnToolboxPressedUp
+  IL_0235  newobj System.Action::.ctor
+  IL_023A  call System.Delegate::Remove
+  IL_023F  castclass System.Action
+  IL_0244  stfld UIToggleButton::onButtonUp
+  IL_0249  ldarg.0 
+  IL_024A  ldfld DashboardUI::btnMenuExplorations
+  IL_024F  dup 
+  IL_0250  ldfld UIToggleButton::onButtonUp
+  IL_0255  ldarg.0 
+  IL_0256  ldftn DashboardUI::OnExplorationTabPressedUp
+  IL_025C  newobj System.Action::.ctor
+  IL_0261  call System.Delegate::Remove
+  IL_0266  castclass System.Action
+  IL_026B  stfld UIToggleButton::onButtonUp
+  IL_0270  ret 
+
+// DashboardUI::FixedUpdate  0x6004596  void (this)
+//   maxstack=8 locals=0x00000000 codesize=59
+  IL_0000  ldarg.0 
+  IL_0001  ldflda DashboardUI::lastFrame
+  IL_0006  call BigDoubleUtil::AlreadyRanThisFrame
+  IL_000B  brfalse.s IL_000E
+  IL_000D  ret 
+  IL_000E  ldarg.0 
+  IL_000F  call DashboardUI::get_ResearchStore
+  IL_0014  callvirt BaseStore::UpdateCanAfford
+  IL_0019  ldarg.0 
+  IL_001A  call DashboardUI::get_LifeStore
+  IL_001F  callvirt BaseStore::UpdateCanAfford
+  IL_0024  ldarg.0 
+  IL_0025  call DashboardUI::get_CivStore
+  IL_002A  callvirt BaseStore::UpdateCanAfford
+  IL_002F  ldarg.0 
+  IL_0030  call DashboardUI::get_ToolboxStore
+  IL_0035  callvirt BaseStore::UpdateCanAfford
+  IL_003A  ret 
+
+// DashboardUI::ShowContents  0x6004597  void (this)
+//   maxstack=2 locals=0x1100006b codesize=243
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_000B  brtrue.s IL_0019
+  IL_000D  ldarg.0 
+  IL_000E  call UnityEngine.Component::get_gameObject
+  IL_0013  ldc.i4.1 
+  IL_0014  callvirt UnityEngine.GameObject::SetActive
+  IL_0019  ldsfld DashboardUI::lastPanelState
+  IL_001E  stloc.0 
+  IL_001F  ldloc.0 
+  IL_0020  switch [IL_007B, IL_0057, IL_0069, IL_008D, IL_009F, IL_00E1, IL_00E1, IL_00AB]
+  IL_0045  ldloc.0 
+  IL_0046  ldc.i4.s 0x0d (13)
+  IL_0048  beq IL_00CF
+  IL_004D  ldloc.0 
+  IL_004E  ldc.i4.s 0x10 (16)
+  IL_0050  beq.s IL_00BD
+  IL_0052  br IL_00E1
+  IL_0057  ldarg.0 
+  IL_0058  call DashboardUI::get_CivStore
+  IL_005D  callvirt UnityEngine.Component::get_gameObject
+  IL_0062  ldc.i4.1 
+  IL_0063  callvirt UnityEngine.GameObject::SetActive
+  IL_0068  ret 
+  IL_0069  ldarg.0 
+  IL_006A  call AbstractDashboard::get_BoostStore
+  IL_006F  callvirt UnityEngine.Component::get_gameObject
+  IL_0074  ldc.i4.1 
+  IL_0075  callvirt UnityEngine.GameObject::SetActive
+  IL_007A  ret 
+  IL_007B  ldarg.0 
+  IL_007C  call DashboardUI::get_GeneratorStore
+  IL_0081  callvirt UnityEngine.Component::get_gameObject
+  IL_0086  ldc.i4.1 
+  IL_0087  callvirt UnityEngine.GameObject::SetActive
+  IL_008C  ret 
+  IL_008D  ldarg.0 
+  IL_008E  call DashboardUI::get_ResearchStore
+  IL_0093  callvirt UnityEngine.Component::get_gameObject
+  IL_0098  ldc.i4.1 
+  IL_0099  callvirt UnityEngine.GameObject::SetActive
+  IL_009E  ret 
+  IL_009F  ldarg.0 
+  IL_00A0  ldfld AbstractDashboard::AchievementStore
+  IL_00A5  callvirt GridToolTip::Load
+  IL_00AA  ret 
+  IL_00AB  ldarg.0 
+  IL_00AC  call DashboardUI::get_ToolboxStore
+  IL_00B1  callvirt UnityEngine.Component::get_gameObject
+  IL_00B6  ldc.i4.1 
+  IL_00B7  callvirt UnityEngine.GameObject::SetActive
+  IL_00BC  ret 
+  IL_00BD  ldarg.0 
+  IL_00BE  ldfld AbstractDashboard::ExplorationTab
+  IL_00C3  callvirt UnityEngine.Component::get_gameObject
+  IL_00C8  ldc.i4.1 
+  IL_00C9  callvirt UnityEngine.GameObject::SetActive
+  IL_00CE  ret 
+  IL_00CF  ldarg.0 
+  IL_00D0  call DashboardUI::get_MissionTab
+  IL_00D5  callvirt UnityEngine.Component::get_gameObject
+  IL_00DA  ldc.i4.1 
+  IL_00DB  callvirt UnityEngine.GameObject::SetActive
+  IL_00E0  ret 
+  IL_00E1  ldarg.0 
+  IL_00E2  call DashboardUI::get_ResearchStore
+  IL_00E7  callvirt UnityEngine.Component::get_gameObject
+  IL_00EC  ldc.i4.1 
+  IL_00ED  callvirt UnityEngine.GameObject::SetActive
+  IL_00F2  ret 
+
+// DashboardUI::HideContents  0x6004598  void (this)
+//   maxstack=2 locals=0x00000000 codesize=153
+  IL_0000  call UIManager::get_Orientation
+  IL_0005  ldc.i4.1 
+  IL_0006  bne.un.s IL_0015
+  IL_0008  ldarg.0 
+  IL_0009  call UnityEngine.Component::get_gameObject
+  IL_000E  ldc.i4.0 
+  IL_000F  callvirt UnityEngine.GameObject::SetActive
+  IL_0014  ret 
+  IL_0015  ldarg.0 
+  IL_0016  call UnityEngine.Component::get_gameObject
+  IL_001B  ldc.i4.1 
+  IL_001C  callvirt UnityEngine.GameObject::SetActive
+  IL_0021  ldarg.0 
+  IL_0022  call DashboardUI::get_MissionTab
+  IL_0027  callvirt UnityEngine.Component::get_gameObject
+  IL_002C  ldc.i4.0 
+  IL_002D  callvirt UnityEngine.GameObject::SetActive
+  IL_0032  ldarg.0 
+  IL_0033  call DashboardUI::get_GeneratorStore
+  IL_0038  callvirt UnityEngine.Component::get_gameObject
+  IL_003D  ldc.i4.0 
+  IL_003E  callvirt UnityEngine.GameObject::SetActive
+  IL_0043  ldarg.0 
+  IL_0044  call AbstractDashboard::get_BoostStore
+  IL_0049  callvirt UnityEngine.Component::get_gameObject
+  IL_004E  ldc.i4.0 
+  IL_004F  callvirt UnityEngine.GameObject::SetActive
+  IL_0054  ldarg.0 
+  IL_0055  call DashboardUI::get_ResearchStore
+  IL_005A  callvirt UnityEngine.Component::get_gameObject
+  IL_005F  ldc.i4.0 
+  IL_0060  callvirt UnityEngine.GameObject::SetActive
+  IL_0065  ldarg.0 
+  IL_0066  call DashboardUI::get_ToolboxStore
+  IL_006B  callvirt UnityEngine.Component::get_gameObject
+  IL_0070  ldc.i4.0 
+  IL_0071  callvirt UnityEngine.GameObject::SetActive
+  IL_0076  ldarg.0 
+  IL_0077  ldfld AbstractDashboard::ExplorationTab
+  IL_007C  callvirt UnityEngine.Component::get_gameObject
+  IL_0081  ldc.i4.0 
+  IL_0082  callvirt UnityEngine.GameObject::SetActive
+  IL_0087  ldarg.0 
+  IL_0088  ldfld AbstractDashboard::AchievementStore
+  IL_008D  callvirt UnityEngine.Component::get_gameObject
+  IL_0092  ldc.i4.0 
+  IL_0093  callvirt UnityEngine.GameObject::SetActive
+  IL_0098  ret 
+
+// DashboardUI::InitObject  0x6004599  void (this, class 0x00000040)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldfld AbstractDashboard::initTracker
+  IL_0006  ldarg.1 
+  IL_0007  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_000C  ret 
+
+// DashboardUI::OnAutomationBuyModeChanged  0x600459a  void (this, bool)
+//   maxstack=8 locals=0x00000000 codesize=36
+  IL_0000  ldarg.1 
+  IL_0001  brtrue.s IL_0004
+  IL_0003  ret 
+  IL_0004  ldsfld DashboardUI::lastPanelState
+  IL_0009  ldc.i4.3 
+  IL_000A  beq.s IL_0023
+  IL_000C  ldsfld DashboardUI::lastPanelState
+  IL_0011  brfalse.s IL_0023
+  IL_0013  ldsfld DashboardUI::lastPanelState
+  IL_0018  ldc.i4.1 
+  IL_0019  beq.s IL_0023
+  IL_001B  ldarg.0 
+  IL_001C  ldc.i4.3 
+  IL_001D  ldc.i4.1 
+  IL_001E  callvirt AbstractDashboard::SetPanelState
+  IL_0023  ret 
+
+// DashboardUI::.ctor  0x600459b  void (this)
+//   maxstack=8 locals=0x00000000 codesize=14
+  IL_0000  ldarg.0 
+  IL_0001  ldc.i4.m1 
+  IL_0002  stfld DashboardUI::lastFrame
+  IL_0007  ldarg.0 
+  IL_0008  call AbstractDashboard::.ctor
+  IL_000D  ret 
+
+// DashboardUILte::get_DinoStore  0x600459c  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUILte::<DinoStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUILte::set_DinoStore  0x600459d  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUILte::<DinoStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUILte::get_CardStore  0x600459e  class 0x00000215 (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUILte::<CardStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUILte::set_CardStore  0x600459f  void (this, class 0x00000215)
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUILte::<CardStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUILte::get_ToolboxStore  0x60045a0  ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUILte::<ToolboxStore>k__BackingField
+  IL_0006  ret 
+
+// DashboardUILte::set_ToolboxStore  0x60045a1  ()
+//   maxstack=8 locals=0x00000000 codesize=8
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  stfld DashboardUILte::<ToolboxStore>k__BackingField
+  IL_0007  ret 
+
+// DashboardUILte::Init  0x60045a2  void (this)
+//   maxstack=3 locals=0x00000000 codesize=171
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Init
+  IL_0006  ldarg.0 
+  IL_0007  ldarg.0 
+  IL_0008  ldc.i4.1 
+  IL_0009  call UnityEngine.Component::GetComponentInChildren
+  IL_000E  call DashboardUILte::set_DinoStore
+  IL_0013  ldarg.0 
+  IL_0014  call DashboardUILte::get_DinoStore
+  IL_0019  callvirt LteStore::Init
+  IL_001E  ldarg.0 
+  IL_001F  ldarg.0 
+  IL_0020  ldc.i4.1 
+  IL_0021  call UnityEngine.Component::GetComponentInChildren
+  IL_0026  call DashboardUILte::set_CardStore
+  IL_002B  ldarg.0 
+  IL_002C  ldfld AbstractDashboard::initTracker
+  IL_0031  ldarg.0 
+  IL_0032  call DashboardUILte::get_CardStore
+  IL_0037  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_003C  ldarg.0 
+  IL_003D  ldarg.0 
+  IL_003E  ldc.i4.1 
+  IL_003F  call UnityEngine.Component::GetComponentInChildren
+  IL_0044  call AbstractDashboard::set_BoostStore
+  IL_0049  ldarg.0 
+  IL_004A  call AbstractDashboard::get_BoostStore
+  IL_004F  callvirt BoostStore::Init
+  IL_0054  ldarg.0 
+  IL_0055  ldarg.0 
+  IL_0056  ldc.i4.1 
+  IL_0057  call UnityEngine.Component::GetComponentInChildren
+  IL_005C  stfld AbstractDashboard::AchievementStore
+  IL_0061  ldarg.0 
+  IL_0062  ldfld AbstractDashboard::initTracker
+  IL_0067  ldarg.0 
+  IL_0068  ldfld AbstractDashboard::AchievementStore
+  IL_006D  callvirt Cells.Util.InitializationTracker::InitObject
+  IL_0072  ldarg.0 
+  IL_0073  ldarg.0 
+  IL_0074  ldc.i4.1 
+  IL_0075  call UnityEngine.Component::GetComponentInChildren
+  IL_007A  call DashboardUILte::set_ToolboxStore
+  IL_007F  ldarg.0 
+  IL_0080  call DashboardUILte::get_ToolboxStore
+  IL_0085  callvirt ToolboxStore::Init
+  IL_008A  ldarg.0 
+  IL_008B  ldarg.0 
+  IL_008C  ldc.i4.1 
+  IL_008D  call UnityEngine.Component::GetComponentInChildren
+  IL_0092  stfld AbstractDashboard::ExplorationTab
+  IL_0097  ldarg.0 
+  IL_0098  ldfld AbstractDashboard::ExplorationTab
+  IL_009D  callvirt ExplorationTabUI::Init
+  IL_00A2  ldarg.0 
+  IL_00A3  ldc.i4.5 
+  IL_00A4  ldc.i4.0 
+  IL_00A5  callvirt AbstractDashboard::SetPanelState
+  IL_00AA  ret 
+
+// DashboardUILte::Cleanup  0x60045a3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::Cleanup
+  IL_0006  ret 
+
+// DashboardUILte::GetStoreButtons  0x60045a4  ()
+//   maxstack=3 locals=0x00000000 codesize=78
+  IL_0000  newobj TypeSpec<15126d0112acf0>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardUILte::btnMenuDinos
+  IL_000C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0011  dup 
+  IL_0012  ldarg.0 
+  IL_0013  ldfld DashboardUILte::btnMenuCards
+  IL_0018  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_001D  dup 
+  IL_001E  ldarg.0 
+  IL_001F  ldfld DashboardUILte::btnMenuBoost
+  IL_0024  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardUILte::btnMenuToolbox
+  IL_0030  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0035  dup 
+  IL_0036  ldarg.0 
+  IL_0037  ldfld DashboardUILte::btnMenuAchievement
+  IL_003C  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_0041  dup 
+  IL_0042  ldarg.0 
+  IL_0043  ldfld DashboardUILte::btnMenuExplorations
+  IL_0048  callvirt TypeSpec<15126d0112acf0>::Add
+  IL_004D  ret 
+
+// DashboardUILte::GetStoreMap  0x60045a5  ()
+//   maxstack=4 locals=0x00000000 codesize=114
+  IL_0000  newobj TypeSpec<151281890212acf01235>::.ctor
+  IL_0005  dup 
+  IL_0006  ldarg.0 
+  IL_0007  ldfld DashboardUILte::btnMenuDinos
+  IL_000C  ldarg.0 
+  IL_000D  call DashboardUILte::get_DinoStore
+  IL_0012  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0017  dup 
+  IL_0018  ldarg.0 
+  IL_0019  ldfld DashboardUILte::btnMenuCards
+  IL_001E  ldarg.0 
+  IL_001F  call DashboardUILte::get_CardStore
+  IL_0024  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0029  dup 
+  IL_002A  ldarg.0 
+  IL_002B  ldfld DashboardUILte::btnMenuBoost
+  IL_0030  ldarg.0 
+  IL_0031  call AbstractDashboard::get_BoostStore
+  IL_0036  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_003B  dup 
+  IL_003C  ldarg.0 
+  IL_003D  ldfld DashboardUILte::btnMenuToolbox
+  IL_0042  ldarg.0 
+  IL_0043  call DashboardUILte::get_ToolboxStore
+  IL_0048  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_004D  dup 
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUILte::btnMenuAchievement
+  IL_0054  ldarg.0 
+  IL_0055  ldfld AbstractDashboard::AchievementStore
+  IL_005A  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_005F  dup 
+  IL_0060  ldarg.0 
+  IL_0061  ldfld DashboardUILte::btnMenuExplorations
+  IL_0066  ldarg.0 
+  IL_0067  ldfld AbstractDashboard::ExplorationTab
+  IL_006C  callvirt TypeSpec<151281890212acf01235>::Add
+  IL_0071  ret 
+
+// DashboardUILte::Load  0x60045a6  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.1 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardUILte::Unload  0x60045a7  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt UnityEngine.GameObject::SetActive
+  IL_000C  ret 
+
+// DashboardUILte::RestoreActiveTab  0x60045a8  void (this)
+//   maxstack=8 locals=0x00000000 codesize=13
+  IL_0000  ldarg.0 
+  IL_0001  ldsfld DashboardUILte::lastPanelState
+  IL_0006  ldc.i4.0 
+  IL_0007  callvirt AbstractDashboard::SetPanelState
+  IL_000C  ret 
+
+// DashboardUILte::SetPanelState  0x60045a9  void (this, struct 0x0000302d, bool)
+//   maxstack=7 locals=0x00000000 codesize=532
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_0028
+  IL_0012  ldsfld GameController::UI
+  IL_0017  ldfld UIManager::hud
+  IL_001C  ldc.i4.2 
+  IL_001D  ldc.r4 -1.0
+  IL_0022  ldc.i4.1 
+  IL_0023  callvirt HudBase::SetState
+  IL_0028  ldarg.0 
+  IL_0029  call DashboardUILte::get_DinoStore
+  IL_002E  callvirt UnityEngine.Component::get_gameObject
+  IL_0033  ldc.i4.0 
+  IL_0034  callvirt UnityEngine.GameObject::SetActive
+  IL_0039  ldarg.0 
+  IL_003A  call DashboardUILte::get_CardStore
+  IL_003F  callvirt UnityEngine.Component::get_gameObject
+  IL_0044  ldc.i4.0 
+  IL_0045  callvirt UnityEngine.GameObject::SetActive
+  IL_004A  ldarg.0 
+  IL_004B  call AbstractDashboard::get_BoostStore
+  IL_0050  callvirt UnityEngine.Component::get_gameObject
+  IL_0055  ldc.i4.0 
+  IL_0056  callvirt UnityEngine.GameObject::SetActive
+  IL_005B  ldarg.0 
+  IL_005C  ldfld AbstractDashboard::AchievementStore
+  IL_0061  callvirt UnityEngine.Component::get_gameObject
+  IL_0066  ldc.i4.0 
+  IL_0067  callvirt UnityEngine.GameObject::SetActive
+  IL_006C  ldarg.0 
+  IL_006D  call DashboardUILte::get_ToolboxStore
+  IL_0072  callvirt UnityEngine.Component::get_gameObject
+  IL_0077  ldc.i4.0 
+  IL_0078  callvirt UnityEngine.GameObject::SetActive
+  IL_007D  ldarg.0 
+  IL_007E  ldfld AbstractDashboard::ExplorationTab
+  IL_0083  callvirt UnityEngine.Component::get_gameObject
+  IL_0088  ldc.i4.0 
+  IL_0089  callvirt UnityEngine.GameObject::SetActive
+  IL_008E  ldarg.0 
+  IL_008F  ldfld DashboardUILte::btnMenuDinos
+  IL_0094  ldc.i4.0 
+  IL_0095  callvirt UIToggleButton::SetActiveMenuItem
+  IL_009A  ldarg.0 
+  IL_009B  ldfld DashboardUILte::btnMenuCards
+  IL_00A0  ldc.i4.0 
+  IL_00A1  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00A6  ldarg.0 
+  IL_00A7  ldfld DashboardUILte::btnMenuBoost
+  IL_00AC  ldc.i4.0 
+  IL_00AD  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00B2  ldarg.0 
+  IL_00B3  ldfld DashboardUILte::btnMenuAchievement
+  IL_00B8  ldc.i4.0 
+  IL_00B9  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00BE  ldarg.0 
+  IL_00BF  ldfld DashboardUILte::btnMenuToolbox
+  IL_00C4  ldc.i4.0 
+  IL_00C5  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00CA  ldarg.0 
+  IL_00CB  ldfld DashboardUILte::btnMenuExplorations
+  IL_00D0  ldc.i4.0 
+  IL_00D1  callvirt UIToggleButton::SetActiveMenuItem
+  IL_00D6  ldarg.1 
+  IL_00D7  ldc.i4.2 
+  IL_00D8  sub 
+  IL_00D9  switch [IL_0147, IL_01D2, IL_0166, IL_0103, IL_0125, IL_0196]
+  IL_00F6  ldarg.1 
+  IL_00F7  ldc.i4.s 0x10 (16)
+  IL_00F9  beq IL_01B5
+  IL_00FE  br IL_01D2
+  IL_0103  ldarg.0 
+  IL_0104  call DashboardUILte::get_DinoStore
+  IL_0109  callvirt UnityEngine.Component::get_gameObject
+  IL_010E  ldc.i4.1 
+  IL_010F  callvirt UnityEngine.GameObject::SetActive
+  IL_0114  ldarg.0 
+  IL_0115  ldfld DashboardUILte::btnMenuDinos
+  IL_011A  ldc.i4.1 
+  IL_011B  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0120  br IL_01D2
+  IL_0125  ldarg.0 
+  IL_0126  call DashboardUILte::get_CardStore
+  IL_012B  callvirt UnityEngine.Component::get_gameObject
+  IL_0130  ldc.i4.1 
+  IL_0131  callvirt UnityEngine.GameObject::SetActive
+  IL_0136  ldarg.0 
+  IL_0137  ldfld DashboardUILte::btnMenuCards
+  IL_013C  ldc.i4.1 
+  IL_013D  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0142  br IL_01D2
+  IL_0147  ldarg.0 
+  IL_0148  call AbstractDashboard::get_BoostStore
+  IL_014D  callvirt UnityEngine.Component::get_gameObject
+  IL_0152  ldc.i4.1 
+  IL_0153  callvirt UnityEngine.GameObject::SetActive
+  IL_0158  ldarg.0 
+  IL_0159  ldfld DashboardUILte::btnMenuBoost
+  IL_015E  ldc.i4.1 
+  IL_015F  callvirt UIToggleButton::SetActiveMenuItem
+  IL_0164  br.s IL_01D2
+  IL_0166  ldarg.0 
+  IL_0167  ldfld AbstractDashboard::AchievementStore
+  IL_016C  callvirt GridToolTip::Load
+  IL_0171  ldarg.0 
+  IL_0172  ldfld DashboardUILte::btnMenuAchievement
+  IL_0177  ldc.i4.1 
+  IL_0178  callvirt UIToggleButton::SetActiveMenuItem
+  IL_017D  ldsfld DashboardUILte::lastPanelState
+  IL_0182  ldc.i4.4 
+  IL_0183  ceq 
+  IL_0185  ldarg.2 
+  IL_0186  and 
+  IL_0187  brfalse.s IL_01D2
+  IL_0189  ldarg.0 
+  IL_018A  ldfld AbstractDashboard::AchievementStore
+  IL_018F  callvirt GridToolTip::TryToScrollToUnclaimedAchievement
+  IL_0194  br.s IL_01D2
+  IL_0196  ldarg.0 
+  IL_0197  call DashboardUILte::get_ToolboxStore
+  IL_019C  callvirt UnityEngine.Component::get_gameObject
+  IL_01A1  ldc.i4.1 
+  IL_01A2  callvirt UnityEngine.GameObject::SetActive
+  IL_01A7  ldarg.0 
+  IL_01A8  ldfld DashboardUILte::btnMenuToolbox
+  IL_01AD  ldc.i4.1 
+  IL_01AE  callvirt UIToggleButton::SetActiveMenuItem
+  IL_01B3  br.s IL_01D2
+  IL_01B5  ldarg.0 
+  IL_01B6  ldfld AbstractDashboard::ExplorationTab
+  IL_01BB  callvirt UnityEngine.Component::get_gameObject
+  IL_01C0  ldc.i4.1 
+  IL_01C1  callvirt UnityEngine.GameObject::SetActive
+  IL_01C6  ldarg.0 
+  IL_01C7  ldfld DashboardUILte::btnMenuExplorations
+  IL_01CC  ldc.i4.1 
+  IL_01CD  callvirt UIToggleButton::SetActiveMenuItem
+  IL_01D2  ldarg.2 
+  IL_01D3  brfalse.s IL_01F6
+  IL_01D5  call AudioController::getSingleton
+  IL_01DA  ldstr "changeTab"
+  IL_01DF  ldc.r4 1.0
+  IL_01E4  ldc.r4 1.0
+  IL_01E9  ldc.r4 0.0
+  IL_01EE  ldc.i4.0 
+  IL_01EF  ldnull 
+  IL_01F0  callvirt AudioController::PlaySfx
+  IL_01F5  pop 
+  IL_01F6  call Calculator::CallOnUpdate
+  IL_01FB  ldarg.1 
+  IL_01FC  stsfld DashboardUILte::lastPanelState
+  IL_0201  ldsfld DashboardUILte::OnPanelStateChanged
+  IL_0206  brfalse.s IL_0213
+  IL_0208  ldsfld DashboardUILte::OnPanelStateChanged
+  IL_020D  ldarg.1 
+  IL_020E  callvirt TypeSpec<151281190111ad60>::Invoke
+  IL_0213  ret 
+
+// DashboardUILte::OnDinosPressedDown  0x60045aa  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.5 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnCardsPressedDown  0x60045ab  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.6 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnBoostPressedDown  0x60045ac  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.2 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnResearchPressedDown  0x60045ad  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.3 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnAchievementPressedDown  0x60045ae  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.4 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnToolboxPressedDown  0x60045af  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.7 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnExplorationTabPressedDown  0x60045b0  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  beq.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x10 (16)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardUILte::OnDinosPressedUp  0x60045b1  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.5 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnCardsPressedUp  0x60045b2  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.6 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnBoostPressedUp  0x60045b3  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.2 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnResearchPressedUp  0x60045b4  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.3 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnAchievementPressedUp  0x60045b5  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.4 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnToolboxPressedUp  0x60045b6  void (this)
+//   maxstack=8 locals=0x00000000 codesize=27
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001A
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.7 
+  IL_0014  ldc.i4.1 
+  IL_0015  callvirt AbstractDashboard::SetPanelState
+  IL_001A  ret 
+
+// DashboardUILte::OnExplorationTabPressedUp  0x60045b7  void (this)
+//   maxstack=8 locals=0x00000000 codesize=28
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  ldc.i4.1 
+  IL_0010  bne.un.s IL_001B
+  IL_0012  ldarg.0 
+  IL_0013  ldc.i4.s 0x10 (16)
+  IL_0015  ldc.i4.1 
+  IL_0016  callvirt AbstractDashboard::SetPanelState
+  IL_001B  ret 
+
+// DashboardUILte::RefreshStore  0x60045b8  ()
+//   maxstack=8 locals=0x00000000 codesize=55
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_000A  ldarg.0 
+  IL_000B  call DashboardUILte::get_DinoStore
+  IL_0010  callvirt BaseStore::Refresh
+  IL_0015  ldarg.0 
+  IL_0016  call DashboardUILte::get_CardStore
+  IL_001B  callvirt BaseStore::Refresh
+  IL_0020  ldarg.0 
+  IL_0021  call AbstractDashboard::get_BoostStore
+  IL_0026  callvirt BoostStore::Refresh
+  IL_002B  ldarg.0 
+  IL_002C  call DashboardUILte::get_ToolboxStore
+  IL_0031  callvirt BaseStore::Refresh
+  IL_0036  ret 
+
+// DashboardUILte::OnEnable  0x60045b9  void (this)
+//   maxstack=4 locals=0x00000000 codesize=469
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUILte::btnMenuCards
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardUILte::OnCardsPressedDown
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Combine
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUILte::btnMenuDinos
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardUILte::OnDinosPressedDown
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Combine
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUILte::btnMenuBoost
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardUILte::OnBoostPressedDown
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Combine
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUILte::btnMenuAchievement
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardUILte::OnAchievementPressedDown
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Combine
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardUILte::btnMenuToolbox
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardUILte::OnToolboxPressedDown
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Combine
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUILte::btnMenuExplorations
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardUILte::OnExplorationTabPressedDown
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Combine
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardUILte::btnMenuCards
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonUp
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardUILte::OnCardsPressedUp
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Combine
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonUp
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardUILte::btnMenuDinos
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonUp
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardUILte::OnDinosPressedUp
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Combine
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonUp
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardUILte::btnMenuBoost
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonUp
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardUILte::OnBoostPressedUp
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Combine
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonUp
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUILte::btnMenuAchievement
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardUILte::OnAchievementPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Combine
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DashboardUILte::btnMenuToolbox
+  IL_018C  dup 
+  IL_018D  ldfld UIToggleButton::onButtonDown
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DashboardUILte::OnToolboxPressedUp
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Combine
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIToggleButton::onButtonDown
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DashboardUILte::btnMenuExplorations
+  IL_01B3  dup 
+  IL_01B4  ldfld UIToggleButton::onButtonUp
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DashboardUILte::OnExplorationTabPressedUp
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Combine
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIToggleButton::onButtonUp
+  IL_01D4  ret 
+
+// DashboardUILte::OnDisable  0x60045ba  void (this)
+//   maxstack=4 locals=0x00000000 codesize=469
+  IL_0000  ldarg.0 
+  IL_0001  ldfld DashboardUILte::btnMenuCards
+  IL_0006  dup 
+  IL_0007  ldfld UIToggleButton::onButtonDown
+  IL_000C  ldarg.0 
+  IL_000D  ldftn DashboardUILte::OnCardsPressedDown
+  IL_0013  newobj System.Action::.ctor
+  IL_0018  call System.Delegate::Remove
+  IL_001D  castclass System.Action
+  IL_0022  stfld UIToggleButton::onButtonDown
+  IL_0027  ldarg.0 
+  IL_0028  ldfld DashboardUILte::btnMenuDinos
+  IL_002D  dup 
+  IL_002E  ldfld UIToggleButton::onButtonDown
+  IL_0033  ldarg.0 
+  IL_0034  ldftn DashboardUILte::OnDinosPressedDown
+  IL_003A  newobj System.Action::.ctor
+  IL_003F  call System.Delegate::Remove
+  IL_0044  castclass System.Action
+  IL_0049  stfld UIToggleButton::onButtonDown
+  IL_004E  ldarg.0 
+  IL_004F  ldfld DashboardUILte::btnMenuBoost
+  IL_0054  dup 
+  IL_0055  ldfld UIToggleButton::onButtonDown
+  IL_005A  ldarg.0 
+  IL_005B  ldftn DashboardUILte::OnBoostPressedDown
+  IL_0061  newobj System.Action::.ctor
+  IL_0066  call System.Delegate::Remove
+  IL_006B  castclass System.Action
+  IL_0070  stfld UIToggleButton::onButtonDown
+  IL_0075  ldarg.0 
+  IL_0076  ldfld DashboardUILte::btnMenuAchievement
+  IL_007B  dup 
+  IL_007C  ldfld UIToggleButton::onButtonDown
+  IL_0081  ldarg.0 
+  IL_0082  ldftn DashboardUILte::OnAchievementPressedDown
+  IL_0088  newobj System.Action::.ctor
+  IL_008D  call System.Delegate::Remove
+  IL_0092  castclass System.Action
+  IL_0097  stfld UIToggleButton::onButtonDown
+  IL_009C  ldarg.0 
+  IL_009D  ldfld DashboardUILte::btnMenuToolbox
+  IL_00A2  dup 
+  IL_00A3  ldfld UIToggleButton::onButtonDown
+  IL_00A8  ldarg.0 
+  IL_00A9  ldftn DashboardUILte::OnToolboxPressedDown
+  IL_00AF  newobj System.Action::.ctor
+  IL_00B4  call System.Delegate::Remove
+  IL_00B9  castclass System.Action
+  IL_00BE  stfld UIToggleButton::onButtonDown
+  IL_00C3  ldarg.0 
+  IL_00C4  ldfld DashboardUILte::btnMenuExplorations
+  IL_00C9  dup 
+  IL_00CA  ldfld UIToggleButton::onButtonDown
+  IL_00CF  ldarg.0 
+  IL_00D0  ldftn DashboardUILte::OnExplorationTabPressedDown
+  IL_00D6  newobj System.Action::.ctor
+  IL_00DB  call System.Delegate::Remove
+  IL_00E0  castclass System.Action
+  IL_00E5  stfld UIToggleButton::onButtonDown
+  IL_00EA  ldarg.0 
+  IL_00EB  ldfld DashboardUILte::btnMenuCards
+  IL_00F0  dup 
+  IL_00F1  ldfld UIToggleButton::onButtonUp
+  IL_00F6  ldarg.0 
+  IL_00F7  ldftn DashboardUILte::OnCardsPressedUp
+  IL_00FD  newobj System.Action::.ctor
+  IL_0102  call System.Delegate::Remove
+  IL_0107  castclass System.Action
+  IL_010C  stfld UIToggleButton::onButtonUp
+  IL_0111  ldarg.0 
+  IL_0112  ldfld DashboardUILte::btnMenuDinos
+  IL_0117  dup 
+  IL_0118  ldfld UIToggleButton::onButtonUp
+  IL_011D  ldarg.0 
+  IL_011E  ldftn DashboardUILte::OnDinosPressedUp
+  IL_0124  newobj System.Action::.ctor
+  IL_0129  call System.Delegate::Remove
+  IL_012E  castclass System.Action
+  IL_0133  stfld UIToggleButton::onButtonUp
+  IL_0138  ldarg.0 
+  IL_0139  ldfld DashboardUILte::btnMenuBoost
+  IL_013E  dup 
+  IL_013F  ldfld UIToggleButton::onButtonUp
+  IL_0144  ldarg.0 
+  IL_0145  ldftn DashboardUILte::OnBoostPressedUp
+  IL_014B  newobj System.Action::.ctor
+  IL_0150  call System.Delegate::Remove
+  IL_0155  castclass System.Action
+  IL_015A  stfld UIToggleButton::onButtonUp
+  IL_015F  ldarg.0 
+  IL_0160  ldfld DashboardUILte::btnMenuAchievement
+  IL_0165  dup 
+  IL_0166  ldfld UIToggleButton::onButtonUp
+  IL_016B  ldarg.0 
+  IL_016C  ldftn DashboardUILte::OnAchievementPressedUp
+  IL_0172  newobj System.Action::.ctor
+  IL_0177  call System.Delegate::Remove
+  IL_017C  castclass System.Action
+  IL_0181  stfld UIToggleButton::onButtonUp
+  IL_0186  ldarg.0 
+  IL_0187  ldfld DashboardUILte::btnMenuToolbox
+  IL_018C  dup 
+  IL_018D  ldfld UIToggleButton::onButtonDown
+  IL_0192  ldarg.0 
+  IL_0193  ldftn DashboardUILte::OnToolboxPressedUp
+  IL_0199  newobj System.Action::.ctor
+  IL_019E  call System.Delegate::Remove
+  IL_01A3  castclass System.Action
+  IL_01A8  stfld UIToggleButton::onButtonDown
+  IL_01AD  ldarg.0 
+  IL_01AE  ldfld DashboardUILte::btnMenuExplorations
+  IL_01B3  dup 
+  IL_01B4  ldfld UIToggleButton::onButtonUp
+  IL_01B9  ldarg.0 
+  IL_01BA  ldftn DashboardUILte::OnExplorationTabPressedUp
+  IL_01C0  newobj System.Action::.ctor
+  IL_01C5  call System.Delegate::Remove
+  IL_01CA  castclass System.Action
+  IL_01CF  stfld UIToggleButton::onButtonUp
+  IL_01D4  ret 
+
+// DashboardUILte::FixedUpdate  0x60045bb  void (this)
+//   maxstack=2 locals=0x00000000 codesize=81
+  IL_0000  ldsfld GameController::UI
+  IL_0005  ldfld UIManager::hud
+  IL_000A  ldfld HudBase::state
+  IL_000F  brfalse.s IL_0023
+  IL_0011  ldsfld GameController::UI
+  IL_0016  ldfld UIManager::hud
+  IL_001B  ldfld HudBase::state
+  IL_0020  ldc.i4.1 
+  IL_0021  bne.un.s IL_0024
+  IL_0023  ret 
+  IL_0024  ldarg.0 
+  IL_0025  call DashboardUILte::get_DinoStore
+  IL_002A  callvirt BaseStore::UpdateCanAfford
+  IL_002F  ldarg.0 
+  IL_0030  call DashboardUILte::get_CardStore
+  IL_0035  callvirt BaseStore::UpdateCanAfford
+  IL_003A  ldarg.0 
+  IL_003B  call AbstractDashboard::get_BoostStore
+  IL_0040  callvirt BoostStore::UpdateTabCount
+  IL_0045  ldarg.0 
+  IL_0046  call DashboardUILte::get_ToolboxStore
+  IL_004B  callvirt BaseStore::UpdateCanAfford
+  IL_0050  ret 
+
+// DashboardUILte::ShowContents  0x60045bc  void (this)
+//   maxstack=2 locals=0x1100006b codesize=171
+  IL_0000  ldarg.0 
+  IL_0001  call UnityEngine.Component::get_gameObject
+  IL_0006  callvirt UnityEngine.GameObject::get_activeSelf
+  IL_000B  brtrue.s IL_0019
+  IL_000D  ldarg.0 
+  IL_000E  call UnityEngine.Component::get_gameObject
+  IL_0013  ldc.i4.1 
+  IL_0014  callvirt UnityEngine.GameObject::SetActive
+  IL_0019  ldsfld DashboardUILte::lastPanelState
+  IL_001E  stloc.0 
+  IL_001F  ldloc.0 
+  IL_0020  ldc.i4.2 
+  IL_0021  sub 
+  IL_0022  switch [IL_0069, IL_00AA, IL_007B, IL_0045, IL_0057, IL_0087]
+  IL_003F  ldloc.0 
+  IL_0040  ldc.i4.s 0x10 (16)
+  IL_0042  beq.s IL_0099
+  IL_0044  ret 
+  IL_0045  ldarg.0 
+  IL_0046  call DashboardUILte::get_DinoStore
+  IL_004B  callvirt UnityEngine.Component::get_gameObject
+  IL_0050  ldc.i4.1 
+  IL_0051  callvirt UnityEngine.GameObject::SetActive
+  IL_0056  ret 
+  IL_0057  ldarg.0 
+  IL_0058  call DashboardUILte::get_CardStore
+  IL_005D  callvirt UnityEngine.Component::get_gameObject
+  IL_0062  ldc.i4.1 
+  IL_0063  callvirt UnityEngine.GameObject::SetActive
+  IL_0068  ret 
+  IL_0069  ldarg.0 
+  IL_006A  call AbstractDashboard::get_BoostStore
+  IL_006F  callvirt UnityEngine.Component::get_gameObject
+  IL_0074  ldc.i4.1 
+  IL_0075  callvirt UnityEngine.GameObject::SetActive
+  IL_007A  ret 
+  IL_007B  ldarg.0 
+  IL_007C  ldfld AbstractDashboard::AchievementStore
+  IL_0081  callvirt GridToolTip::Load
+  IL_0086  ret 
+  IL_0087  ldarg.0 
+  IL_0088  call DashboardUILte::get_ToolboxStore
+  IL_008D  callvirt UnityEngine.Component::get_gameObject
+  IL_0092  ldc.i4.1 
+  IL_0093  callvirt UnityEngine.GameObject::SetActive
+  IL_0098  ret 
+  IL_0099  ldarg.0 
+  IL_009A  ldfld AbstractDashboard::ExplorationTab
+  IL_009F  callvirt UnityEngine.Component::get_gameObject
+  IL_00A4  ldc.i4.1 
+  IL_00A5  callvirt UnityEngine.GameObject::SetActive
+  IL_00AA  ret 
+
+// DashboardUILte::HideContents  0x60045bd  void (this)
+//   maxstack=2 locals=0x00000000 codesize=136
+  IL_0000  call UIManager::get_Orientation
+  IL_0005  ldc.i4.1 
+  IL_0006  bne.un.s IL_0015
+  IL_0008  ldarg.0 
+  IL_0009  call UnityEngine.Component::get_gameObject
+  IL_000E  ldc.i4.0 
+  IL_000F  callvirt UnityEngine.GameObject::SetActive
+  IL_0014  ret 
+  IL_0015  ldarg.0 
+  IL_0016  call UnityEngine.Component::get_gameObject
+  IL_001B  ldc.i4.1 
+  IL_001C  callvirt UnityEngine.GameObject::SetActive
+  IL_0021  ldarg.0 
+  IL_0022  call DashboardUILte::get_DinoStore
+  IL_0027  callvirt UnityEngine.Component::get_gameObject
+  IL_002C  ldc.i4.0 
+  IL_002D  callvirt UnityEngine.GameObject::SetActive
+  IL_0032  ldarg.0 
+  IL_0033  call DashboardUILte::get_CardStore
+  IL_0038  callvirt UnityEngine.Component::get_gameObject
+  IL_003D  ldc.i4.0 
+  IL_003E  callvirt UnityEngine.GameObject::SetActive
+  IL_0043  ldarg.0 
+  IL_0044  call AbstractDashboard::get_BoostStore
+  IL_0049  callvirt UnityEngine.Component::get_gameObject
+  IL_004E  ldc.i4.0 
+  IL_004F  callvirt UnityEngine.GameObject::SetActive
+  IL_0054  ldarg.0 
+  IL_0055  ldfld AbstractDashboard::AchievementStore
+  IL_005A  callvirt UnityEngine.Component::get_gameObject
+  IL_005F  ldc.i4.0 
+  IL_0060  callvirt UnityEngine.GameObject::SetActive
+  IL_0065  ldarg.0 
+  IL_0066  call DashboardUILte::get_ToolboxStore
+  IL_006B  callvirt UnityEngine.Component::get_gameObject
+  IL_0070  ldc.i4.0 
+  IL_0071  callvirt UnityEngine.GameObject::SetActive
+  IL_0076  ldarg.0 
+  IL_0077  ldfld AbstractDashboard::ExplorationTab
+  IL_007C  callvirt UnityEngine.Component::get_gameObject
+  IL_0081  ldc.i4.0 
+  IL_0082  callvirt UnityEngine.GameObject::SetActive
+  IL_0087  ret 
+
+// DashboardUILte::.ctor  0x60045be  void (this)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  call AbstractDashboard::.ctor
+  IL_0006  ret 
+
+// DashboardUILte::.cctor  0x60045bf  void ()
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldc.i4.5 
+  IL_0001  stsfld DashboardUILte::lastPanelState
+  IL_0006  ret 

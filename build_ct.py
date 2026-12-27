@@ -1,7 +1,7 @@
 import pathlib
 import xml.etree.ElementTree as ET
 
-ROOT = pathlib.Path(r"E:\MOD\CellToSingularity-Trainer")
+ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "trainer.lua"
 OUT = ROOT / "CellToSingularity_Trainer.CT"
 EXTRACTED = ROOT / "_ct_extracted.lua"

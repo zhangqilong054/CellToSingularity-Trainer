@@ -1,0 +1,78 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// DashboardUIAscension::SetDisableRefreshStore  0x6001bad  void (bool)
+//   maxstack=8 locals=0x00000000 codesize=7
+  IL_0000  ldarg.0 
+  IL_0001  stsfld DashboardUIAscension::disableRefreshStore
+  IL_0006  ret 
+
+// DashboardUIAscension::RefreshStore  0x6001baf  ()
+//   maxstack=2 locals=0x110002f7 codesize=89
+  IL_0000  ldsfld DashboardUIAscension::disableRefreshStore
+  IL_0005  brfalse.s IL_0014
+  IL_0007  ldsfld DashboardUIAscension::numRefreshSkipped
+  IL_000C  ldc.i4.1 
+  IL_000D  add 
+  IL_000E  stsfld DashboardUIAscension::numRefreshSkipped
+  IL_0013  ret 
+  IL_0014  call TypeSpec<15129e18011294a8>::TryGetInstanceIfExists
+  IL_0019  stloc.0 
+  IL_001A  ldloc.0 
+  IL_001B  call UnityEngine.Object::op_Implicit
+  IL_0020  brfalse.s IL_0028
+  IL_0022  ldloc.0 
+  IL_0023  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_0028  ldarg.0 
+  IL_0029  ldfld DashboardUIAscension::entrobitStore
+  IL_002E  call UnityEngine.Object::op_Implicit
+  IL_0033  brfalse.s IL_0040
+  IL_0035  ldarg.0 
+  IL_0036  ldfld DashboardUIAscension::entrobitStore
+  IL_003B  callvirt BaseStore::Refresh
+  IL_0040  ldarg.0 
+  IL_0041  ldfld DashboardUIAscension::ideabitStore
+  IL_0046  call UnityEngine.Object::op_Implicit
+  IL_004B  brfalse.s IL_0058
+  IL_004D  ldarg.0 
+  IL_004E  ldfld DashboardUIAscension::ideabitStore
+  IL_0053  callvirt BaseStore::Refresh
+  IL_0058  ret 
+
+// DashboardUI::RefreshStore  0x6004593  ()
+//   maxstack=1 locals=0x00000000 codesize=66
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_000A  ldarg.0 
+  IL_000B  call DashboardUI::get_LifeStore
+  IL_0010  callvirt BaseStore::Refresh
+  IL_0015  ldarg.0 
+  IL_0016  call DashboardUI::get_CivStore
+  IL_001B  callvirt BaseStore::Refresh
+  IL_0020  ldarg.0 
+  IL_0021  call AbstractDashboard::get_BoostStore
+  IL_0026  callvirt BoostStore::Refresh
+  IL_002B  ldarg.0 
+  IL_002C  call DashboardUI::get_ResearchStore
+  IL_0031  callvirt BaseStore::Refresh
+  IL_0036  ldarg.0 
+  IL_0037  call DashboardUI::get_ToolboxStore
+  IL_003C  callvirt BaseStore::Refresh
+  IL_0041  ret 
+
+// DashboardUILte::RefreshStore  0x60045b8  ()
+//   maxstack=8 locals=0x00000000 codesize=55
+  IL_0000  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0005  callvirt Calculator::RefreshCalculatorSystemReadOnly
+  IL_000A  ldarg.0 
+  IL_000B  call DashboardUILte::get_DinoStore
+  IL_0010  callvirt BaseStore::Refresh
+  IL_0015  ldarg.0 
+  IL_0016  call DashboardUILte::get_CardStore
+  IL_001B  callvirt BaseStore::Refresh
+  IL_0020  ldarg.0 
+  IL_0021  call AbstractDashboard::get_BoostStore
+  IL_0026  callvirt BoostStore::Refresh
+  IL_002B  ldarg.0 
+  IL_002C  call DashboardUILte::get_ToolboxStore
+  IL_0031  callvirt BaseStore::Refresh
+  IL_0036  ret 

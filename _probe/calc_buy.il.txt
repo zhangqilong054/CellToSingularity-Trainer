@@ -1,0 +1,727 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// Calculator::BuyItem  0x60018e9  ()
+//   maxstack=7 locals=0x11000304 codesize=1576
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.2 
+  IL_0003  call Calculator::CanPlayerAffordItem
+  IL_0008  brfalse IL_04EF
+  IL_000D  ldarg.1 
+  IL_000E  ldarg.2 
+  IL_000F  callvirt ItemInfo::costOrder
+  IL_0014  stloc.0 
+  IL_0015  ldsfld GameController::instance
+  IL_001A  call UnityEngine.Object::op_Implicit
+  IL_001F  brfalse.s IL_008D
+  IL_0021  ldsfld GameController::isAscending
+  IL_0026  brfalse.s IL_008D
+  IL_0028  ldloca.s 0
+  IL_002A  call Cry::get_a
+  IL_002F  stloc.3 
+  IL_0030  ldloca.s 3
+  IL_0032  ldc.i4.0 
+  IL_0033  call BreakInfinity.BigDouble::op_Implicit
+  IL_0038  stloc.s 4
+  IL_003A  ldloca.s 4
+  IL_003C  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0041  brfalse.s IL_008D
+  IL_0043  ldloca.s 0
+  IL_0045  call Cry::get_a
+  IL_004A  stloc.s 5
+  IL_004C  ldloc.0 
+  IL_004D  stloc.s 6
+  IL_004F  ldloca.s 6
+  IL_0051  ldc.i4.0 
+  IL_0052  call BreakInfinity.BigDouble::op_Implicit
+  IL_0057  call Cry::set_a
+  IL_005C  ldarg.0 
+  IL_005D  ldarg.0 
+  IL_005E  call Calculator::get_bank
+  IL_0063  ldloc.s 6
+  IL_0065  call Cry::op_Subtraction
+  IL_006A  call Calculator::set_bank
+  IL_006F  ldsfld GameController::instance
+  IL_0074  ldfld GameController::cachedDoobers
+  IL_0079  ldloca.s 5
+  IL_007B  call BreakInfinity.BigDouble::op_UnaryNegation
+  IL_0080  callvirt ItemInfo::ModifyOwned
+  IL_0085  ldarg.0 
+  IL_0086  call Calculator::FloorBankValues
+  IL_008B  br.s IL_00C3
+  IL_008D  ldloca.s 0
+  IL_008F  ldc.i4.0 
+  IL_0090  call Cry::FloorABCDE
+  IL_0095  stloc.s 7
+  IL_0097  ldarg.1 
+  IL_0098  ldfld ItemInfo::category
+  IL_009D  ldc.i4.6 
+  IL_009E  bne.un.s IL_00AA
+  IL_00A0  ldloca.s 0
+  IL_00A2  ldc.i4.1 
+  IL_00A3  call Cry::FloorABCDE
+  IL_00A8  stloc.s 7
+  IL_00AA  ldarg.0 
+  IL_00AB  ldarg.0 
+  IL_00AC  call Calculator::get_bank
+  IL_00B1  ldloc.s 7
+  IL_00B3  call Cry::op_Subtraction
+  IL_00B8  call Calculator::set_bank
+  IL_00BD  ldarg.0 
+  IL_00BE  call Calculator::FloorBankValues
+  IL_00C3  ldloc.0 
+  IL_00C4  ldfld Cry::d
+  IL_00C9  ldc.r8 0.0
+  IL_00D2  ble.un.s IL_00F6
+  IL_00D4  call Analytics::getSingleton
+  IL_00D9  ldc.i4.7 
+  IL_00DA  ldloc.0 
+  IL_00DB  ldfld Cry::d
+  IL_00E0  ldarg.0 
+  IL_00E1  call Calculator::get_bank
+  IL_00E6  ldfld Cry::d
+  IL_00EB  ldarg.1 
+  IL_00EC  ldfld ItemInfo::type
+  IL_00F1  callvirt Analytics::LogSpendVirtualCurrency
+  IL_00F6  ldloc.0 
+  IL_00F7  ldfld Cry::g
+  IL_00FC  ldc.r8 0.0
+  IL_0105  ble.un.s IL_0129
+  IL_0107  call Analytics::getSingleton
+  IL_010C  ldc.i4.8 
+  IL_010D  ldloc.0 
+  IL_010E  ldfld Cry::g
+  IL_0113  ldarg.0 
+  IL_0114  call Calculator::get_bank
+  IL_0119  ldfld Cry::g
+  IL_011E  ldarg.1 
+  IL_011F  ldfld ItemInfo::type
+  IL_0124  callvirt Analytics::LogSpendVirtualCurrency
+  IL_0129  ldarg.1 
+  IL_012A  callvirt ItemInfo::get_owned
+  IL_012F  conv.i4 
+  IL_0130  stloc.1 
+  IL_0131  ldarg.1 
+  IL_0132  call Calculator::GetFactoryStat
+  IL_0137  dup 
+  IL_0138  brtrue.s IL_013E
+  IL_013A  pop 
+  IL_013B  ldc.i4.0 
+  IL_013C  br.s IL_014E
+  IL_013E  call ItemInfo::get_owned
+  IL_0143  ldc.r8 0.0
+  IL_014C  ceq 
+  IL_014E  stloc.2 
+  IL_014F  ldsfld SegmentedLeaderboardManager::instance
+  IL_0154  ldnull 
+  IL_0155  call UnityEngine.Object::op_Inequality
+  IL_015A  brfalse.s IL_0168
+  IL_015C  ldsfld SegmentedLeaderboardManager::instance
+  IL_0161  ldarg.1 
+  IL_0162  ldarg.2 
+  IL_0163  callvirt SegmentedLeaderboardManager::LogPurchase
+  IL_0168  ldarg.3 
+  IL_0169  brfalse IL_0230
+  IL_016E  ldarg.1 
+  IL_016F  ldfld ItemInfo::type
+  IL_0174  ldstr "a_time_token_unlock"
+  IL_0179  call System.String::op_Equality
+  IL_017E  brfalse.s IL_0185
+  IL_0180  call TickController::Synchronize
+  IL_0185  ldarg.1 
+  IL_0186  call TimeChamberClock::IsTickReduction
+  IL_018B  brtrue.s IL_0195
+  IL_018D  ldarg.1 
+  IL_018E  call ChronosTickCurrency::IsTickPower
+  IL_0193  brfalse.s IL_019A
+  IL_0195  call TickController::Synchronize
+  IL_019A  ldarg.1 
+  IL_019B  ldfld ItemInfo::category
+  IL_01A0  ldc.i4.1 
+  IL_01A1  beq.s IL_01C8
+  IL_01A3  ldarg.1 
+  IL_01A4  ldfld ItemInfo::category
+  IL_01A9  ldc.i4.4 
+  IL_01AA  beq.s IL_01C8
+  IL_01AC  ldarg.1 
+  IL_01AD  ldfld ItemInfo::category
+  IL_01B2  ldc.i4.s 0x09 (9)
+  IL_01B4  beq.s IL_01C8
+  IL_01B6  ldarg.1 
+  IL_01B7  ldfld ItemInfo::category
+  IL_01BC  ldc.i4.2 
+  IL_01BD  beq.s IL_01C8
+  IL_01BF  ldarg.1 
+  IL_01C0  ldfld ItemInfo::category
+  IL_01C5  ldc.i4.5 
+  IL_01C6  bne.un.s IL_01E2
+  IL_01C8  ldarg.1 
+  IL_01C9  dup 
+  IL_01CA  callvirt ItemInfo::get_owned
+  IL_01CF  ldarg.2 
+  IL_01D0  conv.r8 
+  IL_01D1  add 
+  IL_01D2  callvirt ItemInfo::set_owned
+  IL_01D7  ldarg.0 
+  IL_01D8  ldarg.1 
+  IL_01D9  ldarg.2 
+  IL_01DA  ldloc.1 
+  IL_01DB  call Calculator::IncrementFactory
+  IL_01E0  br.s IL_021B
+  IL_01E2  ldarg.1 
+  IL_01E3  dup 
+  IL_01E4  callvirt ItemInfo::get_owned
+  IL_01E9  ldarg.2 
+  IL_01EA  conv.r8 
+  IL_01EB  add 
+  IL_01EC  callvirt ItemInfo::set_owned
+  IL_01F1  ldarg.1 
+  IL_01F2  ldfld ItemInfo::category
+  IL_01F7  ldc.i4.6 
+  IL_01F8  beq.s IL_020A
+  IL_01FA  ldarg.1 
+  IL_01FB  ldfld ItemInfo::type
+  IL_0200  call Analytics::IsTrackedKey
+  IL_0205  brfalse.s IL_021B
+  IL_0207  ldloc.1 
+  IL_0208  brtrue.s IL_021B
+  IL_020A  call Analytics::getSingleton
+  IL_020F  ldarg.1 
+  IL_0210  ldfld ItemInfo::type
+  IL_0215  ldc.i4.1 
+  IL_0216  callvirt Analytics::LogFirstUpgrade
+  IL_021B  ldarg.1 
+  IL_021C  call TimeChamberClock::IsTickReduction
+  IL_0221  brtrue.s IL_022B
+  IL_0223  ldarg.1 
+  IL_0224  call ChronosTickCurrency::IsTickPower
+  IL_0229  brfalse.s IL_0230
+  IL_022B  call TickController::AfterResearchChange
+  IL_0230  ldsfld GameController::instance
+  IL_0235  call UnityEngine.Object::op_Implicit
+  IL_023A  brfalse IL_02D3
+  IL_023F  ldarg.1 
+  IL_0240  call ItemDefs::GetItemView
+  IL_0245  stloc.s 8
+  IL_0247  ldsfld GameController::instance
+  IL_024C  ldloc.s 8
+  IL_024E  callvirt GameController::GetView
+  IL_0253  stloc.s 9
+  IL_0255  ldloc.s 9
+  IL_0257  ldnull 
+  IL_0258  call UnityEngine.Object::op_Inequality
+  IL_025D  brfalse.s IL_02D3
+  IL_025F  ldloc.s 8
+  IL_0261  ldc.i4.1 
+  IL_0262  beq.s IL_0269
+  IL_0264  ldloc.s 8
+  IL_0266  ldc.i4.8 
+  IL_0267  bne.un.s IL_028D
+  IL_0269  ldsfld GameController::currentViewID
+  IL_026E  stloc.s 10
+  IL_0270  ldarg.s 4
+  IL_0272  brfalse.s IL_02D3
+  IL_0274  ldloc.s 10
+  IL_0276  ldc.i4.1 
+  IL_0277  beq.s IL_027E
+  IL_0279  ldloc.s 10
+  IL_027B  ldc.i4.8 
+  IL_027C  bne.un.s IL_02D3
+  IL_027E  ldsfld GameController::instance
+  IL_0283  ldloc.s 8
+  IL_0285  ldarg.1 
+  IL_0286  callvirt GameController::LoadView
+  IL_028B  br.s IL_02D3
+  IL_028D  ldloc.s 9
+  IL_028F  callvirt GameView::get_Spawner
+  IL_0294  call UnityEngine.Object::op_Implicit
+  IL_0299  brfalse.s IL_02D3
+  IL_029B  ldloc.s 8
+  IL_029D  ldc.i4.5 
+  IL_029E  beq.s IL_02D3
+  IL_02A0  ldarg.1 
+  IL_02A1  ldfld ItemInfo::type
+  IL_02A6  ldstr "item_giant_squid"
+  IL_02AB  call System.String::op_Inequality
+  IL_02B0  brfalse.s IL_02D3
+  IL_02B2  ldloc.s 8
+  IL_02B4  ldc.i4.6 
+  IL_02B5  beq.s IL_02D3
+  IL_02B7  ldloc.s 8
+  IL_02B9  ldc.i4.s 0x0b (11)
+  IL_02BB  beq.s IL_02D3
+  IL_02BD  ldloc.s 8
+  IL_02BF  ldc.i4.s 0x14 (20)
+  IL_02C1  beq.s IL_02D3
+  IL_02C3  ldloc.s 9
+  IL_02C5  callvirt GameView::get_Spawner
+  IL_02CA  ldarg.1 
+  IL_02CB  ldarg.2 
+  IL_02CC  ldc.i4.0 
+  IL_02CD  ldloc.2 
+  IL_02CE  callvirt SpawnOnPlanet::OnItemBought
+  IL_02D3  ldc.i4.1 
+  IL_02D4  stsfld Calculator::hasSystemChanged
+  IL_02D9  ldsfld Calculator::OnItemBought
+  IL_02DE  brfalse.s IL_02EF
+  IL_02E0  ldarg.s 6
+  IL_02E2  brfalse.s IL_02EF
+  IL_02E4  ldsfld Calculator::OnItemBought
+  IL_02E9  ldarg.1 
+  IL_02EA  callvirt TypeSpec<1512811901129c84>::Invoke
+  IL_02EF  ldsfld LteController::instance
+  IL_02F4  call UnityEngine.Object::op_Implicit
+  IL_02F9  brfalse.s IL_030C
+  IL_02FB  ldsfld LteController::instance
+  IL_0300  ldfld LteController::missionController
+  IL_0305  callvirt MissionController::UpdateMission
+  IL_030A  br.s IL_0327
+  IL_030C  ldsfld GameController::instance
+  IL_0311  call UnityEngine.Object::op_Implicit
+  IL_0316  brfalse.s IL_0327
+  IL_0318  ldsfld GameController::instance
+  IL_031D  ldfld GameController::missionController
+  IL_0322  callvirt MissionController::UpdateMission
+  IL_0327  ldarg.s 5
+  IL_0329  brfalse IL_03C0
+  IL_032E  ldarg.1 
+  IL_032F  ldfld ItemInfo::category
+  IL_0334  ldc.i4.6 
+  IL_0335  bne.un.s IL_035A
+  IL_0337  call AudioController::getSingleton
+  IL_033C  ldstr "unlockRealityEngine"
+  IL_0341  ldc.r4 1.0
+  IL_0346  ldc.r4 1.0
+  IL_034B  ldc.r4 0.0
+  IL_0350  ldc.i4.0 
+  IL_0351  ldnull 
+  IL_0352  callvirt AudioController::PlaySfx
+  IL_0357  pop 
+  IL_0358  br.s IL_03C0
+  IL_035A  ldloc.1 
+  IL_035B  ldc.i4.1 
+  IL_035C  ble.s IL_0390
+  IL_035E  call AudioController::getSingleton
+  IL_0363  call Sound_Pack_Manager::instance
+  IL_0368  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_036D  ldfld Sound_Pack::upgrade
+  IL_0372  callvirt UnityEngine.Object::get_name
+  IL_0377  ldc.r4 1.0
+  IL_037C  ldc.r4 1.0
+  IL_0381  ldc.r4 0.0
+  IL_0386  ldc.i4.0 
+  IL_0387  ldnull 
+  IL_0388  callvirt AudioController::PlaySfx
+  IL_038D  pop 
+  IL_038E  br.s IL_03C0
+  IL_0390  call AudioController::getSingleton
+  IL_0395  call Sound_Pack_Manager::instance
+  IL_039A  ldfld Sound_Pack_Manager::loadedSoundPack
+  IL_039F  ldfld Sound_Pack::buy
+  IL_03A4  callvirt UnityEngine.Object::get_name
+  IL_03A9  ldc.r4 1.0
+  IL_03AE  ldc.r4 1.0
+  IL_03B3  ldc.r4 0.0
+  IL_03B8  ldc.i4.0 
+  IL_03B9  ldnull 
+  IL_03BA  callvirt AudioController::PlaySfx
+  IL_03BF  pop 
+  IL_03C0  call SaveSystem::QueueSave
+  IL_03C5  ldarg.1 
+  IL_03C6  ldfld ItemInfo::effects
+  IL_03CB  brfalse IL_0484
+  IL_03D0  ldarg.1 
+  IL_03D1  ldfld ItemInfo::effects
+  IL_03D6  stloc.s 11
+  IL_03D8  ldc.i4.0 
+  IL_03D9  stloc.s 12
+  IL_03DB  br IL_0479
+  IL_03E0  ldloc.s 11
+  IL_03E2  ldloc.s 12
+  IL_03E4  ldelem.ref 
+  IL_03E5  ldfld Effect::type
+  IL_03EA  ldc.i4.s 0x0d (13)
+  IL_03EC  bne.un IL_0473
+  IL_03F1  call TypeSpec<15129e18011294a8>::get_instance
+  IL_03F6  callvirt Calculator::get_bank
+  IL_03FB  stloc.s 13
+  IL_03FD  ldloca.s 13
+  IL_03FF  ldc.i4.0 
+  IL_0400  call BreakInfinity.BigDouble::op_Implicit
+  IL_0405  call Cry::set_a
+  IL_040A  ldloca.s 13
+  IL_040C  ldc.i4.0 
+  IL_040D  call BreakInfinity.BigDouble::op_Implicit
+  IL_0412  call Cry::set_b
+  IL_0417  ldloca.s 13
+  IL_0419  ldc.r8 0.0
+  IL_0422  stfld Cry::d
+  IL_0427  ldloca.s 13
+  IL_0429  ldc.r8 0.0
+  IL_0432  stfld Cry::e
+  IL_0437  ldloca.s 13
+  IL_0439  ldc.r8 0.0
+  IL_0442  stfld Cry::f
+  IL_0447  ldloca.s 13
+  IL_0449  ldc.r8 0.0
+  IL_0452  stfld Cry::g
+  IL_0457  ldloca.s 13
+  IL_0459  ldc.r8 0.0
+  IL_0462  stfld Cry::h
+  IL_0467  call TypeSpec<15129e18011294a8>::get_instance
+  IL_046C  ldloc.s 13
+  IL_046E  callvirt Calculator::set_bank
+  IL_0473  ldloc.s 12
+  IL_0475  ldc.i4.1 
+  IL_0476  add 
+  IL_0477  stloc.s 12
+  IL_0479  ldloc.s 12
+  IL_047B  ldloc.s 11
+  IL_047D  ldlen 
+  IL_047E  conv.i4 
+  IL_047F  blt IL_03E0
+  IL_0484  ldsfld GameController::instance
+  IL_0489  call UnityEngine.Object::op_Implicit
+  IL_048E  brfalse.s IL_04ED
+  IL_0490  ldarg.1 
+  IL_0491  ldfld ItemInfo::category
+  IL_0496  ldc.i4.1 
+  IL_0497  bne.un.s IL_04A4
+  IL_0499  ldarg.0 
+  IL_049A  ldarg.2 
+  IL_049B  conv.r8 
+  IL_049C  ldarg.1 
+  IL_049D  call Calculator::UpdateEntropyLevel
+  IL_04A2  br.s IL_04ED
+  IL_04A4  ldarg.1 
+  IL_04A5  ldfld ItemInfo::category
+  IL_04AA  ldc.i4.4 
+  IL_04AB  bne.un.s IL_04B8
+  IL_04AD  ldarg.0 
+  IL_04AE  ldarg.2 
+  IL_04AF  conv.r8 
+  IL_04B0  ldarg.1 
+  IL_04B1  call Calculator::UpdateIdeaLevel
+  IL_04B6  br.s IL_04ED
+  IL_04B8  ldarg.1 
+  IL_04B9  ldfld ItemInfo::category
+  IL_04BE  ldc.i4.2 
+  IL_04BF  beq.s IL_04CA
+  IL_04C1  ldarg.1 
+  IL_04C2  ldfld ItemInfo::category
+  IL_04C7  ldc.i4.5 
+  IL_04C8  bne.un.s IL_04D4
+  IL_04CA  ldarg.0 
+  IL_04CB  ldarg.2 
+  IL_04CC  conv.r8 
+  IL_04CD  call Calculator::UpdateResearchLevel
+  IL_04D2  br.s IL_04ED
+  IL_04D4  ldarg.1 
+  IL_04D5  ldfld ItemInfo::category
+  IL_04DA  ldc.i4.6 
+  IL_04DB  bne.un.s IL_04ED
+  IL_04DD  call TypeSpec<15129e180112aea4>::get_instance
+  IL_04E2  ldc.i4.0 
+  IL_04E3  callvirt UpgradeStatsManager::UpdateAll
+  IL_04E8  call UIRealityEngineStatsSection::UpdateAllSectionsStatically
+  IL_04ED  ldc.i4.1 
+  IL_04EE  ret 
+  IL_04EF  ldsfld Calculator::OnCantAfford
+  IL_04F4  brfalse IL_0626
+  IL_04F9  ldc.i4.0 
+  IL_04FA  stloc.s 14
+  IL_04FC  ldarg.1 
+  IL_04FD  callvirt ItemInfo::get_cost
+  IL_0502  stloc.s 15
+  IL_0504  ldloca.s 15
+  IL_0506  call Cry::get_a
+  IL_050B  stloc.3 
+  IL_050C  ldloca.s 3
+  IL_050E  ldc.i4.0 
+  IL_050F  call BreakInfinity.BigDouble::op_Implicit
+  IL_0514  stloc.s 4
+  IL_0516  ldloca.s 4
+  IL_0518  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_051D  brfalse.s IL_0527
+  IL_051F  ldc.i4.1 
+  IL_0520  stloc.s 14
+  IL_0522  br IL_05F5
+  IL_0527  ldarg.1 
+  IL_0528  callvirt ItemInfo::get_cost
+  IL_052D  stloc.s 15
+  IL_052F  ldloca.s 15
+  IL_0531  call Cry::get_b
+  IL_0536  stloc.3 
+  IL_0537  ldloca.s 3
+  IL_0539  ldc.i4.0 
+  IL_053A  call BreakInfinity.BigDouble::op_Implicit
+  IL_053F  stloc.s 4
+  IL_0541  ldloca.s 4
+  IL_0543  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0548  brfalse.s IL_0552
+  IL_054A  ldc.i4.2 
+  IL_054B  stloc.s 14
+  IL_054D  br IL_05F5
+  IL_0552  ldarg.1 
+  IL_0553  callvirt ItemInfo::get_cost
+  IL_0558  ldfld Cry::c
+  IL_055D  ldc.r8 0.0
+  IL_0566  ble.un.s IL_0570
+  IL_0568  ldc.i4.3 
+  IL_0569  stloc.s 14
+  IL_056B  br IL_05F5
+  IL_0570  ldarg.1 
+  IL_0571  callvirt ItemInfo::get_cost
+  IL_0576  ldfld Cry::d
+  IL_057B  ldc.r8 0.0
+  IL_0584  ble.un.s IL_058B
+  IL_0586  ldc.i4.4 
+  IL_0587  stloc.s 14
+  IL_0589  br.s IL_05F5
+  IL_058B  ldarg.1 
+  IL_058C  callvirt ItemInfo::get_cost
+  IL_0591  ldfld Cry::e
+  IL_0596  ldc.r8 0.0
+  IL_059F  ble.un.s IL_05A6
+  IL_05A1  ldc.i4.5 
+  IL_05A2  stloc.s 14
+  IL_05A4  br.s IL_05F5
+  IL_05A6  ldarg.1 
+  IL_05A7  callvirt ItemInfo::get_cost
+  IL_05AC  ldfld Cry::f
+  IL_05B1  ldc.r8 0.0
+  IL_05BA  ble.un.s IL_05C1
+  IL_05BC  ldc.i4.6 
+  IL_05BD  stloc.s 14
+  IL_05BF  br.s IL_05F5
+  IL_05C1  ldarg.1 
+  IL_05C2  callvirt ItemInfo::get_cost
+  IL_05C7  ldfld Cry::g
+  IL_05CC  ldc.r8 0.0
+  IL_05D5  ble.un.s IL_05DC
+  IL_05D7  ldc.i4.7 
+  IL_05D8  stloc.s 14
+  IL_05DA  br.s IL_05F5
+  IL_05DC  ldarg.1 
+  IL_05DD  callvirt ItemInfo::get_cost
+  IL_05E2  ldfld Cry::h
+  IL_05E7  ldc.r8 0.0
+  IL_05F0  ble.un.s IL_05F5
+  IL_05F2  ldc.i4.8 
+  IL_05F3  stloc.s 14
+  IL_05F5  ldsfld Calculator::OnCantAfford
+  IL_05FA  ldloc.s 14
+  IL_05FC  callvirt TypeSpec<151281190108>::Invoke
+  IL_0601  ldarg.s 5
+  IL_0603  brfalse.s IL_0626
+  IL_0605  call AudioController::getSingleton
+  IL_060A  ldstr "locked"
+  IL_060F  ldc.r4 1.0
+  IL_0614  ldc.r4 1.0
+  IL_0619  ldc.r4 0.0
+  IL_061E  ldc.i4.0 
+  IL_061F  ldnull 
+  IL_0620  callvirt AudioController::PlaySfx
+  IL_0625  pop 
+  IL_0626  ldc.i4.0 
+  IL_0627  ret 
+
+// Calculator::BuyItemWithoutCacheRefresh  0x60018ea  ()
+//   maxstack=8 locals=0x00000000 codesize=10
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.2 
+  IL_0003  ldc.i4.0 
+  IL_0004  call Calculator::BuyItemBackground
+  IL_0009  ret 
+
+// Calculator::BuyItemBackground  0x60018eb  ()
+//   maxstack=4 locals=0x11000305 codesize=497
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.1 
+  IL_0002  ldarg.2 
+  IL_0003  call Calculator::CanPlayerAffordItem
+  IL_0008  brfalse IL_01EF
+  IL_000D  ldarg.0 
+  IL_000E  ldarg.0 
+  IL_000F  call Calculator::get_bank
+  IL_0014  ldarg.1 
+  IL_0015  ldarg.2 
+  IL_0016  callvirt ItemInfo::costOrder
+  IL_001B  call Cry::op_Subtraction
+  IL_0020  call Calculator::set_bank
+  IL_0025  ldarg.1 
+  IL_0026  callvirt ItemInfo::get_owned
+  IL_002B  conv.i4 
+  IL_002C  stloc.0 
+  IL_002D  ldarg.1 
+  IL_002E  ldfld ItemInfo::type
+  IL_0033  ldstr "a_time_token_unlock"
+  IL_0038  call System.String::op_Equality
+  IL_003D  brfalse.s IL_0044
+  IL_003F  call TickController::Synchronize
+  IL_0044  ldarg.1 
+  IL_0045  call TimeChamberClock::IsTickReduction
+  IL_004A  brtrue.s IL_0054
+  IL_004C  ldarg.1 
+  IL_004D  call ChronosTickCurrency::IsTickPower
+  IL_0052  brfalse.s IL_0059
+  IL_0054  call TickController::Synchronize
+  IL_0059  ldarg.1 
+  IL_005A  dup 
+  IL_005B  callvirt ItemInfo::get_owned
+  IL_0060  ldarg.2 
+  IL_0061  conv.r8 
+  IL_0062  add 
+  IL_0063  callvirt ItemInfo::set_owned
+  IL_0068  ldarg.1 
+  IL_0069  call TimeChamberClock::IsTickReduction
+  IL_006E  brtrue.s IL_0078
+  IL_0070  ldarg.1 
+  IL_0071  call ChronosTickCurrency::IsTickPower
+  IL_0076  brfalse.s IL_007D
+  IL_0078  call TickController::AfterResearchChange
+  IL_007D  ldarg.1 
+  IL_007E  ldfld ItemInfo::category
+  IL_0083  ldc.i4.1 
+  IL_0084  beq.s IL_00B4
+  IL_0086  ldarg.1 
+  IL_0087  ldfld ItemInfo::category
+  IL_008C  ldc.i4.4 
+  IL_008D  beq.s IL_00B4
+  IL_008F  ldarg.1 
+  IL_0090  ldfld ItemInfo::category
+  IL_0095  ldc.i4.6 
+  IL_0096  beq.s IL_00B4
+  IL_0098  ldarg.1 
+  IL_0099  ldfld ItemInfo::category
+  IL_009E  ldc.i4.s 0x09 (9)
+  IL_00A0  beq.s IL_00B4
+  IL_00A2  ldarg.1 
+  IL_00A3  ldfld ItemInfo::category
+  IL_00A8  ldc.i4.2 
+  IL_00A9  beq.s IL_00B4
+  IL_00AB  ldarg.1 
+  IL_00AC  ldfld ItemInfo::category
+  IL_00B1  ldc.i4.5 
+  IL_00B2  bne.un.s IL_00BD
+  IL_00B4  ldarg.0 
+  IL_00B5  ldarg.1 
+  IL_00B6  ldarg.2 
+  IL_00B7  ldloc.0 
+  IL_00B8  call Calculator::IncrementFactory
+  IL_00BD  ldarg.1 
+  IL_00BE  ldfld ItemInfo::category
+  IL_00C3  ldc.i4.1 
+  IL_00C4  bne.un.s IL_00D1
+  IL_00C6  ldarg.0 
+  IL_00C7  ldarg.2 
+  IL_00C8  conv.r8 
+  IL_00C9  ldarg.1 
+  IL_00CA  call Calculator::UpdateEntropyLevel
+  IL_00CF  br.s IL_0119
+  IL_00D1  ldarg.1 
+  IL_00D2  ldfld ItemInfo::category
+  IL_00D7  ldc.i4.4 
+  IL_00D8  bne.un.s IL_00E5
+  IL_00DA  ldarg.0 
+  IL_00DB  ldarg.2 
+  IL_00DC  conv.r8 
+  IL_00DD  ldarg.1 
+  IL_00DE  call Calculator::UpdateIdeaLevel
+  IL_00E3  br.s IL_0119
+  IL_00E5  ldarg.1 
+  IL_00E6  ldfld ItemInfo::category
+  IL_00EB  ldc.i4.2 
+  IL_00EC  beq.s IL_00F7
+  IL_00EE  ldarg.1 
+  IL_00EF  ldfld ItemInfo::category
+  IL_00F4  ldc.i4.5 
+  IL_00F5  bne.un.s IL_0101
+  IL_00F7  ldarg.0 
+  IL_00F8  ldarg.2 
+  IL_00F9  conv.r8 
+  IL_00FA  call Calculator::UpdateResearchLevel
+  IL_00FF  br.s IL_0119
+  IL_0101  ldarg.1 
+  IL_0102  ldfld ItemInfo::category
+  IL_0107  ldc.i4.6 
+  IL_0108  bne.un.s IL_0119
+  IL_010A  call TypeSpec<15129e180112aea4>::get_instance
+  IL_010F  ldfld UpgradeStatsManager::variables
+  IL_0114  callvirt UpgradeStatVariables::QueueGenratorRecache
+  IL_0119  ldarg.3 
+  IL_011A  brfalse.s IL_0134
+  IL_011C  ldsfld TuningAutomation::enabled
+  IL_0121  brtrue.s IL_012E
+  IL_0123  ldsfld Calculator::OnItemBought
+  IL_0128  ldarg.1 
+  IL_0129  callvirt TypeSpec<1512811901129c84>::Invoke
+  IL_012E  ldarg.0 
+  IL_012F  call Calculator::AfterBuy
+  IL_0134  ldsfld SegmentedLeaderboardManager::instance
+  IL_0139  ldnull 
+  IL_013A  call UnityEngine.Object::op_Inequality
+  IL_013F  brfalse.s IL_014D
+  IL_0141  ldsfld SegmentedLeaderboardManager::instance
+  IL_0146  ldarg.1 
+  IL_0147  ldarg.2 
+  IL_0148  callvirt SegmentedLeaderboardManager::LogPurchase
+  IL_014D  ldarg.1 
+  IL_014E  call GameViewTechTree::get_CurrentInfo
+  IL_0153  bne.un.s IL_015B
+  IL_0155  ldarg.1 
+  IL_0156  call GameViewTechTree::set_CurrentInfo
+  IL_015B  ldc.i4.1 
+  IL_015C  stsfld Calculator::hasSystemChanged
+  IL_0161  ldarg.1 
+  IL_0162  ldfld ItemInfo::effects
+  IL_0167  brfalse IL_01ED
+  IL_016C  ldarg.1 
+  IL_016D  ldfld ItemInfo::effects
+  IL_0172  stloc.1 
+  IL_0173  ldc.i4.0 
+  IL_0174  stloc.2 
+  IL_0175  br.s IL_01E7
+  IL_0177  ldloc.1 
+  IL_0178  ldloc.2 
+  IL_0179  ldelem.ref 
+  IL_017A  ldfld Effect::type
+  IL_017F  ldc.i4.s 0x0d (13)
+  IL_0181  bne.un.s IL_01E3
+  IL_0183  call TypeSpec<15129e18011294a8>::get_instance
+  IL_0188  callvirt Calculator::get_bank
+  IL_018D  stloc.3 
+  IL_018E  ldloca.s 3
+  IL_0190  ldc.i4.0 
+  IL_0191  call BreakInfinity.BigDouble::op_Implicit
+  IL_0196  call Cry::set_a
+  IL_019B  ldloca.s 3
+  IL_019D  ldc.i4.0 
+  IL_019E  call BreakInfinity.BigDouble::op_Implicit
+  IL_01A3  call Cry::set_b
+  IL_01A8  ldloca.s 3
+  IL_01AA  ldc.r8 0.0
+  IL_01B3  stfld Cry::d
+  IL_01B8  ldloca.s 3
+  IL_01BA  ldc.r8 0.0
+  IL_01C3  stfld Cry::e
+  IL_01C8  ldloca.s 3
+  IL_01CA  ldc.r8 0.0
+  IL_01D3  stfld Cry::f
+  IL_01D8  call TypeSpec<15129e18011294a8>::get_instance
+  IL_01DD  ldloc.3 
+  IL_01DE  callvirt Calculator::set_bank
+  IL_01E3  ldloc.2 
+  IL_01E4  ldc.i4.1 
+  IL_01E5  add 
+  IL_01E6  stloc.2 
+  IL_01E7  ldloc.2 
+  IL_01E8  ldloc.1 
+  IL_01E9  ldlen 
+  IL_01EA  conv.i4 
+  IL_01EB  blt.s IL_0177
+  IL_01ED  ldc.i4.1 
+  IL_01EE  ret 
+  IL_01EF  ldc.i4.0 
+  IL_01F0  ret 

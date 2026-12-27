@@ -1,0 +1,121 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// Calculator::CanPlayerAffordItem  0x60018de  ()
+//   maxstack=2 locals=0x11000300 codesize=281
+  IL_0000  ldarg.1 
+  IL_0001  brtrue.s IL_0005
+  IL_0003  ldc.i4.0 
+  IL_0004  ret 
+  IL_0005  ldarg.1 
+  IL_0006  callvirt ItemInfo::GetPurchaseCap
+  IL_000B  stloc.0 
+  IL_000C  ldloc.0 
+  IL_000D  ldc.i4.0 
+  IL_000E  ble.s IL_001F
+  IL_0010  ldarg.1 
+  IL_0011  callvirt ItemInfo::get_owned
+  IL_0016  ldarg.2 
+  IL_0017  conv.r8 
+  IL_0018  add 
+  IL_0019  ldloc.0 
+  IL_001A  conv.r8 
+  IL_001B  ble.un.s IL_001F
+  IL_001D  ldc.i4.0 
+  IL_001E  ret 
+  IL_001F  ldarg.2 
+  IL_0020  ldc.i4.1 
+  IL_0021  ble.s IL_003F
+  IL_0023  ldarg.1 
+  IL_0024  ldarg.2 
+  IL_0025  callvirt ItemInfo::costOrder
+  IL_002A  stloc.1 
+  IL_002B  ldloca.s 1
+  IL_002D  ldarg.0 
+  IL_002E  ldflda Calculator::_bank
+  IL_0033  call Cry::op_LessThanOrEqual
+  IL_0038  brfalse IL_0117
+  IL_003D  ldc.i4.1 
+  IL_003E  ret 
+  IL_003F  ldarg.1 
+  IL_0040  brfalse IL_0117
+  IL_0045  call GameScene::IsMainSim
+  IL_004A  brfalse.s IL_00A5
+  IL_004C  ldsfld GameController::isAscending
+  IL_0051  brfalse.s IL_00A5
+  IL_0053  ldarg.1 
+  IL_0054  callvirt ItemInfo::get_cost
+  IL_0059  stloc.2 
+  IL_005A  ldloca.s 2
+  IL_005C  call Cry::get_a
+  IL_0061  stloc.3 
+  IL_0062  ldloca.s 3
+  IL_0064  ldc.i4.0 
+  IL_0065  call BreakInfinity.BigDouble::op_Implicit
+  IL_006A  stloc.s 4
+  IL_006C  ldloca.s 4
+  IL_006E  call BreakInfinity.BigDouble::op_GreaterThan
+  IL_0073  brfalse.s IL_00A5
+  IL_0075  ldarg.0 
+  IL_0076  ldfld Calculator::_bank
+  IL_007B  stloc.s 5
+  IL_007D  ldloca.s 5
+  IL_007F  ldsfld GameController::instance
+  IL_0084  ldfld GameController::cachedDoobers
+  IL_0089  callvirt ItemInfo::get_owned
+  IL_008E  call BreakInfinity.BigDouble::op_Implicit
+  IL_0093  call Cry::set_a
+  IL_0098  ldloca.s 2
+  IL_009A  ldloca.s 5
+  IL_009C  call Cry::op_LessThanOrEqual
+  IL_00A1  brfalse.s IL_00A5
+  IL_00A3  ldc.i4.1 
+  IL_00A4  ret 
+  IL_00A5  ldarg.1 
+  IL_00A6  callvirt ItemInfo::get_OwnsAnyAmountOf
+  IL_00AB  brtrue.s IL_00FF
+  IL_00AD  ldarg.1 
+  IL_00AE  callvirt ItemInfo::HasSimLevelReq
+  IL_00B3  brfalse.s IL_00FF
+  IL_00B5  ldarg.1 
+  IL_00B6  callvirt ItemInfo::GetRequiredSimScore
+  IL_00BB  ldc.i4.0 
+  IL_00BC  ble.s IL_00FF
+  IL_00BE  ldarg.1 
+  IL_00BF  callvirt ItemInfo::get_HasRequiredSimScore
+  IL_00C4  brfalse.s IL_00FD
+  IL_00C6  ldarg.1 
+  IL_00C7  callvirt ItemInfo::get_dVar3
+  IL_00CC  ldc.r8 1.0
+  IL_00D5  bge.un.s IL_00E3
+  IL_00D7  ldarg.1 
+  IL_00D8  ldfld ItemInfo::category
+  IL_00DD  ldc.i4.s 0x0f (15)
+  IL_00DF  beq.s IL_00E3
+  IL_00E1  ldc.i4.1 
+  IL_00E2  ret 
+  IL_00E3  ldarg.1 
+  IL_00E4  callvirt ItemInfo::get_cost
+  IL_00E9  stloc.1 
+  IL_00EA  ldloca.s 1
+  IL_00EC  ldarg.0 
+  IL_00ED  ldflda Calculator::_bank
+  IL_00F2  call Cry::op_LessThanOrEqual
+  IL_00F7  brfalse.s IL_00FB
+  IL_00F9  ldc.i4.1 
+  IL_00FA  ret 
+  IL_00FB  ldc.i4.0 
+  IL_00FC  ret 
+  IL_00FD  ldc.i4.0 
+  IL_00FE  ret 
+  IL_00FF  ldarg.1 
+  IL_0100  callvirt ItemInfo::get_cost
+  IL_0105  stloc.1 
+  IL_0106  ldloca.s 1
+  IL_0108  ldarg.0 
+  IL_0109  ldflda Calculator::_bank
+  IL_010E  call Cry::op_LessThanOrEqual
+  IL_0113  brfalse.s IL_0117
+  IL_0115  ldc.i4.1 
+  IL_0116  ret 
+  IL_0117  ldc.i4.0 
+  IL_0118  ret 

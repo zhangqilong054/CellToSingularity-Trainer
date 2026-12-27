@@ -184,10 +184,15 @@ local ITEMS = {
   { id = "fossils",   label = "化石",            en = "Fossils",          kind = "fossils",   default = "1e6" },
   { id = "event1",    label = "探索活动货币①",   en = "Event Currency 1", kind = "event1",    default = "1e6" },
   { id = "event2",    label = "探索活动货币②",   en = "Event Currency 2", kind = "event2",    default = "1e6" },
+  { id = "event3",    label = "探索活动货币③",   en = "Event Currency 3", kind = "event3",    default = "1e6" },
+  { id = "event4",    label = "探索活动货币④",   en = "Event Currency 4", kind = "event4",    default = "1e6" },
 }
+-- 活动货币行由 LTEData.currencyCount 决定显示数量（1~4）；名称随图标名动态生成。
+local eventLabels = {}
 
 -- 本地化的货币名称。
 local function item_label(item)
+  if eventLabels and eventLabels[item.id] then return eventLabels[item.id] end
   if LANG == "en" then return item.en or item.label end
   return item.label
 end
@@ -344,7 +349,23 @@ end
 local state = {
   ready = false, pid = 0, last_error = nil, speed = 1.0, symbols = nil,
   mode = "add", rowAvailable = nil, topmost = false, advanced = false,
+  eventInfo = nil, rowExtra = nil, rowShown = nil, layoutKey = nil,
 }
+-- 当前活动启用的货币数量（1~4）；未读到配置时回退 2 种。
+local function active_event_count()
+  local info = state.eventInfo
+  local n = info and tonumber(info.count) or 2
+  if n < 1 then return 1 elseif n > 4 then return 4 end
+  return n
+end
+local function event_row_active(k)
+  return k <= active_event_count()
+end
+local function row_shown_by_config(item)
+  local k = item and item.id and string.match(item.id, "^event(%d)$")
+  if not k then return true end
+  return tonumber(k) <= active_event_count()
+end
 local edits = {}
 local hotkeyButtons = {}
 local actionHotkeys = {}
@@ -354,7 +375,13 @@ local btnConnect, btnHide, btnTopmost, resetBtn, btnAddMode, btnSetMode, btnSave
 local btnAdvanced, btnResetHotkeys, btnResetInputs, btnLang
 local monitorTimer, probeMemo, btnProbe, btnExportProbe
 local apply_scene_layout, update_row_states, set_advanced, stop_capture
-local PROBE_LOG_PATH = "E:\\MOD\\CellToSingularity-Trainer\\probe_log.txt"
+local function default_probe_log_path()
+  local dir = os.getenv("TEMP")
+  if not dir or dir == "" then dir = os.getenv("TMP") end
+  if not dir or dir == "" then dir = os.getenv("USERPROFILE") or os.getenv("HOME") or "." end
+  return dir .. "\\probe_log.txt"
+end
+local PROBE_LOG_PATH = default_probe_log_path()
 local probeHistory = {}
 local capturingIndex = nil
 local captureArmed = false
@@ -566,6 +593,89 @@ local function write_item_double(item_id, value, is_set)
   end
 end
 
+-- 探索活动货币配置读取链路：LteServer 单例 -> loadedData -> LTEData。
+-- 任一环缺失返回 nil（回退默认 2 种活动货币），不影响主流程。
+local function resolve_event_config()
+  local ok, cfg = pcall(function()
+    local lteCls = mono_findClass("", "LteServer")
+    if type(lteCls) ~= "number" or lteCls == 0 then return nil end
+    -- LteServer 继承自泛型单例基类，_instance 静态字段可能在父类上。
+    local instAddr = 0
+    local cur, guard = lteCls, 0
+    while type(cur) == "number" and cur ~= 0 and guard < 8 and instAddr == 0 do
+      local okf, fields = pcall(mono_class_enumFields, cur, true, false)
+      if okf and fields then
+        for _, f in ipairs(fields) do
+          if f.isStatic and (f.name == "_instance" or f.name == "instance")
+            and type(f.staticAddress) == "number" and f.staticAddress ~= 0 then
+            instAddr = f.staticAddress
+            break
+          end
+        end
+      end
+      local okp, parent = pcall(mono_class_getParent, cur)
+      cur = (okp and type(parent) == "number" and parent ~= 0) and parent or nil
+      guard = guard + 1
+    end
+    if instAddr == 0 then return nil end
+
+    local loaded
+    local okl, lteFields = pcall(mono_class_enumFields, lteCls, true, true)
+    if okl and lteFields then
+      for _, f in ipairs(lteFields) do
+        if not f.isStatic and f.name == "loadedData" then loaded = f; break end
+      end
+    end
+    if not loaded then return nil end
+
+    local ltdCls = 0
+    local okc, fc = pcall(mono_field_getClass, loaded.field)
+    if okc and type(fc) == "number" and fc ~= 0 then ltdCls = fc end
+    if ltdCls == 0 then
+      local okn, c = pcall(mono_findClass, "", "LTEData")
+      if okn and type(c) == "number" and c ~= 0 then ltdCls = c end
+    end
+    if ltdCls == 0 then return nil end
+
+    local okd, ltdFields = pcall(mono_class_enumFields, ltdCls, true, true)
+    if not okd or not ltdFields then return nil end
+    local fm = {}
+    for _, f in ipairs(ltdFields) do
+      if not f.isStatic then fm[f.name] = f end
+    end
+    if not fm["currencyCount"] then return nil end
+    local function off_of(name)
+      local f = fm[name]
+      return f and f.offset or nil
+    end
+    local currency_offsets, key_offsets = {}, {}
+    for i, suffix in ipairs({ "One", "Two", "Three", "Four" }) do
+      currency_offsets[i] = off_of("currency" .. suffix)
+      key_offsets[i] = off_of("currency" .. suffix .. "Key")
+    end
+    local sprite_name = 0
+    local cf = fm["currencyOne"]
+    if cf then
+      local oks, spriteCls = pcall(mono_field_getClass, cf.field)
+      if oks and type(spriteCls) == "number" and spriteCls ~= 0 then
+        local okm, m = pcall(mono_class_findMethod, spriteCls, "get_name")
+        if okm and type(m) == "number" and m ~= 0 then sprite_name = m end
+      end
+    end
+    return {
+      lte_instance_addr = instAddr,
+      loaded_data_off = loaded.offset,
+      currency_count_off = fm["currencyCount"].offset,
+      currency_offsets = currency_offsets,
+      key_offsets = key_offsets,
+      lte_name_off = off_of("LTE_Name"),
+      sprite_get_name = sprite_name,
+    }
+  end)
+  if ok and type(cfg) == "table" then return cfg end
+  return nil
+end
+
 local function resolve_symbols()
   local function find_class(name)
     local c = mono_findClass("", name)
@@ -707,7 +817,10 @@ local function resolve_symbols()
     instance_getter = instanceGetter,
     bank_offset = bankField.offset,
     off = off,
+    event_cfg = resolve_event_config(),
   }
+  state.eventInfo = nil
+  eventLabels = {}
 end
 
 local function connect_game(silent)
@@ -817,7 +930,8 @@ local function execute(i)
   if not num then error(perr) end
 
   local is_bank_double = (item.kind == "metabits" or item.kind == "knowledge" or
-                          item.kind == "fossils")
+                          item.kind == "fossils" or item.kind == "event3" or
+                          item.kind == "event4")
   local is_double_arg = (item.kind == "logits" or item.kind == "darwinium" or
                          item.kind == "mutagen" or item.kind == "dark" or is_bank_double)
   if is_double_arg then
@@ -974,14 +1088,34 @@ local function execute(i)
       error(L("仅限探索活动场景。", "Only available in the Exploration Event scene."))
     end
     update_big(off.a_m, off.a_e, off.a_cache)
-    msg = done_msg(L("探索活动货币①", "Event Currency 1"), amount_text)
+    msg = done_msg(item_label(item), amount_text)
   elseif item.kind == "event2" then
     -- Calculator::UpdateStat 活动分支：stat_currency_event_2 = Cry.backingB
     if scene ~= "event" then
       error(L("仅限探索活动场景。", "Only available in the Exploration Event scene."))
     end
     update_big(off.b_m, off.b_e, off.b_cache)
-    msg = done_msg(L("探索活动货币②", "Event Currency 2"), amount_text)
+    msg = done_msg(item_label(item), amount_text)
+  elseif item.kind == "event3" then
+    -- 活动第 3 种货币：BankGroupUI 活动分支直接显示 Cry.e（double）
+    if scene ~= "event" then
+      error(L("仅限探索活动场景。", "Only available in the Exploration Event scene."))
+    end
+    if not event_row_active(3) then
+      error(L("当前活动未启用第 3 种活动货币。", "This event has no 3rd currency."))
+    end
+    update_double_field(off.e)
+    msg = done_msg(item_label(item), amount_text)
+  elseif item.kind == "event4" then
+    -- 活动第 4 种货币：BankGroupUI 活动分支直接显示 Cry.f（double）
+    if scene ~= "event" then
+      error(L("仅限探索活动场景。", "Only available in the Exploration Event scene."))
+    end
+    if not event_row_active(4) then
+      error(L("当前活动未启用第 4 种活动货币。", "This event has no 4th currency."))
+    end
+    update_double_field(off.f)
+    msg = done_msg(item_label(item), amount_text)
   else
     error(L("未知项目。", "Unknown item."))
   end
@@ -994,6 +1128,7 @@ local function run_action(i)
   if capturingIndex then return end
   -- 当前场景不可用的货币行不响应点击或热键，避免误触发场景拒绝提示。
   if state.rowAvailable and state.rowAvailable[i] == false then return end
+  if state.rowShown and state.rowShown[i] == false then return end
   local item = ITEMS[i]
   local ok, msg = pcall(execute, i)
   if ok then
@@ -1028,6 +1163,15 @@ local BASE_FORM_HEIGHT = 500
 local ADV_FORM_HEIGHT = 876
 
 local translatable = {}
+-- 表格行数变化时，需要整体上下平移的控件（状态条、底部按钮与高级区控件）。
+local belowRowControls = {}
+local function below_row(ctrl)
+  if ctrl then
+    local top = tonumber(ctrl.Top) or 0
+    belowRowControls[#belowRowControls + 1] = { ctrl = ctrl, baseTop = top }
+  end
+  return ctrl
+end
 local function add_label(zh, x, y, w, h, size, en)
   local l = createLabel(form)
   l.Left = x
@@ -1081,8 +1225,8 @@ btnHide = add_button("隐藏 (Ctrl+Alt+H)", 394, 6, 130, 26, "Hide (Ctrl+Alt+H)"
 -- 模式
 btnAddMode = add_button("增加", 12, 40, 86, 28)
 btnSetMode = add_button("设为（覆盖）", 102, 40, 112, 28)
-add_label("诱变剂/暗物质仅可增加；灰色行仅当前场景可用", 222, 44, 358, 22, 9,
-          "Mutagen/Dark Matter: add only; grey rows: scene-locked")
+add_label("诱变剂/暗物质仅可增加；仅显示当前场景货币", 222, 44, 358, 22, 9,
+          "Mutagen/Dark Matter: add only; current scene's currencies only")
 
 -- 表格
 add_separator(72)
@@ -1130,24 +1274,25 @@ for i, item in ipairs(ITEMS) do
   pcall(function()
     ed.OnKeyPress = function(sender, key)
       if key == 13 then run_action(idx) end
+      return key
     end
   end)
 end
 
 -- 状态条（最新一条，颜色区分成败）
-latestStatus = add_label("", 12, 398, 568, 24, 10)
-btnAdvanced = add_button("▸ 高级：速度 / 槽位探测 / 说明 / 日志", 12, 428, 568, 26)
+latestStatus = below_row(add_label("", 12, 398, 568, 24, 10))
+btnAdvanced = below_row(add_button("▸ 高级：速度 / 槽位探测 / 说明 / 日志", 12, 428, 568, 26))
 
 -- 底部：存档与连接
-btnBackup = add_button("深度备份", 12, 462, 120, 28, "Deep Backup")
-btnSave = add_button("立即保存", 140, 462, 120, 28, "Save Now")
-add_label("修改前先备份", 270, 466, 160, 20, 9, "Back up before editing")
-btnConnect = add_button("连接/重连", 448, 462, 132, 28, "Connect / Reconnect")
+btnBackup = below_row(add_button("深度备份", 12, 462, 120, 28, "Deep Backup"))
+btnSave = below_row(add_button("立即保存", 140, 462, 120, 28, "Save Now"))
+below_row(add_label("修改前先备份", 270, 466, 160, 20, 9, "Back up before editing"))
+btnConnect = below_row(add_button("连接/重连", 448, 462, 132, 28, "Connect / Reconnect"))
 btnConnect.OnClick = function(sender) connect_game(false) end
 
 -- 高级区（默认折叠）
-track_advanced(add_separator(500))
-track_advanced(add_label("速度", 12, 520, 48, 20, 9, "Speed"))
+below_row(track_advanced(add_separator(500)))
+below_row(track_advanced(add_label("速度", 12, 520, 48, 20, 9, "Speed")))
 speedBar = createTrackBar(form)
 speedBar.Left = 64
 speedBar.Top = 512
@@ -1156,10 +1301,10 @@ speedBar.Height = 30
 speedBar.Min = 10
 speedBar.Max = 1000
 speedBar.Position = 100
-track_advanced(speedBar)
-speedLabel = track_advanced(add_label("1.00x", 320, 520, 52, 20, 10))
-resetBtn = track_advanced(add_button("重置", 376, 516, 78, 24, "Reset"))
-btnResetHotkeys = track_advanced(add_button("清除全部热键", 462, 516, 118, 24, "Clear All Hotkeys"))
+below_row(track_advanced(speedBar))
+speedLabel = below_row(track_advanced(add_label("1.00x", 320, 520, 52, 20, 10)))
+resetBtn = below_row(track_advanced(add_button("重置", 376, 516, 78, 24, "Reset")))
+btnResetHotkeys = below_row(track_advanced(add_button("清除全部热键", 462, 516, 118, 24, "Clear All Hotkeys")))
 
 local function notes_text()
   local zh = [==[
@@ -1171,7 +1316,7 @@ local function notes_text()
 • 隐藏面板：Ctrl+Alt+H
 ]==]
   local en = [==[
-• Only the current scene's currencies are enabled; all are shown while disconnected.
+• Only the current scene's currencies are shown; all are shown while disconnected.
 • Single write per click; scientific notation supported; Mutagen/Dark Matter are add-only.
 • Limits: BigDouble about 1e1003, double about 1.8e308.
 • Run "Deep Backup" before editing.
@@ -1191,7 +1336,7 @@ pcall(function() notesMemo.ReadOnly = true end)
 pcall(function() notesMemo.WordWrap = true end)
 pcall(function() notesMemo.ScrollBars = "ssAutoVertical" end)
 pcall(function() notesMemo.Lines.setText(notesText) end)
-track_advanced(notesMemo)
+below_row(track_advanced(notesMemo))
 
 statusLogMemo = createMemo(form)
 statusLogMemo.Left = 12
@@ -1202,13 +1347,13 @@ set_font(statusLogMemo, 9)
 pcall(function() statusLogMemo.ReadOnly = true end)
 pcall(function() statusLogMemo.WordWrap = true end)
 pcall(function() statusLogMemo.ScrollBars = "ssAutoVertical" end)
-track_advanced(statusLogMemo)
+below_row(track_advanced(statusLogMemo))
 
-track_advanced(add_label("槽位探测", 12, 648, 66, 20, 9, "Slot Probe"))
-btnProbe = track_advanced(add_button("探测一次", 82, 644, 96, 24, "Probe Now"))
-btnExportProbe = track_advanced(add_button("导出日志", 184, 644, 96, 24, "Export Log"))
-btnResetInputs = track_advanced(add_button("重置输入", 286, 644, 96, 24, "Reset Inputs"))
-track_advanced(add_label("只读，不写入", 390, 648, 190, 20, 9, "Read-only"))
+below_row(track_advanced(add_label("槽位探测", 12, 648, 66, 20, 9, "Slot Probe")))
+btnProbe = below_row(track_advanced(add_button("探测一次", 82, 644, 96, 24, "Probe Now")))
+btnExportProbe = below_row(track_advanced(add_button("导出日志", 184, 644, 96, 24, "Export Log")))
+btnResetInputs = below_row(track_advanced(add_button("重置输入", 286, 644, 96, 24, "Reset Inputs")))
+below_row(track_advanced(add_label("只读，不写入", 390, 648, 190, 20, 9, "Read-only")))
 btnLang = add_button("简体中文", 530, 6, 78, 26, "English")
 probeMemo = createMemo(form)
 probeMemo.Left = 12
@@ -1221,9 +1366,9 @@ pcall(function() probeMemo.WordWrap = true end)
 pcall(function() probeMemo.ScrollBars = "ssAutoVertical" end)
 pcall(function() probeMemo.Lines.setText(L("点击「探测一次」读取 8 个槽位（只读）。",
     "Click \"Probe Now\" to read the 8 slots (read-only).")) end)
-track_advanced(probeMemo)
+below_row(track_advanced(probeMemo))
 
-track_advanced(add_label("操作日志", 12, 780, 80, 20, 9, "Operation Log"))
+below_row(track_advanced(add_label("操作日志", 12, 780, 80, 20, 9, "Operation Log")))
 
 captureTimer = createTimer(form, false)
 captureTimer.Interval = 20
@@ -1259,7 +1404,10 @@ set_advanced = function(expanded, silent)
   for _, ctrl in ipairs(advancedControls) do
     pcall(function() ctrl.Visible = state.advanced end)
   end
-  pcall(function() form.Height = state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT end)
+  pcall(function()
+    form.Height = (state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT)
+      + (state.rowExtra or 0) * rowStep
+  end)
   if btnAdvanced then
     local zh = state.advanced and "▾ 高级：速度 / 槽位探测 / 说明 / 日志"
       or "▸ 高级：速度 / 槽位探测 / 说明 / 日志"
@@ -1450,7 +1598,7 @@ end
 
 captureTimer.OnTimer = function(timer) poll_capture() end
 
--- ---------- 按场景标记可用货币（不可用行置灰，窗体高度固定） ----------
+-- ---------- 按场景过滤可用货币（隐藏不可用行，窗体高度随行数变化） ----------
 local SCENE_NAMES = {
   main = "主模拟", beyond = "超越", dino = "中生代山谷",
   event = "探索活动场景", other = "其他场景", unknown = "未连接",
@@ -1467,7 +1615,7 @@ local SCENE_VISIBLE_IDS = {
   main   = { entropy = true, ideas = true, metabits = true, knowledge = true },
   dino   = { mutagen = true, fossils = true },
   beyond = { entropy = true, dark = true }, -- 星尘复用「熵/星尘」行
-  event  = { event1 = true, event2 = true },
+  event  = { event1 = true, event2 = true, event3 = true, event4 = true },
 }
 local ROW_HINTS = {
   entropy = "仅主模拟 / 超越可用",
@@ -1479,6 +1627,8 @@ local ROW_HINTS = {
   dark = "仅超越可用",
   event1 = "仅探索活动场景可用",
   event2 = "仅探索活动场景可用",
+  event3 = "仅探索活动场景可用",
+  event4 = "仅探索活动场景可用",
 }
 local ROW_HINTS_EN = {
   entropy = "Main / Beyond only",
@@ -1490,11 +1640,110 @@ local ROW_HINTS_EN = {
   dark = "Beyond only",
   event1 = "Exploration Event only",
   event2 = "Exploration Event only",
+  event3 = "Exploration Event only",
+  event4 = "Exploration Event only",
 }
 local function row_hint_text(item_id)
   return L(ROW_HINTS[item_id] or "当前场景不可用", ROW_HINTS_EN[item_id] or "Unavailable in this scene")
 end
 local lastLayoutScene = nil
+
+-- ---------- 探索活动货币配置（LTEData.currencyCount / 图标名） ----------
+local function read_mono_string_ptr(ptr)
+  if type(ptr) ~= "number" or ptr < 0x10000 then return nil end
+  local ok, n = pcall(readInteger, ptr + 16)
+  if not ok or type(n) ~= "number" or n < 0 or n > 128 then return nil end
+  if n == 0 then return "" end
+  local ok2, s = pcall(readString, ptr + 20, n * 2, true)
+  if ok2 and type(s) == "string" then return (s:gsub("%z+$", "")) end
+  return nil
+end
+
+local function read_mono_string_at(addr)
+  local ok, ptr = pcall(readPointer, addr)
+  if not ok then return nil end
+  return read_mono_string_ptr(ptr)
+end
+
+local function event_label_for(index, icon, key)
+  local n = index + 1
+  local circles = { "①", "②", "③", "④" }
+  local base_zh = circles[n] and ("探索活动货币" .. circles[n]) or ("探索活动货币" .. n)
+  local base_en = "Event Currency " .. n
+  local detail = (icon and icon ~= "" and icon) or (key and key ~= "" and key) or nil
+  if detail then
+    return L(base_zh .. "（" .. detail .. "）", base_en .. " (" .. detail .. ")")
+  end
+  return L(base_zh, base_en)
+end
+
+-- 读取当前活动配置（带 3 秒节流）；失败/链路缺失时回退默认 2 种。
+local function refresh_event_config(force)
+  local now = os.time()
+  local cur = state.eventInfo
+  if not force and cur and (now - (cur.ts or 0)) < 3 then return cur end
+  local result = { count = 2, name = "", labels = {}, keys = {}, source = "default", ts = now }
+  local sym = state.symbols
+  local cfg = sym and sym.event_cfg
+  if state.ready and cfg then
+    local ok = pcall(function()
+      local inst = readPointer(cfg.lte_instance_addr)
+      local ltd = 0
+      if type(inst) == "number" and inst ~= 0 then
+        ltd = readPointer(inst + cfg.loaded_data_off)
+      end
+      if type(ltd) ~= "number" or ltd == 0 then return end
+      local raw = readInteger(ltd + cfg.currency_count_off)
+      local count = (type(raw) == "number" and raw >= 1 and raw <= 4) and raw or 2
+      local name = ""
+      if cfg.lte_name_off then name = read_mono_string_at(ltd + cfg.lte_name_off) or "" end
+      result.count = count
+      result.name = name
+      result.source = "LTEData"
+      for i = 1, count do
+        local icon = ""
+        local coff = cfg.currency_offsets[i]
+        if coff and cfg.sprite_get_name and cfg.sprite_get_name ~= 0 then
+          local sprite = readPointer(ltd + coff)
+          if type(sprite) == "number" and sprite ~= 0 then
+            local rok, sptr = pcall(mono_invoke_method, 0, cfg.sprite_get_name, sprite, {})
+            if rok and type(sptr) == "number" and sptr ~= 0 then
+              icon = read_mono_string_ptr(sptr) or ""
+            end
+          end
+        end
+        local key = ""
+        local koff = cfg.key_offsets[i]
+        if koff then key = read_mono_string_at(ltd + koff) or "" end
+        local iid = "event" .. i
+        result.labels[iid] = event_label_for(i - 1, icon, key)
+        result.keys[iid] = key
+      end
+    end)
+    if not ok then
+      result = { count = 2, name = "", labels = {}, keys = {}, source = "default", ts = now }
+    end
+  end
+  for i = 1, result.count do
+    local iid = "event" .. i
+    if not result.labels[iid] then
+      result.labels[iid] = L("探索活动货币" .. (i <= 4 and ({ "①", "②", "③", "④" })[i] or i),
+                             "Event Currency " .. i)
+    end
+  end
+  state.eventInfo = result
+  eventLabels = result.labels
+  return result
+end
+
+_G.CellToSingularityTrainerRefreshEvent = function(force)
+  local info = refresh_event_config(force)
+  if form then
+    local ok, kind = pcall(scene_kind)
+    if ok then pcall(apply_scene_layout, kind) end
+  end
+  return info
+end
 
 local function row_is_available(item, kind)
   if kind == "unknown" then return true end
@@ -1502,11 +1751,58 @@ local function row_is_available(item, kind)
   return (SCENE_VISIBLE_IDS[kind] and SCENE_VISIBLE_IDS[kind][item.id]) and true or false
 end
 
+-- 只显示当前场景可用货币（未连接 / 其他场景显示全部基础行与当前活动行）。
+local function scene_row_visible(item, kind)
+  if not row_shown_by_config(item) then return false end
+  if kind == nil or kind == "unknown" or kind == "other" then return true end
+  if COMMON_IDS[item.id] then return true end
+  return (SCENE_VISIBLE_IDS[kind] and SCENE_VISIBLE_IDS[kind][item.id]) and true or false
+end
+
+-- 可见行从 rowStart 起连续排列，状态条 / 底部按钮 / 高级区控件跟随行数整体平移。
+local function relayout_rows(kind)
+  local key = tostring(kind) .. ":" .. tostring(active_event_count())
+  if state.layoutKey == key and state.rowShown then return end
+  state.layoutKey = key
+  local shown = {}
+  local pos = 0
+  for i, item in ipairs(ITEMS) do
+    local vis = scene_row_visible(item, kind)
+    shown[i] = vis
+    if vis then
+      local y = rowStart + pos * rowStep
+      pos = pos + 1
+      if rowLabels[i] then pcall(function() rowLabels[i].Top = y end) end
+      if valueLabels[i] then pcall(function() valueLabels[i].Top = y end) end
+      if edits[i] then pcall(function() edits[i].Top = y end) end
+      if actionButtons[i] then pcall(function() actionButtons[i].Top = y end) end
+      if hotkeyButtons[i] then pcall(function() hotkeyButtons[i].Top = y end) end
+      if rowHints[i] then pcall(function() rowHints[i].Top = y end) end
+    end
+  end
+  state.rowShown = shown
+  local extra = pos - 11 -- 基准布局为 11 行（9 基础行 + 2 活动行）
+  state.rowExtra = extra
+  local dy = extra * rowStep
+  for _, rec in ipairs(belowRowControls) do
+    pcall(function() rec.ctrl.Top = rec.baseTop + dy end)
+  end
+  if form then
+    pcall(function()
+      form.Height = (state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT) + dy
+    end)
+  end
+end
+
 update_row_states = function()
   local avail = state.rowAvailable or {}
   for i, item in ipairs(ITEMS) do
-    local ok_row = avail[i] ~= false
+    local shown = (state.rowShown and state.rowShown[i]) and true
+      or ((not state.rowShown) and row_shown_by_config(item)) or false
+    local ok_row = shown and avail[i] ~= false
     local ed, btn, hb, hint = edits[i], actionButtons[i], hotkeyButtons[i], rowHints[i]
+    if rowLabels[i] then pcall(function() rowLabels[i].Visible = shown end) end
+    if valueLabels[i] then pcall(function() valueLabels[i].Visible = shown end) end
     if ok_row then
       if ed then pcall(function() ed.Visible = true; ed.Enabled = true end) end
       if btn then
@@ -1521,7 +1817,7 @@ update_row_states = function()
       if hb then pcall(function() hb.Visible = true; hb.Enabled = true end) end
       if hint then pcall(function() hint.Visible = false end) end
       set_color(rowLabels[i], COLOR_NORMAL)
-    else
+    elseif shown then
       if ed then pcall(function() ed.Visible = false; ed.Enabled = false end) end
       if btn then pcall(function() btn.Visible = false; btn.Enabled = false end) end
       if hb then pcall(function() hb.Visible = false; hb.Enabled = false end) end
@@ -1533,6 +1829,11 @@ update_row_states = function()
       end
       set_color(rowLabels[i], COLOR_MUTED)
       set_color(valueLabels[i], COLOR_MUTED)
+    else
+      if ed then pcall(function() ed.Visible = false; ed.Enabled = false end) end
+      if btn then pcall(function() btn.Visible = false; btn.Enabled = false end) end
+      if hb then pcall(function() hb.Visible = false; hb.Enabled = false end) end
+      if hint then pcall(function() hint.Visible = false end) end
     end
   end
   if btnSave then pcall(function() btnSave.Enabled = state.ready end) end
@@ -1555,11 +1856,16 @@ apply_scene_layout = function(kind)
     end
   end
   state.rowAvailable = avail
-  if capturingIndex and avail[capturingIndex] == false then
+  relayout_rows(kind)
+  if capturingIndex and (avail[capturingIndex] == false
+      or (state.rowShown and not state.rowShown[capturingIndex])) then
     stop_capture(false, true)
   end
   update_row_states()
-  pcall(function() form.Height = state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT end)
+  pcall(function()
+    form.Height = (state.advanced and ADV_FORM_HEIGHT or BASE_FORM_HEIGHT)
+      + (state.rowExtra or 0) * rowStep
+  end)
 
   if lastLayoutScene ~= kind then
     if lastLayoutScene ~= nil and kind ~= "unknown" then
@@ -1610,6 +1916,7 @@ local function retranslate()
   set_advanced(state.advanced, true)
   apply_topmost()
   set_connection(state.ready and state.pid ~= 0, state.pid)
+  pcall(function() refresh_event_config(true) end)
   pcall(function() apply_scene_layout(lastLayoutScene or "unknown") end)
   pcall(function() notesMemo.Lines.setText(notes_text()) end)
   if #probeHistory == 0 then
@@ -1711,6 +2018,7 @@ local function refresh_monitor()
     ensure_ready()
     local sym = state.symbols
     local kind = scene_kind()
+    refresh_event_config(false)
     apply_scene_layout(kind)
     local off = sym.off
     local logits = read_static_double(sym.methods.get_logits)
@@ -1734,6 +2042,8 @@ local function refresh_monitor()
       kind == "dino" and f_txt or "—",
       kind == "event" and a_big or "—",
       kind == "event" and b_big or "—",
+      kind == "event" and e_txt or "—",
+      kind == "event" and f_txt or "—",
     }
     set_row_values(vals)
     pcall(function() connDot.Font.Color = COLOR_DOT_OK end)
@@ -1771,7 +2081,19 @@ local function run_probe()
     local kind = scene_kind()
     local a_label, b_label, e_label, f_label, g_label = "—", "—", "—", "—", "—"
     if kind == "event" then
-      a_label, b_label = L("活动货币①", "Event Currency 1"), L("活动货币②", "Event Currency 2")
+      local labels = (state.eventInfo and state.eventInfo.labels) or {}
+      a_label = labels.event1 or L("活动货币①", "Event Currency 1")
+      b_label = labels.event2 or L("活动货币②", "Event Currency 2")
+      if active_event_count() >= 3 then
+        e_label = labels.event3 or L("活动货币③", "Event Currency 3")
+      else
+        e_label = L("活动未启用", "Not active")
+      end
+      if active_event_count() >= 4 then
+        f_label = labels.event4 or L("活动货币④", "Event Currency 4")
+      else
+        f_label = L("活动未启用", "Not active")
+      end
     elseif kind == "dino" then
       e_label, f_label = L("诱变剂", "Mutagen"), L("化石", "Fossils")
     elseif kind == "beyond" then

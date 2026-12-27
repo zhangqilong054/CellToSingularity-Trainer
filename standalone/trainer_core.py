@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+import struct
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -44,6 +45,40 @@ def read_save_version(path=None) -> str | None:
         return None
     ver = m.group(1).decode("ascii", "ignore").strip()
     return ver or None
+
+
+def save_item_ids(path=None) -> list[str]:
+    """从存档二进制中提取候选 ItemInfo ID（英文标识符）。
+
+    存档为 BinaryFormatter 格式，键名以可打印 ASCII 字符串出现；
+    这里只做候选提取，真实有效性由 ItemInfo.FindItem 判定。
+    """
+    p = Path(path) if path is not None else save_file_path()
+    try:
+        data = p.read_bytes()
+    except OSError:
+        return []
+    found = set(re.findall(rb"\b[a-z][a-z0-9_]{2,}\b", data))
+    return sorted(tok.decode("ascii", "ignore") for tok in found)
+
+
+def rank_bulk_candidates(ids) -> list[str]:
+    """把存档候选按「最可能是研究面板节点」优先排序。
+
+    每次 ItemInfo.FindItem 都是一次跨进程反射调用（实机约 10~17ms），
+    存档里 ~4000 个字符串含大量成就/统计/普通英文单词；按字母序扫描时，
+    真正的研究节点（item_ / d_ / i_）排在很后面，用户会误以为功能卡死。
+    排序只影响检查顺序，不改变「category 2/5 + 游戏原生购买力」的判定。
+    """
+    def rank(sid: str) -> int:
+        if sid.startswith(("item_", "d_", "i_")):
+            return 0
+        if sid.startswith(("a_", "s_", "k_", "ac_", "ab_", "tech_", "constellation_")):
+            return 1
+        if sid.startswith("ach_"):
+            return 3
+        return 2
+    return sorted(ids, key=lambda s: (rank(s), s))
 
 
 def check_save_version(path=None) -> dict:
@@ -93,7 +128,7 @@ class Item:
     scenes: tuple[str, ...]  # "all" means any scene
 
 
-ITEMS = (
+BASE_ITEMS = (
     Item("logits",    "Logits（罗吉特）", "logits",    "1000", ("all",)),
     Item("darwinium", "达尔文元素",       "darwinium", "1000", ("all",)),
     Item("entropy",   "熵",               "entropy",   "1e6",  ("main",)),
@@ -104,11 +139,31 @@ ITEMS = (
     Item("fossils",   "化石",             "fossils",   "1e6",  ("dino",)),
     Item("stardust",  "星尘",             "stardust",  "1e6",  ("beyond",)),
     Item("dark",      "暗物质",           "dark",      "1e6",  ("beyond",)),
-    Item("event1",    "探索活动货币①",    "event1",    "1e6",  ("event",)),
-    Item("event2",    "探索活动货币②",    "event2",    "1e6",  ("event",)),
 )
+
+# 探索活动货币由服务器下发的 LTEData.currencyCount 决定数量（1~4），
+# 槽位固定为 Cry.a / Cry.b / Cry.e / Cry.f，其中后两者是普通 double。
+EVENT_CURRENCY_MAX = 4
+EVENT_SLOT_KEYS = ("a", "b", "e", "f")
+EVENT_ITEM_TEMPLATES = (
+    Item("event1", "探索活动货币①", "event1", "1e6", ("event",)),
+    Item("event2", "探索活动货币②", "event2", "1e6", ("event",)),
+    Item("event3", "探索活动货币③", "event3", "1e6", ("event",)),
+    Item("event4", "探索活动货币④", "event4", "1e6", ("event",)),
+)
+EVENT_ITEM_BY_ID = {it.id: it for it in EVENT_ITEM_TEMPLATES}
+# 默认（未连接/未读到活动配置）展示 2 个活动货币，保持旧版 12 行布局。
+DEFAULT_EVENT_COUNT = 2
+ITEMS = BASE_ITEMS + EVENT_ITEM_TEMPLATES[:DEFAULT_EVENT_COUNT]
 ITEM_BY_ID = {it.id: it for it in ITEMS}
 ITEM_INDEX = {it.id: i for i, it in enumerate(ITEMS)}
+ALL_ITEM_BY_ID = {it.id: it for it in BASE_ITEMS + EVENT_ITEM_TEMPLATES}
+ALL_ITEM_IDS = tuple(it.id for it in BASE_ITEMS + EVENT_ITEM_TEMPLATES)
+
+
+def item_by_id(item_id: str):
+    """按 id 取 Item（含尚未启用的 event3/event4 模板）。"""
+    return ALL_ITEM_BY_ID.get(item_id)
 
 # 当前场景不可用时的行内提示（与 CE 表一致）
 ROW_HINTS = {
@@ -122,6 +177,8 @@ ROW_HINTS = {
     "dark": "仅超越可用",
     "event1": "仅探索活动场景可用",
     "event2": "仅探索活动场景可用",
+    "event3": "仅探索活动场景可用",
+    "event4": "仅探索活动场景可用",
 }
 
 ROW_HINTS_EN = {
@@ -135,6 +192,8 @@ ROW_HINTS_EN = {
     "dark": "Beyond only",
     "event1": "Exploration Event only",
     "event2": "Exploration Event only",
+    "event3": "Exploration Event only",
+    "event4": "Exploration Event only",
 }
 
 ITEM_LABELS_EN = {
@@ -150,6 +209,8 @@ ITEM_LABELS_EN = {
     "dark": "Dark Matter",
     "event1": "Event Currency 1",
     "event2": "Event Currency 2",
+    "event3": "Event Currency 3",
+    "event4": "Event Currency 4",
 }
 
 
@@ -161,7 +222,7 @@ def row_hint(item_id: str) -> str:
 
 def item_label(item_id: str) -> str:
     """本地化的货币名称；中文下与 ITEMS 的 label 一致。"""
-    it = ITEM_BY_ID.get(item_id)
+    it = ALL_ITEM_BY_ID.get(item_id)
     zh = it.label if it else str(item_id)
     return tr(zh, ITEM_LABELS_EN.get(item_id, zh))
 
@@ -172,7 +233,7 @@ def item_available(item_id: str, scene: str) -> bool:
     Unknown/other scenes keep every row available (conservative: let the game
     call decide); known scenes restrict items to their scenes tuple.
     """
-    item = ITEM_BY_ID.get(item_id)
+    item = ALL_ITEM_BY_ID.get(item_id)
     if not item:
         return False
     if scene in ("unknown", "other"):
@@ -280,6 +341,8 @@ class TrainerCore:
         self.ready = False
         self.pid = 0
         self.symbols = None
+        self._event_info = None
+        self._event_cfg_ts = 0.0
 
     # ---------- 连接与符号解析 ----------
     def connect(self):
@@ -294,6 +357,8 @@ class TrainerCore:
     def disconnect(self):
         self.ready = False
         self.symbols = None
+        self._event_info = None
+        self._event_cfg_ts = 0.0
         try:
             self.bridge.close()
         except Exception:
@@ -334,9 +399,30 @@ class TrainerCore:
             "is_event":         self._find_method("GameScene", "IsEventScene", 0, True),
             "save_file":        self._find_method("SaveSystem", "WriteSaveFile", 0, True),
             "deep_backup":      self._find_method("SaveSystem", "SaveDeepBackup", 0, True),
+            "save_queue":       self._find_method("SaveSystem", "QueueSave", 0, True),
+            "after_buy":        self._find_method("Calculator", "AfterBuy", 0, True),
+            "dashboard_refresh": self._find_method("DashboardUI", "RefreshStore", 0, True),
             "item_find":        self._find_method("ItemInfo", "FindItem", 1, True),
+            "item_all":         self._find_method("ItemInfo", "get_items", 0, True),
             "item_get_owned":   self._find_method("ItemInfo", "get_ownedDouble", 0, True),
             "item_set_owned":   self._find_method("ItemInfo", "set_ownedDouble", 1, True),
+            # Bulk "act like clicking purchase/upgrade" helpers (game-native gating).
+            "least_node":       self._find_method("ItemInfo", "FindLeastExpensiveNewRelativeNode", 0, True),
+            "item_get_id":      self._find_method("ItemInfo", "GetId", 0, True),
+            "item_purchased":   self._find_method("ItemInfo", "get_purchased", 0, True),
+            "item_locked":      self._find_method("ItemInfo", "get_locked", 0, True),
+            "item_owns_any":    self._find_method("ItemInfo", "get_OwnsAnyAmountOf", 0, True),
+            "item_needs_mission": self._find_method("ItemInfo", "NeedsMissionUnlock", 0, True),
+            "item_met_dino":    self._find_method("ItemInfo", "MetDinoRankRequirement", 0, True),
+            "item_met_beyond":  self._find_method("ItemInfo", "MetBeyondRankRequirement", 0, True),
+            "item_met_simscore": self._find_method("ItemInfo", "MetSimScoreRequirement", 0, True),
+            "ui_prevent_future": self._find_method("UIItem", "PreventFutureGateUnlock", 0, True),
+            "research_get_count": self._find_method("ResearchStore", "GetCount", 0, True),
+            "item_ready_rank":  self._find_method("ItemInfo", "IsReadyToRankUp", 0, True),
+            "can_afford":       self._find_method("Calculator", "CanPlayerAffordItem", 2, True),
+            "buy_item":         self._find_method("Calculator", "BuyItemWithoutCacheRefresh", 2, True),
+            "buy_item_bg":      self._find_method("Calculator", "BuyItemBackground", 3, True),
+            "upgrade_card":     self._find_method("Calculator", "UpgradeCard", 1, True),
         }
 
         calc_cls = self._find_class("Calculator")
@@ -402,13 +488,237 @@ class TrainerCore:
             "c": rel("c"), "d": rel("d"), "e": rel("e"),
             "f": rel("f"), "g": rel("g"), "h": rel("h"),
         }
+        # ItemInfo.category: 研究面板节点为 2（进化）/ 5（技术），
+        # 与 BuyItemBackground 内 UpdateResearchLevel 的判定一致。
+        category_offset = None
+        item_cls = self._find_class("ItemInfo")
+        if item_cls:
+            cat_field = next((f for f in b.enum_fields(item_cls, static=False, inherited=True)
+                              if f["name"] == "category"), None)
+            if cat_field:
+                category_offset = cat_field["offset"]
+
+        # 研究面板 UI 显示列表链路（与 ResearchStore.GetCount / UIEvolutionItem.UpdateView 一致）：
+        # GameController.instance -> GameController._researchStore
+        #   (等价于 DashboardUI.ResearchStore) -> BaseStore.allItems (List<UIItem>)
+        # -> UIItem.itemInfo (ItemInfo)。
+        def field_of(cls_name, fname, static=False):
+            cls = self.bridge.find_class(cls_name)
+            if not cls:
+                return None
+            return next((f for f in b.enum_fields(cls, static=static, inherited=True)
+                         if f["name"] == fname), None)
+
+        calc_cls_for_event = self._find_class("Calculator")
+        on_bought_field = (next((f for f in b.enum_fields(calc_cls_for_event, static=True,
+                                                         inherited=True)
+                                 if f["name"] == "OnItemBought"), None)
+                           if calc_cls_for_event else None)
+        gc_inst = field_of("GameController", "instance", static=True)
+        gc_ui = field_of("GameController", "UI", static=True)
+        gc_rs = field_of("GameController", "_researchStore")
+        ui_hud = field_of("UIManager", "hud")
+        hud_dash = field_of("HudBase", "<Dashboard>k__BackingField")
+        dash_rs = field_of("DashboardUI", "<ResearchStore>k__BackingField")
+        all_items = field_of("BaseStore", "allItems")
+        ui_item_info = field_of("UIItem", "itemInfo")
+        ui_can_afford = field_of("UIItem", "canAfford")
+        ui_hide_if_owned = field_of("UIItem", "hideIfOwned")
+        ui_mission_tab = field_of("UIItem", "inMissionTab")
+        unlocked_cached = field_of("ItemInfo", "unlocked_cached")
+        display = {
+            "gc_instance": gc_inst["static_addr"] if gc_inst else 0,
+            "gc_ui": gc_ui["static_addr"] if gc_ui else 0,
+            "on_item_bought": on_bought_field["static_addr"] if on_bought_field else 0,
+            "gc_research_store": gc_rs["offset"] if gc_rs else None,
+            "ui_hud": ui_hud["offset"] if ui_hud else None,
+            "hud_dashboard": hud_dash["offset"] if hud_dash else None,
+            "dashboard_research_store": dash_rs["offset"] if dash_rs else None,
+            "all_items": all_items["offset"] if all_items else None,
+            "item_info": ui_item_info["offset"] if ui_item_info else None,
+            "can_afford": ui_can_afford["offset"] if ui_can_afford else None,
+            "hide_if_owned": ui_hide_if_owned["offset"] if ui_hide_if_owned else None,
+            "in_mission_tab": ui_mission_tab["offset"] if ui_mission_tab else None,
+            "unlocked_cached": unlocked_cached["offset"] if unlocked_cached else None,
+        }
+
         self.symbols = {
             "methods": methods,
             "instance_addr": static_addr or None,
             "instance_getter": instance_getter,
             "bank_offset": bank_field["offset"],
+            "category_offset": category_offset,
+            "display": display,
             "off": off,
+            "event_cfg": self._resolve_event_config(),
         }
+        self._event_info = None
+        self._event_cfg_ts = 0.0
+
+    # ---------- 探索活动货币配置（LTEData） ----------
+    def _resolve_event_config(self):
+        """解析活动货币配置读取链路：LteServer 单例 -> loadedData -> LTEData。
+
+        链路任一环缺失都返回 None（回退为默认 2 种活动货币），不影响主流程。
+        """
+        b = self.bridge
+        try:
+            lte_cls = b.find_class("LteServer")
+            if not lte_cls:
+                return None
+            # LteServer 继承自泛型单例基类，`_instance` 静态字段在父类上。
+            inst_addr = 0
+            cur, guard = lte_cls, 0
+            while cur and guard < 8 and not inst_addr:
+                for f in b.enum_fields(cur, static=True, inherited=False):
+                    if f["name"] in ("_instance", "instance") and f.get("static_addr"):
+                        inst_addr = f["static_addr"]
+                        break
+                cur = b.class_parent(cur)
+                guard += 1
+            if not inst_addr:
+                return None
+            loaded = next((f for f in b.enum_fields(lte_cls, static=False, inherited=True)
+                           if f["name"] == "loadedData"), None)
+            if not loaded:
+                return None
+            ltd_cls = loaded.get("type_class") or b.find_class("LTEData")
+            if not ltd_cls:
+                return None
+            ltd_fields = {f["name"]: f for f in b.enum_fields(ltd_cls, static=False, inherited=True)}
+            if "currencyCount" not in ltd_fields:
+                return None
+            currency_offsets = []
+            key_offsets = []
+            for suffix in ("One", "Two", "Three", "Four"):
+                cf = ltd_fields.get("currency" + suffix)
+                currency_offsets.append(cf["offset"] if cf else None)
+                kf = ltd_fields.get("currency" + suffix + "Key")
+                key_offsets.append(kf["offset"] if kf else None)
+            sprite_cls = next((ltd_fields["currency" + s].get("type_class")
+                               for s in ("One", "Two", "Three", "Four")
+                               if "currency" + s in ltd_fields
+                               and ltd_fields["currency" + s].get("type_class")), 0)
+            get_name = b.find_method(sprite_cls, "get_name", 0) if sprite_cls else 0
+            name_field = ltd_fields.get("LTE_Name")
+            return {
+                "lte_instance_addr": inst_addr,
+                "loaded_data_off": loaded["offset"],
+                "currency_count_off": ltd_fields["currencyCount"]["offset"],
+                "currency_offsets": currency_offsets,
+                "key_offsets": key_offsets,
+                "lte_name_off": name_field["offset"] if name_field else None,
+                "sprite_get_name": get_name or 0,
+            }
+        except Exception:
+            return None
+
+    def _read_mono_string_ptr(self, ptr: int) -> str | None:
+        """读取 MonoString*（长度在 +16，UTF-16 在 +20）；无效指针返回 None。"""
+        if not ptr or ptr < 0x10000:
+            return None
+        try:
+            head = self.bridge.read(ptr + 16, 4)
+            n = struct.unpack("<i", head)[0]
+            if n < 0 or n > 128:
+                return None
+            if n == 0:
+                return ""
+            raw = self.bridge.read(ptr + 20, n * 2)
+            return raw.decode("utf-16-le", errors="replace")
+        except Exception:
+            return None
+
+    def _read_mono_string_at(self, addr: int) -> str | None:
+        try:
+            ptr = struct.unpack("<Q", self.bridge.read(addr, 8))[0]
+        except Exception:
+            return None
+        return self._read_mono_string_ptr(ptr)
+
+    def _event_item_label(self, index: int, icon: str, key: str) -> str:
+        """生成活动货币显示名：探索活动货币①（EmojiTwo_4）。"""
+        n = index + 1
+        base_zh = f"探索活动货币{'①②③④'[n - 1]}" if 1 <= n <= 4 else f"探索活动货币{n}"
+        base_en = f"Event Currency {n}"
+        detail = icon or key
+        if detail:
+            return tr(f"{base_zh}（{detail}）", f"{base_en} ({detail})")
+        return tr(base_zh, base_en)
+
+    def refresh_event_config(self, force: bool = False, min_interval: float = 3.0) -> dict:
+        """读取当前活动的货币数量/名称/键（只读、带节流）。
+
+        返回 {"name", "count", "labels", "keys", "source"}；失败时回退默认 2 种。
+        """
+        import time as _time
+        now = _time.monotonic()
+        if not force and self._event_info is not None and (now - self._event_cfg_ts) < min_interval:
+            return self._event_info
+        self._event_cfg_ts = now
+        default = {
+            "name": "",
+            "count": DEFAULT_EVENT_COUNT,
+            "labels": {f"event{i + 1}": item_label(f"event{i + 1}")
+                       for i in range(DEFAULT_EVENT_COUNT)},
+            "keys": {},
+            "source": "default",
+        }
+        cfg = self.symbols.get("event_cfg") if self.symbols else None
+        if not self.ready or not cfg or not cfg.get("lte_instance_addr"):
+            self._event_info = default
+            return default
+        try:
+            inst = struct.unpack("<Q", self.bridge.read(cfg["lte_instance_addr"], 8))[0]
+            ltd = 0
+            if inst:
+                ltd = struct.unpack("<Q", self.bridge.read(inst + cfg["loaded_data_off"], 8))[0]
+            if not ltd:
+                self._event_info = default
+                return default
+            raw_count = struct.unpack("<i", self.bridge.read(ltd + cfg["currency_count_off"], 4))[0]
+            count = raw_count if 1 <= raw_count <= EVENT_CURRENCY_MAX else DEFAULT_EVENT_COUNT
+            name = (self._read_mono_string_at(ltd + cfg["lte_name_off"])
+                    if cfg.get("lte_name_off") is not None else "") or ""
+            labels, keys = {}, {}
+            get_name = cfg.get("sprite_get_name") or 0
+            for i in range(count):
+                icon = ""
+                coff = cfg["currency_offsets"][i] if i < len(cfg["currency_offsets"]) else None
+                if coff is not None and get_name:
+                    try:
+                        sprite = struct.unpack("<Q", self.bridge.read(ltd + coff, 8))[0]
+                        if sprite:
+                            code, sptr = self._invoke(get_name, sprite)
+                            if code == "P" and sptr:
+                                icon = self._read_mono_string_ptr(sptr) or ""
+                    except Exception:
+                        icon = ""
+                key = ""
+                koff = cfg["key_offsets"][i] if i < len(cfg["key_offsets"]) else None
+                if koff is not None:
+                    key = self._read_mono_string_at(ltd + koff) or ""
+                iid = f"event{i + 1}"
+                labels[iid] = self._event_item_label(i, icon, key)
+                keys[iid] = key
+            info = {"name": name, "count": count, "labels": labels, "keys": keys, "source": "LTEData"}
+        except Exception:
+            info = default
+        self._event_info = info
+        return info
+
+    def event_info(self) -> dict:
+        if self._event_info is None:
+            return self.refresh_event_config(force=True)
+        return self._event_info
+
+    def event_count(self) -> int:
+        return int(self.event_info().get("count") or DEFAULT_EVENT_COUNT)
+
+    def active_items(self) -> list[Item]:
+        """当前应展示的货币行：基础 10 行 + 按活动配置动态生成的 1~4 个活动货币行。"""
+        n = self.event_count()
+        return list(BASE_ITEMS) + list(EVENT_ITEM_TEMPLATES[:n])
 
     # ---------- 基础 Mono 调用 ----------
     def _invoke(self, method, obj=0, args=None):
@@ -534,12 +844,13 @@ class TrainerCore:
         if not self.ready or not self.symbols:
             raise TrainerError(tr("尚未连接游戏，请先点「连接 / 重连」。",
                                   "Not connected; click \"Connect / Reconnect\" first."))
-        item = ITEM_BY_ID.get(item_id)
+        item = ALL_ITEM_BY_ID.get(item_id)
         if not item:
             raise TrainerError(tr("未知项目。", "Unknown item."))
         m, E, d = parse_amount(text)
         kind = item.kind
-        uses_double = kind in ("logits", "darwinium", "mutagen", "dark", "metabits", "knowledge", "fossils")
+        uses_double = kind in ("logits", "darwinium", "mutagen", "dark", "metabits",
+                               "knowledge", "fossils", "event3", "event4")
         if uses_double:
             if math.isnan(d) or math.isinf(d) or d <= 0 or d > MAX_DOUBLE:
                 raise TrainerError(tr("数值超过 double 范围（约 1.8e308）或过小，无法写入。",
@@ -627,16 +938,26 @@ class TrainerCore:
             self._update_double(get_bank(), off["f"], d, is_set)
             return tr("【化石】已{verb} {amount}。", "[Fossils] {verb} {amount}.",
                                verb=verb, amount=amount)
-        if kind in ("event1", "event2"):
+        if kind in ("event1", "event2", "event3", "event4"):
             if scene != "event":
                 raise TrainerError(tr("只能在探索活动场景使用。", "Can only be used in the Exploration Event scene."))
+            if kind not in {it.id for it in self.active_items()}:
+                raise TrainerError(tr("当前活动未启用该货币（共 {n} 种活动货币）。",
+                                      "This event currency is not active (event has {n} currencies).",
+                                      n=self.event_count()))
+            label = self.label_for(item, scene)
             if kind == "event1":
                 self._update_big(get_bank(), off["a_m"], off["a_e"], off["a_cache"], m, E, is_set)
-                return tr("【探索活动货币①】已{verb} {amount}。", "[Event Currency 1] {verb} {amount}.",
-                               verb=verb, amount=amount)
-            self._update_big(get_bank(), off["b_m"], off["b_e"], off["b_cache"], m, E, is_set)
-            return tr("【探索活动货币②】已{verb} {amount}。", "[Event Currency 2] {verb} {amount}.",
-                               verb=verb, amount=amount)
+            elif kind == "event2":
+                self._update_big(get_bank(), off["b_m"], off["b_e"], off["b_cache"], m, E, is_set)
+            elif kind == "event3":
+                # 活动第 3 种货币：BankGroupUI 事件分支直接显示 Cry.e（double）。
+                self._update_double(get_bank(), off["e"], d, is_set)
+            else:
+                # 活动第 4 种货币：BankGroupUI 事件分支直接显示 Cry.f（double）。
+                self._update_double(get_bank(), off["f"], d, is_set)
+            return tr("【{label}】已{verb} {amount}。", "[{label}] {verb} {amount}.",
+                      label=label, verb=verb, amount=amount)
         raise TrainerError(tr("未知项目。", "Unknown item."))
 
     def save_game(self, deep: bool = False) -> str:
@@ -649,6 +970,509 @@ class TrainerCore:
         return (tr("已执行深度备份（SaveDeepBackup）。", "Deep backup done (SaveDeepBackup).") if deep
                 else tr("已请求立即保存（WriteSaveFile）。", "Save requested (WriteSaveFile)."))
 
+    # ---------- 批量「代替点击」购买 / 升级 ----------
+    # 全部依赖游戏原生购买力检查（CanPlayerAffordItem / BuyPrice），
+    # 不自行计算价格、不写裸内存。买不起即停，保证总花费 <= 当前货币。
+
+    def _calc_instance(self) -> int:
+        """Calculator 单例对象地址（不含 bank 偏移）。"""
+        sym = self.symbols
+        if not sym:
+            raise TrainerError(tr("尚未解析游戏数据，请先连接游戏。", "Game data not resolved; connect first."))
+        inst = 0
+        if sym["instance_getter"]:
+            try:
+                code, val = self._invoke(sym["instance_getter"])
+                if code == "P" and val:
+                    inst = val
+            except Exception:
+                pass
+        if not inst and sym["instance_addr"]:
+            import struct
+            inst = struct.unpack("<Q", self.bridge.read(sym["instance_addr"], 8))[0]
+        if not inst:
+            raise TrainerError(tr("获取 Calculator 单例失败。", "Failed to get Calculator singleton."))
+        return inst
+
+    def _node_id(self, obj: int) -> str | None:
+        """读取 ItemInfo.GetId() 返回的 MonoString（长度在 +16，UTF-16 在 +20）。"""
+        m = self.symbols["methods"]["item_get_id"]
+        if not m:
+            return None
+        try:
+            code, ptr = self._invoke(m, obj)
+            if code != "P" or not ptr:
+                return None
+            import struct
+            raw = self.bridge.read(ptr, 440)
+            n = struct.unpack("<i", raw[16:20])[0]
+            if 0 < n < 200:
+                return raw[20:20 + n * 2].decode("utf-16-le", errors="replace")
+        except Exception:
+            return None
+        return None
+
+    def _can_afford(self, calc: int, obj: int) -> bool:
+        """CanPlayerAffordItem(calc, ItemInfo, int amount) — 第三参为 int 数量。"""
+        m = self.symbols["methods"]["can_afford"]
+        if not m:
+            return False
+        try:
+            code, val = self._invoke(m, calc, [("P", obj), ("I", 1)])
+            return code == "B" and bool(val)
+        except Exception:
+            return False
+
+    def _item_category(self, obj: int) -> int | None:
+        """读取 ItemInfo.category（玩家语言无关的分类 id）。"""
+        cat_off = self.symbols.get("category_offset") if self.symbols else None
+        if cat_off is None or not obj:
+            return None
+        try:
+            return struct.unpack("<i", self.bridge.read(obj + cat_off, 4))[0]
+        except Exception:
+            return None
+
+    def _enumerate_item_objects(self, categories=(2, 5)) -> dict[str, int]:
+        """一次调用 ItemInfo.get_items() 并解析 _items 字典，直接得到研究节点 {id: ItemInfo}。
+
+        这正是研究面板 GameController::PreloadResearchStore 遍历的原始数据源
+        （实机约 700~1200 项），无需从存档提取约 4000 个字符串再逐个 FindItem。
+        布局（x64 Mono Dictionary<string, ItemInfo>）：字典 +0x18 为 entries
+        数组；数组 +0x18 为容量，元素自 +0x20 起，每 24 字节一项
+        (hash:int, next:int, key:MonoString*, value:ItemInfo*)。
+        先用 1 次 READ 读 category，只对目标分类读 key 字符串，避免无谓开销。
+        任何解析异常都返回 {}，由调用方回退到存档候选路径。
+        """
+        m = (self.symbols or {}).get("methods", {}).get("item_all")
+        if not m:
+            return {}
+        try:
+            code, dp = self._invoke(m)
+            if code != "P" or not dp:
+                return {}
+            entries = struct.unpack("<Q", self.bridge.read(dp + 0x18, 8))[0]
+            cap = struct.unpack("<i", self.bridge.read(entries + 0x18, 4))[0]
+            if not (0 < cap < 20000):
+                return {}
+            result: dict[str, int] = {}
+            batch = 160  # 桥接 READ 单次上限 4096 字节；160*24=3840
+            for start in range(0, cap, batch):
+                n = min(batch, cap - start)
+                raw = self.bridge.read(entries + 0x20 + start * 24, n * 24)
+                for i in range(n):
+                    _, _, kp, vp = struct.unpack_from("<iiQQ", raw, i * 24)
+                    if not (0x100000 < kp < 0x7FFFFFFFFFFF) or not (0x1000 < vp < 0x7FFFFFFFFFFF):
+                        continue
+                    cat = self._item_category(vp)
+                    if cat not in categories:
+                        continue
+                    slen = struct.unpack("<i", self.bridge.read(kp + 16, 4))[0]
+                    if not (0 < slen < 200):
+                        continue
+                    sid = self.bridge.read(kp + 20, slen * 2).decode("utf-16-le", errors="replace")
+                    if sid and sid.isascii() and sid[0].islower():
+                        result[sid] = vp
+            return result
+        except Exception:
+            return {}
+
+    @staticmethod
+    def _ptr_ok(p: int) -> bool:
+        return 0x100000 < p < 0x7FFFFFFFFFFF
+
+    @staticmethod
+    def _pause(seconds: float, should_stop=None) -> bool:
+        """给 Unity 主线程留出刷新帧；返回是否已被用户请求停止。"""
+        import time
+        end = time.monotonic() + seconds
+        while True:
+            if should_stop is not None and should_stop():
+                return True
+            now = time.monotonic()
+            if now >= end:
+                return False
+            time.sleep(min(0.02, end - now))
+
+    def _research_store_address(self) -> int:
+        """定位当前 ResearchStore 实例（其 allItems 即研究面板的 UI 显示列表）。"""
+        d = (self.symbols or {}).get("display") or {}
+        gc = 0
+        if d.get("gc_instance"):
+            try:
+                gc = struct.unpack("<Q", self.bridge.read(d["gc_instance"], 8))[0]
+            except Exception:
+                gc = 0
+        if self._ptr_ok(gc) and d.get("gc_research_store") is not None:
+            try:
+                rs = struct.unpack("<Q", self.bridge.read(gc + d["gc_research_store"], 8))[0]
+                if self._ptr_ok(rs):
+                    return rs
+            except Exception:
+                pass
+        # 备用路径：GameController.UI -> UIManager.hud -> HudBase.Dashboard -> DashboardUI.ResearchStore
+        if d.get("gc_ui"):
+            try:
+                ui = struct.unpack("<Q", self.bridge.read(d["gc_ui"], 8))[0]
+                if self._ptr_ok(ui) and all(d.get(k) is not None for k in
+                                            ("ui_hud", "hud_dashboard", "dashboard_research_store")):
+                    hud = struct.unpack("<Q", self.bridge.read(ui + d["ui_hud"], 8))[0]
+                    dash = struct.unpack("<Q", self.bridge.read(hud + d["hud_dashboard"], 8))[0]
+                    rs = struct.unpack("<Q", self.bridge.read(dash + d["dashboard_research_store"], 8))[0]
+                    if self._ptr_ok(rs):
+                        return rs
+            except Exception:
+                pass
+        return 0
+
+    def _read_many_safe(self, pairs):
+        """优先使用桥接层批量 READS；老DLL不支持时逐条回退。"""
+        batch = getattr(self, "_batch_reads", None)
+        if batch is None:
+            batch = bool(hasattr(self.bridge, "read_many"))
+            self._batch_reads = batch
+        if batch:
+            try:
+                return self.bridge.read_many(pairs)
+            except Exception:
+                self._batch_reads = False  # 老 DLL 无 READS 命令
+        return [self.bridge.read(addr, size) for addr, size in pairs]
+
+    def _displayed_research_items(self) -> list[dict]:
+        """读取 ResearchStore.allItems（当前研究面板的真实 UI 列表）。
+
+        返回 [{"ui", "item", "can_afford", "hide_if_owned", "in_mission_tab"}]，
+        已用 ItemInfo.unlocked_cached 预筛出未锁定节点；无法读取时返回 []。
+        通过桥接层批量 READS 把上千次管道往返压到数次。
+        """
+        d = (self.symbols or {}).get("display") or {}
+        if d.get("all_items") is None or d.get("item_info") is None:
+            return []
+        store = self._research_store_address()
+        if not store:
+            return []
+        try:
+            # Mono List<T>：+0x10 _items 数组，+0x18 _size；MonoArray：+0x18 length，+0x20 起元素
+            lst = struct.unpack("<Q", self.bridge.read(store + d["all_items"], 8))[0]
+            size = struct.unpack("<i", self.bridge.read(lst + 0x18, 4))[0]
+            arr = struct.unpack("<Q", self.bridge.read(lst + 0x10, 8))[0]
+            cap = struct.unpack("<i", self.bridge.read(arr + 0x18, 4))[0]
+            n = min(size, cap)
+            if not (0 < n < 20000):
+                return []
+            ptrs = []
+            batch = 400  # 400*8=3200 < 桥接 READ 上限 4096
+            for start in range(0, n, batch):
+                k = min(batch, n - start)
+                ptrs.extend(struct.unpack("<%dQ" % k,
+                                          self.bridge.read(arr + 0x20 + start * 8, k * 8)))
+            ptrs = [p for p in ptrs if self._ptr_ok(p)]
+            if not ptrs:
+                return []
+            item_blobs = self._read_many_safe([(ui + d["item_info"], 8) for ui in ptrs])
+            iis = [struct.unpack("<Q", blob)[0] if len(blob) == 8 else 0
+                   for blob in item_blobs]
+            pairs = [(ui, item) for ui, item in zip(ptrs, iis) if self._ptr_ok(item)]
+            if d.get("unlocked_cached") is not None and pairs:
+                ublobs = self._read_many_safe(
+                    [(item + d["unlocked_cached"], 1) for _, item in pairs])
+                pairs = [(ui, item) for (ui, item), blob in zip(pairs, ublobs)
+                         if blob and blob[0]]
+            if not pairs:
+                return []
+            need_flags = all(d.get(k) is not None for k in
+                             ("can_afford", "hide_if_owned", "in_mission_tab"))
+            fblobs = (self._read_many_safe([(ui + d["can_afford"], 3) for ui, _ in pairs])
+                      if need_flags else [b"\x00\x00\x00"] * len(pairs))
+            rows = []
+            for (ui, item), flag in zip(pairs, fblobs):
+                ca, ho, mt = (flag[0], flag[1], flag[2]) if len(flag) == 3 else (0, 0, 0)
+                rows.append({"ui": ui, "item": item,
+                             "can_afford": bool(ca), "hide_if_owned": bool(ho),
+                             "in_mission_tab": bool(mt)})
+            return rows
+        except Exception:
+            return []
+
+    def research_unlockable_count(self):
+        """ResearchStore.GetCount()：当前可购买研究节点数；不可用时返回 None。
+
+        自动解锁用它做轻量探针，避免在没有可买节点时反复扫描整个显示列表。
+        """
+        methods = (self.symbols or {}).get("methods") or {}
+        m = methods.get("research_get_count")
+        if not m:
+            return None
+        store = self._research_store_address()
+        if not store:
+            return None
+        try:
+            rc, val = self._invoke(m, store)
+            if rc in ("I", "B", "D"):
+                return int(val)
+        except Exception:
+            pass
+        return None
+
+    def _dashboard_ui_address(self) -> int:
+        """定位 DashboardUI 实例（OnItemBought 委托不可用时作为刷新入口）。"""
+        d = (self.symbols or {}).get("display") or {}
+        if not d.get("gc_ui") or any(d.get(k) is None for k in
+                                     ("ui_hud", "hud_dashboard")):
+            return 0
+        try:
+            ui = struct.unpack("<Q", self.bridge.read(d["gc_ui"], 8))[0]
+            if not self._ptr_ok(ui):
+                return 0
+            hud = struct.unpack("<Q", self.bridge.read(ui + d["ui_hud"], 8))[0]
+            if not self._ptr_ok(hud):
+                return 0
+            dash = struct.unpack("<Q", self.bridge.read(hud + d["hud_dashboard"], 8))[0]
+            return dash if self._ptr_ok(dash) else 0
+        except Exception:
+            return 0
+
+    def _main_thread_refresh(self, bought_items, calc=0) -> bool:
+        """在 Unity 主线程触发购买后的原生刷新链路。
+
+        BuyItemWithoutCacheRefresh 跳过 Calculator.OnItemBought，以免管道线程
+        创建 Unity UI/Mesh 导致崩溃；但 LifeStore 等列表没有 Update，只在
+        OnItemBought -> DashboardUI.RefreshStore 时刷新。这里把原生事件委托
+        与 Calculator.AfterBuy 投递到 Unity 主线程执行，使科技树与列表同步。
+        """
+        b = self.bridge
+        methods = (self.symbols or {}).get("methods") or {}
+        d = (self.symbols or {}).get("display") or {}
+        if not hasattr(b, "invoke_main") or not bought_items:
+            return False
+        ok = False
+        delegate_addr = d.get("on_item_bought") or 0
+        if delegate_addr:
+            try:
+                delegate = struct.unpack("<Q", b.read(delegate_addr, 8))[0]
+                if self._ptr_ok(delegate):
+                    dcls = b.object_class(delegate)
+                    invoke_m = b.find_method(dcls, "Invoke", 1) if dcls else 0
+                    if invoke_m:
+                        # 列表刷新是整体的；大量购买时只投递有限次，避免重复全量重绘。
+                        targets = bought_items[:16] if len(bought_items) <= 16 else [bought_items[-1]]
+                        for item in targets:
+                            b.invoke_main(invoke_m, delegate, [("P", item)])
+                        ok = True
+            except Exception:
+                pass
+        if not ok and methods.get("dashboard_refresh"):
+            dash = self._dashboard_ui_address()
+            if dash:
+                try:
+                    b.invoke_main(methods["dashboard_refresh"], dash)
+                    ok = True
+                except Exception:
+                    pass
+        if methods.get("after_buy") and calc:
+            try:
+                b.invoke_main(methods["after_buy"], calc)
+                ok = True
+            except Exception:
+                pass
+        return ok
+
+    def bulk_unlock(self, candidate_ids=None, limit: int = 200,
+                    should_stop=None, on_progress=None) -> dict:
+        """自动解锁：只操作当前研究面板（ResearchStore.allItems）中显示且可买的节点。
+
+        每轮重新读取运行时显示列表，并在购买后刷新游戏面板，因此买下前置
+        节点后新解锁出来的节点会自动进入下一轮继续购买，无需再次点击；
+        直到没有可买节点、达到上限或被手动停止。直接读取运行时 UI 显示
+        列表，不再扫描存档候选，也不再遍历全量 ItemInfo._items（后者包含
+        大量隐藏/非面板节点，且批量触发 UI 刷新会在 Unity 中导致崩溃）。
+        门控与 UIEvolutionItem.UpdateView / ResearchStore.GetCount 一致：
+        未锁定、未拥有、无任务/等级/分数门槛、CanPlayerAffordItem 通过。
+        购买使用 BuyItemWithoutCacheRefresh（refresh=false），避免在桥接
+        线程触发 Unity UI 创建；每轮购买后通过桥接层 MINVOKE 在 Unity 主
+        线程重放 OnItemBought / AfterBuy，让 LifeStore 等列表与科技树同步。
+        返回 {"count", "names", "reason"}；should_stop / on_progress 为可选
+        的协作式取消与进度回调，供界面在后台线程调用。
+        """
+        methods = self.symbols["methods"] if self.symbols else {}
+        buy = methods.get("buy_item")
+        if not (buy and methods.get("item_find") and methods.get("can_afford")):
+            raise TrainerError(tr("当前游戏版本不支持自动解锁所需方法。",
+                                  "This game version lacks the methods required for auto unlock."))
+        if self.scene_kind() != "main":
+            return {"count": 0, "names": [], "reason": "wrong_scene"}
+        calc = self._calc_instance()
+        names: list[str] = []
+        reason = "done"
+        cap = max(1, min(int(limit), 1000))
+        # 稳定门控（已拥有/任务/等级/分数、ID）在同一轮操作内不会因购买而改变，
+        # 只在首次检查；locked / CanPlayerAffordItem / PreventFutureGateUnlock 每轮复查。
+        stable_cache: dict[int, tuple[bool, str]] = {}
+        done: set[int] = set()
+        first_read = True
+        empty_retries = 0
+        while len(names) < cap:
+            if should_stop is not None and should_stop():
+                reason = "stopped"
+                break
+            rows = self._displayed_research_items()
+            if not rows:
+                if first_read:
+                    return {"count": 0, "names": [], "reason": "no_display"}
+                # 购买后游戏主线程可能正在重建面板列表，稍等重试。
+                empty_retries += 1
+                if empty_retries > 5:
+                    reason = "done"
+                    break
+                if self._pause(0.15, should_stop):
+                    reason = "stopped"
+                    break
+                continue
+            first_read = False
+            empty_retries = 0
+            round_bought: list[int] = []
+            eligible = 0
+            for row in rows:
+                if should_stop is not None and should_stop():
+                    reason = "stopped"
+                    break
+                if len(names) >= cap:
+                    reason = "limit"
+                    break
+                item, ui = row["item"], row["ui"]
+                if item in done:
+                    continue
+                if methods.get("item_locked"):
+                    try:
+                        lc, locked = self._invoke(methods["item_locked"], item)
+                        if lc == "B" and locked and not row["in_mission_tab"]:
+                            continue
+                    except Exception:
+                        continue
+                cached = stable_cache.get(item)
+                if cached is None:
+                    ok = True
+                    for key in ("item_purchased", "item_owns_any", "item_needs_mission"):
+                        m = methods.get(key)
+                        if not m:
+                            continue
+                        try:
+                            rc, val = self._invoke(m, item)
+                            if rc == "B" and val:
+                                ok = False
+                                break
+                        except Exception:
+                            ok = False
+                            break
+                    if ok:
+                        for key in ("item_met_dino", "item_met_beyond", "item_met_simscore"):
+                            m = methods.get(key)
+                            if not m:
+                                continue
+                            try:
+                                rc, val = self._invoke(m, item)
+                                if rc == "B" and not val:
+                                    ok = False
+                                    break
+                            except Exception:
+                                ok = False
+                                break
+                    sid = (self._node_id(item) or "") if ok else ""
+                    cached = (ok, sid)
+                    stable_cache[item] = cached
+                ok, sid = cached
+                if not ok or sid == "item_exploration_hub":
+                    continue
+                if methods.get("ui_prevent_future"):
+                    try:
+                        fc, prevent = self._invoke(methods["ui_prevent_future"], ui)
+                        if fc == "B" and prevent:
+                            continue
+                    except Exception:
+                        continue
+                eligible += 1
+                if not self._can_afford(calc, item):
+                    continue
+                try:
+                    self._invoke(buy, calc, [("P", item), ("I", 1)])
+                except Exception:
+                    continue
+                done.add(item)
+                names.append(sid)
+                round_bought.append(item)
+                if on_progress is not None:
+                    on_progress(len(names))
+                if self._pause(0.02, should_stop):
+                    reason = "stopped"
+                    break
+            if round_bought:
+                # 在主线程重放购买事件，让面板刷新并解锁后续节点。
+                self._main_thread_refresh(round_bought, calc)
+            if reason in ("stopped", "limit"):
+                break
+            if not round_bought:
+                reason = "cannot_afford" if eligible > 0 else "done"
+                break
+            # 给 Unity 主线程留出刷新时间，下一轮重新读取显示列表，
+            # 新解锁出来的节点会自动进入候选，无需再次点击。
+            if self._pause(0.12, should_stop):
+                reason = "stopped"
+                break
+        if names and methods.get("save_queue"):
+            # 与 Calculator.AfterBuy 一致：把购买入队，等待游戏主线程安全落盘。
+            try:
+                self._invoke(methods["save_queue"])
+            except Exception:
+                pass
+        return {"count": len(names), "names": names, "reason": reason}
+
+    def bulk_upgrade(self, candidate_ids, limit: int = 200, should_stop=None, on_progress=None) -> dict:
+        """一键升级卡片：对候选卡片逐个检查 IsReadyToRankUp + 购买力后 UpgradeCard。
+
+        candidate_ids 由调用方提供（存档中出现的 item ID）。
+        升级条件（收集进度 + 等级上限 + 货币）全部由游戏原生方法判定。
+        返回 {"count", "names", "reason"}。should_stop / on_progress 为可选的
+        协作式取消与进度回调，供界面在后台线程调用。
+        """
+        methods = self.symbols["methods"] if self.symbols else {}
+        if not (methods.get("item_find") and methods.get("item_ready_rank")
+                and methods.get("upgrade_card") and methods.get("can_afford")):
+            raise TrainerError(tr("当前游戏版本不支持一键升级所需方法。",
+                                  "This game version lacks the methods required for bulk upgrade."))
+        calc = self._calc_instance()
+        names: list[str] = []
+        reason = "done"
+        for sid in candidate_ids:
+            if should_stop is not None and should_stop():
+                reason = "stopped"
+                break
+            if len(names) >= max(1, min(int(limit), 1000)):
+                reason = "limit"
+                break
+            try:
+                code, obj = self._invoke(methods["item_find"], 0, [("S", sid)])
+            except Exception:
+                continue
+            if code != "P" or not obj:
+                continue
+            try:
+                rc, ready = self._invoke(methods["item_ready_rank"], obj)
+            except Exception:
+                continue
+            if rc != "B" or not ready:
+                continue
+            if not self._can_afford(calc, obj):
+                reason = "cannot_afford"
+                break
+            try:
+                self._invoke(methods["upgrade_card"], calc, [("P", obj)])
+            except Exception:
+                continue
+            names.append(sid)
+            if on_progress is not None:
+                on_progress(len(names))
+        return {"count": len(names), "names": names, "reason": reason}
+
     # ---------- 监视与探测 ----------
     def row_values(self) -> dict[str, str]:
         """Structured current values for the main table (item_id -> text).
@@ -660,7 +1484,9 @@ class TrainerCore:
         sym = self.symbols
         methods, off = sym["methods"], sym["off"]
         kind = self.scene_kind()
-        values = {it.id: "—" for it in ITEMS}
+        items = self.active_items()
+        event_count = sum(1 for it in items if it.id.startswith("event"))
+        values = {it.id: "—" for it in items}
         values["logits"] = format_number(self._read_static_double(methods["get_logits"]))
         values["darwinium"] = format_number(self._read_static_double(methods["get_darwinium"]))
         b = self._bank_address()
@@ -670,7 +1496,12 @@ class TrainerCore:
                            self.bridge.read_int64(b + off["b_e"]))
         if kind == "event":
             values["event1"] = a_big
-            values["event2"] = b_big
+            if event_count >= 2:
+                values["event2"] = b_big
+            if event_count >= 3:
+                values["event3"] = format_number(self.bridge.read_double(b + off["e"]))
+            if event_count >= 4:
+                values["event4"] = format_number(self.bridge.read_double(b + off["f"]))
         elif kind == "dino":
             values["mutagen"] = format_number(self.bridge.read_double(b + off["e"]))
             values["fossils"] = format_number(self.bridge.read_double(b + off["f"]))
@@ -695,8 +1526,15 @@ class TrainerCore:
         a_label = b_label = e_label = tr("场景相关", "Scene-dependent")
         f_label = g_label = tr("未确认", "Unconfirmed")
         if kind == "event":
-            a_label, b_label = (tr("活动货币①（stat_currency_event）", "Event Currency 1 (stat_currency_event)"),
-                                tr("活动货币②（stat_currency_event_2）", "Event Currency 2 (stat_currency_event_2)"))
+            ev = self.event_info()
+            labels = ev.get("labels", {})
+            count = ev.get("count", DEFAULT_EVENT_COUNT)
+            a_label = labels.get("event1") or tr("活动货币①（Cry.a）", "Event Currency 1 (Cry.a)")
+            b_label = labels.get("event2") or tr("活动货币②（Cry.b）", "Event Currency 2 (Cry.b)")
+            e_label = (labels.get("event3") if count >= 3
+                       else tr("活动货币③（当前活动未启用）", "Event Currency 3 (inactive)"))
+            f_label = (labels.get("event4") if count >= 4
+                       else tr("活动货币④（当前活动未启用）", "Event Currency 4 (inactive)"))
         elif kind == "dino":
             a_label, b_label = tr("恐龙场景不更新", "Not updated in Dino scene"), tr("想法（仅主模拟）", "Ideas (Main only)")
             e_label, f_label = (tr("诱变剂结算缓冲（Cry.e）", "Mutagen settlement buffer (Cry.e)"),
@@ -760,8 +1598,23 @@ class TrainerCore:
         a_big = format_big(self.bridge.read_double(b + off["a_m"]), self.bridge.read_int64(b + off["a_e"]))
         b_big = format_big(self.bridge.read_double(b + off["b_m"]), self.bridge.read_int64(b + off["b_e"]))
         if kind == "event":
-            line2 = tr("活动货币①：{a}  ｜  活动货币②：{b}", "Event Currency 1: {a}  |  Event Currency 2: {b}",
-                       a=a_big, b=b_big)
+            ev = self.event_info()
+            labels = ev.get("labels", {})
+            count = ev.get("count", DEFAULT_EVENT_COUNT)
+            parts = []
+            for idx in range(count):
+                iid = f"event{idx + 1}"
+                lbl = labels.get(iid) or item_label(iid)
+                if idx == 0:
+                    val = a_big
+                elif idx == 1:
+                    val = b_big
+                elif idx == 2:
+                    val = format_number(self.bridge.read_double(b + off["e"]))
+                else:
+                    val = format_number(self.bridge.read_double(b + off["f"]))
+                parts.append(f"{lbl}：{val}")
+            line2 = "  ｜  ".join(parts)
             line3 = tr("熵 / 想法项已禁用（与主模拟共用 Cry.a/b）",
                        "Entropy / Ideas rows disabled (Cry.a/b shared with the Main Simulation)")
         elif kind == "dino":
@@ -803,10 +1656,16 @@ class TrainerCore:
         return item_available(item_id, self.scene_kind() if scene is None else scene)
 
     def label_for(self, item: Item, scene: str) -> str:
-        # 熵与星尘已拆分为独立行，各行的名称固定，不再随场景改写。
+        # 熵与星尘已拆分为独立行，各行的名称固定；活动货币名随 LTEData 动态变化。
+        if item.id.startswith("event"):
+            info = self.event_info()
+            label = info.get("labels", {}).get(item.id)
+            if label:
+                return label
         return item_label(item.id)
 
     def visible_items(self, scene: str):
+        items = self.active_items()
         if scene in ("unknown", "other"):
-            return list(ITEMS)
-        return [it for it in ITEMS if "all" in it.scenes or scene in it.scenes]
+            return items
+        return [it for it in items if "all" in it.scenes or scene in it.scenes]

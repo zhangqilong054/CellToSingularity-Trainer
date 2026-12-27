@@ -1,0 +1,14 @@
+# D:/Program Files (x86)/Steam/steamapps/common/Cell to Singularity/CellToSingularity_Data/Managed/Assembly-CSharp.dll  version=v4.0.30319  rows={'Module': 1, 'TypeRef': 1102, 'TypeDef': 5263, 'Field': 33228, 'MethodDef': 33144, 'Param': 22428, 'InterfaceImpl': 1956, 'MemberRef': 8958, 'Constant': 8386, 'CustomAttribute': 10476, 'FieldMarshal': 95, 'ClassLayout': 30, 'StandAloneSig': 4408, 'EventMap': 66, 'Event': 110, 'PropertyMap': 903, 'Property': 2984, 'MethodSemantics': 3946, 'MethodImpl': 2439, 'ModuleRef': 1, 'TypeSpec': 1938, 'ImplMap': 1, 'FieldRVA': 61, 'Assembly': 1, 'AssemblyRef': 51, 'NestedClass': 2041, 'GenericParam': 173, 'MethodSpec': 1683, 'GenericParamConstraint': 63}
+
+// Calculator::UpdateResearchLevel  0x6001921  void (this, double)
+//   maxstack=3 locals=0x1100018e codesize=27
+  IL_0000  ldarg.0 
+  IL_0001  ldarg.0 
+  IL_0002  ldflda Calculator::researchBought
+  IL_0007  ldarg.1 
+  IL_0008  call BreakInfinity.BigDouble::op_Implicit
+  IL_000D  stloc.0 
+  IL_000E  ldloca.s 0
+  IL_0010  call BreakInfinity.BigDouble::op_Addition
+  IL_0015  stfld Calculator::researchBought
+  IL_001A  ret 

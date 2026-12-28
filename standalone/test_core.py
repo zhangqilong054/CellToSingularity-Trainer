@@ -87,6 +87,7 @@ class MockBridge:
         self.bulk_bought = []
         self.bulk_refreshes = []
         self.bulk_upgraded = []
+        self.bulk_upgrade_unaffordable = False  # UpgradeCard 返回 False 模拟货币不足
         self.bulk_ready = {"card_x", "card_y"}
         self.bulk_purchased = set()  # ItemInfo.get_purchased == True
         self.bulk_locked = set()     # ItemInfo.get_locked == True
@@ -296,6 +297,8 @@ class MockBridge:
     def invoke_main(self, method, obj=0, args=None):
         args = args or []
         self.main_invokes.append((method, obj, args))
+        if method == 0x2018:  # UpgradeCard 需要真实 bool 返回
+            return self.invoke(method, obj, args)
         return ("V", None)
 
     def enum_fields(self, cls, static=False, inherited=False):
@@ -418,9 +421,9 @@ class MockBridge:
                 self.display_nodes = cur
                 self.set_display()
             return ("V", None)
-        if method == 0x2018:  # UpgradeCard
+        if method == 0x2018:  # UpgradeCard -> bool (game-native affordability + purchase)
             self.bulk_upgraded.append(getattr(self, "_last_find_id", "?"))
-            return ("V", None)
+            return ("B", not self.bulk_upgrade_unaffordable)
         if method == 0x201A:  # ItemInfo.get_items
             return ("P", self.item_all_ptr)
         if method == 0x201C:  # NeedsMissionUnlock
@@ -779,6 +782,29 @@ b.bulk_upgraded = []
 res = t.bulk_upgrade(["card_x", "other", "card_y"], limit=50)
 check(res["count"] == 2 and res["names"] == ["card_x", "card_y"], f"bulk_upgrade: {res}")
 check(b.bulk_upgraded == ["card_x", "card_y"], "bulk_upgrade only ready cards")
+check([m for m, _, _ in b.main_invokes if m == 0x2018] == [0x2018, 0x2018],
+      f"UpgradeCard must run on Unity main thread: {b.main_invokes}")
+
+# 回归：卡片升级不走研究节点的 CanPlayerAffordItem；即使它返回 False，
+# 只要 IsReadyToRankUp + UpgradeCard 为真就应升级成功
+b.main_invokes = []
+b.bulk_budget = 0
+b.bulk_ready = {"card_x"}
+b.bulk_upgraded = []
+b.bulk_upgrade_unaffordable = False
+res = t.bulk_upgrade(["card_x"])
+check(res["count"] == 1 and res["reason"] == "done", f"bulk_upgrade ignores CanPlayerAffordItem: {res}")
+check([m for m, _, _ in b.main_invokes] == [0x2018], f"UpgradeCard on main thread: {b.main_invokes}")
+b.bulk_upgrade_unaffordable = True
+b.bulk_upgraded = []
+res = t.bulk_upgrade(["card_x"])
+check(res["count"] == 0 and res["reason"] == "cannot_afford", f"bulk_upgrade affordability: {res}")
+b.bulk_ready = set()
+res = t.bulk_upgrade(["card_x"])
+check(res["count"] == 0 and res["reason"] == "no_ready", f"bulk_upgrade no_ready: {res}")
+b.bulk_budget = 2
+b.bulk_upgrade_unaffordable = False
+b.bulk_ready = {"card_x", "card_y"}
 
 # 协作式停止 / 进度回调（供界面后台线程使用）
 b.bulk_bought = []

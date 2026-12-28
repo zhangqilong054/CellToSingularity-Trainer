@@ -23,7 +23,8 @@ from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QPlainTextEdit, QTableView, QHeaderView,
                              QAbstractItemView, QTabWidget, QMenu, QTableWidget,
                              QTableWidgetItem, QSystemTrayIcon, QSizePolicy,
-                             QMessageBox, QFrame, QStyledItemDelegate, QScrollArea)
+                             QMessageBox, QFrame, QStyledItemDelegate, QScrollArea,
+                             QToolButton)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n
@@ -78,6 +79,17 @@ def upgrade_desc():
               "Does not change collection progress or simulate drawing cards.")
 
 
+def unlock_brief():
+    return tr("自动买下研究面板中买得起的节点；新节点出现后会继续，再点一次按钮即可停止。",
+              "Buys affordable research nodes for you and keeps going as new ones appear. "
+              "Click the button again to stop.")
+
+
+def upgrade_brief():
+    return tr("把已集齐且买得起的卡片逐个升级，买不起自动停。",
+              "Upgrades ready and affordable cards one by one, stopping automatically.")
+
+
 def faq_text():
     return tr(
         "Q：熵和星尘为什么分成两行？\n"
@@ -119,6 +131,9 @@ def bulk_reason_text(reason: str) -> str:
     """把批量操作结束原因翻译成玩家语言。"""
     if reason == "cannot_afford":
         return tr("货币不足，已停止", "not enough currency, stopped")
+    if reason == "no_ready":
+        return tr("卡片收集进度不足，先把卡片凑齐",
+                  "cards not ready yet (collect enough duplicates first)")
     if reason in ("empty", "no_progress", "done"):
         return tr("已到当前可购买上限", "reached the current limit")
     if reason == "limit":
@@ -279,7 +294,7 @@ QPushButton[seg="true"] {
     background: transparent; border: 1px solid transparent; border-radius: 6px;
     padding: 2px 11px; color: $muted; font-weight: bold;
 }
-QPushButton#headerBtn { padding: 3px 8px; font-size: 9px; }
+QPushButton#headerBtn, QToolButton#headerBtn { padding: 3px 8px; font-size: 9px; }
 QPushButton[seg="true"]:hover { color: $text; }
 QPushButton[seg="true"]:checked {
     background: $accent; border-color: $accent; color: $accent_text;
@@ -289,11 +304,12 @@ QLabel#hintLabel, QLabel#diagHint, QLabel#statusHint, QLabel#probeSummary, QLabe
 }
 QLabel#statusHint { padding-right: 8px; }
 QLabel#sectionLabel { color: $muted; font-size: 9px; font-weight: bold; }
-QLabel#sectionTitle { color: $text; font-size: 11px; font-weight: bold; }
-QLabel#cardDesc { color: $muted; font-size: 9px; }
+QLabel#sectionTitle { color: $text; font-size: 12px; font-weight: bold; }
+QLabel#cardDesc { color: $muted; font-size: 10px; }
 QFrame#infoCard {
     background: $surface; border: 1px solid $border; border-radius: 10px;
 }
+QPushButton[bigAction="true"] { min-height: 36px; font-size: 11px; font-weight: bold; }
 QPlainTextEdit {
     background: $input; border: 1px solid $border; border-radius: 7px;
     padding: 5px 7px; color: $text;
@@ -1077,7 +1093,9 @@ class TrainerWindow(QMainWindow):
         self.app_title.setText(tr("Cell to Singularity 修改器", "Cell to Singularity Trainer"))
         self.app_sub.setText(tr("进化核心控制台", "Evolution console"))
         self._refresh_conn_text()
+        self._update_conn_tooltip()
         self._update_connect_button()
+        self._sync_tool_menu()
         self._refresh_scene_text()
         self.btn_topmost.setText(tr("置顶", "Top"))
         self.btn_topmost.setToolTip(tr("窗口置顶显示", "Keep window on top"))
@@ -1106,13 +1124,19 @@ class TrainerWindow(QMainWindow):
         self.btn_set.setText(tr("设为", "Set"))
         self.btn_set.setToolTip(tr("把数值直接覆盖为输入值",
                                    "Overwrite the value with the input value"))
-        self.hint_label.setText(tr("仅显示当前场景可用货币；诱变剂 / 暗物质仅可增加",
-                                   "Only currencies usable in the current scene are shown; Mutagen / Dark Matter are add-only"))
+        self.hint_label.setText(tr("填数字 → 点「增加」即可；只想改现有数值可选「设为」",
+                                   "Enter a number → click Add; choose Set to overwrite the current value"))
         for edit in self.edits.values():
             edit.setToolTip(tr("输入数值后按回车执行；右键可快捷填充",
                                "Enter a value and press Enter; right-click for quick fill"))
         self.btn_connect.setToolTip(tr("查找游戏进程并连接 Mono 桥",
                                        "Find the game process and connect to the Mono bridge"))
+        self.btn_backup_quick.setText(tr("先备份", "Back Up First"))
+        self.btn_backup_quick.setToolTip(tr("修改前备份存档，建议先点一下",
+                                            "Back up your save before editing (recommended)"))
+        self.btn_save_quick.setText(tr("立即保存", "Save Now"))
+        self.btn_save_quick.setToolTip(tr("让游戏马上保存当前进度",
+                                          "Ask the game to save your progress now"))
         self.btn_save.setText(tr("立即保存", "Save Now"))
         self.btn_save.setToolTip(tr("请求游戏立即写入存档（WriteSaveFile）",
                                     "Ask the game to write the save file now (WriteSaveFile)"))
@@ -1123,13 +1147,12 @@ class TrainerWindow(QMainWindow):
         self.btn_clear_hotkeys.setToolTip(tr("清除全部已设置的热键", "Clear all configured hotkeys"))
         self.btn_reset_inputs.setText(tr("重置输入", "Reset Inputs"))
         self.btn_reset_inputs.setToolTip(tr("把所有输入框恢复为默认值", "Restore all input boxes to their defaults"))
-        self.adv_hint.setText(tr("以下操作走游戏原生购买流程，仅代替逐个点击；买不起即停，不会凭空产出货币。",
-                                 "These use the game's own purchase flow to replace repetitive clicking; "
-                                 "they stop when unaffordable and never create currency."))
+        self.adv_hint.setText(tr("点一下按钮就能自动帮你完成，买不起会自动停。",
+                                 "One click does the work for you and stops when you can't afford it."))
         self.adv_unlock_title.setText(tr("自动解锁研究", "Auto Unlock Research"))
-        self.adv_unlock_desc.setText(unlock_desc())
+        self.adv_unlock_desc.setText(unlock_brief())
         self.adv_upgrade_title.setText(tr("一键升级卡片", "Bulk Upgrade Cards"))
-        self.adv_upgrade_desc.setText(upgrade_desc())
+        self.adv_upgrade_desc.setText(upgrade_brief())
         self._sync_bulk_buttons(self._bulk_active_op)
         self.diag_save_label.setText(tr("保存与备份", "Save & Backup"))
         self.diag_faq_label.setText(tr("常见疑问", "Common Questions"))
@@ -1147,6 +1170,7 @@ class TrainerWindow(QMainWindow):
         self.log_label.setText(tr("操作日志", "Operation Log"))
         self.status.setPlaceholderText(tr("操作记录会显示在这里。", "Operation records appear here."))
         self._status_hint.setText(tr("点击查看日志", "Click to view log"))
+        self.status_label.setToolTip(tr("点击查看完整操作日志", "Click to view the full action log"))
         if not self._last_probe_text:
             self.probe_summary.setText(tr("尚未探测。", "Not probed yet."))
         if self.tray is not None:
@@ -1828,8 +1852,8 @@ class TrainerWindow(QMainWindow):
         mg.addWidget(self.btn_add)
         mg.addWidget(self.btn_set)
         mode_row.addWidget(mode_group)
-        self.hint_label = QLabel(tr("仅显示当前场景可用货币；诱变剂 / 暗物质仅可增加",
-                                    "Only currencies usable in the current scene are shown; Mutagen / Dark Matter are add-only"))
+        self.hint_label = QLabel(tr("填数字 → 点「增加」即可；只想改现有数值可选「设为」",
+                                    "Enter a number → click Add; choose Set to overwrite the current value"))
         self.hint_label.setObjectName("hintLabel")
         mode_row.addWidget(self.hint_label)
         mode_row.addStretch(1)
@@ -1881,21 +1905,27 @@ class TrainerWindow(QMainWindow):
         sep = QFrame()
         sep.setObjectName("divider")
         bottom.addWidget(sep)
-        self.main_save_hint = QLabel(tr("修改后可到「诊断」页立即保存或深度备份。",
-                                        "Use the Diagnostics tab to save or make a deep backup after changes."))
-        self.main_save_hint.setObjectName("hintLabel")
-        bottom.addWidget(self.main_save_hint)
+        self.btn_backup_quick = QPushButton(tr("先备份", "Back Up First"))
+        self.btn_backup_quick.setProperty("modeBtn", True)
+        self.btn_backup_quick.setToolTip(tr("修改前备份存档，建议先点一下",
+                                            "Back up your save before editing (recommended)"))
+        self.btn_backup_quick.clicked.connect(lambda: self.save_game(True))
+        bottom.addWidget(self.btn_backup_quick)
+        self.btn_save_quick = QPushButton(tr("立即保存", "Save Now"))
+        self.btn_save_quick.setToolTip(tr("让游戏马上保存当前进度",
+                                          "Ask the game to save your progress now"))
+        self.btn_save_quick.clicked.connect(lambda: self.save_game(False))
+        bottom.addWidget(self.btn_save_quick)
         bottom.addStretch(1)
         main_lay.addLayout(bottom)
         main_lay.addStretch(0)
 
         # ---- Advanced page: one-click helpers (lightweight, no technical门槛) ----
         adv_lay = QVBoxLayout(self.advanced_page)
-        adv_lay.setContentsMargins(8, 8, 8, 6)
-        adv_lay.setSpacing(8)
-        self.adv_hint = QLabel(tr("以下操作走游戏原生购买流程，仅代替逐个点击；买不起即停，不会凭空产出货币。",
-                                  "These use the game's own purchase flow to replace repetitive clicking; "
-                                  "they stop when unaffordable and never create currency."))
+        adv_lay.setContentsMargins(10, 10, 10, 8)
+        adv_lay.setSpacing(12)
+        self.adv_hint = QLabel(tr("点一下按钮就能自动帮你完成，买不起会自动停。",
+                                  "One click does the work for you and stops when you can't afford it."))
         self.adv_hint.setObjectName("hintLabel")
         self.adv_hint.setWordWrap(True)
         adv_lay.addWidget(self.adv_hint)
@@ -1903,34 +1933,34 @@ class TrainerWindow(QMainWindow):
         def _action_card(title, desc, button, on_click):
             card = QFrame()
             card.setObjectName("infoCard")
-            row = QHBoxLayout(card)
-            row.setContentsMargins(14, 10, 14, 10)
+            row = QVBoxLayout(card)
+            row.setContentsMargins(16, 14, 16, 14)
             row.setSpacing(10)
-            texts = QVBoxLayout()
-            texts.setSpacing(4)
             t = QLabel(title)
             t.setObjectName("sectionTitle")
             d = QLabel(desc)
             d.setObjectName("cardDesc")
             d.setWordWrap(True)
-            texts.addWidget(t)
-            texts.addWidget(d)
-            row.addLayout(texts, 1)
+            row.addWidget(t)
+            row.addWidget(d)
+            button.setProperty("bigAction", True)
+            button.setMinimumWidth(160)
+            button.setMaximumWidth(220)
             button.clicked.connect(on_click)
-            row.addWidget(button, 0, Qt.AlignVCenter)
+            row.addWidget(button, 0, Qt.AlignLeft)
             adv_lay.addWidget(card)
             return t, d
 
         self.btn_bulk_unlock = QPushButton(tr("自动解锁", "Auto Unlock"))
         self.btn_bulk_unlock.setProperty("primary", True)
         self.adv_unlock_title, self.adv_unlock_desc = _action_card(
-            tr("自动解锁研究", "Auto Unlock Research"), unlock_desc(),
+            tr("自动解锁研究", "Auto Unlock Research"), unlock_brief(),
             self.btn_bulk_unlock, self.bulk_unlock)
 
         self.btn_bulk_upgrade = QPushButton(tr("一键升级", "Upgrade Now"))
         self.btn_bulk_upgrade.setProperty("primary", True)
         self.adv_upgrade_title, self.adv_upgrade_desc = _action_card(
-            tr("一键升级卡片", "Bulk Upgrade Cards"), upgrade_desc(),
+            tr("一键升级卡片", "Bulk Upgrade Cards"), upgrade_brief(),
             self.btn_bulk_upgrade, self.bulk_upgrade)
         adv_lay.addStretch(1)
 
@@ -2063,18 +2093,45 @@ class TrainerWindow(QMainWindow):
         sb = self.statusBar()
         sb.setSizeGripEnabled(False)
         sb.addWidget(self.status_label, 1)
+        self.status_label.setToolTip(tr("点击查看完整操作日志", "Click to view the full action log"))
         self._status_hint = QLabel(tr("点击查看日志", "Click to view log"))
         self._status_hint.setObjectName("statusHint")
-        sb.addPermanentWidget(self._status_hint)
-        # 窗口工具按钮收纳到状态栏，避免头部过宽把窗口撑大
-        for b in (self.btn_topmost, self.btn_compact, self.btn_theme, self.btn_lang, self.btn_hide):
-            sb.addPermanentWidget(b)
+        # 工具按钮统一收纳到「工具」下拉菜单，状态栏只留状态文字与一个入口
+        self.btn_tools = QToolButton(self)
+        self.btn_tools.setObjectName("headerBtn")
+        self.btn_tools.setPopupMode(QToolButton.InstantPopup)
+        self.tools_menu = QMenu(self)
+        self.btn_tools.setMenu(self.tools_menu)
+        self._tool_buttons = (
+            ("topmost", self.btn_topmost), ("compact", self.btn_compact),
+            ("theme", self.btn_theme), ("lang", self.btn_lang),
+            ("hide", self.btn_hide),
+        )
+        self._tool_actions = {}
+        for key, b in self._tool_buttons:
+            act = self.tools_menu.addAction(b.text())
+            act.setCheckable(b.isCheckable())
+            act.setChecked(b.isChecked())
+            act.triggered.connect(lambda _checked=False, btn=b: btn.click())
+            self._tool_actions[key] = act
+        self.tools_menu.aboutToShow.connect(self._sync_tool_menu)
+        self._sync_tool_menu()
+        sb.addPermanentWidget(self.btn_tools)
 
         # ---- Keyboard Tab order ----
         self._rebuild_tab_order()
 
+    def _sync_tool_menu(self):
+        self.btn_tools.setText(tr("工具 ▾", "Tools ▾"))
+        for key, b in self._tool_buttons:
+            act = self._tool_actions[key]
+            act.setText(b.text())
+            if act.isCheckable():
+                act.setChecked(b.isChecked())
+
     def _rebuild_tab_order(self):
-        chain = [self.btn_connect, self.btn_add, self.btn_set]
+        chain = [self.btn_connect, self.btn_backup_quick, self.btn_save_quick,
+                 self.btn_add, self.btn_set]
         for item in self.model.items:
             chain += [self.edits[item.id], self.action_buttons[item.id], self.hotkey_buttons[item.id]]
         chain += [self.btn_bulk_unlock, self.btn_bulk_upgrade,
@@ -2263,6 +2320,8 @@ class TrainerWindow(QMainWindow):
         self.model.set_connected(connected)
         self.btn_save.setEnabled(connected)
         self.btn_backup.setEnabled(connected)
+        self.btn_save_quick.setEnabled(connected)
+        self.btn_backup_quick.setEnabled(connected)
         self._sync_bulk_buttons(self._bulk_active_op)
         self.btn_probe.setEnabled(not self._bulk_busy() and connected)
         self.btn_export.setEnabled(bool(self._last_probe_text))
@@ -2314,13 +2373,21 @@ class TrainerWindow(QMainWindow):
     # ---------- 连接 ----------
     def _conn_text(self):
         if self._conn_state == "on":
-            return tr("已连接 · PID {pid}", "Connected · PID {pid}", pid=self._conn_pid)
+            return tr("已连接", "Connected")
         if self._conn_state == "busy":
             return tr("连接中…", "Connecting…")
         return tr("未连接", "Not connected")
 
+    def _update_conn_tooltip(self):
+        if self._conn_state == "on" and self._conn_pid:
+            self.connText.setToolTip(tr("游戏进程 PID：{pid}", "Game process PID: {pid}",
+                                        pid=self._conn_pid))
+        else:
+            self.connText.setToolTip("")
+
     def _refresh_conn_text(self):
         self.connText.setText(self._conn_text())
+        self._update_conn_tooltip()
 
     def _update_connect_button(self):
         if self._connect_label_state == "busy":
@@ -2337,6 +2404,7 @@ class TrainerWindow(QMainWindow):
         self.connDot.setProperty("state", state)
         self._repolish(self.connDot)
         self.connText.setText(text if text is not None else self._conn_text())
+        self._update_conn_tooltip()
 
     def connect_game(self):
         if self.worker is not None and self.worker.isRunning():

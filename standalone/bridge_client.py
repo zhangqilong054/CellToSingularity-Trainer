@@ -8,6 +8,7 @@ from __future__ import annotations
 import ctypes
 from ctypes import wintypes
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -104,6 +105,10 @@ class MonoBridge:
         self.injected = False
         self._rbuf = b""
         self.timeout = DEFAULT_CMD_TIMEOUT
+        # 单实例命名管道是一问一答协议：同一 MonoBridge 实例若被后台批量线程
+        # 与界面监视线程并发调用，请求/响应会错位（表现为 fromhex 报错或把
+        # HEX 响应当成 RET）。串行化所有写入与读取，保证命令与响应一一对应。
+        self._io_lock = threading.RLock()
 
     @property
     def pipe_name(self) -> str:
@@ -175,6 +180,10 @@ class MonoBridge:
         return value
 
     def read_line(self, timeout=None):
+        with self._io_lock:
+            return self._read_line_locked(timeout)
+
+    def _read_line_locked(self, timeout=None):
         """Read one response line, return (status, rest). Raises BridgeError on ERR.
 
         Uses PeekNamedPipe polling with a deadline instead of a blocking ReadFile,
@@ -212,6 +221,10 @@ class MonoBridge:
         return status, rest
 
     def _send_line(self, text: str):
+        with self._io_lock:
+            return self._send_line_locked(text)
+
+    def _send_line_locked(self, text: str):
         if not self.pipe:
             raise BridgeError("尚未连接到桥接管道。")
         if "\n" in text or "\r" in text:
@@ -223,8 +236,9 @@ class MonoBridge:
 
     def cmd(self, text: str):
         """Send one line, return (status, rest)."""
-        self._send_line(text)
-        return self.read_line()
+        with self._io_lock:
+            self._send_line_locked(text)
+            return self._read_line_locked()
 
     def ping(self) -> bool:
         return self.cmd("PING")[0] == "OK"
@@ -255,6 +269,10 @@ class MonoBridge:
             return 0
 
     def enum_fields(self, cls: int, static: bool = False, inherited: bool = False):
+        with self._io_lock:
+            return self._enum_fields_locked(cls, static, inherited)
+
+    def _enum_fields_locked(self, cls: int, static: bool = False, inherited: bool = False):
         """Yield dicts: name, offset, static_addr, type_code, type_class."""
         flag_s = 1 if static else 0
         flag_i = 1 if inherited else 0
@@ -333,6 +351,10 @@ class MonoBridge:
         return bytes.fromhex(rest.strip())
 
     def read_many(self, items):
+        with self._io_lock:
+            return self._read_many_locked(items)
+
+    def _read_many_locked(self, items):
         """Batch-read [(addr, size), ...] in as few pipe round-trips as possible.
 
         Returns a list of bytes objects in the same order as items.

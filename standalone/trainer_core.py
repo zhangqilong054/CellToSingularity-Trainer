@@ -1427,21 +1427,28 @@ class TrainerCore:
         return {"count": len(names), "names": names, "reason": reason}
 
     def bulk_upgrade(self, candidate_ids, limit: int = 200, should_stop=None, on_progress=None) -> dict:
-        """一键升级卡片：对候选卡片逐个检查 IsReadyToRankUp + 购买力后 UpgradeCard。
+        """一键升级卡片：按游戏原生按钮同样的链路调用 ItemInfo.IsReadyToRankUp + Calculator.UpgradeCard。
 
         candidate_ids 由调用方提供（存档中出现的 item ID）。
-        升级条件（收集进度 + 等级上限 + 货币）全部由游戏原生方法判定。
+        注意：卡片升级价格来自 Calculator.science / darkMatter 表，由 UpgradeCard
+        内部构造 Cry 并调用 Calculator.BuyPrice（CanPlayerAffordPrice）判定与扣款，
+        与研究节点的 Calculator.CanPlayerAffordItem 完全无关；故不能用 _can_afford
+        预判，否则会把买得起的卡片误报为「货币不足」。
+        UpgradeCard 成功/失败会触发 OnItemBought、音效及「科学不足」UI 弹窗，
+        必须通过 Unity 主线程调用（invoke_main），与游戏内点击升级按钮一致。
         返回 {"count", "names", "reason"}。should_stop / on_progress 为可选的
         协作式取消与进度回调，供界面在后台线程调用。
         """
         methods = self.symbols["methods"] if self.symbols else {}
         if not (methods.get("item_find") and methods.get("item_ready_rank")
-                and methods.get("upgrade_card") and methods.get("can_afford")):
+                and methods.get("upgrade_card")):
             raise TrainerError(tr("当前游戏版本不支持一键升级所需方法。",
                                   "This game version lacks the methods required for bulk upgrade."))
         calc = self._calc_instance()
+        b = self.bridge
+        invoke_upgrade = getattr(b, "invoke_main", b.invoke)
         names: list[str] = []
-        reason = "done"
+        reason = "no_ready"
         for sid in candidate_ids:
             if should_stop is not None and should_stop():
                 reason = "stopped"
@@ -1461,16 +1468,19 @@ class TrainerCore:
                 continue
             if rc != "B" or not ready:
                 continue
-            if not self._can_afford(calc, obj):
+            try:
+                uc, upgraded = invoke_upgrade(methods["upgrade_card"], calc, [("P", obj)])
+            except Exception:
                 reason = "cannot_afford"
                 break
-            try:
-                self._invoke(methods["upgrade_card"], calc, [("P", obj)])
-            except Exception:
-                continue
+            if uc != "B" or not upgraded:
+                reason = "cannot_afford"
+                break
             names.append(sid)
             if on_progress is not None:
                 on_progress(len(names))
+        if names and reason == "no_ready":
+            reason = "done"
         return {"count": len(names), "names": names, "reason": reason}
 
     # ---------- 监视与探测 ----------

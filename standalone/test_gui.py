@@ -91,10 +91,18 @@ bridge = MockBridge()
 core = TrainerCore(bridge)
 core.connect()
 win._on_connected(core, None)
-assert win.connected and win.connText.text() == f"已连接 · PID {bridge.pid}"
+assert win.connected and win.connText.text() == "已连接"
+assert str(bridge.pid) in win.connText.toolTip()
 assert win.connDot.property("state") == "on"
 assert win.btn_save.isEnabled() and win.btn_backup.isEnabled() and win.btn_probe.isEnabled()
+assert win.btn_save_quick.isEnabled() and win.btn_backup_quick.isEnabled()
 assert win.btn_bulk_unlock.isEnabled() and win.btn_bulk_upgrade.isEnabled()
+# 状态栏只保留状态文字 + 单个「工具」下拉入口，五个工具项收纳在菜单中
+assert len(win.statusBar().findChildren(type(win.btn_tools))) == 1
+assert len(win.tools_menu.actions()) == 5
+win._sync_tool_menu()
+assert "置顶" in win._tool_actions["topmost"].text()
+assert "简体中文" in win._tool_actions["lang"].text()
 assert win.model.data(win.model.index(row_of("logits"), 1)) == format_number(bridge.logits)
 assert win.model.data(win.model.index(row_of("entropy"), 1)) != "—"
 
@@ -222,7 +230,7 @@ assert win.btn_backup.text() == "Deep Backup" and win.btn_hide.text() == "Hide"
 assert win.mode_label.text() == "Mode" and win.tabs.tabText(0) == "Trainer"
 assert win.tabs.tabText(1) == "Advanced" and win.tabs.tabText(2) == "Diagnostics"
 assert "Entropy" in win.faq_box.toPlainText() and "Auto Unlock" in win.faq_box.toPlainText()
-assert win.connText.text() == f"Connected · PID {bridge.pid}"
+assert win.connText.text() == "Connected"
 assert win.scene_text.text() == "Scene: Main Simulation"
 win.edits["knowledge"].setText("1")
 win.run_action("knowledge")
@@ -235,7 +243,7 @@ assert win.btn_lang.text() == "简体中文"
 assert win.model.headerData(0, Qt.Horizontal) == "货币"
 assert win.model.data(win.model.index(row_of("entropy"), 0)) == "熵"
 assert win.btn_backup.text() == "深度备份"
-assert win.connText.text() == f"已连接 · PID {bridge.pid}"
+assert win.connText.text() == "已连接"
 assert win.scene_text.text() == "场景：主模拟"
 print("I18N OK")
 
@@ -285,7 +293,12 @@ assert trainer_app.PROBE_LOG.is_file()
 assert "槽位6 g" in trainer_app.PROBE_LOG.read_text(encoding="utf-8")
 trainer_app.PROBE_LOG = old_probe_log
 
-# 保存 / 深度备份
+# 保存 / 深度备份（含修改器页快捷入口）
+bridge.saved.clear()
+win.btn_backup_quick.click()
+assert "backup" in bridge.saved
+win.btn_save_quick.click()
+assert "save" in bridge.saved
 win.save_game(True)
 assert "backup" in bridge.saved
 
@@ -307,6 +320,9 @@ assert win.tabs.widget(1) is win.advanced_page
 assert win.tabs.widget(2) is win.diag_page
 assert "自动解锁" in win.btn_bulk_unlock.text()
 assert "一键升级" in win.btn_bulk_upgrade.text()
+assert win.adv_unlock_desc.text() == trainer_app.unlock_brief()
+assert win.adv_upgrade_desc.text() == trainer_app.upgrade_brief()
+assert "买不起" in win.adv_hint.text()
 assert win.btn_bulk_unlock.isEnabled() and win.btn_bulk_upgrade.isEnabled()
 
 # 高级页：自动解锁 / 一键升级（不弹二次确认、不拦备份）

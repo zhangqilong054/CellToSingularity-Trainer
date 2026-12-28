@@ -596,6 +596,62 @@ win._auto_upgrade_timer.stop()
 win.auto_upgrade = False
 print("AUTO UPGRADE ERROR DETAIL OK")
 
+# UI 工艺回归：对比度、文案、状态胶囊、空状态、布局与同宽
+def _rel_lum(hex_color):
+    c = [int(hex_color[i:i + 2], 16) / 255.0 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+def _contrast(a, b):
+    l1, l2 = sorted([_rel_lum(a), _rel_lum(b)], reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
+
+dark_qss = trainer_app.build_qss(True)
+light_qss = trainer_app.build_qss(False)
+assert "#1e1f22" in dark_qss and "#f4f5f7" in light_qss
+assert "QToolButton#headerBtn" in dark_qss and "background: #272e40" in dark_qss
+assert "QPushButton:focus" in dark_qss and "QTabBar::tab:focus" in dark_qss
+assert "#coreEmblem" not in dark_qss
+lp = trainer_app.theme_palette(False)
+assert _contrast(lp["accent"], "#ffffff") >= 4.5
+assert _contrast(lp["accent"], lp["band"]) >= 4.5
+assert _contrast(lp["ok"], lp["band"]) >= 4.5
+assert win.btn_log.text() == "日志"
+win.btn_log.click()
+assert win.tabs.currentWidget() is win.diag_page
+win.tabs.setCurrentWidget(win.main_page)
+assert "待命" in win.adv_hint.text() and "买不起会自动停" not in win.adv_hint.text()
+assert trainer_core.format_number(1e6) == "1e6" and "e+0" not in trainer_core.format_number(2e6)
+assert win.adv_unlock_pill.property("state") == "off"
+win.auto_unlock = True
+win._auto_counts["unlock"] = 7
+win._auto_last_reason = "cannot_afford"
+win._sync_bulk_buttons()
+assert win.adv_unlock_pill.property("state") == "standby" and "待命" in win.adv_unlock_pill.text()
+assert "累计 7" in win.adv_unlock_pill.text()
+win.auto_unlock = False
+win._sync_bulk_buttons()
+assert win.adv_unlock_pill.property("state") == "off" and "累计处理 7" in win.adv_unlock_pill.text()
+assert win.hint_label.wordWrap()
+assert win.log_label.objectName() == "sectionLabel"
+assert trainer_app.LAYOUT_VERSION == 3
+win.apply_scene("main")
+win._fit_window_height()
+h_main = win._desired_height()
+win.apply_scene("unknown")
+win._fit_window_height()
+h_all = win._desired_height()
+assert h_all > h_main, f"窗口高度应随行数变化: {h_all} <= {h_main}"
+win.apply_scene("main")
+win._fit_window_height()
+win._fit_window_height()
+w_zh = win.width()
+win.toggle_language()
+win._fit_window_height()
+assert win.width() == w_zh, f"中英切换不应改变窗口宽度: {w_zh} -> {win.width()}"
+win.toggle_language()
+print("UI POLISH CONTRACT OK")
+
 win._quitting = True
 win.close()
 assert not win.hotkeys

@@ -319,7 +319,13 @@ def format_number(v) -> str:
         return tr("异常", "invalid")
     if v == 0:
         return "0"
-    return f"{v:.5g}"
+    s = f"{v:.5g}"
+    if "e" in s:
+        mant, exp = s.split("e")
+        sign = "-" if exp.startswith("-") else ""
+        digits = exp.lstrip("+-").lstrip("0") or "0"
+        s = f"{mant}e{sign}{digits}"
+    return s
 
 
 def format_big(m, E) -> str:

@@ -1448,6 +1448,7 @@ class TrainerCore:
         b = self.bridge
         invoke_upgrade = getattr(b, "invoke_main", b.invoke)
         names: list[str] = []
+        skipped: list[str] = []
         reason = "no_ready"
         error = ""
         for sid in candidate_ids:
@@ -1472,11 +1473,16 @@ class TrainerCore:
             try:
                 uc, upgraded = invoke_upgrade(methods["upgrade_card"], calc, [("P", obj)])
             except Exception as e:
-                # 桥接异常（主线程钩子不可用 / 反射抛错 / 超时）不等于「货币不足」，
-                # 单独返回 error，避免把真实故障伪装成玩家余额不够。
-                reason = "error"
-                error = str(e)
-                break
+                # 连接级故障必须中止；单张卡片的 Mono 异常则跳过继续处理其他卡片，
+                # 既不伪装成「货币不足」，也不让一张异常卡阻断整批升级。
+                msg = str(e)
+                if any(k in msg for k in ("管道", "超时", "main thread hook unavailable",
+                                          "main thread invoke timeout")):
+                    reason = "error"
+                    error = msg
+                    break
+                skipped.append(f"{sid}: {msg}")
+                continue
             if uc != "B":
                 reason = "error"
                 error = f"Unexpected UpgradeCard response: {uc}"
@@ -1490,6 +1496,11 @@ class TrainerCore:
         if reason == "no_ready" and names:
             reason = "done"
         out = {"count": len(names), "names": names, "reason": reason}
+        if skipped:
+            out["skipped"] = skipped
+            if not names and reason == "no_ready":
+                out["reason"] = "error"
+                error = skipped[0] + (f" (skipped {len(skipped)} items)" if len(skipped) > 1 else "")
         if error:
             out["error"] = error
         return out

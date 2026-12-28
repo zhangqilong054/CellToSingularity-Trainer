@@ -300,7 +300,8 @@ class MockBridge:
         self.main_invokes.append((method, obj, args))
         if method == 0x2018:  # UpgradeCard 需要真实 bool 返回
             if self.bulk_upgrade_error:
-                raise RuntimeError(self.bulk_upgrade_error)
+                err, self.bulk_upgrade_error = self.bulk_upgrade_error, None
+                raise RuntimeError(err)
             return self.invoke(method, obj, args)
         return ("V", None)
 
@@ -811,6 +812,14 @@ res = t.bulk_upgrade(["card_x"])
 check(res["count"] == 0 and res["reason"] == "error"
       and res.get("error") == "main thread hook unavailable",
       f"bridge exception must not be reported as cannot_afford: {res}")
+b.bulk_ready = {"card_x", "card_y"}
+b.bulk_upgrade_unaffordable = False
+b.bulk_upgrade_error = "mono exception: System.IndexOutOfRangeException"
+b.bulk_upgraded = []
+res = t.bulk_upgrade(["card_x", "card_y"])
+check(res["count"] == 1 and res["names"] == ["card_y"]
+      and len(res.get("skipped", [])) == 1,
+      f"single-card mono exception must skip and continue: {res}")
 b.bulk_upgrade_error = None
 b.bulk_budget = 2
 b.bulk_upgrade_unaffordable = False

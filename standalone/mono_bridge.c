@@ -457,6 +457,15 @@ static void format_invoke_result(void *method, void *ret, void *exc,
       void *so = p_object_to_string(exc, NULL);
       if (so) msg = p_string_to_utf8(so);
     }
+    /* Protocol is one line per response: .NET exception strings contain
+     * newlines in their stack trace, which would split one ERR into many
+     * lines and desynchronize every subsequent pipe request/response. */
+    if (msg) {
+      char *p;
+      for (p = msg; *p; ++p) {
+        if (*p == '\r' || *p == '\n') *p = ' ';
+      }
+    }
     snprintf(out, outsz, "ERR mono exception%s%s", msg ? ": " : "", msg ? msg : "");
     if (msg && p_mono_free) p_mono_free(msg);
     return;

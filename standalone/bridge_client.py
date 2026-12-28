@@ -65,6 +65,7 @@ k32.PeekNamedPipe.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD,
 k32.PeekNamedPipe.restype = wintypes.BOOL
 
 DEFAULT_CMD_TIMEOUT = 8.0
+RESPONSE_STATUSES = frozenset(("OK", "ERR", "PTR", "RET", "HEX", "FIELD", "END"))
 
 
 class BridgeError(RuntimeError):
@@ -217,8 +218,39 @@ class MonoBridge:
         status = parts[0]
         rest = parts[1] if len(parts) > 1 else ""
         if status == "ERR":
+            if "mono exception" in rest:
+                self._drain_exception_tail_locked()
             raise BridgeError(rest or "桥接命令失败")
         return status, rest
+
+    def _drain_exception_tail_locked(self):
+        """Drop stack-trace continuation lines emitted by an older bridge DLL.
+
+        Older mono_bridge.dll builds wrote .NET exception strings containing
+        newlines into the line-oriented pipe. Those continuation lines have no
+        protocol status tag and would otherwise be consumed as the response to
+        the next command, shifting every later request/response by one line.
+        Caller must hold _io_lock.
+        """
+        for _ in range(200):
+            if b"\n" not in self._rbuf:
+                avail = wintypes.DWORD()
+                if not k32.PeekNamedPipe(self.pipe, None, 0, None, ctypes.byref(avail), None):
+                    return
+                if avail.value == 0:
+                    return
+                buf = ctypes.create_string_buffer(65536)
+                got = wintypes.DWORD()
+                if not k32.ReadFile(self.pipe, buf, len(buf), ctypes.byref(got), None):
+                    return
+                if got.value == 0:
+                    return
+                self._rbuf += buf.raw[:got.value]
+            raw, tail = self._rbuf.split(b"\n", 1)
+            line = raw.decode("utf-8", errors="replace").strip()
+            if line.split(" ", 1)[0] in RESPONSE_STATUSES:
+                return  # 下一条合法响应，留给对应命令读取
+            self._rbuf = tail
 
     def _send_line(self, text: str):
         with self._io_lock:

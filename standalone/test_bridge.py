@@ -60,7 +60,22 @@ try:
     raise AssertionError("expected BridgeError for mismatched READ response")
 except BridgeError as e:
     assert "unexpected READ response: RET" in str(e), f"unexpected error: {e}"
+bridge.read_line()  # 消费刚才 READ 命令的真实响应，保持管道同步
 print("MISMATCHED READ RESPONSE OK")
+
+# 旧版 DLL 的 Mono 异常堆栈续行须被丢弃，避免污染下一条命令的响应
+bridge._rbuf = (b"ERR mono exception: System.IndexOutOfRangeException\n"
+                b"at ItemInfo.IsReadyToRankUp () [0x00023]\n"
+                b"HEX 0102030405060708\n")
+try:
+    bridge._read_line_locked()
+    raise AssertionError("expected mono exception")
+except BridgeError as e:
+    assert "IndexOutOfRangeException" in str(e), f"unexpected error: {e}"
+assert bridge._rbuf == b"HEX 0102030405060708\n", f"stack tail not drained: {bridge._rbuf!r}"
+bridge._rbuf = b""
+assert bridge.read(addr + 24, 1) == b"\x07"
+print("EXCEPTION STACK DRAIN OK")
 
 bridge.close()
 print("BRIDGE_SELFTEST_OK")

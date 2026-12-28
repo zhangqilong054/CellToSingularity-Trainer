@@ -72,10 +72,12 @@ def unlock_desc():
 
 
 def upgrade_desc():
-    return tr("在超越 / 中生代山谷等卡片玩法中，把已收集够且买得起的卡片逐个升级，"
-              "买不起即停。不会改变收集进度，也不模拟抽卡。",
-              "In card-upgrade scenes such as Beyond / Mesozoic Valley, upgrades cards "
-              "that are ready and affordable, one by one, stopping when unaffordable. "
+    return tr("在超越 / 中生代山谷等卡片玩法中，开启后自动持续升级已收集够且买得起的卡片："
+              "卡片收集进度或货币增加后会自动继续，没有可升级卡片时待命，直到再次点击关闭。"
+              "不会改变收集进度，也不模拟抽卡。",
+              "In card-upgrade scenes such as Beyond / Mesozoic Valley, keeps upgrading cards "
+              "that are ready and affordable: it resumes when new cards are collected or currency "
+              "grows, and stands by when nothing is upgradable until you click again to turn it off. "
               "Does not change collection progress or simulate drawing cards.")
 
 
@@ -86,8 +88,9 @@ def unlock_brief():
 
 
 def upgrade_brief():
-    return tr("把已集齐且买得起的卡片逐个升级，买不起自动停。",
-              "Upgrades ready and affordable cards one by one, stopping automatically.")
+    return tr("自动升级已集齐且买得起的卡片；进度或货币增加后会继续，再点一次按钮即可停止。",
+              "Keeps upgrading ready and affordable cards as progress or currency grows. "
+              "Click the button again to stop.")
 
 
 def faq_text():
@@ -100,8 +103,8 @@ def faq_text():
         "A：由当前活动配置决定（1~4 种），只在活动场景出现，名称按活动图标自动生成；修改器只显示当前场景可用的货币。\n\n"
         "Q：「自动解锁」和直接改货币有什么区别？\n"
         "A：自动解锁走游戏自己的购买流程，开启后会自动把研究面板里买得起的节点逐个买下；买下前置节点后新解锁的节点、以及之后货币增加时都会自动继续，直到你再次点击关闭；不会凭空产钱，也不绕过购买力检测。\n\n"
-        "Q：「一键升级」会帮我攒卡片吗？\n"
-        "A：不会。它只升级已经收集够、且买得起的卡片，不改变收集进度，也不模拟抽卡。\n\n"
+        "Q：「自动升级」会帮我攒卡片吗？\n"
+        "A：不会。它只自动升级已经收集够、且买得起的卡片，不改变收集进度，也不模拟抽卡；没有可升级卡片时会待命，再点一次关闭。\n\n"
         "Q：修改后游戏里没生效？\n"
         "A：先确认已连接，再到「诊断」页点「立即保存」；若仍不显示，重启游戏让存档重新载入。",
         "Q: Why are Entropy and Stardust on separate rows?\n"
@@ -119,9 +122,10 @@ def faq_text():
         "research nodes automatically, keeps going as newly unlocked nodes appear or currency "
         "grows, and stays on until you click again to turn it off. It never creates currency "
         "or bypasses affordability checks.\n\n"
-        "Q: Does Bulk Upgrade collect cards for me?\n"
+        "Q: Does Auto Upgrade collect cards for me?\n"
         "A: No. It only upgrades cards that are already ready and affordable; it never changes "
-        "collection progress or simulates card draws.\n\n"
+        "collection progress or simulates card draws, and stands by when nothing is upgradable "
+        "until you click again to turn it off.\n\n"
         "Q: Changes do not show up in the game?\n"
         "A: Confirm you are connected, then use \"Save Now\" on the Diagnostics tab. "
         "If it still does not appear, restart the game to reload the save.")
@@ -143,8 +147,8 @@ def bulk_reason_text(reason: str) -> str:
     if reason == "stopped":
         return tr("已手动停止", "stopped manually")
     if reason == "wrong_scene":
-        return tr("仅主模拟研究面板支持自动解锁；卡片场景请用一键升级",
-                  "Auto Unlock works only in the Main Simulation research panel; use Bulk Upgrade for card scenes")
+        return tr("仅主模拟研究面板支持自动解锁；卡片场景请用自动升级",
+                  "Auto Unlock works only in the Main Simulation research panel; use Auto Upgrade for card scenes")
     if reason == "no_display":
         return tr("未找到研究面板显示列表，请先打开研究面板",
                   "Research panel list not found; open the research panel first")
@@ -258,11 +262,11 @@ QWidget#headerBand {
     border: 1px solid $border;
     border-radius: 10px;
 }
-QLabel#appTitle { color: $text; font-weight: bold; font-size: 12px; }
-QLabel#appSub { color: $muted; font-size: 8px; }
+QLabel#appTitle { color: $text; font-weight: bold; font-size: 14px; }
+QLabel#appSub { color: $muted; font-size: 10px; }
 QLabel#versionChip {
     background: $elevated; color: $muted; border: 1px solid $border;
-    border-radius: 5px; padding: 2px 6px; font-size: 8px; font-weight: bold;
+    border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: bold;
 }
 QWidget#coreModule {
     background: $surface; border: 1px solid $border; border-radius: 8px;
@@ -273,10 +277,10 @@ QLabel#connDot {
 }
 QLabel#connDot[state="on"] { background: $dot_on; }
 QLabel#connDot[state="busy"] { background: $busy; }
-QLabel#connText { color: $text; font-weight: bold; font-size: 10px; }
+QLabel#connText { color: $text; font-weight: bold; font-size: 12px; }
 QLabel#sceneText {
     background: $scene_soft; color: $scene_text; border-radius: 5px;
-    padding: 3px 9px; font-size: 9px; font-weight: bold;
+    padding: 3px 9px; font-size: 11px; font-weight: bold;
 }
 
 /* ---- Tabs ---- */
@@ -291,12 +295,12 @@ QTabBar::tab:hover:!selected { color: $text; }
 QWidget#modeGroup {
     background: $elevated; border: 1px solid $border; border-radius: 8px; padding: 2px;
 }
-QLabel#modeLabel { color: $muted; font-weight: bold; font-size: 10px; }
+QLabel#modeLabel { color: $muted; font-weight: bold; font-size: 12px; }
 QPushButton[seg="true"] {
     background: transparent; border: 1px solid transparent; border-radius: 6px;
     padding: 2px 11px; color: $muted; font-weight: bold;
 }
-QPushButton#headerBtn, QToolButton#headerBtn { padding: 3px 8px; font-size: 9px; }
+QPushButton#headerBtn, QToolButton#headerBtn { padding: 3px 8px; font-size: 11px; }
 QPushButton[seg="true"]:hover { color: $text; }
 QPushButton[seg="true"]:checked {
     background: $accent; border-color: $accent; color: $accent_text;
@@ -305,13 +309,13 @@ QLabel#hintLabel, QLabel#diagHint, QLabel#statusHint, QLabel#probeSummary, QLabe
     color: $muted;
 }
 QLabel#statusHint { padding-right: 8px; }
-QLabel#sectionLabel { color: $muted; font-size: 9px; font-weight: bold; }
-QLabel#sectionTitle { color: $text; font-size: 12px; font-weight: bold; }
-QLabel#cardDesc { color: $muted; font-size: 10px; }
+QLabel#sectionLabel { color: $muted; font-size: 11px; font-weight: bold; }
+QLabel#sectionTitle { color: $text; font-size: 14px; font-weight: bold; }
+QLabel#cardDesc { color: $muted; font-size: 12px; }
 QFrame#infoCard {
     background: $surface; border: 1px solid $border; border-radius: 10px;
 }
-QPushButton[bigAction="true"] { min-height: 36px; font-size: 11px; font-weight: bold; }
+QPushButton[bigAction="true"] { min-height: 36px; font-size: 13px; font-weight: bold; }
 QPlainTextEdit {
     background: $input; border: 1px solid $border; border-radius: 7px;
     padding: 5px 7px; color: $text;
@@ -344,7 +348,7 @@ QTableView {
 }
 QHeaderView::section {
     background: $header; color: $muted; border: none;
-    border-bottom: 1px solid $border; padding: 4px 6px; font-size: 9px; font-weight: bold;
+    border-bottom: 1px solid $border; padding: 4px 6px; font-size: 11px; font-weight: bold;
 }
 QHeaderView#vHeader::section { padding: 0px; border: none; }
 QTableWidget {
@@ -1004,8 +1008,10 @@ class TrainerWindow(QMainWindow):
         self.bulk_worker = None
         self._bulk_active_op = None
         self.auto_unlock = False
+        self.auto_upgrade = False
         self._auto_run = False
         self._auto_last_reason = None
+        self._auto_last_upgrade_reason = None
         self.connected = False
         self.mode = "add"
         self.compact = False
@@ -1052,6 +1058,9 @@ class TrainerWindow(QMainWindow):
         self._auto_unlock_timer = QTimer(self)
         self._auto_unlock_timer.setSingleShot(True)
         self._auto_unlock_timer.timeout.connect(self._auto_unlock_tick)
+        self._auto_upgrade_timer = QTimer(self)
+        self._auto_upgrade_timer.setSingleShot(True)
+        self._auto_upgrade_timer.timeout.connect(self._auto_upgrade_tick)
         QTimer.singleShot(0, self._fit_initial_height)
         QTimer.singleShot(0, self._check_game_version)
         QTimer.singleShot(300, self.connect_game)
@@ -1436,7 +1445,10 @@ class TrainerWindow(QMainWindow):
             self.monitor_timer.stop()
         if hasattr(self, "_auto_unlock_timer"):
             self._auto_unlock_timer.stop()
+        if hasattr(self, "_auto_upgrade_timer"):
+            self._auto_upgrade_timer.stop()
         self.auto_unlock = False
+        self.auto_upgrade = False
         if self.bulk_worker is not None and self.bulk_worker.isRunning():
             self.bulk_worker.stop()
             self.bulk_worker.wait(2000)
@@ -1959,10 +1971,10 @@ class TrainerWindow(QMainWindow):
             tr("自动解锁研究", "Auto Unlock Research"), unlock_brief(),
             self.btn_bulk_unlock, self.bulk_unlock)
 
-        self.btn_bulk_upgrade = QPushButton(tr("一键升级", "Upgrade Now"))
+        self.btn_bulk_upgrade = QPushButton(tr("自动升级", "Auto Upgrade"))
         self.btn_bulk_upgrade.setProperty("primary", True)
         self.adv_upgrade_title, self.adv_upgrade_desc = _action_card(
-            tr("一键升级卡片", "Bulk Upgrade Cards"), upgrade_brief(),
+            tr("自动升级卡片", "Auto Upgrade Cards"), upgrade_brief(),
             self.btn_bulk_upgrade, self.bulk_upgrade)
         adv_lay.addStretch(1)
 
@@ -2050,7 +2062,7 @@ class TrainerWindow(QMainWindow):
         self.status.setReadOnly(True)
         self.status.setMaximumBlockCount(500)
         self.status.setFixedHeight(72)
-        self.status.setFont(self._font(9))
+        self.status.setFont(self._font(10))
         self.status.setPlaceholderText(tr("操作记录会显示在这里。", "Operation records appear here."))
         diag_lay.addWidget(self.status)
 
@@ -2062,7 +2074,7 @@ class TrainerWindow(QMainWindow):
         self.faq_box.setObjectName("faqBox")
         self.faq_box.setReadOnly(True)
         self.faq_box.setFixedHeight(84)
-        self.faq_box.setFont(self._font(9))
+        self.faq_box.setFont(self._font(10))
         self.faq_box.setPlainText(faq_text())
         diag_lay.addWidget(self.faq_box)
 
@@ -2413,6 +2425,8 @@ class TrainerWindow(QMainWindow):
             return
         if self.auto_unlock:
             self._stop_auto_unlock(quiet=True)
+        if self.auto_upgrade:
+            self._stop_auto_upgrade(quiet=True)
         if self._bulk_busy():
             self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
             return
@@ -2544,7 +2558,7 @@ class TrainerWindow(QMainWindow):
         return self._bulk_active_op is not None
 
     def _sync_bulk_buttons(self, active_op=None):
-        """同步自动解锁开关与一键升级按钮的文案、样式和可用状态。"""
+        """同步自动解锁 / 自动升级两个开关的文案、样式和可用状态。"""
         busy = self._bulk_busy()
         op = active_op if active_op is not None else self._bulk_active_op
         connected = bool(self.core and self.core.ready and self.connected)
@@ -2564,18 +2578,24 @@ class TrainerWindow(QMainWindow):
             btn.setText(tr("自动解锁", "Auto Unlock"))
             btn.setProperty("modeBtn", False)
             btn.setProperty("primary", True)
-            btn.setEnabled(connected and not busy)
+            btn.setEnabled(connected and not busy and not self.auto_upgrade)
         self._repolish(btn)
         btn.setToolTip(unlock_desc())
 
         up = self.btn_bulk_upgrade
         if busy and op == "upgrade":
-            up.setText(tr("停止", "Stop"))
+            up.setText(tr("停止自动升级", "Stop Auto Upgrade") if self.auto_upgrade
+                       else tr("正在停止…", "Stopping…"))
             up.setProperty("primary", False)
             up.setProperty("modeBtn", True)
-            up.setEnabled(True)
+            up.setEnabled(bool(self.auto_upgrade))
+        elif self.auto_upgrade:
+            up.setText(tr("停止自动升级", "Stop Auto Upgrade"))
+            up.setProperty("primary", False)
+            up.setProperty("modeBtn", True)
+            up.setEnabled(connected)
         else:
-            up.setText(tr("一键升级", "Upgrade Now"))
+            up.setText(tr("自动升级", "Auto Upgrade"))
             up.setProperty("modeBtn", False)
             up.setProperty("primary", True)
             up.setEnabled(connected and not busy and not self.auto_unlock)
@@ -2595,10 +2615,13 @@ class TrainerWindow(QMainWindow):
         if not self.core or not self.core.ready or not self.connected:
             self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
             if auto:
-                self.auto_unlock = False
+                if op == "unlock":
+                    self.auto_unlock = False
+                else:
+                    self.auto_upgrade = False
                 self._sync_bulk_buttons()
             return
-        self._auto_run = bool(auto and op == "unlock")
+        self._auto_run = bool(auto and op in ("unlock", "upgrade"))
         self.bulk_worker = BulkWorker(self.core, op, candidate_ids=candidates, limit=1000)
         self.bulk_worker.progress_signal.connect(self._on_bulk_progress)
         self.bulk_worker.finished_signal.connect(self._on_bulk_finished)
@@ -2608,8 +2631,8 @@ class TrainerWindow(QMainWindow):
             self.add_status(tr("正在解锁研究…（再次点击可停止）",
                                "Unlocking research… (click again to stop)")
                            if op == "unlock" else
-                           tr("正在一键升级卡片…（再次点击可停止）",
-                              "Bulk upgrading cards… (click again to stop)"), "info")
+                           tr("正在升级卡片…（再次点击可停止）",
+                              "Upgrading cards… (click again to stop)"), "info")
         self.bulk_worker.start()
 
     def _on_bulk_progress(self, op, count):
@@ -2619,13 +2642,32 @@ class TrainerWindow(QMainWindow):
                         if self._auto_run else
                         tr("已解锁 {count} 个研究节点…", "Unlocked {count} research node(s)…", count=count))
             else:
-                text = tr("已升级 {count} 张卡片…", "Upgraded {count} card(s)…", count=count)
+                text = (tr("已自动升级 {count} 张卡片…", "Auto-upgraded {count} card(s)…", count=count)
+                        if self._auto_run else
+                        tr("已升级 {count} 张卡片…", "Upgraded {count} card(s)…", count=count))
             self.status_label.setText(text)
             self.status_label.setProperty("level", "info")
             self._repolish(self.status_label)
 
-    def _auto_idle_status(self, reason):
-        """自动解锁待命提示：同一原因只记一次日志，避免每 2 秒刷屏。"""
+    def _auto_idle_status(self, reason, op="unlock"):
+        """自动解锁 / 自动升级待命提示：同一原因只记一次日志，避免每 2 秒刷屏。"""
+        if op == "upgrade":
+            if reason == self._auto_last_upgrade_reason:
+                return
+            self._auto_last_upgrade_reason = reason
+            if reason == "wrong_scene":
+                text = tr("自动升级待命中：仅卡片玩法（中生代山谷 / 超越）可用，切回后自动继续。",
+                          "Auto Upgrade standing by: only available in card scenes (Mesozoic Valley / Beyond); "
+                          "it resumes when you return.")
+            elif reason == "cannot_afford":
+                text = tr("自动升级待命中：货币不足，获得货币后自动继续。",
+                          "Auto Upgrade standing by: not enough currency; it resumes when currency grows.")
+            else:
+                text = tr("自动升级待命中：当前没有可升级卡片，集齐卡片或获得货币后自动继续。",
+                          "Auto Upgrade standing by: nothing to upgrade right now; "
+                          "it resumes when cards are collected or currency grows.")
+            self.add_status(text, "info")
+            return
         if reason == self._auto_last_reason:
             return
         self._auto_last_reason = reason
@@ -2643,49 +2685,68 @@ class TrainerWindow(QMainWindow):
                       "Auto Unlock standing by: nothing to buy right now; it resumes when new nodes or currency appear.")
         self.add_status(text, "info")
 
+    def _finish_auto_run(self, op, res, err):
+        """自动解锁 / 自动升级运行结束后的统一收尾与待命调度。"""
+        active = self.auto_unlock if op == "unlock" else self.auto_upgrade
+        timer = self._auto_unlock_timer if op == "unlock" else self._auto_upgrade_timer
+        label = tr("自动解锁", "Auto Unlock") if op == "unlock" else tr("自动升级", "Auto Upgrade")
+        unit = (tr("{count} 个研究节点", "{count} research node(s)", count=res["count"])
+                if op == "unlock" else
+                tr("{count} 张卡片", "{count} card(s)", count=res["count"]))
+        if not active:
+            if err:
+                self.add_status(tr("{label}已停止：{err}", "{label} stopped: {err}",
+                                   label=label, err=err), "err")
+            elif res and res.get("count"):
+                self.add_status(
+                    tr("已停止{label}（本轮已处理 {unit}）。",
+                       "{label} stopped ({unit} processed this run).",
+                       label=label, unit=unit), "ok")
+            else:
+                self.add_status(tr("已关闭{label}。", "{label} turned off.", label=label), "info")
+            self._sync_bulk_buttons()
+            self.refresh_monitor(force=True)
+            return
+        if err:
+            if op == "unlock":
+                self.auto_unlock = False
+            else:
+                self.auto_upgrade = False
+            self._sync_bulk_buttons()
+            self.add_status(tr("{label}失败：{err}", "{label} failed: {err}",
+                               label=label, err=err), "err")
+            self.refresh_monitor(force=True)
+            return
+        res = res or {}
+        count = int(res.get("count") or 0)
+        reason = res.get("reason", "")
+        if count:
+            if op == "unlock":
+                self._auto_last_reason = None
+            else:
+                self._auto_last_upgrade_reason = None
+            self.add_status(
+                tr("已{verb} {unit}（{why}）。", "Auto-{verb} {unit} ({why}).",
+                   verb=tr("自动解锁", "unlocked") if op == "unlock" else tr("自动升级", "upgraded"),
+                   unit=unit, why=bulk_reason_text(reason)), "ok")
+        elif (op == "unlock" and reason in ("cannot_afford", "done", "no_display", "wrong_scene")) or \
+                (op == "upgrade" and reason in ("cannot_afford", "no_ready", "done", "wrong_scene")):
+            self._auto_idle_status(reason, op)
+        else:
+            self.add_status(tr("{label}：{why}。", "{label}: {why}.",
+                               label=label, why=bulk_reason_text(reason)), "info")
+        self._sync_bulk_buttons()
+        self.refresh_monitor(force=True)
+        if (self.auto_unlock if op == "unlock" else self.auto_upgrade):
+            timer.start(1200 if count else 2000)
+
     def _on_bulk_finished(self, op, res, err):
-        was_auto = bool(self._auto_run and op == "unlock")
+        was_auto = bool(self._auto_run and op in ("unlock", "upgrade"))
         self._auto_run = False
         self._bulk_active_op = None
         self.bulk_worker = None
         if was_auto:
-            if not self.auto_unlock:
-                if err:
-                    self.add_status(tr("自动解锁已停止：{err}", "Auto Unlock stopped: {err}", err=err), "err")
-                elif res and res.get("count"):
-                    self.add_status(
-                        tr("已停止自动解锁（本轮已解锁 {count} 个研究节点）。",
-                           "Auto Unlock stopped ({count} research node(s) unlocked this run).",
-                           count=res["count"]), "ok")
-                else:
-                    self.add_status(tr("已关闭自动解锁。", "Auto Unlock turned off."), "info")
-                self._sync_bulk_buttons()
-                self.refresh_monitor(force=True)
-                return
-            if err:
-                self.auto_unlock = False
-                self._sync_bulk_buttons()
-                self.add_status(tr("自动解锁失败：{err}", "Auto Unlock failed: {err}", err=err), "err")
-                self.refresh_monitor(force=True)
-                return
-            res = res or {}
-            count = int(res.get("count") or 0)
-            reason = res.get("reason", "")
-            if count:
-                self._auto_last_reason = None
-                self.add_status(
-                    tr("已自动解锁 {count} 个研究节点（{why}）。",
-                       "Auto-unlocked {count} research node(s) ({why}).",
-                       count=count, why=bulk_reason_text(reason)), "ok")
-            elif reason in ("cannot_afford", "done", "no_display", "wrong_scene"):
-                self._auto_idle_status(reason)
-            else:
-                self.add_status(tr("自动解锁：{why}。", "Auto Unlock: {why}.",
-                                   why=bulk_reason_text(reason)), "info")
-            self._sync_bulk_buttons()
-            self.refresh_monitor(force=True)
-            if self.auto_unlock:
-                self._auto_unlock_timer.start(1200 if count else 2000)
+            self._finish_auto_run(op, res, err)
             return
         self._sync_bulk_buttons()
         if err:
@@ -2745,7 +2806,7 @@ class TrainerWindow(QMainWindow):
         if self._bulk_busy():
             return
         if self.current_scene not in ("main", "unknown"):
-            self._auto_idle_status("wrong_scene")
+            self._auto_idle_status("wrong_scene", "unlock")
             self._auto_unlock_timer.start(2000)
             return
         cnt = None
@@ -2754,7 +2815,7 @@ class TrainerWindow(QMainWindow):
         except Exception:
             cnt = None
         if cnt == 0:
-            self._auto_idle_status("idle")
+            self._auto_idle_status("idle", "unlock")
             self._auto_unlock_timer.start(2000)
             return
         self._start_bulk("unlock", auto=True)
@@ -2773,20 +2834,75 @@ class TrainerWindow(QMainWindow):
             return
         self._start_auto_unlock()
 
+    def _start_auto_upgrade(self):
+        if not self.core or not self.core.ready or not self.connected:
+            self.auto_upgrade = False
+            self._sync_bulk_buttons()
+            self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
+            return
+        self.auto_upgrade = True
+        self._auto_last_upgrade_reason = None
+        self.add_status(tr("已开启自动升级：在中生代山谷 / 超越中自动升级已集齐且买得起的卡片，"
+                           "进度或货币增加后继续（再次点击可停止）。",
+                           "Auto Upgrade is on: keeps upgrading ready and affordable cards "
+                           "in Mesozoic Valley / Beyond as progress or currency grows "
+                           "(click again to stop)."), "ok")
+        self._sync_bulk_buttons()
+        self._auto_upgrade_tick()
+
+    def _stop_auto_upgrade(self, quiet=False):
+        was = self.auto_upgrade
+        self.auto_upgrade = False
+        if hasattr(self, "_auto_upgrade_timer"):
+            self._auto_upgrade_timer.stop()
+        if (self._bulk_busy() and self.bulk_worker is not None
+                and self.bulk_worker.op == "upgrade" and self._auto_run):
+            self.bulk_worker.stop()
+            if not quiet:
+                self.add_status(tr("正在停止自动升级…", "Stopping Auto Upgrade…"), "info")
+        elif was and not quiet:
+            self.add_status(tr("已关闭自动升级。", "Auto Upgrade turned off."), "info")
+        self._sync_bulk_buttons()
+
+    def _auto_upgrade_tick(self):
+        if not self.auto_upgrade:
+            return
+        if not self.core or not self.core.ready or not self.connected:
+            self._stop_auto_upgrade(quiet=True)
+            return
+        if self._bulk_busy():
+            return
+        if self.current_scene not in ("dino", "beyond"):
+            self._auto_idle_status("wrong_scene", "upgrade")
+            self._auto_upgrade_timer.start(2000)
+            return
+        cnt = None
+        try:
+            cnt = self.core.card_upgradeable_count()
+        except Exception:
+            cnt = None
+        if cnt == 0:
+            self._auto_idle_status("idle", "upgrade")
+            self._auto_upgrade_timer.start(2000)
+            return
+        self._start_bulk("upgrade", auto=True)
+
     def bulk_upgrade(self):
-        """一键升级卡片：只自动化点升级，不改收集进度、不模拟抽卡。"""
+        """自动升级开关：只自动化点升级，不改收集进度、不模拟抽卡。"""
         if self.auto_unlock:
             self.add_status(tr("请先关闭自动解锁。", "Turn off Auto Unlock first."), "info")
             return
         if self._bulk_busy():
-            self._start_bulk("upgrade")
+            if (self.bulk_worker is not None and self.bulk_worker.op == "upgrade"
+                    and self._auto_run):
+                self._stop_auto_upgrade()
+            else:
+                self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
             return
-        candidates = save_item_ids()
-        if not candidates:
-            self.add_status(tr("未找到卡片候选，请先在游戏内保存一次进度。",
-                               "No card candidates found; save your game progress once first."), "info")
+        if self.auto_upgrade:
+            self._stop_auto_upgrade()
             return
-        self._start_bulk("upgrade", candidates=candidates)
+        self._start_auto_upgrade()
 
     def reset_inputs(self):
         """把所有输入框恢复为默认值（不影响游戏或热键）。"""

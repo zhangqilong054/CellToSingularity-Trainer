@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PyQt5.QtCore import Qt, QSettings
 from PyQt5.QtWidgets import QApplication, QSystemTrayIcon
 import trainer_app
+import trainer_core
 import i18n
 from trainer_core import TrainerCore, ITEMS, ROW_HINTS, format_number
 from test_core import MockBridge
@@ -319,13 +320,13 @@ assert win.tabs.widget(0) is win.main_page
 assert win.tabs.widget(1) is win.advanced_page
 assert win.tabs.widget(2) is win.diag_page
 assert "自动解锁" in win.btn_bulk_unlock.text()
-assert "一键升级" in win.btn_bulk_upgrade.text()
+assert "自动升级" in win.btn_bulk_upgrade.text()
 assert win.adv_unlock_desc.text() == trainer_app.unlock_brief()
 assert win.adv_upgrade_desc.text() == trainer_app.upgrade_brief()
 assert "买不起" in win.adv_hint.text()
 assert win.btn_bulk_unlock.isEnabled() and win.btn_bulk_upgrade.isEnabled()
 
-# 高级页：自动解锁 / 一键升级（不弹二次确认、不拦备份）
+# 高级页：自动解锁 / 自动升级（不弹二次确认、不拦备份）
 orig_warning = trainer_app.QMessageBox.warning
 orig_question = trainer_app.QMessageBox.question
 dialogs = []
@@ -356,7 +357,7 @@ assert bridge.bulk_refreshes == [0, 0], "购买不应在桥接线程触发 UI �
 assert "已自动解锁 2 个研究节点" in win.status_label.text()
 assert "货币不足" in win.status_label.text()
 assert win._auto_unlock_timer.isActive(), "自动解锁应待命并定时重试"
-assert not win.btn_bulk_upgrade.isEnabled(), "自动解锁开启时不应同时一键升级"
+assert not win.btn_bulk_upgrade.isEnabled(), "自动解锁开启时不应同时自动升级"
 assert not win._bulk_busy()
 # 货币增加后无需再次点击：自动解锁下一轮自动继续
 bridge.bulk_budget = 10
@@ -373,15 +374,36 @@ assert win.btn_bulk_unlock.text() == "自动解锁"
 assert win.btn_bulk_upgrade.isEnabled()
 assert "已关闭自动解锁" in win.status_label.text()
 
+# 自动升级开关：开启后持续升级，待命并在新卡片就绪后自动继续，再次点击关闭
+bridge.scene = "dino"
+win.refresh_monitor(force=True)
 bridge.bulk_budget = 10  # 解锁已耗尽预算，单独验证升级链路
-trainer_app.save_item_ids = lambda path=None: ["item_caridea", "a_node_a", "a_node_b", "a_node_c", "card_x", "card_y"]
+trainer_app.save_item_ids = lambda path=None: ["item_caridea", "card_x", "card_y", "card_z"]
+trainer_core.save_item_ids = trainer_app.save_item_ids
 bridge.bulk_ready = {"card_x", "card_y"}
 bridge.bulk_upgraded = []
 win.bulk_upgrade()
 wait_bulk()
+assert win.auto_upgrade and "停止自动升级" in win.btn_bulk_upgrade.text()
 assert bridge.bulk_upgraded == ["card_x", "card_y"]
-assert "已升级 2 张卡片" in win.status_label.text()
-assert not dialogs, "一键功能不应弹二次确认或警告"
+assert "已自动升级 2 张卡片" in win.status_label.text()
+assert win._auto_upgrade_timer.isActive(), "自动升级应待命并定时重试"
+assert not win.btn_bulk_unlock.isEnabled(), "自动升级开启时不应同时自动解锁"
+assert not win._bulk_busy()
+# 新卡片就绪后无需再次点击：自动升级下一轮自动继续
+bridge.bulk_ready = {"card_z"}
+win._auto_upgrade_timer.stop()
+win._auto_upgrade_tick()
+wait_bulk()
+assert bridge.bulk_upgraded == ["card_x", "card_y", "card_z"]
+assert win.auto_upgrade and win._auto_upgrade_timer.isActive()
+# 再次点击 = 关闭自动升级
+win.bulk_upgrade()
+assert not win.auto_upgrade and not win._auto_upgrade_timer.isActive()
+assert win.btn_bulk_upgrade.text() == "自动升级"
+assert win.btn_bulk_unlock.isEnabled()
+assert "已关闭自动升级" in win.status_label.text()
+assert not dialogs, "自动功能不应弹二次确认或警告"
 
 # 后台执行期间窗口保持可交互，再次点击自动解锁按钮可关闭并停止当前轮
 gate = threading.Event()
@@ -390,6 +412,8 @@ def _slow_unlock(candidate_ids=None, limit=200, should_stop=None, on_progress=No
     gate.wait(3.0)
     return {"count": 0, "names": [], "reason": "stopped"}
 core.bulk_unlock = _slow_unlock
+bridge.scene = "main"
+win.refresh_monitor(force=True)
 bridge.bulk_bought = []
 bridge.bulk_budget = 10
 bridge.display_nodes = None
@@ -408,6 +432,7 @@ assert win.btn_bulk_unlock.text() == "自动解锁"
 assert win.btn_bulk_upgrade.isEnabled()
 core.bulk_unlock = orig_bulk_unlock
 trainer_app.save_item_ids = orig_ids
+trainer_core.save_item_ids = orig_ids
 trainer_app.QMessageBox.warning = orig_warning
 trainer_app.QMessageBox.question = orig_question
 
@@ -416,7 +441,7 @@ assert win.diag_save_label.text() == "保存与备份"
 assert win.log_label.text() == "操作日志"
 assert win.diag_faq_label.text() == "常见疑问"
 faq = win.faq_box.toPlainText()
-assert "熵和星尘" in faq and "自动解锁" in faq and "一键升级" in faq
+assert "熵和星尘" in faq and "自动解锁" in faq and "自动升级" in faq
 assert "backingA" not in faq and "mantissa" not in faq
 win.edits["ideas"].setText("9.9e99")
 win.reset_inputs()

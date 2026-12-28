@@ -490,13 +490,26 @@ class TrainerCore:
         }
         # ItemInfo.category: 研究面板节点为 2（进化）/ 5（技术），
         # 与 BuyItemBackground 内 UpdateResearchLevel 的判定一致。
+        # 同一批实例字段还用于卡片升级的只读预筛（与 IsReadyToRankUp IL 同源）：
+        # haveOwnedDouble ? _ownedDouble : Downcast(_bigOwned)，_progress >= cardsNeeded[(int)owned]。
         category_offset = None
+        card_offsets: dict[str, int] = {}
         item_cls = self._find_class("ItemInfo")
         if item_cls:
-            cat_field = next((f for f in b.enum_fields(item_cls, static=False, inherited=True)
-                              if f["name"] == "category"), None)
+            item_fields = {f["name"]: f for f in b.enum_fields(item_cls, static=False, inherited=True)}
+            cat_field = item_fields.get("category")
             if cat_field:
                 category_offset = cat_field["offset"]
+            for fname in ("_progress", "_ownedDouble", "haveOwnedDouble", "_bigOwned"):
+                if fname in item_fields:
+                    card_offsets[fname] = item_fields[fname]["offset"]
+        # Calculator 静态价格表：cardsNeeded（IsReadyToRankUp 门槛）、science / darkMatter（UpgradeCard 价格）。
+        price_tables = {}
+        for fname, key in (("cardsNeeded", "cards_needed"),
+                           ("science", "science"), ("darkMatter", "dark_matter")):
+            pf = next((f for f in calc_fields if f["name"] == fname and f.get("static_addr")), None)
+            if pf:
+                price_tables[key] = pf["static_addr"]
 
         # 研究面板 UI 显示列表链路（与 ResearchStore.GetCount / UIEvolutionItem.UpdateView 一致）：
         # GameController.instance -> GameController._researchStore
@@ -548,6 +561,8 @@ class TrainerCore:
             "instance_getter": instance_getter,
             "bank_offset": bank_field["offset"],
             "category_offset": category_offset,
+            "card_offsets": card_offsets,
+            "price_tables": price_tables,
             "display": display,
             "off": off,
             "event_cfg": self._resolve_event_config(),
@@ -1077,6 +1092,131 @@ class TrainerCore:
         except Exception:
             return {}
 
+    def _read_int_array(self, addr: int) -> list[int]:
+        """读取 Mono int[]（+0x18 长度，+0x20 起连续 int32），失败返回空列表。"""
+        if not addr or not self._ptr_ok(addr):
+            return []
+        try:
+            ptr = struct.unpack("<Q", self.bridge.read(addr, 8))[0]
+            length = struct.unpack("<i", self.bridge.read(ptr + 0x18, 4))[0]
+            if not (0 < length < 256):
+                return []
+            return list(struct.unpack(f"<{length}i", self.bridge.read(ptr + 0x20, length * 4)))
+        except Exception:
+            return []
+
+    def _scan_ready_cards(self) -> dict[str, int] | None:
+        """快速只读扫描「已集齐且当前买得起」的卡片，返回 {item_id: ItemInfo*}。
+
+        与 ItemInfo.IsReadyToRankUp + Calculator.UpgradeCard 的 IL 同源，但用
+        一次 get_items() 调用 + 批读内存替代 4000 个存档字符串的逐个 FindItem：
+          ready = haveOwnedDouble ? _ownedDouble : Downcast(_bigOwned)
+                  < cardsNeeded.Length && _progress >= cardsNeeded[(int)ready]
+          price = (LteBeyond 场景 ? darkMatter : science)[(int)ready]
+                  通过 Calculator.bank.e（Cry.e）扣款
+        只读预筛后对少量候选再用原生 IsReadyToRankUp 复核，且只在 category 2/5
+        的卡片/进化类物品上执行；价格不足时直接跳过，避免自动待命反复触发
+        游戏内「科学不足」弹窗。真正的升级仍由原生 UpgradeCard 执行。
+        缺少所需字段/符号时返回 None，调用方回退到存档候选路径。
+        """
+        sym = self.symbols or {}
+        offs = sym.get("card_offsets") or {}
+        tables = sym.get("price_tables") or {}
+        m = sym.get("methods") or {}
+        if not (m.get("item_all") and m.get("item_ready_rank")
+                and all(k in offs for k in ("_progress", "_ownedDouble", "haveOwnedDouble"))
+                and tables.get("cards_needed")):
+            return None
+        try:
+            b = self.bridge
+            code, dp = self._invoke(m["item_all"])
+            if code != "P" or not self._ptr_ok(dp):
+                return None
+            entries = struct.unpack("<Q", b.read(dp + 0x18, 8))[0]
+            cap = struct.unpack("<i", b.read(entries + 0x18, 4))[0]
+            if not (0 < cap < 20000):
+                return None
+            pairs: list[tuple[int, int]] = []
+            for start in range(0, cap, 160):
+                n = min(160, cap - start)
+                raw = b.read(entries + 0x20 + start * 24, n * 24)
+                for i in range(n):
+                    _, _, kp, vp = struct.unpack_from("<iiQQ", raw, i * 24)
+                    if self._ptr_ok(kp) and self._ptr_ok(vp):
+                        pairs.append((kp, vp))
+            if not pairs:
+                return {}
+            slens = b.read_many([(kp + 16, 4) for kp, _ in pairs])
+            lens = [struct.unpack("<i", s)[0] for s in slens]
+            name_raws = b.read_many([(kp + 20, n * 2) if 0 < n < 200 else (kp + 20, 2)
+                                     for (kp, _), n in zip(pairs, lens)])
+            ids = [raw.decode("utf-16-le", errors="replace") if 0 < n < 200 else ""
+                   for raw, n in zip(name_raws, lens)]
+            vps = [vp for _, vp in pairs]
+            n = len(vps)
+            reqs = [(vp + offs["_progress"], 8) for vp in vps]
+            reqs += [(vp + offs["_ownedDouble"], 8) for vp in vps]
+            reqs += [(vp + offs["haveOwnedDouble"], 1) for vp in vps]
+            cat_off = sym.get("category_offset")
+            if cat_off is not None:
+                reqs += [(vp + cat_off, 4) for vp in vps]
+            blobs = b.read_many(reqs)
+            progs, owns, haves = blobs[:n], blobs[n:2*n], blobs[2*n:3*n]
+            cats = blobs[3*n:] if cat_off is not None else None
+
+            cards_needed = self._read_int_array(tables["cards_needed"])
+            if not cards_needed:
+                return None
+            scene = self.scene_kind()
+            price_addr = tables.get("dark_matter") if scene in ("beyond", "event") else tables.get("science")
+            price_addr = price_addr or tables.get("science") or tables.get("dark_matter")
+            prices = self._read_int_array(price_addr) if price_addr else []
+            try:
+                bank_e = b.read_double(self._bank_address() + sym["off"]["e"])
+                if not math.isfinite(bank_e):
+                    bank_e = None
+            except Exception:
+                bank_e = None
+
+            candidates: list[tuple[str, int]] = []
+            uncached: list[tuple[str, int]] = []
+            for i, (sid, vp, pb, ob, hb) in enumerate(zip(ids, vps, progs, owns, haves)):
+                if not sid or not sid.isascii() or not sid[0].islower():
+                    continue
+                if cats is not None:
+                    cat = struct.unpack("<i", cats[i])[0]
+                    if cat not in (2, 5):
+                        continue
+                progress = struct.unpack("<d", pb)[0]
+                if not math.isfinite(progress) or progress <= 0:
+                    continue
+                if not hb[0]:
+                    # _ownedDouble 未缓存时交给原生 IsReadyToRankUp 复核（数量极少）
+                    if len(uncached) < 32:
+                        uncached.append((sid, vp))
+                    continue
+                owned = struct.unpack("<d", ob)[0]
+                if not math.isfinite(owned) or owned != int(owned):
+                    continue
+                need = int(owned)
+                if not (0 <= need < len(cards_needed)) or progress < cards_needed[need]:
+                    continue
+                if bank_e is not None and need < len(prices) and bank_e < prices[need]:
+                    continue
+                candidates.append((sid, vp))
+            candidates.extend(uncached)
+            out: dict[str, int] = {}
+            for sid, vp in candidates:
+                try:
+                    rc, ready = self._invoke(m["item_ready_rank"], vp)
+                    if rc == "B" and ready:
+                        out[sid] = vp
+                except Exception:
+                    continue
+            return out
+        except Exception:
+            return None
+
     @staticmethod
     def _ptr_ok(p: int) -> bool:
         return 0x100000 < p < 0x7FFFFFFFFFFF
@@ -1426,10 +1566,12 @@ class TrainerCore:
                 pass
         return {"count": len(names), "names": names, "reason": reason}
 
-    def bulk_upgrade(self, candidate_ids, limit: int = 200, should_stop=None, on_progress=None) -> dict:
-        """一键升级卡片：按游戏原生按钮同样的链路调用 ItemInfo.IsReadyToRankUp + Calculator.UpgradeCard。
+    def bulk_upgrade(self, candidate_ids=None, limit: int = 200, should_stop=None, on_progress=None) -> dict:
+        """自动升级卡片：按游戏原生按钮同样的链路调用 ItemInfo.IsReadyToRankUp + Calculator.UpgradeCard。
 
-        candidate_ids 由调用方提供（存档中出现的 item ID）。
+        candidate_ids 为空/None 时走 _scan_ready_cards() 快速只读路径（一次 get_items
+        调用 + 批读内存，避免逐个 FindItem 扫描 4000 个存档字符串）；字段缺失或
+        显式传入 candidate_ids 时回退到存档候选 + FindItem 路径。
         注意：卡片升级价格来自 Calculator.science / darkMatter 表，由 UpgradeCard
         内部构造 Cry 并调用 Calculator.BuyPrice（CanPlayerAffordPrice）判定与扣款，
         与研究节点的 Calculator.CanPlayerAffordItem 完全无关；故不能用 _can_afford
@@ -1447,29 +1589,37 @@ class TrainerCore:
         calc = self._calc_instance()
         b = self.bridge
         invoke_upgrade = getattr(b, "invoke_main", b.invoke)
+        fast = self._scan_ready_cards() if not candidate_ids else None
+        if fast is not None:
+            pairs: list[tuple[str, int]] = sorted(fast.items())
+        else:
+            def _find_pairs():
+                for sid in (candidate_ids or rank_bulk_candidates(save_item_ids())):
+                    try:
+                        code, obj = self._invoke(methods["item_find"], 0, [("S", sid)])
+                    except Exception:
+                        continue
+                    if code == "P" and obj:
+                        yield sid, obj
+            pairs = _find_pairs()
         names: list[str] = []
         skipped: list[str] = []
         reason = "no_ready"
         error = ""
-        for sid in candidate_ids:
+        for sid, obj in pairs:
             if should_stop is not None and should_stop():
                 reason = "stopped"
                 break
             if len(names) >= max(1, min(int(limit), 1000)):
                 reason = "limit"
                 break
-            try:
-                code, obj = self._invoke(methods["item_find"], 0, [("S", sid)])
-            except Exception:
-                continue
-            if code != "P" or not obj:
-                continue
-            try:
-                rc, ready = self._invoke(methods["item_ready_rank"], obj)
-            except Exception:
-                continue
-            if rc != "B" or not ready:
-                continue
+            if fast is None:
+                try:
+                    rc, ready = self._invoke(methods["item_ready_rank"], obj)
+                except Exception:
+                    continue
+                if rc != "B" or not ready:
+                    continue
             try:
                 uc, upgraded = invoke_upgrade(methods["upgrade_card"], calc, [("P", obj)])
             except Exception as e:
@@ -1504,6 +1654,14 @@ class TrainerCore:
         if error:
             out["error"] = error
         return out
+
+    def card_upgradeable_count(self) -> int:
+        """轻量只读探针：当前已集齐且买得起的卡片数量（供自动升级待命）。
+
+        返回 -1 表示快速只读路径不可用，界面仍可启动 bulk_upgrade 走存档回退。
+        """
+        found = self._scan_ready_cards()
+        return len(found) if found is not None else -1
 
     # ---------- 监视与探测 ----------
     def row_values(self) -> dict[str, str]:

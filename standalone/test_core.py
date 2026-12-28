@@ -407,7 +407,7 @@ class MockBridge:
         if method == 0x2014:  # get_locked
             return ("B", self._sid_of(obj) in self.bulk_locked)
         if method == 0x2015:  # IsReadyToRankUp
-            return ("B", obj == 0x7800)
+            return ("B", obj == 0x7800 or self._sid_of(obj) in self.bulk_ready)
         if method == 0x2016:  # CanPlayerAffordItem (also respects purchased cap)
             sid = self._sid_of(args[0][1])
             return ("B", sid not in self.bulk_bought and sid not in self.bulk_purchased
@@ -889,6 +889,61 @@ b.bulk_categories = {}
 b.bulk_nodes = ["node_a", "node_b", "node_c"]
 b.bulk_budget = 2
 b.set_display()
+
+# --- 卡片快速只读预筛（_scan_ready_cards / bulk_upgrade(None) 不逐个 FindItem） ---
+b2 = MockBridge()
+t2 = TrainerCore(b2)
+t2.connect()
+t2.symbols["card_offsets"] = {"_progress": 0x218, "_ownedDouble": 0x538,
+                              "haveOwnedDouble": 0x530, "_bigOwned": 0x520}
+t2.symbols["price_tables"] = {"cards_needed": 0x300100, "science": 0x300120,
+                              "dark_matter": 0x300140}
+b2.set_mem(0x200000 + 0x18, 0x201000, 8)  # ItemInfo.get_items() -> Dictionary
+b2.set_mem(0x201000 + 0x18, 4, 4)         # entries.capacity
+b2.set_mem(0x300100, 0x301000, 8)         # Calculator.cardsNeeded static -> int[]
+b2.set_mem(0x300120, 0x301100, 8)         # Calculator.science static -> int[]
+b2.set_mem(0x300140, 0x301200, 8)         # Calculator.darkMatter static -> int[]
+b2.set_mem(0x301000 + 0x18, 4, 4)
+b2.mem[0x301000 + 0x20] = struct.pack("<4i", 1, 2, 5, 10)
+b2.set_mem(0x301100 + 0x18, 4, 4)
+b2.mem[0x301100 + 0x20] = struct.pack("<4i", 10, 50, 100, 1000)
+b2.set_mem(0x301200 + 0x18, 4, 4)
+b2.mem[0x301200 + 0x20] = struct.pack("<4i", 10, 50, 100, 1000)
+b2.set_mem(b2.bank + 0x40, 500.0)         # bank.e：可付 100，付不起 1000
+fast_cases = [
+    ("card_ok",   0x203000, 2, 2, 5.0,   100),   # cat2，可买
+    ("card_poor", 0x203200, 2, 3, 10.0,  1000),  # cat2，货币不足
+    ("stat_skip", 0x203400, 7, 2, 5.0,   100),   # cat7，非卡片
+    ("card_bound", 0x203600, 2, 99, 1e9, 100),   # owned 超表长，避免原生越界异常
+]
+b2.display_item_sids = {}
+entries_raw = bytearray()
+for i, (sid, obj, cat, owned, progress, _price) in enumerate(fast_cases):
+    kp = 0x202000 + i * 0x100
+    enc = sid.encode("utf-16-le")
+    b2.set_mem(kp + 16, len(sid), 4)
+    b2.mem[kp + 20] = enc
+    b2.set_mem(obj + 0x90, cat, 4)
+    b2.set_mem(obj + 0x530, 1, 1)
+    b2.set_mem(obj + 0x538, float(owned))
+    b2.set_mem(obj + 0x218, progress)
+    entries_raw += struct.pack("<iiQQ", 0, -1, kp, obj)
+    b2.display_item_sids[obj] = sid
+b2.mem[0x201000 + 0x20] = entries_raw
+b2.item_all_ptr = 0x200000
+b2.bulk_ready = {"card_ok", "card_poor", "stat_skip", "card_bound"}
+b2.bulk_upgraded = []
+b2.scene = "dino"
+found = t2._scan_ready_cards()
+check(found == {"card_ok": 0x203000}, f"_scan_ready_cards prefilter: {found}")
+check(t2.card_upgradeable_count() == 1, "card_upgradeable_count")
+res = t2.bulk_upgrade()
+check(res["count"] == 1 and res["names"] == ["card_ok"] and res["reason"] == "done",
+      f"bulk_upgrade fast path: {res}")
+check([m for m, _, _ in b2.main_invokes if m == 0x2018] == [0x2018],
+      "fast path must invoke UpgradeCard only for ready & affordable cards")
+check(not [m for m, _, _ in b2.invoke_calls if m == 0x200D],
+      "fast path must not call FindItem for candidate enumeration")
 
 tmp.write_bytes(b"\x01\x0ba_stat_science\x06\x15\x07\x00\x00\x05a_node_1rest")
 check(len(save_item_ids(tmp / "missing.gd")) == 0, "save_item_ids missing file")

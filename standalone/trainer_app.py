@@ -24,7 +24,7 @@ from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
                              QAbstractItemView, QTabWidget, QMenu, QTableWidget,
                              QTableWidgetItem, QSystemTrayIcon, QSizePolicy,
                              QMessageBox, QFrame, QStyledItemDelegate, QScrollArea,
-                             QToolButton)
+                             QToolButton, QDoubleSpinBox)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n
@@ -81,6 +81,39 @@ def upgrade_desc():
               "Does not change collection progress or simulate drawing cards.")
 
 
+def flux_desc():
+    return tr("点一次触发游戏内「时光流动」：可自定义模拟时长（0.1~24 小时，默认 1 小时），"
+              "按设定时长结算一波产出，跳过达尔文元素花费与冷却（主模拟 / 中生代山谷可用；超越场景原版隐藏该入口，为避免锁住界面未开放）。"
+              "结算期间游戏会播放原生动画并弹出收获窗口，在游戏里点「确定」后即可再次点击。",
+              "Trigger the game's own Time Flux: choose the simulated duration (0.1–24 hours, "
+              "default 1 hour) to settle one wave of production, skipping Darwinium cost and cooldown "
+              "(Main Simulation / Mesozoic Valley only; the vanilla entry is hidden in Beyond and forcing it "
+              "can lock the UI, so it is disabled there). "
+              "The game plays its native animation and shows a reward popup; click OK in-game before triggering again.")
+
+
+def flux_brief():
+    return tr("可调模拟时长（默认 1 小时），按设定时长结算一次时光流动，免花费、免冷却（主模拟 / 中生代山谷）。",
+              "Adjustable simulated duration (default 1 hour); settles one Time Flux payout "
+              "for free and without cooldown (Main Simulation / Mesozoic Valley).")
+
+
+def flux_reason_text(reason: str) -> str:
+    if reason == "busy":
+        return tr("上一次时光流动的结算窗口还开着，请先在游戏里点「确定」",
+                  "The previous Time Flux reward popup is still open; click OK in-game first")
+    if reason == "unsupported":
+        return tr("当前游戏版本不支持时光流动入口", "This game version lacks the Time Flux entry")
+    if reason == "no_effect":
+        return tr("当前场景没有时光流动组件", "No Time Flux component in the current scene")
+    if reason == "beyond_unsupported":
+        return tr("超越场景原版隐藏了时光流动入口，为避免锁住界面未开放",
+                  "Beyond hides the Time Flux entry; disabled there to avoid locking the UI")
+    if reason == "stopped":
+        return tr("已手动停止", "stopped manually")
+    return str(reason)
+
+
 def unlock_brief():
     return tr("自动买下研究面板中买得起的节点；新节点出现后会继续，再点一次按钮即可停止。",
               "Buys affordable research nodes for you and keeps going as new ones appear. "
@@ -105,6 +138,8 @@ def faq_text():
         "A：自动解锁走游戏自己的购买流程，开启后会自动把研究面板里买得起的节点逐个买下；买下前置节点后新解锁的节点、以及之后货币增加时都会自动继续，直到你再次点击关闭；不会凭空产钱，也不绕过购买力检测。\n\n"
         "Q：「自动升级」会帮我攒卡片吗？\n"
         "A：不会。它只自动升级已经收集够、且买得起的卡片，不改变收集进度，也不模拟抽卡；没有可升级卡片时会待命，再点一次关闭。\n\n"
+        "Q：「时光流动」按钮做了什么？\n"
+        "A：调用游戏自己的免费时光流动入口，模拟时长可自行调节（0.1~24 小时，默认 1 小时），按设定时长结算一波产出，不花达尔文元素、不等冷却（主模拟 / 中生代山谷可用；超越场景原版隐藏入口，强行启用会锁住界面，因此未开放）。游戏仍会播放动画并弹出收获窗口，点「确定」后即可再次触发。\n\n"
         "Q：修改后游戏里没生效？\n"
         "A：先确认已连接，再到「诊断」页点「立即保存」；若仍不显示，重启游戏让存档重新载入。",
         "Q: Why are Entropy and Stardust on separate rows?\n"
@@ -126,6 +161,13 @@ def faq_text():
         "A: No. It only upgrades cards that are already ready and affordable; it never changes "
         "collection progress or simulates card draws, and stands by when nothing is upgradable "
         "until you click again to turn it off.\n\n"
+        "Q: What does the Time Flux button do?\n"
+        "A: It calls the game's own free Time Flux entry to settle one production payout for the "
+        "simulated duration you choose (0.1–24 hours, default 1 hour), with no Darwinium cost "
+        "and no cooldown (Main Simulation / Mesozoic Valley only; Beyond hides the entry and forcing "
+        "it can lock the UI, so it is disabled there). The game still plays its animation "
+        "and reward popup; click OK in-game "
+        "before triggering it again.\n\n"
         "Q: Changes do not show up in the game?\n"
         "A: Confirm you are connected, then use \"Save Now\" on the Diagnostics tab. "
         "If it still does not appear, restart the game to reload the save.")
@@ -305,10 +347,9 @@ QPushButton[seg="true"]:hover { color: $text; }
 QPushButton[seg="true"]:checked {
     background: $accent; border-color: $accent; color: $accent_text;
 }
-QLabel#hintLabel, QLabel#diagHint, QLabel#statusHint, QLabel#probeSummary, QLabel#logLabel {
+QLabel#hintLabel, QLabel#diagHint, QLabel#probeSummary, QLabel#logLabel {
     color: $muted;
 }
-QLabel#statusHint { padding-right: 8px; }
 QLabel#sectionLabel { color: $muted; font-size: 11px; font-weight: bold; }
 QLabel#sectionTitle { color: $text; font-size: 14px; font-weight: bold; }
 QLabel#cardDesc { color: $muted; font-size: 12px; }
@@ -364,6 +405,12 @@ QLineEdit {
 }
 QLineEdit:focus { border: 1px solid $accent; }
 QLineEdit:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
+QDoubleSpinBox {
+    background: $input; border: 1px solid $border; border-radius: 6px;
+    padding: 1px 6px; color: $text; min-height: 24px;
+}
+QDoubleSpinBox:focus { border: 1px solid $accent; }
+QDoubleSpinBox:disabled { background: $disabled_bg; color: $disabled_text; border-color: $disabled_border; }
 
 /* ---- Buttons ---- */
 QPushButton {
@@ -762,6 +809,33 @@ class BulkWorker(QThread):
             self.finished_signal.emit(self.op, None, str(e))
 
 
+class TimeFluxWorker(QThread):
+    """Run one Time Flux settlement off the GUI thread."""
+
+    finished_signal = pyqtSignal(object, object)  # res dict or None, error str or None
+
+    def __init__(self, core, hours=1.0):
+        super().__init__()
+        self.core = core
+        self.hours = hours
+        self._stop = False
+
+    def stop(self):
+        self._stop = True
+
+    def run(self):
+        try:
+            res = self.core.trigger_time_flux(hours=self.hours, wait_timeout=0.5,
+                                              should_stop=lambda: self._stop)
+            if res.get("ok"):
+                # 原生协程的动画时长约 inDuration + outDuration = 4s；
+                # 之后弹出收获窗口，锁由玩家点「确定」清除，这里不再等待。
+                self.core._pause(4.5, lambda: self._stop)
+            self.finished_signal.emit(res, None)
+        except Exception as e:
+            self.finished_signal.emit(None, str(e))
+
+
 class HotkeyFilter(QAbstractNativeEventFilter):
     WM_HOTKEY = 0x0312
 
@@ -1006,6 +1080,8 @@ class TrainerWindow(QMainWindow):
         self.core = None
         self.worker = None
         self.bulk_worker = None
+        self.flux_worker = None
+        self._flux_running = False
         self._bulk_active_op = None
         self.auto_unlock = False
         self.auto_upgrade = False
@@ -1162,8 +1238,12 @@ class TrainerWindow(QMainWindow):
                                  "One click does the work for you and stops when you can't afford it."))
         self.adv_unlock_title.setText(tr("自动解锁研究", "Auto Unlock Research"))
         self.adv_unlock_desc.setText(unlock_brief())
-        self.adv_upgrade_title.setText(tr("一键升级卡片", "Bulk Upgrade Cards"))
+        self.adv_upgrade_title.setText(tr("自动升级卡片", "Auto Upgrade Cards"))
         self.adv_upgrade_desc.setText(upgrade_brief())
+        self.adv_flux_title.setText(tr("时光流动", "Time Flux"))
+        self.adv_flux_desc.setText(flux_brief())
+        self.adv_flux_hours_label.setText(tr("模拟时长（小时）", "Simulated hours"))
+        self.flux_hours.setToolTip(flux_desc())
         self._sync_bulk_buttons(self._bulk_active_op)
         self.diag_save_label.setText(tr("保存与备份", "Save & Backup"))
         self.diag_faq_label.setText(tr("常见疑问", "Common Questions"))
@@ -1180,7 +1260,6 @@ class TrainerWindow(QMainWindow):
             [tr("槽位", "Slot"), tr("名称", "Name"), tr("当前值", "Value"), tr("含义", "Meaning")])
         self.log_label.setText(tr("操作日志", "Operation Log"))
         self.status.setPlaceholderText(tr("操作记录会显示在这里。", "Operation records appear here."))
-        self._status_hint.setText(tr("点击查看日志", "Click to view log"))
         self.status_label.setToolTip(tr("点击查看完整操作日志", "Click to view the full action log"))
         if not self._last_probe_text:
             self.probe_summary.setText(tr("尚未探测。", "Not probed yet."))
@@ -1433,6 +1512,22 @@ class TrainerWindow(QMainWindow):
                 return
             self.run_action(target)
 
+    @staticmethod
+    def _retire_worker(worker):
+        """等待 QThread 完全退出后再释放引用，避免 Qt5 的 qFatal。
+
+        finished_signal 在 run() 末尾发出，此时线程可能尚未真正结束；
+        若立即把 self.bulk_worker 置 None，Python GC 可能销毁仍在运行的
+        QThread，Qt5Core 会直接 abort（0xc0000409 / BEX64）。
+        """
+        if worker is None:
+            return
+        try:
+            if worker.isRunning():
+                worker.wait(5000)
+        except RuntimeError:
+            pass
+
     def _cleanup(self):
         if self._cleaned:
             return
@@ -1449,9 +1544,14 @@ class TrainerWindow(QMainWindow):
             self._auto_upgrade_timer.stop()
         self.auto_unlock = False
         self.auto_upgrade = False
-        if self.bulk_worker is not None and self.bulk_worker.isRunning():
-            self.bulk_worker.stop()
-            self.bulk_worker.wait(2000)
+        if self.bulk_worker is not None:
+            if self.bulk_worker.isRunning():
+                self.bulk_worker.stop()
+            self._retire_worker(self.bulk_worker)
+        if self._flux_running and self.flux_worker is not None:
+            self.flux_worker.stop()
+            self._retire_worker(self.flux_worker)
+        self._flux_running = False
         self._bulk_active_op = None
         for hid in list(self.hotkeys):
             self.u32.UnregisterHotKey(None, hid)
@@ -1596,7 +1696,6 @@ class TrainerWindow(QMainWindow):
         self.btn_compact.blockSignals(False)
         self._apply_row_metrics()
         self.hint_label.setVisible(not on)
-        self._status_hint.setVisible(not on)
         if on:
             for page in (self.diag_page, self.advanced_page):
                 idx = self.tabs.indexOf(page)
@@ -1944,7 +2043,7 @@ class TrainerWindow(QMainWindow):
         self.adv_hint.setWordWrap(True)
         adv_lay.addWidget(self.adv_hint)
 
-        def _action_card(title, desc, button, on_click):
+        def _action_card(title, desc, button, on_click, extra=None):
             card = QFrame()
             card.setObjectName("infoCard")
             row = QVBoxLayout(card)
@@ -1957,6 +2056,8 @@ class TrainerWindow(QMainWindow):
             d.setWordWrap(True)
             row.addWidget(t)
             row.addWidget(d)
+            if extra is not None:
+                row.addLayout(extra, 0)
             button.setProperty("bigAction", True)
             button.setMinimumWidth(160)
             button.setMaximumWidth(220)
@@ -1976,6 +2077,27 @@ class TrainerWindow(QMainWindow):
         self.adv_upgrade_title, self.adv_upgrade_desc = _action_card(
             tr("自动升级卡片", "Auto Upgrade Cards"), upgrade_brief(),
             self.btn_bulk_upgrade, self.bulk_upgrade)
+
+        flux_row = QHBoxLayout()
+        flux_row.setSpacing(8)
+        self.adv_flux_hours_label = QLabel(tr("模拟时长（小时）", "Simulated hours"))
+        self.flux_hours = QDoubleSpinBox()
+        self.flux_hours.setRange(0.1, 24.0)
+        self.flux_hours.setSingleStep(0.5)
+        self.flux_hours.setDecimals(1)
+        self.flux_hours.setValue(1.0)
+        self.flux_hours.setSuffix(" h")
+        self.flux_hours.setFixedWidth(110)
+        self.flux_hours.setToolTip(flux_desc())
+        flux_row.addWidget(self.adv_flux_hours_label)
+        flux_row.addWidget(self.flux_hours)
+        flux_row.addStretch(1)
+
+        self.btn_time_flux = QPushButton(tr("时光流动", "Time Flux"))
+        self.btn_time_flux.setProperty("primary", True)
+        self.adv_flux_title, self.adv_flux_desc = _action_card(
+            tr("时光流动", "Time Flux"), flux_brief(),
+            self.btn_time_flux, self.trigger_time_flux, extra=flux_row)
         adv_lay.addStretch(1)
 
         # ---- Diagnostics page: save/backup, log, probe, FAQ, reset ----
@@ -2108,8 +2230,6 @@ class TrainerWindow(QMainWindow):
         sb.setSizeGripEnabled(False)
         sb.addWidget(self.status_label, 1)
         self.status_label.setToolTip(tr("点击查看完整操作日志", "Click to view the full action log"))
-        self._status_hint = QLabel(tr("点击查看日志", "Click to view log"))
-        self._status_hint.setObjectName("statusHint")
         # 工具按钮统一收纳到「工具」下拉菜单，状态栏只留状态文字与一个入口
         self.btn_tools = QToolButton(self)
         self.btn_tools.setObjectName("headerBtn")
@@ -2149,6 +2269,7 @@ class TrainerWindow(QMainWindow):
         for item in self.model.items:
             chain += [self.edits[item.id], self.action_buttons[item.id], self.hotkey_buttons[item.id]]
         chain += [self.btn_bulk_unlock, self.btn_bulk_upgrade,
+                  self.flux_hours, self.btn_time_flux,
                   self.btn_save, self.btn_backup,
                   self.btn_probe, self.btn_export,
                   self.btn_clear_hotkeys, self.btn_reset_inputs,
@@ -2427,7 +2548,7 @@ class TrainerWindow(QMainWindow):
             self._stop_auto_unlock(quiet=True)
         if self.auto_upgrade:
             self._stop_auto_upgrade(quiet=True)
-        if self._bulk_busy():
+        if self._bulk_busy() or self._flux_running:
             self.add_status(tr("请等待当前一键操作结束。", "Wait for the current bulk action to finish."), "info")
             return
         if self.core:
@@ -2558,8 +2679,9 @@ class TrainerWindow(QMainWindow):
         return self._bulk_active_op is not None
 
     def _sync_bulk_buttons(self, active_op=None):
-        """同步自动解锁 / 自动升级两个开关的文案、样式和可用状态。"""
+        """同步自动解锁 / 自动升级 / 时光流动三个高级页按钮的文案与可用状态。"""
         busy = self._bulk_busy()
+        flux_running = self._flux_running
         op = active_op if active_op is not None else self._bulk_active_op
         connected = bool(self.core and self.core.ready and self.connected)
         btn = self.btn_bulk_unlock
@@ -2578,7 +2700,7 @@ class TrainerWindow(QMainWindow):
             btn.setText(tr("自动解锁", "Auto Unlock"))
             btn.setProperty("modeBtn", False)
             btn.setProperty("primary", True)
-            btn.setEnabled(connected and not busy and not self.auto_upgrade)
+            btn.setEnabled(connected and not busy and not flux_running and not self.auto_upgrade)
         self._repolish(btn)
         btn.setToolTip(unlock_desc())
 
@@ -2598,9 +2720,18 @@ class TrainerWindow(QMainWindow):
             up.setText(tr("自动升级", "Auto Upgrade"))
             up.setProperty("modeBtn", False)
             up.setProperty("primary", True)
-            up.setEnabled(connected and not busy and not self.auto_unlock)
+            up.setEnabled(connected and not busy and not flux_running and not self.auto_unlock)
         self._repolish(up)
         up.setToolTip(upgrade_desc())
+
+        fx = self.btn_time_flux
+        fx.setText(tr("结算中…", "Settling…") if flux_running
+                   else tr("时光流动", "Time Flux"))
+        fx.setEnabled(connected and not busy and not flux_running
+                      and not self.auto_unlock and not self.auto_upgrade)
+        self._repolish(fx)
+        fx.setToolTip(flux_desc())
+        self.flux_hours.setEnabled(fx.isEnabled())
 
     def _start_bulk(self, op, candidates=None, auto=False):
         # 再次点击运行中的同一按钮即停止
@@ -2649,7 +2780,7 @@ class TrainerWindow(QMainWindow):
             self.status_label.setProperty("level", "info")
             self._repolish(self.status_label)
 
-    def _auto_idle_status(self, reason, op="unlock"):
+    def _auto_idle_status(self, reason, op="unlock", detail=""):
         """自动解锁 / 自动升级待命提示：同一原因只记一次日志，避免每 2 秒刷屏。"""
         if op == "upgrade":
             if reason == self._auto_last_upgrade_reason:
@@ -2666,6 +2797,9 @@ class TrainerWindow(QMainWindow):
                 text = tr("自动升级待命中：当前没有可升级卡片，集齐卡片或获得货币后自动继续。",
                           "Auto Upgrade standing by: nothing to upgrade right now; "
                           "it resumes when cards are collected or currency grows.")
+            if detail:
+                text += tr("（已跳过异常卡片：{detail}）", " (skipped problematic card(s): {detail})",
+                           detail=detail)
             self.add_status(text, "info")
             return
         if reason == self._auto_last_reason:
@@ -2720,6 +2854,11 @@ class TrainerWindow(QMainWindow):
         res = res or {}
         count = int(res.get("count") or 0)
         reason = res.get("reason", "")
+        detail = str(res.get("error") or "")
+        if not detail and res.get("skipped"):
+            detail = "; ".join(str(x) for x in res["skipped"][:3])
+            if len(res["skipped"]) > 3:
+                detail += f" (+{len(res['skipped']) - 3})"
         if count:
             if op == "unlock":
                 self._auto_last_reason = None
@@ -2731,19 +2870,27 @@ class TrainerWindow(QMainWindow):
                    unit=unit, why=bulk_reason_text(reason)), "ok")
         elif (op == "unlock" and reason in ("cannot_afford", "done", "no_display", "wrong_scene")) or \
                 (op == "upgrade" and reason in ("cannot_afford", "no_ready", "done", "wrong_scene")):
-            self._auto_idle_status(reason, op)
+            self._auto_idle_status(
+                reason, op,
+                detail=detail if op == "upgrade" and reason == "no_ready" else "")
         else:
+            why = bulk_reason_text(reason)
+            if detail:
+                why = f"{why}: {detail}"
             self.add_status(tr("{label}：{why}。", "{label}: {why}.",
-                               label=label, why=bulk_reason_text(reason)), "info")
+                               label=label, why=why), "info")
         self._sync_bulk_buttons()
         self.refresh_monitor(force=True)
         if (self.auto_unlock if op == "unlock" else self.auto_upgrade):
-            timer.start(1200 if count else 2000)
+            timer.start((1200 if count else 2000) if op == "unlock"
+                        else (450 if count else 1000))
 
     def _on_bulk_finished(self, op, res, err):
         was_auto = bool(self._auto_run and op in ("unlock", "upgrade"))
         self._auto_run = False
         self._bulk_active_op = None
+        worker = self.bulk_worker
+        self._retire_worker(worker)
         self.bulk_worker = None
         if was_auto:
             self._finish_auto_run(op, res, err)
@@ -2874,7 +3021,7 @@ class TrainerWindow(QMainWindow):
             return
         if self.current_scene not in ("dino", "beyond"):
             self._auto_idle_status("wrong_scene", "upgrade")
-            self._auto_upgrade_timer.start(2000)
+            self._auto_upgrade_timer.start(1000)
             return
         cnt = None
         try:
@@ -2883,7 +3030,7 @@ class TrainerWindow(QMainWindow):
             cnt = None
         if cnt == 0:
             self._auto_idle_status("idle", "upgrade")
-            self._auto_upgrade_timer.start(2000)
+            self._auto_upgrade_timer.start(1000)
             return
         self._start_bulk("upgrade", auto=True)
 
@@ -2903,6 +3050,54 @@ class TrainerWindow(QMainWindow):
             self._stop_auto_upgrade()
             return
         self._start_auto_upgrade()
+
+    def trigger_time_flux(self):
+        """一键触发游戏内时光流动（免达尔文元素花费、免冷却，走原生产出链路）。"""
+        if self._flux_running:
+            self.add_status(tr("时光流动结算中，请稍候。", "Time Flux is settling; please wait."), "info")
+            return
+        if not self.core or not self.core.ready or not self.connected:
+            self.add_status(tr("失败：尚未连接游戏。", "Failed: not connected to the game."), "err")
+            return
+        if self.auto_unlock or self.auto_upgrade or self._bulk_busy():
+            self.add_status(tr("请先关闭或等待当前自动操作。",
+                               "Turn off or wait for the current auto action first."), "info")
+            return
+        hours = float(self.flux_hours.value())
+        self.flux_worker = TimeFluxWorker(self.core, hours=hours)
+        self.flux_worker.finished_signal.connect(self._on_time_flux_finished)
+        self._flux_running = True
+        self._sync_bulk_buttons()
+        self.add_status(tr("正在触发时光流动（{hours:g} 小时）…",
+                           "Triggering Time Flux ({hours:g}h)…", hours=hours), "info")
+        self.flux_worker.start()
+
+    def _on_time_flux_finished(self, res, err):
+        worker = self.flux_worker
+        self._retire_worker(worker)
+        self.flux_worker = None
+        self._flux_running = False
+        self._sync_bulk_buttons()
+        if err:
+            self.add_status(tr("时光流动失败：{err}", "Time Flux failed: {err}", err=err), "err")
+        elif res is not None and res.get("ok"):
+            hours = float(res.get("hours") or 1.0)
+            note = (tr("；当前版本不支持自定义时长，已按 1 小时结算",
+                       "; custom duration unavailable, settled 1 hour")
+                    if res.get("hours_unsupported") else "")
+            self.add_status(
+                tr("时光流动已结算 {hours:g} 小时产出{note}（在游戏里点「确定」关闭收获窗口后可再次触发）。",
+                   "Time Flux settled {hours:g}h of payout{note} (click OK in-game to close the reward popup before triggering again).",
+                   hours=hours, note=note),
+                "ok")
+        else:
+            why = flux_reason_text((res or {}).get("reason", ""))
+            detail = (res or {}).get("error")
+            if detail:
+                why = f"{why}: {detail}"
+            self.add_status(tr("未能触发时光流动：{why}", "Could not trigger Time Flux: {why}", why=why),
+                            "err" if (res or {}).get("reason") == "error" else "info")
+        self.refresh_monitor(force=True)
 
     def reset_inputs(self):
         """把所有输入框恢复为默认值（不影响游戏或热键）。"""

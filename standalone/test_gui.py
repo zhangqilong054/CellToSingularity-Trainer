@@ -231,6 +231,8 @@ assert win.btn_backup.text() == "Deep Backup" and win.btn_hide.text() == "Hide"
 assert win.mode_label.text() == "Mode" and win.tabs.tabText(0) == "Trainer"
 assert win.tabs.tabText(1) == "Advanced" and win.tabs.tabText(2) == "Diagnostics"
 assert "Entropy" in win.faq_box.toPlainText() and "Auto Unlock" in win.faq_box.toPlainText()
+assert "Time Flux" in win.faq_box.toPlainText() and win.btn_time_flux.text() == "Time Flux"
+assert "Simulated hours" in win.adv_flux_hours_label.text()
 assert win.connText.text() == "Connected"
 assert win.scene_text.text() == "Scene: Main Simulation"
 win.edits["knowledge"].setText("1")
@@ -312,6 +314,11 @@ assert win.model.rowCount() == 6
 win.set_compact(False)
 assert win.tabs.indexOf(win.advanced_page) == 1
 assert win.tabs.indexOf(win.diag_page) == 2
+# 紧凑模式切换不得弹出无父控件的独立小窗口（旧版残留 _status_hint）
+assert not hasattr(win, "_status_hint"), "orphan status hint widget must not exist"
+_extra_tops = [w for w in QApplication.topLevelWidgets()
+               if w is not win and w.isVisible() and not w.parent()]
+assert not _extra_tops, f"unexpected extra top-level window: {_extra_tops}"
 
 # 三页信息架构：修改器 / 高级 / 诊断
 assert win.tabs.count() == 3
@@ -325,6 +332,11 @@ assert win.adv_unlock_desc.text() == trainer_app.unlock_brief()
 assert win.adv_upgrade_desc.text() == trainer_app.upgrade_brief()
 assert "买不起" in win.adv_hint.text()
 assert win.btn_bulk_unlock.isEnabled() and win.btn_bulk_upgrade.isEnabled()
+assert "时光流动" in win.btn_time_flux.text()
+assert win.adv_flux_desc.text() == trainer_app.flux_brief()
+assert win.btn_time_flux.isEnabled()
+assert "模拟时长" in win.adv_flux_hours_label.text()
+assert win.flux_hours.value() == 1.0 and win.flux_hours.minimum() == 0.1 and win.flux_hours.maximum() == 24.0
 
 # 高级页：自动解锁 / 自动升级（不弹二次确认、不拦备份）
 orig_warning = trainer_app.QMessageBox.warning
@@ -404,6 +416,38 @@ assert win.btn_bulk_upgrade.text() == "自动升级"
 assert win.btn_bulk_unlock.isEnabled()
 assert "已关闭自动升级" in win.status_label.text()
 assert not dialogs, "自动功能不应弹二次确认或警告"
+
+# 时光流动：一键触发走主线程 FreeClaim；与两个自动开关互斥；锁未清时不重入
+orig_pause = core._pause
+core._pause = lambda seconds, should_stop=None: False
+try:
+    bridge.set_mem(0x10B000, 0, 1)
+    bridge.flux_calls.clear()
+    bridge.flux_hours_seen.clear()
+    win.flux_hours.setValue(4.0)
+    win.trigger_time_flux()
+    w = win.flux_worker
+    assert w is not None and not win.btn_time_flux.isEnabled()
+    assert not win.flux_hours.isEnabled()
+    assert not win.btn_bulk_unlock.isEnabled() and not win.btn_bulk_upgrade.isEnabled()
+    w.wait(5000)
+    app.processEvents()
+    assert win.flux_worker is None and win.btn_time_flux.isEnabled() and win.flux_hours.isEnabled()
+    assert bridge.flux_calls == [(0x2050, 0, [("I", 0), ("P", 0)])], bridge.flux_calls
+    assert bridge.flux_hours_seen == [4.0], bridge.flux_hours_seen
+    assert not [m for m, _, _ in bridge.invoke_calls if m == 0x2052], \
+        "FindObjectOfType must never run on the bridge thread"
+    assert "时光流动已结算 4 小时产出" in win.status_label.text(), win.status_label.text()
+    # 玩家未在游戏里点「确定」时 timeWarpInProgress 仍为 1，不得重入
+    win.trigger_time_flux()
+    w = win.flux_worker
+    assert w is not None
+    w.wait(5000)
+    app.processEvents()
+    assert "上一次时光流动的结算窗口还开着" in win.status_label.text(), win.status_label.text()
+finally:
+    core._pause = orig_pause
+bridge.set_mem(0x10B000, 0, 1)
 
 # 后台执行期间窗口保持可交互，再次点击自动解锁按钮可关闭并停止当前轮
 gate = threading.Event()
@@ -518,6 +562,39 @@ assert "跳过版本校验" in win.status_label.text()
 trainer_app.check_save_version = old_check_version
 trainer_app.QMessageBox.warning = old_warning
 print("VERSION CHECK OK")
+
+# QThread 回收必须先 wait 再丢引用，防止 Qt5 qFatal（0xc0000409）
+class _FakeWorker:
+    def __init__(self):
+        self.running = True
+        self.waited = 0
+    def isRunning(self):
+        return self.running
+    def wait(self, ms=0):
+        self.waited = ms
+        self.running = False
+        return True
+
+_fw = _FakeWorker()
+trainer_app.TrainerWindow._retire_worker(_fw)
+assert _fw.waited >= 3000 and not _fw.running
+trainer_app.TrainerWindow._retire_worker(None)
+print("WORKER RETIRE OK")
+
+# 自动升级结果必须暴露真实异常细节，坏卡跳过不能只报「执行失败，请查看日志」
+win.auto_upgrade = True
+win._auto_last_upgrade_reason = None
+win._finish_auto_run("upgrade", {"count": 0, "reason": "error",
+                                 "error": "main thread invoke timeout"}, None)
+assert "main thread invoke timeout" in win.status_label.text(), win.status_label.text()
+win._auto_last_upgrade_reason = None
+win._finish_auto_run("upgrade", {"count": 0, "reason": "no_ready",
+                                 "skipped": ["beyond_dispatch_matter_6: IndexOutOfRangeException"]}, None)
+assert "待命" in win.status_label.text() and "beyond_dispatch_matter_6" in win.status_label.text(), \
+    win.status_label.text()
+win._auto_upgrade_timer.stop()
+win.auto_upgrade = False
+print("AUTO UPGRADE ERROR DETAIL OK")
 
 win._quitting = True
 win.close()

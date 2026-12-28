@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 import re
 import struct
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -343,11 +344,15 @@ class TrainerCore:
         self.symbols = None
         self._event_info = None
         self._event_cfg_ts = 0.0
+        self._upgrade_skip_ids: set[str] = set()
+        self._card_cache: dict = {}
 
     # ---------- 连接与符号解析 ----------
     def connect(self):
         self.ready = False
         self.symbols = None
+        self._upgrade_skip_ids.clear()
+        self._card_cache.clear()
         self.bridge.connect()
         self.pid = self.bridge.pid
         self.resolve_symbols()
@@ -359,6 +364,7 @@ class TrainerCore:
         self.symbols = None
         self._event_info = None
         self._event_cfg_ts = 0.0
+        self._card_cache.clear()
         try:
             self.bridge.close()
         except Exception:
@@ -423,6 +429,13 @@ class TrainerCore:
             "buy_item":         self._find_method("Calculator", "BuyItemWithoutCacheRefresh", 2, True),
             "buy_item_bg":      self._find_method("Calculator", "BuyItemBackground", 3, True),
             "upgrade_card":     self._find_method("Calculator", "UpgradeCard", 1, True),
+            # 时光流动（Time Flux / Time Warp）：游戏内免费产出跃迁入口。
+            # InstantTimeFlux 是 DailyRewards 的静态方法，内部在主线程自行
+            # FindObjectOfType<RowTimeWarpBoost>() 并调用 FreeClaim()；方法体不使用
+            # 两个参数，不扣费、不查冷却。必须 MINVOKE（Unity 主线程）执行：
+            # 从桥接线程直接调用任何 UnityEngine.Object 查找 API 都会使游戏崩溃。
+            "time_flux_instant": self._find_method("DailyRewards", "InstantTimeFlux", 2, True),
+            "global_boosts":    self._find_method("UpgradeStatsManager", "get_globalBoosts", 0, True),
         }
 
         calc_cls = self._find_class("Calculator")
@@ -555,6 +568,24 @@ class TrainerCore:
             "unlocked_cached": unlocked_cached["offset"] if unlocked_cached else None,
         }
 
+        # 时光流动（Time Flux / Time Warp）：只读静态 bool 锁 timeWarpInProgress，
+        # 以及游戏原生时长缓存 UpgradeStatsGlobalBoosts.cachedFluxTimeMultiplier。
+        # 不解析也不在桥接线程调用 FindObjectOfType / FreeClaim 等 Unity API；
+        # 触发统一走 MINVOKE DailyRewards::InstantTimeFlux（由 Unity 主线程完成
+        # FindObjectOfType<RowTimeWarpBoost>() + FreeClaim()），自定义时长通过
+        # 临时改写原生缓存并恢复实现。
+        flux = {"lock_addr": 0, "cache_off": None, "stamp_off": None}
+        row_cls = b.find_class("RowTimeWarpBoost")
+        if row_cls:
+            for f in b.enum_fields(row_cls, static=True, inherited=True):
+                if f["name"] == "timeWarpInProgress":
+                    flux["lock_addr"] = f["static_addr"]
+                    break
+        boosts_cls = b.find_class("UpgradeStatsGlobalBoosts")
+        if boosts_cls:
+            bfields = {f["name"]: f["offset"] for f in b.enum_fields(boosts_cls, static=False, inherited=True)}
+            flux["cache_off"] = bfields.get("cachedFluxTimeMultiplier")
+            flux["stamp_off"] = bfields.get("lastUpdateTime_FluxTimeMultiplier")
         self.symbols = {
             "methods": methods,
             "instance_addr": static_addr or None,
@@ -564,6 +595,7 @@ class TrainerCore:
             "card_offsets": card_offsets,
             "price_tables": price_tables,
             "display": display,
+            "time_flux": flux,
             "off": off,
             "event_cfg": self._resolve_event_config(),
         }
@@ -1114,9 +1146,10 @@ class TrainerCore:
                   < cardsNeeded.Length && _progress >= cardsNeeded[(int)ready]
           price = (LteBeyond 场景 ? darkMatter : science)[(int)ready]
                   通过 Calculator.bank.e（Cry.e）扣款
-        只读预筛后对少量候选再用原生 IsReadyToRankUp 复核，且只在 category 2/5
-        的卡片/进化类物品上执行；价格不足时直接跳过，避免自动待命反复触发
-        游戏内「科学不足」弹窗。真正的升级仍由原生 UpgradeCard 执行。
+        只读预筛后对少量候选再用原生 IsReadyToRankUp 复核；主模拟限定 category
+        2/5，超越不限制分类（原生升级链路同样不区分分类）；价格不足时直接跳过，
+        避免自动待命反复触发游戏内「科学不足」弹窗。真正的升级仍由原生
+        UpgradeCard 执行。
         缺少所需字段/符号时返回 None，调用方回退到存档候选路径。
         """
         sym = self.symbols or {}
@@ -1136,41 +1169,69 @@ class TrainerCore:
             cap = struct.unpack("<i", b.read(entries + 0x18, 4))[0]
             if not (0 < cap < 20000):
                 return None
+            # 字典 entries 是连续的 24B 结构，按 3840B 分块用一次 READS 批读
+            # （自动按 12000B 上限拆成约 3 次管道往返，优于逐块 8 次 READ）。
+            chunks = [(entries + 0x20 + start * 24, min(160, cap - start) * 24)
+                      for start in range(0, cap, 160)]
             pairs: list[tuple[int, int]] = []
-            for start in range(0, cap, 160):
-                n = min(160, cap - start)
-                raw = b.read(entries + 0x20 + start * 24, n * 24)
-                for i in range(n):
+            for raw in b.read_many(chunks):
+                for i in range(len(raw) // 24):
                     _, _, kp, vp = struct.unpack_from("<iiQQ", raw, i * 24)
                     if self._ptr_ok(kp) and self._ptr_ok(vp):
                         pairs.append((kp, vp))
             if not pairs:
                 return {}
-            slens = b.read_many([(kp + 16, 4) for kp, _ in pairs])
-            lens = [struct.unpack("<i", s)[0] for s in slens]
-            name_raws = b.read_many([(kp + 20, n * 2) if 0 < n < 200 else (kp + 20, 2)
-                                     for (kp, _), n in zip(pairs, lens)])
-            ids = [raw.decode("utf-16-le", errors="replace") if 0 < n < 200 else ""
-                   for raw, n in zip(name_raws, lens)]
-            vps = [vp for _, vp in pairs]
-            n = len(vps)
-            reqs = [(vp + offs["_progress"], 8) for vp in vps]
-            reqs += [(vp + offs["_ownedDouble"], 8) for vp in vps]
-            reqs += [(vp + offs["haveOwnedDouble"], 1) for vp in vps]
-            cat_off = sym.get("category_offset")
-            if cat_off is not None:
-                reqs += [(vp + cat_off, 4) for vp in vps]
-            blobs = b.read_many(reqs)
-            progs, owns, haves = blobs[:n], blobs[n:2*n], blobs[2*n:3*n]
-            cats = blobs[3*n:] if cat_off is not None else None
-
-            cards_needed = self._read_int_array(tables["cards_needed"])
-            if not cards_needed:
-                return None
             scene = self.scene_kind()
+            # 超越场景的原生 IsReadyToRankUp / UpgradeCard 均不按 category 过滤：
+            # 实机「系列 I 加强」s_* 卡片为 category 1，beyond_dispatch_* 为 12，
+            # 且统一以 darkMatter[owned] 对 Calculator.bank 扣款。故超越不做分类
+            # 限制，只靠进度预筛 + 原生复核 + 价格预筛；主模拟仍限定 2/5，避免
+            # 误用 science 购买其他类型物品。
+            allowed_cats = None if scene == "beyond" else (2, 5)
             price_addr = tables.get("dark_matter") if scene in ("beyond", "event") else tables.get("science")
             price_addr = price_addr or tables.get("science") or tables.get("dark_matter")
-            prices = self._read_int_array(price_addr) if price_addr else []
+            # 静态价格表与需求表在一次连接内不会变化，缓存避免每轮重复读取。
+            cache_key = (scene, tables.get("cards_needed"), price_addr)
+            cached = self._card_cache
+            if cached.get("key") == cache_key:
+                cards_needed, prices = cached["needed"], cached["prices"]
+            else:
+                cards_needed = self._read_int_array(tables["cards_needed"])
+                prices = self._read_int_array(price_addr) if price_addr else []
+                if cards_needed:
+                    self._card_cache = {"key": cache_key, "needed": cards_needed, "prices": prices}
+            if not cards_needed:
+                return None
+
+            # 第一层：只读 _progress 筛出活跃卡片。实机 1216 个 ItemInfo 中仅约
+            # 100 个 progress > 0，避免对其余 90% 的卡片读取名字与 4 个字段。
+            progs_all = b.read_many([(vp + offs["_progress"], 8) for _, vp in pairs])
+            active: list[tuple[int, int, float]] = []
+            for (kp, vp), pb in zip(pairs, progs_all):
+                prog = struct.unpack("<d", pb)[0]
+                if math.isfinite(prog) and prog > 0:
+                    active.append((kp, vp, prog))
+            if not active:
+                return {}
+
+            # 第二层：只对活跃卡片读名字与所需字段。
+            slens = b.read_many([(kp + 16, 4) for kp, _, _ in active])
+            lens = [struct.unpack("<i", s)[0] for s in slens]
+            name_raws = b.read_many([(kp + 20, l * 2) if 0 < l < 200 else (kp + 20, 2)
+                                     for (kp, _, _), l in zip(active, lens)])
+            ids = [raw.decode("utf-16-le", errors="replace") if 0 < l < 200 else ""
+                   for raw, l in zip(name_raws, lens)]
+            vps = [vp for _, vp, _ in active]
+            n = len(vps)
+            cat_off = sym.get("category_offset")
+            read_cat = cat_off is not None and allowed_cats is not None
+            reqs = [(vp + offs["_ownedDouble"], 8) for vp in vps]
+            reqs += [(vp + offs["haveOwnedDouble"], 1) for vp in vps]
+            if read_cat:
+                reqs += [(vp + cat_off, 4) for vp in vps]
+            blobs = b.read_many(reqs)
+            owns, haves = blobs[:n], blobs[n:2*n]
+            cats = blobs[2*n:] if read_cat else None
             try:
                 bank_e = b.read_double(self._bank_address() + sym["off"]["e"])
                 if not math.isfinite(bank_e):
@@ -1180,22 +1241,19 @@ class TrainerCore:
 
             candidates: list[tuple[str, int]] = []
             uncached: list[tuple[str, int]] = []
-            for i, (sid, vp, pb, ob, hb) in enumerate(zip(ids, vps, progs, owns, haves)):
+            for i, (sid, vp, progress) in enumerate(zip(ids, vps, (a[2] for a in active))):
                 if not sid or not sid.isascii() or not sid[0].islower():
                     continue
-                if cats is not None:
+                if cats is not None and allowed_cats is not None:
                     cat = struct.unpack("<i", cats[i])[0]
-                    if cat not in (2, 5):
+                    if cat not in allowed_cats:
                         continue
-                progress = struct.unpack("<d", pb)[0]
-                if not math.isfinite(progress) or progress <= 0:
-                    continue
-                if not hb[0]:
-                    # _ownedDouble 未缓存时交给原生 IsReadyToRankUp 复核（数量极少）
-                    if len(uncached) < 32:
+                if not haves[i][0]:
+                    # _ownedDouble 未缓存时交给原生 IsReadyToRankUp 复核
+                    if len(uncached) < 128:
                         uncached.append((sid, vp))
                     continue
-                owned = struct.unpack("<d", ob)[0]
+                owned = struct.unpack("<d", owns[i])[0]
                 if not math.isfinite(owned) or owned != int(owned):
                     continue
                 need = int(owned)
@@ -1607,6 +1665,8 @@ class TrainerCore:
         reason = "no_ready"
         error = ""
         for sid, obj in pairs:
+            if sid in self._upgrade_skip_ids:
+                continue
             if should_stop is not None and should_stop():
                 reason = "stopped"
                 break
@@ -1632,6 +1692,9 @@ class TrainerCore:
                     error = msg
                     break
                 skipped.append(f"{sid}: {msg}")
+                # 单张卡片触发 Mono 异常（如 effects 数组为空）通常是游戏数据问题；
+                # 本次连接内不再反复尝试，避免自动升级每轮重复抛异常。
+                self._upgrade_skip_ids.add(sid)
                 continue
             if uc != "B":
                 reason = "error"
@@ -1648,20 +1711,159 @@ class TrainerCore:
         out = {"count": len(names), "names": names, "reason": reason}
         if skipped:
             out["skipped"] = skipped
+            # 单卡 Mono 异常（如 effects 数组为空）是游戏数据问题，已加入本次连接的
+            # 跳过集合；不应把整轮改判为 error，否则自动升级会误报「执行失败」
+            # 而实际只是这张坏卡不可用。详情通过 skipped/error 交给界面展示。
             if not names and reason == "no_ready":
-                out["reason"] = "error"
                 error = skipped[0] + (f" (skipped {len(skipped)} items)" if len(skipped) > 1 else "")
         if error:
             out["error"] = error
         return out
 
     def card_upgradeable_count(self) -> int:
-        """轻量只读探针：当前已集齐且买得起的卡片数量（供自动升级待命）。
+        """轻量只读探针：当前已集齐且买得起、且未被跳过的卡片数量（供自动升级待命）。
 
         返回 -1 表示快速只读路径不可用，界面仍可启动 bulk_upgrade 走存档回退。
         """
         found = self._scan_ready_cards()
-        return len(found) if found is not None else -1
+        if found is None:
+            return -1
+        return sum(1 for sid in found if sid not in self._upgrade_skip_ids)
+
+    # ---------- 时光流动（Time Flux / Time Warp）----------
+    def time_flux_in_progress(self) -> bool:
+        """只读查询 RowTimeWarpBoost.timeWarpInProgress 静态锁。"""
+        tf = self.symbols.get("time_flux") if self.symbols else None
+        addr = tf.get("lock_addr") if tf else 0
+        if not addr or not self._ptr_ok(addr):
+            return False
+        try:
+            return bool(self.bridge.read(addr, 1)[0])
+        except Exception:
+            return False
+
+    def time_flux_supported(self) -> bool:
+        methods = self.symbols["methods"] if self.symbols else {}
+        return bool(methods.get("time_flux_instant"))
+
+    def _flux_hours_context(self, hours: float):
+        """临时把原生 FluxTimeMultiplier 缓存设为 hours，返回恢复闭包；不可用返回 None。
+
+        RowTimeWarpBoost.UpdateView 在 FixedUpdate 中把 warpTime 设为
+        UpgradeStatsGlobalBoosts.FluxTimeMultiplier，InstantTimeFlux 的 FreeClaim()
+        用该 warpTime 计算产出时长。因此只需临时改写这个纯 C# 缓存字段并冻结
+        0.25s 重算窗口，等一帧刷新后再触发原生入口，最后恢复原值。
+        """
+        methods = self.symbols["methods"] if self.symbols else {}
+        tf = self.symbols["time_flux"] if self.symbols else {}
+        gb_method = methods.get("global_boosts")
+        cache_off, stamp_off = tf.get("cache_off"), tf.get("stamp_off")
+        if not (gb_method and cache_off is not None and stamp_off is not None):
+            return None
+        try:
+            code, gb = self._invoke(gb_method)
+            if code != "P" or not self._ptr_ok(gb):
+                return None
+            orig_cache = struct.unpack("<d", self.bridge.read(gb + cache_off, 8))[0]
+            # stamp 是 float，后 4 字节属于下一个字段；读-改-写 8 字节保持高 4 字节不变。
+            orig_stamp8 = self.bridge.read(gb + stamp_off, 8)
+            patched = struct.pack("<f", 1e9) + orig_stamp8[4:]
+            self.bridge.write_double(gb + cache_off, float(hours))
+            self.bridge.cmd(f"WRITE {gb + stamp_off:x} I "
+                            f"{int.from_bytes(patched, 'little', signed=True)}")
+        except Exception:
+            return None
+
+        def restore():
+            try:
+                self.bridge.write_double(gb + cache_off, orig_cache)
+                self.bridge.cmd(f"WRITE {gb + stamp_off:x} I "
+                                f"{int.from_bytes(orig_stamp8, 'little', signed=True)}")
+            except Exception:
+                pass
+        return restore
+
+    def trigger_time_flux(self, hours: float = 1.0, wait_timeout: float = 0.5,
+                          should_stop=None) -> dict:
+        """触发一次游戏内「时光流动」产出跃迁（免冷却、免达尔文ium扣费）。
+
+        hours 为模拟时长（小时，0.1~24，默认 1.0），通过临时改写原生
+        UpgradeStatsGlobalBoosts.cachedFluxTimeMultiplier 并等一帧刷新实现；
+        触发统一走 MINVOKE DailyRewards::InstantTimeFlux(I:0, P:0)：游戏自己的
+        免费奖励入口在 Unity 主线程完成 FindObjectOfType<RowTimeWarpBoost>() +
+        FreeClaim()，绝不从桥接线程调用 UnityEngine.Object 查找 API（会卡死/崩溃游戏）。
+        方法体不使用两个参数（传占位 I:0 / P:0），会切到 Dashboard 的 Boost 面板，
+        并置 timeWarpInProgress、锁 UI 输入/方向；本方法在触发前等待锁清除，避免
+        协程重入。超越场景原版隐藏了该入口，强行启用会让原生 PayoutCR 锁住 UI 输入，
+        因此明确返回 beyond_unsupported，不触发。
+        返回 {"ok", "path", "hours", "reason", "error"}。
+        """
+        methods = self.symbols["methods"] if self.symbols else {}
+        instant = methods.get("time_flux_instant")
+        if not instant:
+            return {"ok": False, "path": "", "reason": "unsupported"}
+        try:
+            hours = min(24.0, max(0.1, float(hours)))
+        except (TypeError, ValueError):
+            hours = 1.0
+        end = time.monotonic() + max(0.0, wait_timeout)
+        while self.time_flux_in_progress():
+            if should_stop is not None and should_stop():
+                return {"ok": False, "path": "", "reason": "stopped"}
+            if time.monotonic() >= end:
+                return {"ok": False, "path": "", "reason": "busy"}
+            self._pause(0.15, should_stop)
+        if self.scene_kind() == "beyond":
+            # 超越场景原版隐藏了时光流动入口；强行激活其 UI 容器会让原生 PayoutCR
+            # 在超越场景锁住 UI 输入 / 卡在动画上，因此这里明确拒绝触发。
+            return {"ok": False, "path": "", "reason": "beyond_unsupported"}
+        restore = None
+        hours_applied = False
+        if abs(hours - 1.0) > 1e-6:
+            restore = self._flux_hours_context(hours)
+            if restore is not None:
+                self._pause(0.06, should_stop)
+                hours_applied = not (should_stop is not None and should_stop())
+                if not hours_applied:
+                    restore()
+                    return {"ok": False, "path": "", "reason": "stopped"}
+        invoke_main = getattr(self.bridge, "invoke_main", self.bridge.invoke)
+        try:
+            code, _ = invoke_main(instant, 0, [("I", 0), ("P", 0)])
+            if code in ("V", "P", "B", "I", "D"):
+                if self.time_flux_in_progress():
+                    out = {"ok": True, "path": "instant",
+                           "hours": hours if hours_applied else 1.0,
+                           "reason": "started"}
+                else:
+                    out = {"ok": False, "path": "instant",
+                           "hours": hours if hours_applied else 1.0,
+                           "reason": "no_effect"}
+                if not hours_applied and abs(hours - 1.0) > 1e-6:
+                    out["hours_unsupported"] = True
+                return out
+        except Exception as e:
+            msg = str(e)
+            if any(k in msg for k in ("管道", "超时", "main thread hook unavailable",
+                                      "main thread invoke timeout")):
+                raise
+            return {"ok": False, "path": "instant", "hours": hours if hours_applied else 1.0,
+                    "reason": "error", "error": msg}
+        finally:
+            if restore is not None:
+                restore()
+        return {"ok": False, "path": "", "reason": "unsupported"}
+
+    def time_flux_wait_clear(self, timeout: float = 8.0, should_stop=None) -> bool:
+        """等待时光流动协程结束并释放 timeWarpInProgress 锁；超时返回 False。"""
+        end = time.monotonic() + max(0.0, timeout)
+        while self.time_flux_in_progress():
+            if should_stop is not None and should_stop():
+                return True
+            if time.monotonic() >= end:
+                return False
+            self._pause(0.2, should_stop)
+        return True
 
     # ---------- 监视与探测 ----------
     def row_values(self) -> dict[str, str]:

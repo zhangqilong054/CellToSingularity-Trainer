@@ -41,7 +41,17 @@ class MockBridge:
             "BaseStore": 0x100D,
             "UIItem": 0x100E,
             "OnItemBoughtDelegate": 0x100F,
+            "DailyRewards": 0x1050,
+            "RowTimeWarpBoost": 0x1051,
+            "GameObject": 0x1052,
+            "UnityEngine.Object": 0x1053,
+            "UpgradeStatsManager": 0x1054,
+            "UpgradeStatsGlobalBoosts": 0x1055,
+            "BoostStore": 0x1056,
+            "Transform": 0x1057,
+            "AbstractDashboard": 0x1058,
         }
+        self.parents = {0x1052: 0x1053}
         self.methods = {
             (0x1001, "ModifyLogits", 2): 0x2001,
             (0x1001, "GetLogitsCount", 0): 0x2002,
@@ -80,6 +90,15 @@ class MockBridge:
             (0x100F, "Invoke", 1): 0x2023,
             (0x1007, "AfterBuy", 0): 0x2024,
             (0x100B, "RefreshStore", 0): 0x2025,
+            (0x1050, "InstantTimeFlux", 2): 0x2050,
+            (0x1051, "FreeClaim", 0): 0x2051,
+            (0x1053, "FindObjectOfType", 1): 0x2052,
+            (0x1054, "get_globalBoosts", 0): 0x2053,
+            (0x1052, "SetActive", 1): 0x2054,
+            (0x1052, "get_transform", 0): 0x2055,
+            (0x1057, "get_parent", 0): 0x2056,
+            (0x1057, "get_gameObject", 0): 0x2057,
+            (0x1052, "get_activeSelf", 0): 0x2058,
         }
         # Bulk-action simulation state
         self.bulk_nodes = ["node_a", "node_b", "node_c"]  # ascending price
@@ -91,6 +110,12 @@ class MockBridge:
         self.bulk_upgrade_error = None  # 非空时模拟桥接异常，不得误报为货币不足
         self.bulk_ready = {"card_x", "card_y"}
         self.bulk_purchased = set()  # ItemInfo.get_purchased == True
+        self.flux_instance = 0x700000   # RowTimeWarpBoost component; 0 -> fallback path
+        self.flux_calls = []
+        self.flux_hours_seen = []
+        self.flux_lock = 0
+        self.beyond_active = set()
+        self.beyond_toggle_calls = []
         self.bulk_locked = set()     # ItemInfo.get_locked == True
         self.bulk_mission = set()    # ItemInfo.NeedsMissionUnlock == True
         self.bulk_categories = {}  # sid -> ItemInfo.category (default 2 = evolution)
@@ -166,12 +191,23 @@ class MockBridge:
         self.set_mem(self.bank + 0x50, 1e6)
         self.set_mem(self.bank + 0x58, 0.0)
         self.set_mem(0x9000, self.bank - 0x40, 8)
+        self.set_mem(0x10B000, 0, 1)   # RowTimeWarpBoost.timeWarpInProgress
+        self.set_mem(0x10C000 + 0xc8, 3.0)                       # cachedFluxTimeMultiplier
+        self.mem[0x10C000 + 0x9c] = struct.pack("<f", 0.0)       # lastUpdateTime_FluxTimeMultiplier
+        self.mem[0x10C000 + 0xa0] = struct.pack("<f", 42.0)      # next field sentinel
 
     def set_mem(self, addr, value, size=8):
         if isinstance(value, float):
             self.mem[addr] = struct.pack("<d", value)
         else:
             self.mem[addr] = int(value).to_bytes(size, "little", signed=True)
+
+    def cmd(self, text):
+        parts = text.split()
+        if parts[0] == "WRITE" and parts[2] == "I":
+            self.set_mem(int(parts[1], 16), int(parts[3]), 8)
+            return ("OK", "")
+        raise AssertionError(f"unexpected bridge cmd: {text}")
 
     def set_display(self):
         """Build a mock ResearchStore.allItems UI display list."""
@@ -183,6 +219,8 @@ class MockBridge:
         self.set_mem(0x10A100 + 0x150, 0x10A300, 8)
         self.set_mem(0x10A200 + 0x20, 0x10A400, 8)
         self.set_mem(0x10A400 + 0x30, 0x10A500, 8)
+        self.set_mem(0x10A500 + 0x30, 0x10A900, 8)   # AbstractDashboard.<BoostStore>
+        self.set_mem(0x10A900 + 0x28, 0x10A910, 8)   # BoostStore.mainGameBurstContainer
         self.set_mem(0x10A500 + 0x98, 0x10A300, 8)
         self.set_mem(0x10A300 + 0x50, 0x10A600, 8)  # BaseStore.allItems -> List<UIItem>
         self.set_mem(0x10A600 + 0x10, 0x10A700, 8)
@@ -287,17 +325,43 @@ class MockBridge:
         return self.classes.get(name, 0)
 
     def class_parent(self, cls):
-        return 0
+        return self.parents.get(cls, 0)
+
+    def type_object(self, cls):
+        return 0x10B100 if cls == 0x1051 else 0
 
     def find_method(self, cls, name, pcount):
         return self.methods.get((cls, name, pcount), 0)
 
     def object_class(self, obj):
+        if obj == 0x700000:
+            return 0x1051
         return 0x100F if obj == 0x10A800 else 0
 
     def invoke_main(self, method, obj=0, args=None):
         args = args or []
         self.main_invokes.append((method, obj, args))
+        if method in (0x2050, 0x2051):  # Time Flux entry
+            self.flux_calls.append((method, obj, args))
+            self.flux_hours_seen.append(struct.unpack("<d", self.mem[0x10C000 + 0xc8])[0])
+            self.set_mem(0x10B000, 1, 1)
+            return ("V", None)
+        if method == 0x2054:  # UnityEngine.GameObject::SetActive
+            active = bool(args[0][1])
+            self.beyond_toggle_calls.append((obj, active))
+            if active:
+                self.beyond_active.add(obj)
+            else:
+                self.beyond_active.discard(obj)
+            return ("V", None)
+        if method == 0x2058:  # get_activeSelf
+            return ("B", obj in self.beyond_active)
+        if method == 0x2055:  # get_transform
+            return ("P", 0x10A920 if obj == 0x10A910 else 0x10A950)
+        if method == 0x2056:  # Transform::get_parent
+            return ("P", 0x10A930 if obj == 0x10A920 else 0)
+        if method == 0x2057:  # Transform::get_gameObject
+            return ("P", 0x10A940 if obj == 0x10A930 else 0)
         if method == 0x2018:  # UpgradeCard 需要真实 bool 返回
             if self.bulk_upgrade_error:
                 err, self.bulk_upgrade_error = self.bulk_upgrade_error, None
@@ -328,6 +392,20 @@ class MockBridge:
             return self.base_store_fields
         if cls == 0x100E:
             return self.ui_item_fields
+        if cls == 0x1051 and static:
+            return [{"name": "timeWarpInProgress", "offset": 0, "static_addr": 0x10B000,
+                     "type_code": 0x02, "type_class": 0}]
+        if cls == 0x1055 and not static:
+            return [{"name": "lastUpdateTime_FluxTimeMultiplier", "offset": 0x9c,
+                     "static_addr": 0, "type_code": 0x0d, "type_class": 0},
+                    {"name": "cachedFluxTimeMultiplier", "offset": 0xc8,
+                     "static_addr": 0, "type_code": 0x0d, "type_class": 0}]
+        if cls == 0x1058 and not static:
+            return [{"name": "<BoostStore>k__BackingField", "offset": 0x30,
+                     "static_addr": 0, "type_code": 0x12, "type_class": 0x1056}]
+        if cls == 0x1056 and not static:
+            return [{"name": "mainGameBurstContainer", "offset": 0x28,
+                     "static_addr": 0, "type_code": 0x12, "type_class": 0x1052}]
         if cls == 0x3000:
             return self.cry_fields
         if cls == 0x4000:
@@ -386,6 +464,10 @@ class MockBridge:
             if sid in self.bulk_nodes:
                 return ("P", 0x108000 + self.bulk_nodes.index(sid))
             return ("P", 0)
+        if method == 0x2052:  # UnityEngine.Object.FindObjectOfType(System.Type)
+            return ("P", self.flux_instance)
+        if method == 0x2053:  # UpgradeStatsManager.get_globalBoosts()
+            return ("P", 0x10C000)
         if method == 0x200E:
             return ("D", self.item_science)
         if method == 0x200F:
@@ -820,6 +902,23 @@ res = t.bulk_upgrade(["card_x", "card_y"])
 check(res["count"] == 1 and res["names"] == ["card_y"]
       and len(res.get("skipped", [])) == 1,
       f"single-card mono exception must skip and continue: {res}")
+check("card_x" in t._upgrade_skip_ids, "mono-exception card must be skipped on later auto rounds")
+
+# 全部候选都是单卡游戏数据异常时，不应误报整轮「执行失败」；保留详情供界面显示，
+# 且待命探针必须排除已跳过卡片，避免下一轮反复启动同一张坏卡。
+t._upgrade_skip_ids.clear()
+b.bulk_ready = {"card_x"}
+b.bulk_upgrade_error = "mono exception: System.IndexOutOfRangeException"
+b.bulk_upgraded = []
+res = t.bulk_upgrade(["card_x"])
+check(res["count"] == 0 and res["reason"] == "no_ready" and "card_x" in res.get("error", ""),
+      f"all-bad-card round must stay no_ready with detail: {res}")
+_old_scan = t._scan_ready_cards
+t._scan_ready_cards = lambda: {"card_x": 1, "card_y": 2}
+check(t.card_upgradeable_count() == 1, "card_upgradeable_count must exclude skipped cards")
+t._scan_ready_cards = _old_scan
+t._upgrade_skip_ids.clear()
+
 b.bulk_upgrade_error = None
 b.bulk_budget = 2
 b.bulk_upgrade_unaffordable = False
@@ -915,6 +1014,7 @@ fast_cases = [
     ("card_poor", 0x203200, 2, 3, 10.0,  1000),  # cat2，货币不足
     ("stat_skip", 0x203400, 7, 2, 5.0,   100),   # cat7，非卡片
     ("card_bound", 0x203600, 2, 99, 1e9, 100),   # owned 超表长，避免原生越界异常
+    ("stat_idle",  0x203800, 2, 0, 0.0,   100),   # progress=0，两阶段筛选应跳过名字/字段读取
 ]
 b2.display_item_sids = {}
 entries_raw = bytearray()
@@ -930,12 +1030,21 @@ for i, (sid, obj, cat, owned, progress, _price) in enumerate(fast_cases):
     entries_raw += struct.pack("<iiQQ", 0, -1, kp, obj)
     b2.display_item_sids[obj] = sid
 b2.mem[0x201000 + 0x20] = entries_raw
+b2.set_mem(0x201000 + 0x18, len(fast_cases), 4)
 b2.item_all_ptr = 0x200000
 b2.bulk_ready = {"card_ok", "card_poor", "stat_skip", "card_bound"}
 b2.bulk_upgraded = []
 b2.scene = "dino"
+scan_reads = []
+_orig_read_many = b2.read_many
+b2.read_many = lambda items: (scan_reads.extend(items), _orig_read_many(items))[1]
 found = t2._scan_ready_cards()
 check(found == {"card_ok": 0x203000}, f"_scan_ready_cards prefilter: {found}")
+read_addrs = {addr for addr, _ in scan_reads}
+check(0x202400 + 16 not in read_addrs and 0x203800 + 0x530 not in read_addrs,
+      "two-stage scan must not read names/fields for progress=0 items")
+check(t2._card_cache.get("needed") == [1, 2, 5, 10], "static price tables must be cached per connection")
+b2.read_many = _orig_read_many
 check(t2.card_upgradeable_count() == 1, "card_upgradeable_count")
 res = t2.bulk_upgrade()
 check(res["count"] == 1 and res["names"] == ["card_ok"] and res["reason"] == "done",
@@ -949,5 +1058,106 @@ tmp.write_bytes(b"\x01\x0ba_stat_science\x06\x15\x07\x00\x00\x05a_node_1rest")
 check(len(save_item_ids(tmp / "missing.gd")) == 0, "save_item_ids missing file")
 ids = save_item_ids(tmp)
 check("a_stat_science" in ids and "a_node_1rest" in ids, f"save_item_ids parses tokens: {ids}")
+# --- 时光流动（免冷却 / 免扣费，走原生免费入口，带静态锁防重入） ---
+b3 = MockBridge()
+t3 = TrainerCore(b3)
+t3.connect()
+tf = t3.symbols["time_flux"]
+check(tf["lock_addr"] == 0x10B000, f"time_flux symbols: {tf}")
+check(t3.time_flux_supported() and not t3.time_flux_in_progress(), "time_flux initial state")
+r = t3.trigger_time_flux()
+check(r["ok"] and r["path"] == "instant" and r["reason"] == "started", f"trigger_time_flux: {r}")
+check(b3.flux_calls == [(0x2050, 0, [("I", 0), ("P", 0)])],
+      f"InstantTimeFlux must run on main thread with dummy args: {b3.flux_calls}")
+check(not [m for m, _, _ in b3.invoke_calls if m == 0x2052],
+      "FindObjectOfType must NEVER be called on the bridge (non-main) thread")
+check(t3.time_flux_in_progress(), "timeWarpInProgress set after trigger")
+r2 = t3.trigger_time_flux(wait_timeout=0.0)
+check(not r2["ok"] and r2["reason"] == "busy" and len(b3.flux_calls) == 1,
+      f"must not re-enter while warp lock held: {r2}")
+b3.set_mem(0x10B000, 0, 1)
+check(t3.time_flux_wait_clear(timeout=0.2), "time_flux_wait_clear when unlocked")
+# 不依赖自行解析组件实例：始终只走 InstantTimeFlux 主线程入口
+b3.flux_calls.clear()
+r3 = t3.trigger_time_flux()
+check(r3["ok"] and r3["path"] == "instant" and b3.flux_calls == [(0x2050, 0, [("I", 0), ("P", 0)])],
+      f"repeated trigger must stay on main-thread entry: {r3}, {b3.flux_calls}")
+# 自定义时长：临时改原生 FluxTimeMultiplier 缓存，触发后恢复原值与相邻字段
+check(tf["cache_off"] == 0xc8 and tf["stamp_off"] == 0x9c, f"flux_hours offsets: {tf}")
+b3.set_mem(0x10B000, 0, 1)
+b3.flux_calls.clear()
+b3.flux_hours_seen.clear()
+r4 = t3.trigger_time_flux(hours=5.0)
+check(r4["ok"] and r4["hours"] == 5.0 and not r4.get("hours_unsupported"), f"custom hours: {r4}")
+check(b3.flux_hours_seen == [5.0], f"native cache must be 5.0 at trigger: {b3.flux_hours_seen}")
+check(struct.unpack("<d", b3.mem[0x10C000 + 0xc8])[0] == 3.0, "FluxTimeMultiplier must be restored")
+check(struct.unpack("<f", b3.mem[0x10C000 + 0xa0])[0] == 42.0, "adjacent field must not be clobbered")
+check(struct.unpack("<f", b3.mem[0x10C000 + 0x9c][:4])[0] == 0.0, "timestamp must be restored")
+# 锁忙时不得改写原生缓存
+b3.set_mem(0x10B000, 1, 1)
+r5 = t3.trigger_time_flux(hours=8.0, wait_timeout=0.0)
+check(not r5["ok"] and r5["reason"] == "busy" and struct.unpack("<d", b3.mem[0x10C000 + 0xc8])[0] == 3.0,
+      f"busy trigger must not touch native cache: {r5}")
+
+# --- 超越场景：明确拒绝时光流动（避免锁死 UI），但支持 category 12 卡片 ---
+b4 = MockBridge()
+b4.scene = "beyond"
+b4.set_display()
+t4 = TrainerCore(b4)
+t4.connect()
+r6 = t4.trigger_time_flux(hours=3.0)
+check(not r6["ok"] and r6["reason"] == "beyond_unsupported",
+      f"beyond time flux must be refused safely: {r6}")
+check(not b4.flux_calls and not b4.beyond_toggle_calls,
+      f"beyond must not invoke Time Flux or SetActive: {b4.flux_calls}, {b4.beyond_toggle_calls}")
+
+def setup_fast_cards(bridge, core):
+    bridge.item_all_ptr = 0x200000
+    bridge.display_item_sids = {0x203000: "card_ok"}
+    core.symbols["card_offsets"] = {"_progress": 0x218, "_ownedDouble": 0x538,
+                                    "haveOwnedDouble": 0x530, "_bigOwned": 0x520}
+    core.symbols["price_tables"] = {"cards_needed": 0x300100, "science": 0x300120,
+                                    "dark_matter": 0x300140}
+    bridge.set_mem(0x200000 + 0x18, 0x201000, 8)
+    bridge.set_mem(0x201000 + 0x18, 1, 4)
+    bridge.mem[0x201000 + 0x20] = struct.pack("<iiQQ", 0, 8, 0x10A000, 0x203000)
+    bridge.set_mem(0x10A000 + 16, 7, 4)
+    bridge.mem[0x10A000 + 20] = "card_ok".encode("utf-16-le")
+    bridge.set_mem(0x203000 + 0x218, 5.0)   # _progress >= cardsNeeded[2] = 5
+    bridge.set_mem(0x203000 + 0x538, 2.0)   # _ownedDouble
+    bridge.set_mem(0x203000 + 0x530, 1, 1)  # haveOwnedDouble
+    for addr, vals in ((0x300100, (1, 2, 5, 10)), (0x300120, (10, 50, 100, 1000)),
+                       (0x300140, (10, 50, 100, 1000))):
+        bridge.set_mem(addr, addr + 0x1000, 8)
+        bridge.set_mem(addr + 0x1000 + 0x18, 4, 4)
+        bridge.mem[addr + 0x1000 + 0x20] = struct.pack("<4i", *vals)
+    bridge.set_mem(bridge.bank + 0x40, 500.0)
+
+
+setup_fast_cards(b4, t4)
+b4.bulk_ready = {"card_ok"}
+b4.bulk_categories["card_ok"] = 12
+b4.set_mem(0x203000 + 0x90, 12, 4)
+check("card_ok" in (t4._scan_ready_cards() or {}), "beyond category 12 cards must be scan-ready")
+b4.bulk_categories["card_ok"] = 2
+b4.set_mem(0x203000 + 0x90, 2, 4)
+check("card_ok" in (t4._scan_ready_cards() or {}), "main-sim category in beyond still allowed (2)")
+# 实机「系列 I 加强」s_* 卡片 category 为 1，超越不得按 category 过滤
+b4.bulk_categories["card_ok"] = 1
+b4.set_mem(0x203000 + 0x90, 1, 4)
+check("card_ok" in (t4._scan_ready_cards() or {}), "beyond category 1 (series boost) must be scan-ready")
+b5 = MockBridge()
+t5 = TrainerCore(b5)
+t5.connect()
+setup_fast_cards(b5, t5)
+b5.bulk_ready = {"card_ok"}
+b5.bulk_categories["card_ok"] = 12
+b5.set_mem(0x203000 + 0x90, 12, 4)
+check("card_ok" not in (t5._scan_ready_cards() or {}), "category 12 must be excluded outside beyond")
+b5.bulk_categories["card_ok"] = 1
+b5.set_mem(0x203000 + 0x90, 1, 4)
+check("card_ok" not in (t5._scan_ready_cards() or {}), "category 1 must be excluded outside beyond")
+
 print("BULK OK")
+print("TIME FLUX OK")
 print("ALL_CORE_TESTS_PASSED")

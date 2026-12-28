@@ -1449,6 +1449,7 @@ class TrainerCore:
         invoke_upgrade = getattr(b, "invoke_main", b.invoke)
         names: list[str] = []
         reason = "no_ready"
+        error = ""
         for sid in candidate_ids:
             if should_stop is not None and should_stop():
                 reason = "stopped"
@@ -1470,18 +1471,28 @@ class TrainerCore:
                 continue
             try:
                 uc, upgraded = invoke_upgrade(methods["upgrade_card"], calc, [("P", obj)])
-            except Exception:
-                reason = "cannot_afford"
+            except Exception as e:
+                # 桥接异常（主线程钩子不可用 / 反射抛错 / 超时）不等于「货币不足」，
+                # 单独返回 error，避免把真实故障伪装成玩家余额不够。
+                reason = "error"
+                error = str(e)
                 break
-            if uc != "B" or not upgraded:
+            if uc != "B":
+                reason = "error"
+                error = f"Unexpected UpgradeCard response: {uc}"
+                break
+            if not upgraded:
                 reason = "cannot_afford"
                 break
             names.append(sid)
             if on_progress is not None:
                 on_progress(len(names))
-        if names and reason == "no_ready":
+        if reason == "no_ready" and names:
             reason = "done"
-        return {"count": len(names), "names": names, "reason": reason}
+        out = {"count": len(names), "names": names, "reason": reason}
+        if error:
+            out["error"] = error
+        return out
 
     # ---------- 监视与探测 ----------
     def row_values(self) -> dict[str, str]:

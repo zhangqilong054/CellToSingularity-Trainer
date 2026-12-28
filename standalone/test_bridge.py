@@ -53,6 +53,15 @@ for bad in ["FOOBAR", "READ zz 8", "WRITE 0 X 1", "INVOKE 0 0 1 X:1",
         pass
 print("ERROR BRANCHES OK")
 
+# 错位响应防护：READ 收到非 HEX 响应时须报出实际状态，不得把 RET B 1 当 hex 解析
+bridge._rbuf = b"RET B 1\n"
+try:
+    bridge.read(addr, 8)
+    raise AssertionError("expected BridgeError for mismatched READ response")
+except BridgeError as e:
+    assert "unexpected READ response: RET" in str(e), f"unexpected error: {e}"
+print("MISMATCHED READ RESPONSE OK")
+
 bridge.close()
 print("BRIDGE_SELFTEST_OK")
 

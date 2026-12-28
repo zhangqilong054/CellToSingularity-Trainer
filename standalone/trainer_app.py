@@ -129,6 +129,8 @@ def faq_text():
 
 def bulk_reason_text(reason: str) -> str:
     """把批量操作结束原因翻译成玩家语言。"""
+    if reason == "error":
+        return tr("执行失败，请查看日志", "failed; see the log")
     if reason == "cannot_afford":
         return tr("货币不足，已停止", "not enough currency, stopped")
     if reason == "no_ready":
@@ -2689,7 +2691,7 @@ class TrainerWindow(QMainWindow):
         if err:
             self.add_status(tr("失败：{err}", "Failed: {err}", err=err), "err")
         elif res is not None:
-            why = bulk_reason_text(res.get("reason", ""))
+            why = res.get("error") or bulk_reason_text(res.get("reason", ""))
             if res.get("count"):
                 self.add_status(
                     tr("已解锁 {count} 个研究节点（{why}）。",

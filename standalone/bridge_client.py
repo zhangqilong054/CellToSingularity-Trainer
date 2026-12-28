@@ -348,6 +348,8 @@ class MonoBridge:
 
     def read(self, addr: int, size: int) -> bytes:
         status, rest = self.cmd(f"READ {addr:x} {size}")
+        if status != "HEX":
+            raise BridgeError(f"unexpected READ response: {status} {rest[:60]}")
         return bytes.fromhex(rest.strip())
 
     def read_many(self, items):
@@ -378,7 +380,7 @@ class MonoBridge:
             parts.extend(f"{addr:x} {size}" for addr, size in chunk)
             status, rest = self.cmd(" ".join(parts))
             if status != "HEX":
-                raise BridgeError(rest)
+                raise BridgeError(f"unexpected READS response: {status} {rest[:60]}")
             raw = bytes.fromhex(rest.strip())
             pos = 0
             for _, size in chunk:

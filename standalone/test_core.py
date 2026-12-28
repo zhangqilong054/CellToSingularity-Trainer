@@ -88,6 +88,7 @@ class MockBridge:
         self.bulk_refreshes = []
         self.bulk_upgraded = []
         self.bulk_upgrade_unaffordable = False  # UpgradeCard 返回 False 模拟货币不足
+        self.bulk_upgrade_error = None  # 非空时模拟桥接异常，不得误报为货币不足
         self.bulk_ready = {"card_x", "card_y"}
         self.bulk_purchased = set()  # ItemInfo.get_purchased == True
         self.bulk_locked = set()     # ItemInfo.get_locked == True
@@ -298,6 +299,8 @@ class MockBridge:
         args = args or []
         self.main_invokes.append((method, obj, args))
         if method == 0x2018:  # UpgradeCard 需要真实 bool 返回
+            if self.bulk_upgrade_error:
+                raise RuntimeError(self.bulk_upgrade_error)
             return self.invoke(method, obj, args)
         return ("V", None)
 
@@ -802,6 +805,13 @@ check(res["count"] == 0 and res["reason"] == "cannot_afford", f"bulk_upgrade aff
 b.bulk_ready = set()
 res = t.bulk_upgrade(["card_x"])
 check(res["count"] == 0 and res["reason"] == "no_ready", f"bulk_upgrade no_ready: {res}")
+b.bulk_ready = {"card_x"}
+b.bulk_upgrade_error = "main thread hook unavailable"
+res = t.bulk_upgrade(["card_x"])
+check(res["count"] == 0 and res["reason"] == "error"
+      and res.get("error") == "main thread hook unavailable",
+      f"bridge exception must not be reported as cannot_afford: {res}")
+b.bulk_upgrade_error = None
 b.bulk_budget = 2
 b.bulk_upgrade_unaffordable = False
 b.bulk_ready = {"card_x", "card_y"}
